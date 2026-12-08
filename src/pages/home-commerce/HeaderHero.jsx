@@ -19,7 +19,7 @@ export function CommerceHeader() {
     <header className={`cc-header ${isScrolled ? 'is-scrolled' : ''}`}>
       <div className="cc-wrap flex items-center justify-between h-[76px]">
         <a href="/" aria-label="CatyAI Commerce — acasă" className="flex items-center">
-          <img src="/brand/catyai-logo-640.png" alt="CatyAI" width="200" height="48" className="h-[44px] w-auto" />
+          <img src="/brand/catyai-logo-v3.png" alt="CatyAI — Commercial Intelligence OS" width="896" height="200" className="h-[46px] w-auto" />
         </a>
         <nav aria-label="Navigare principală" className="cc-nav hidden xl:flex items-center gap-5 whitespace-nowrap text-[14.5px]">
           {NAV.map((item) => (

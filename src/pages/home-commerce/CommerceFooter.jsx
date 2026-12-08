@@ -94,7 +94,7 @@ export function CommerceFooter() {
       {/* Coloane */}
       <div className="cc-wrap py-16 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.6fr_repeat(5,1fr)] gap-10">
         <div className="sm:col-span-2 md:col-span-3 lg:col-span-1">
-          <img src="/brand/catyai-logo-transparent.png" alt="CatyAI — Commercial Intelligence OS" width="200" height="48" loading="lazy" className="h-12 w-auto mb-5" />
+          <img src="/brand/catyai-logo-v3.png" alt="CatyAI — Commercial Intelligence OS" width="896" height="200" loading="lazy" className="h-12 w-auto mb-5" />
           <p className="text-sm leading-relaxed text-[var(--cc-footer-ink)] max-w-xs mb-6">
             Serviciu administrat de catalog și distribuție pentru magazine online cu sute sau mii de produse.
           </p>

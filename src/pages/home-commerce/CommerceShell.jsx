@@ -47,7 +47,7 @@ export default function CommerceShell({ url, title, description, children }) {
         <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
-        <link rel="preload" as="image" href="/brand/catyai-logo-640.png" />
+        <link rel="preload" as="image" href="/brand/catyai-logo-v3.png" />
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
       </Helmet>
       <div className="cc min-h-screen">

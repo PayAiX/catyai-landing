@@ -125,3 +125,14 @@
 .cc-footer-wordmark { font-family: var(--cc-font-display); font-size: clamp(6rem, 22vw, 22rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.85; text-align: center; white-space: nowrap;
   background: linear-gradient(180deg, rgba(11,35,66,0.16) 0%, rgba(11,35,66,0.07) 55%, rgba(250,246,239,0.9) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 .cc-footer-wordmark span { background: linear-gradient(180deg, rgba(242,106,15,0.38) 0%, rgba(242,106,15,0.14) 55%, rgba(250,246,239,0.9) 100%); -webkit-background-clip: text; background-clip: text; }
+
+/* Studii de caz: barele se umplu la intrarea în ecran; fotografiile se apropie discret la hover. */
+.cc .cc-bar { transform: scaleX(0); transform-origin: left center; transition: transform 1.4s var(--cc-ease, cubic-bezier(0.16, 1, 0.3, 1)) 0.2s; }
+.cc .is-visible .cc-bar { transform: scaleX(1); }
+.cc .cc-case-photo, .cc .cc-case-tile img { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.cc article:hover .cc-case-photo, .cc .cc-case-tile:hover img { transform: scale(1.04); }
+.cc .cc-case-details summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cc .cc-bar { transform: none; transition: none; }
+  .cc .cc-case-photo, .cc .cc-case-tile img { transition: none; }
+}
