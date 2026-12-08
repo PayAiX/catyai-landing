@@ -1,0 +1,150 @@
+import {
+  ArrowRight, Package, Crosshair, TrendingUp, Coins, Megaphone, ShieldCheck, Target, Check, X, Clock3,
+} from 'lucide-react';
+
+// Secțiunea emblematică „Commercial Intelligence OS”: fundal Deep Navy, dashboard mare ca element dominant.
+// Concept de interfață cu date demonstrative; motoarele există, interfața unificată e în dezvoltare.
+
+const ENGINES = [
+  { name: 'Product Intelligence', role: 'Ce produse sunt complete, vandabile și competitive', icon: Package, x: 16, y: 18 },
+  { name: 'Buyer Sniper', role: 'Cine caută acum și cu ce intenție', icon: Crosshair, x: 50, y: 8 },
+  { name: 'Demand Intelligence', role: 'Unde crește cererea, pe categorii și sezon', icon: TrendingUp, x: 84, y: 18 },
+  { name: 'Profit Intelligence', role: 'Ce rămâne după cost, transport, reclame și retururi', icon: Coins, x: 84, y: 82 },
+  { name: 'Media Director', role: 'Cât să investești și pe ce canal', icon: Megaphone, x: 50, y: 92 },
+  { name: 'GUARD', role: 'Nicio acțiune fără reguli și aprobare', icon: ShieldCheck, x: 16, y: 82 },
+];
+
+const SIGNALS = [
+  ['Cerere „parfum oriental”', '+24%', 'ok'],
+  ['Preț vs. piață', '−8%', 'ok'],
+  ['Contribuție după reclame', '+31 lei / comandă', 'ok'],
+  ['Stoc disponibil', '9 buc.', 'warn'],
+];
+
+const WATERFALL = [
+  ['Venit', 100, '#FFFFFF'],
+  ['Cost produs', -46, '#64748B'],
+  ['Reclame', -18, '#64748B'],
+  ['Transport și comisioane', -12, '#64748B'],
+  ['Contribuție', 24, '#FF7900'],
+];
+
+function DecisionCard() {
+  return (
+    <div className="rounded-3xl bg-white text-[#0B1930] p-5 shadow-[0_40px_80px_-30px_rgba(255,121,0,0.45)] ring-4 ring-[#FF7900]/30">
+      <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-[#FF7900]"><Target className="w-4 h-4" strokeWidth={2} aria-hidden="true" />Decision Center</p>
+      <div className="mt-3 flex items-center gap-3">
+        <img src="/brand/img/cases/gt-ajmal.webp" alt="" width="600" height="600" loading="lazy" className="w-14 h-14 rounded-xl object-contain bg-white border border-[#E2E8F0] p-1 shrink-0" />
+        <div className="min-w-0"><p className="text-[14px] font-bold leading-snug">Ajmal Gold III, 100 ml</p><p className="text-[12.5px] text-[#64748B]">Promovează · buget +15%</p></div>
+      </div>
+      <div className="mt-4 flex gap-2">
+        <span className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B1930] py-2 text-[12.5px] font-bold text-white"><Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />Aprobă</span>
+        <span className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] py-2 text-[12.5px] font-bold"><X className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />Respinge</span>
+      </div>
+    </div>
+  );
+}
+
+function Network() {
+  return (
+    <div className="relative hidden sm:block h-[520px]">
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {ENGINES.map((e) => (
+          <line key={e.name} x1={e.x} y1={e.y} x2="50" y2="50" stroke="#FF7900" strokeOpacity="0.55" strokeWidth="1.5" strokeDasharray="5 6" className="cc-flow-line" vectorEffect="non-scaling-stroke" />
+        ))}
+        <circle cx="50" cy="50" r="26" fill="none" stroke="#ffffff" strokeOpacity="0.06" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      </svg>
+      {ENGINES.map((e) => (
+        <div key={e.name} className="absolute -translate-x-1/2 -translate-y-1/2 w-[200px]" style={{ left: `${e.x}%`, top: `${e.y}%` }}>
+          <div className="rounded-2xl bg-[#0F2240] border border-white/10 px-3.5 py-3 shadow-[0_20px_40px_-24px_rgba(0,0,0,0.9)]">
+            <p className="flex items-center gap-2 text-[13.5px] font-bold text-white"><e.icon className="w-4 h-4 text-[#FF7900] shrink-0" strokeWidth={1.75} aria-hidden="true" />{e.name}</p>
+            <p className="mt-1 text-[12px] leading-snug text-white/55">{e.role}</p>
+          </div>
+        </div>
+      ))}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px]">
+        <DecisionCard />
+      </div>
+    </div>
+  );
+}
+
+function NetworkMobile() {
+  return (
+    <div className="sm:hidden space-y-4">
+      <DecisionCard />
+      <ul className="grid grid-cols-2 gap-2">
+        {ENGINES.map((e) => (
+          <li key={e.name} className="rounded-xl bg-[#0F2240] border border-white/10 px-3 py-2.5">
+            <p className="flex items-center gap-2 text-[13px] font-bold text-white"><e.icon className="w-4 h-4 text-[#FF7900] shrink-0" strokeWidth={1.75} aria-hidden="true" />{e.name}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Dashboard() {
+  return (
+    <figure className="cc-reveal rounded-[32px] bg-[#0B1930] border border-white/10 overflow-hidden shadow-[0_80px_160px_-80px_rgba(0,0,0,1)]">
+      <div className="flex items-center gap-3 px-6 py-4 border-b border-white/10">
+        <span className="flex gap-1.5" aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} className="w-2.5 h-2.5 rounded-full bg-white/15" />)}</span>
+        <span className="text-[13px] font-semibold text-white/70 truncate">CatyAI · Decision Center</span>
+        <span className="ml-auto rounded-full bg-[#FF7900]/15 px-3 py-1 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.08em] text-[#FF9A3D]">Concept · în dezvoltare</span>
+      </div>
+      <div className="grid xl:grid-cols-12">
+        <div className="xl:col-span-8 p-4 md:p-6 border-b xl:border-b-0 xl:border-r border-white/10"><Network /><NetworkMobile /></div>
+        <aside className="xl:col-span-4 p-6 space-y-6">
+          <div>
+            <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/50 mb-3">Semnale pentru decizie</p>
+            <ul className="space-y-2">
+              {SIGNALS.map(([k, v, tone]) => (
+                <li key={k} className="flex items-center justify-between rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3">
+                  <span className="text-[14px] text-white/75">{k}</span>
+                  <span className={`text-[14px] font-bold ${tone === 'ok' ? 'text-[#5FD39A]' : 'text-[#FFB55C]'}`}>{v}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-white/50 mb-3">Economia unei comenzi</p>
+            <ul className="space-y-2">
+              {WATERFALL.map(([k, v, c]) => (
+                <li key={k} className="grid grid-cols-[130px_1fr_44px] items-center gap-3 text-[13px]">
+                  <span className="text-white/70">{k}</span>
+                  <span className="h-2.5 rounded-full bg-white/[0.06] overflow-hidden"><span className="cc-bar block h-full rounded-full" style={{ width: `${Math.abs(v)}%`, background: c }} /></span>
+                  <span className="text-right font-bold text-white">{v}%</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="flex items-center gap-2 rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3 text-[13px] text-white/70"><ShieldCheck className="w-4 h-4 text-[#5FD39A] shrink-0" strokeWidth={1.75} aria-hidden="true" />GUARD: bugetul crește doar după aprobarea ta.<Clock3 className="w-4 h-4 ml-auto text-white/40" strokeWidth={1.75} aria-hidden="true" /></p>
+        </aside>
+      </div>
+      <figcaption className="px-6 py-3 border-t border-white/10 text-[12px] text-white/45">Concept de interfață cu date demonstrative, nu captură din producție. Motoarele de produs, cerere și profit rulează azi pe datele magazinelor; interfața unificată e în dezvoltare.</figcaption>
+    </figure>
+  );
+}
+
+export function OsTeaser() {
+  return (
+    <section id="platforma" className="py-24 md:py-32 bg-[#071222] text-white overflow-hidden" aria-labelledby="cc-os">
+      <div className="mx-auto max-w-[1360px] px-5 md:px-8">
+        <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
+          <div className="lg:col-span-8">
+            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">CatyAI Commercial Intelligence OS</p>
+            <h2 id="cc-os" className="cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-white">Inteligența din spatele fiecărei decizii comerciale.</h2>
+          </div>
+          <div className="lg:col-span-4">
+            <p className="text-[17px] md:text-[18px] leading-relaxed text-white/70">CatyAI Commercial Intelligence OS conectează datele produselor, intenția de cumpărare, performanța publicității și economia comenzilor pentru a susține decizii comerciale profitabile.</p>
+          </div>
+        </div>
+        <Dashboard />
+        <div className="cc-reveal mt-10 flex flex-wrap items-center gap-4">
+          <a href="/commercial-intelligence-os" className="inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-7 py-4 text-[16px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Descoperă Commercial Intelligence OS <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
+          <a href="/profit-intelligence" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-4 text-[16px] font-bold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Descoperă Profit Intelligence</a>
+        </div>
+      </div>
+    </section>
+  );
+}

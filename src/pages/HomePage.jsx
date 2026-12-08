@@ -1,11 +1,12 @@
 import CommerceShell from './home-commerce/CommerceShell';
 import { Hero } from './home-commerce/HeaderHero';
 import { Problem } from './home-commerce/ProductCards';
-import { Solution, Services } from './home-commerce/ServicesV2';
+import { Solution } from './home-commerce/ServicesV2';
+import { Services } from './home-commerce/Ecosystem';
 import { Steps } from './home-commerce/ProcessCircuit';
 import { Proof } from './home-commerce/CaseStudies';
 import { Pricing } from './home-commerce/PricingV2';
-import { OsTeaser } from './home-commerce/OsTeaser';
+import { OsTeaser } from './home-commerce/OsSignature';
 import { Faq, AuditForm } from './home-commerce/FaqFormFooter';
 import { Shop, Team } from './home-commerce/ShopTeam';
 
