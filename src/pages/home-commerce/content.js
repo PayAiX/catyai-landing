@@ -121,12 +121,3 @@ export const FAQ = [
   { q: 'Pe ce perioadă e contractul?', a: '6 luni, cu reînnoire automată și preaviz de 30 de zile.' },
   { q: 'Există perioadă de probă?', a: 'Nu. Există în schimb analiza catalogului, gratuită, înainte de orice contract.' },
 ];
-
-export const FINAL_CTA = {
-  title: 'Trimite-ne adresa magazinului. Îți arătăm ce am corecta mai întâi.',
-  // Termenul de livrare a analizei e decizie deschisă (brief 12.6) — nu promitem un număr de zile.
-  next: 'Primești analiza pe e-mail și, dacă vrei, o discutăm 30 de minute.',
-};
-
-export const PLATFORMS = ['GoMag', 'Shopify', 'WooCommerce', 'MerchantPro', 'PrestaShop', 'Altă platformă'];
-export const CATALOG_SIZES = ['Sub 1.000 de produse', '1.000 – 2.000', '2.000 – 10.000', '10.000 – 50.000', 'Peste 50.000'];

@@ -1,6 +1,6 @@
 import { ScanSearch, Barcode, Tags, Store, Bot, Gauge, ArrowDown, Mail, MessagesSquare, ListChecks } from 'lucide-react';
 import CommerceShell from './home-commerce/CommerceShell';
-import { AuditForm } from './home-commerce/FaqFormFooter';
+import AuditForm from './analiza/AuditForm';
 
 // Pagina dedicată „Analiza catalogului”: ce analizăm, cum decurge, ce primești și formularul
 // existent (același endpoint de lead-uri ca pe homepage). Fără termene sau rezultate promise.
@@ -15,7 +15,7 @@ const CHECKS = [
 ];
 
 const STEPS = [
-  { icon: ListChecks, title: 'Completezi formularul', text: 'Adresa magazinului, platforma și numărul aproximativ de produse.' },
+  { icon: ListChecks, title: 'Completezi formularul', text: 'Adresa magazinului și e-mailul. Detaliile despre magazin sunt opționale.' },
   { icon: ScanSearch, title: 'Citim catalogul', text: 'Analizăm paginile publice și feedurile de produse. Nu avem nevoie de parole sau acces la cont.' },
   { icon: Mail, title: 'Primești analiza pe e-mail', text: 'Cu problemele găsite și ordinea în care le-am corecta.' },
   { icon: MessagesSquare, title: 'O discutăm, dacă vrei', text: '30 de minute cu echipa CatyAI, fără obligații.' },
