@@ -63,8 +63,6 @@ const GoogleShoppingFeed = lazy(() => import('./pages/GoogleShoppingFeed'))
 const ChatGPTFeed = lazy(() => import('./pages/ChatGPTFeed'))
 const FeedAuditResult = lazy(() => import('./pages/FeedAuditResult'))
 const FacebookInstagramFeed = lazy(() => import('./pages/FacebookInstagramFeed'))
-const AuditGratuit = lazy(() => import('./pages/AuditGratuit'))
-const VanzatoriMarketplace = lazy(() => import('./pages/VanzatoriMarketplace'))
 
 // Loading fallback component
 const PageLoader = () => (
@@ -3334,9 +3332,9 @@ function AppContent() {
             <Route path="/facebook-instagram-feed" element={<FacebookInstagramFeed />} />
             <Route path="/chatgpt-feed" element={<ChatGPTFeed />} />
             <Route path="/campanii" element={<Navigate to="/" replace />} />
-            <Route path="/audit-gratuit" element={<AuditGratuit />} />
-            <Route path="/pentru-vanzatori-marketplace" element={<VanzatoriMarketplace />} />
-            <Route path="/ro/pentru-vanzatori-marketplace" element={<VanzatoriMarketplace locale="ro" />} />
+            <Route path="/audit-gratuit" element={<Navigate to="/analiza-catalogului" replace />} />
+            <Route path="/pentru-vanzatori-marketplace" element={<Navigate to="/" replace />} />
+            <Route path="/ro/pentru-vanzatori-marketplace" element={<Navigate to="/" replace />} />
             <Route path="/feed-audit/:auditId" element={<FeedAuditResult />} />
             <Route path="/trust-gateway" element={<TrustGateway />} />
             {/* Versiunile RO (hreflang ro) ale paginilor EN de mai sus */}
