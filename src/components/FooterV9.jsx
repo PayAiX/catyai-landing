@@ -189,7 +189,7 @@ function CommerceColumns() {
   ))
 }
 
-export default function FooterV9({ lang = 'en', theme }) {
+export default function FooterV9({ lang = 'en', theme, showPreFooter = true }) {
   const isCommerce = theme === 'commerce'
   const base = translations[lang] || translations.en
   const t = isCommerce ? { ...base, tagline: COMMERCE.tagline, newsletter: COMMERCE.newsletter, desc: COMMERCE.desc } : base
@@ -199,7 +199,8 @@ export default function FooterV9({ lang = 'en', theme }) {
     <>
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <footer className={`fv9-footer${isCommerce ? ' fv9-commerce' : ''}`}>
-        {/* Pre-footer: status + newsletter */}
+        {/* Pre-footer: status + newsletter (ascuns când pagina are deja CTA final) */}
+        {showPreFooter && (
         <div className={`${wrap} py-16 grid md:grid-cols-2 gap-12 border-b border-white/5`}>
           <div>
             {!isCommerce && <div className="flex items-center gap-2 mb-2">
@@ -230,6 +231,7 @@ export default function FooterV9({ lang = 'en', theme }) {
           </div>
           )}
         </div>
+        )}
 
         {/* Main columns */}
         <div className={`${wrap} py-16 grid md:grid-cols-12 gap-8`}>

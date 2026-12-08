@@ -33,7 +33,7 @@ function useWhiteBody() {
   }, []);
 }
 
-export default function CommerceShell({ url, title, description, seo = {}, children }) {
+export default function CommerceShell({ url, title, description, seo = {}, footerCta = true, children }) {
   useReveal();
   useWhiteBody();
   return (
@@ -55,7 +55,7 @@ export default function CommerceShell({ url, title, description, seo = {}, child
         <CommerceHeader />
         <main id="continut">{children}</main>
       </div>
-      <FooterV9 lang="ro" theme="commerce" />
+      <FooterV9 lang="ro" theme="commerce" showPreFooter={footerCta} />
     </>
   );
 }

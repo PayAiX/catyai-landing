@@ -17,7 +17,7 @@ const DESCRIPTION = 'Conectează produsele, intenția de cumpărare, publicitate
 
 export default function CommercialIntelligenceOS() {
   return (
-    <CommerceShell url="https://catyai.io/commercial-intelligence-os" title={TITLE} description={DESCRIPTION}>
+    <CommerceShell url="https://catyai.io/commercial-intelligence-os" title={TITLE} description={DESCRIPTION} footerCta={false}>
       <Hero />
       <Architecture />
       <IntelligenceBento />
