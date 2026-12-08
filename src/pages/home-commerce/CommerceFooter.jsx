@@ -82,7 +82,7 @@ export function CommerceFooter() {
           </p>
         </div>
         <div className="flex flex-col justify-center gap-3 md:items-end">
-          <a href="/#analiza" className="cc-btn cc-btn-primary">
+          <a href="/analiza-catalogului" className="cc-btn cc-btn-primary">
             Solicită analiza catalogului <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" />
           </a>
           <a href="mailto:contact@catyai.io" className="cc-footer-link text-sm">

@@ -202,7 +202,7 @@ export function Proof() {
             <span className="hidden sm:grid w-12 h-12 rounded-2xl bg-white/25 place-items-center" aria-hidden="true"><Sparkles className="w-6 h-6" strokeWidth={1.75} /></span>
             <p className="cc-display text-2xl md:text-3xl font-extrabold tracking-tight">Magazinul tău poate fi următorul.</p>
           </div>
-          <a href="/#analiza" className="cc-btn bg-[var(--cc-navy)] !text-white hover:bg-[var(--cc-navy-2)] justify-center">Solicită analiza magazinului <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
+          <a href="/analiza-catalogului" className="cc-btn bg-[var(--cc-navy)] !text-white hover:bg-[var(--cc-navy-2)] justify-center">Solicită analiza magazinului <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
         </div>
       </div>
     </section>

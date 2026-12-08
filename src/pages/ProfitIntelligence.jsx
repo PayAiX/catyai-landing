@@ -55,7 +55,7 @@ export default function ProfitIntelligence() {
             <h1 id="pi-hero" className="cc-h1 mb-6">Nu optimiza doar vânzările. Optimizează profitul.</h1>
             <p className="cc-lead mb-9 max-w-xl">CatyAI conectează datele produselor, comenzile, costurile și publicitatea pentru a transforma deciziile de marketing în decizii economice. Descoperă ce merită promovat, unde se consumă bugetul și ce oportunități pot contribui la creșterea profitabilă a magazinului tău.</p>
             <div className="flex flex-wrap gap-3">
-              <a href="/#analiza" className="cc-btn cc-btn-primary">Solicită o analiză comercială <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
+              <a href="/analiza-catalogului" className="cc-btn cc-btn-primary">Solicită o analiză comercială <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
               <a href="#de-la-date-la-decizie" className="cc-btn cc-btn-ghost">Descoperă cum funcționează</a>
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function ProfitIntelligence() {
             <h2 id="pi-cta" className="cc-h2 mb-4">Află ce produce profit în magazinul tău.</h2>
             <p className="cc-lead mb-7">Începe cu o analiză a datelor comerciale și a campaniilor existente. Identificăm împreună oportunitățile și datele care lipsesc pentru o decizie economică solidă.</p>
             <div className="flex flex-wrap items-center gap-4">
-              <a href="/#analiza" className="cc-btn cc-btn-primary">Solicită o analiză comercială <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
+              <a href="/analiza-catalogului" className="cc-btn cc-btn-primary">Solicită o analiză comercială <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
               <a href="mailto:contact@catyai.io" className="inline-flex items-center gap-2 font-semibold"><Mail className="w-4 h-4" aria-hidden="true" />contact@catyai.io</a>
             </div>
           </div>

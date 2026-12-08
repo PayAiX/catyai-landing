@@ -10,6 +10,7 @@ const TEAM = [
     role: 'Fondator PayAi-X · arhitectul platformei CatyAI',
     text: 'Construiește tehnologia din spatele serviciului: preluarea catalogului, feedurile pentru Google și asistenții AI, integrările cu eMAG și Trendyol și sistemul de decizie comercială.',
     linkedin: 'https://www.linkedin.com/in/adrian-vitan-lopes-35525a13',
+    photo: null,
   },
   {
     name: 'Andrei Nelepcu',
@@ -17,27 +18,45 @@ const TEAM = [
     role: 'PeakScale · strategie comercială și reclame Meta',
     text: 'Coordonează poziționarea și prezentarea serviciului CatyAI Commerce și livrează, prin PeakScale, campaniile Meta (Facebook și Instagram), contractate separat.',
     linkedin: 'https://www.linkedin.com/in/andrei-nelepcu-40622924a/',
+    photo: null,
   },
 ];
 
+// Fotografiile: doar portrete reale, furnizate sau aprobate de fiecare persoană. Până atunci, `photo` e null
+// și profilul afișează monograma (fără fețe generate cu AI și fără fotografii stoc).
+function Portrait({ m }) {
+  if (m.photo) {
+    return <img src={m.photo} alt={`Portret ${m.name}`} width="800" height="1000" loading="lazy" className="w-full h-full object-cover" />;
+  }
+  return (
+    <div className="relative w-full h-full bg-[#0B1930] overflow-hidden" aria-hidden="true">
+      <div className="absolute -right-20 -bottom-24 w-[320px] h-[320px] rounded-full bg-[#FF7900]/25 blur-[70px]" />
+      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice"><path d="M10 0V125M30 0V125M50 0V125M70 0V125M90 0V125" stroke="#fff" strokeOpacity="0.05" strokeWidth="0.4" /></svg>
+      <span className="absolute left-7 bottom-5 cc-display text-[88px] xl:text-[104px] font-extrabold leading-none tracking-tight text-white/90">{m.initials}</span>
+    </div>
+  );
+}
+
 export function Team() {
   return (
-    <section id="echipa" className="cc-section cc-cream" aria-labelledby="cc-team">
-      <div className="cc-wrap">
-        <div className="cc-reveal max-w-3xl mb-10">
-          <p className="cc-kicker mb-4">Echipa</p>
-          <h2 id="cc-team" className="cc-h2 mb-5">Cine livrează serviciul.</h2>
-          <p className="cc-lead">Oameni cu nume și responsabilități clare, susținuți de tehnologia CatyAI.</p>
+    <section id="echipa" className="py-24 md:py-32 bg-[#F5F7FA]" aria-labelledby="cc-team">
+      <div className="mx-auto max-w-[1360px] px-5 md:px-8">
+        <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
+          <div className="lg:col-span-7">
+            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">Leadership</p>
+            <h2 id="cc-team" className="cc-display text-[40px] md:text-[56px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">Leadership uman. Inteligență comercială artificială.</h2>
+          </div>
+          <p className="lg:col-span-5 text-[17px] md:text-[18px] leading-relaxed text-[#475569]">Oameni cu nume și responsabilități clare, susținuți de tehnologia CatyAI.</p>
         </div>
-        <ul className="grid md:grid-cols-2 gap-5">
+        <ul className="grid lg:grid-cols-2 gap-6">
           {TEAM.map((m) => (
-            <li key={m.name} className="cc-reveal cc-card p-7 flex gap-5">
-              <span className="w-16 h-16 shrink-0 rounded-2xl bg-[var(--cc-navy)] text-white grid place-items-center cc-display text-xl font-extrabold" aria-hidden="true">{m.initials}</span>
-              <div>
-                <h3 className="text-xl font-extrabold">{m.name}</h3>
-                <p className="text-[13px] font-bold text-[#a3471a] mt-0.5 mb-3">{m.role}</p>
-                <p className="text-[14.5px] text-[var(--cc-ink-soft)] leading-relaxed">{m.text}</p>
-                <a href={m.linkedin} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-bold hover:underline underline-offset-4">Profil LinkedIn <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" /></a>
+            <li key={m.name} className="cc-reveal grid sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] rounded-[32px] bg-white overflow-hidden border border-[#E2E8F0]">
+              <div className="aspect-[4/3] sm:aspect-auto sm:min-h-[380px]"><Portrait m={m} /></div>
+              <div className="p-8 md:p-10 flex flex-col">
+                <h3 className="cc-display text-[28px] md:text-[32px] font-extrabold tracking-tight leading-tight !text-[#0B1930]">{m.name}</h3>
+                <p className="mt-2 text-[16px] font-bold text-[#B45309]">{m.role}</p>
+                <p className="mt-5 text-[16.5px] leading-relaxed text-[#475569]">{m.text}</p>
+                <a href={m.linkedin} target="_blank" rel="noopener" className="mt-auto pt-8 inline-flex items-center gap-2 text-[15.5px] font-bold text-[#0B1930] hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7900] rounded">Profil LinkedIn <ExternalLink className="w-4 h-4" aria-hidden="true" /></a>
               </div>
             </li>
           ))}

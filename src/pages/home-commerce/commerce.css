@@ -160,3 +160,8 @@
 .cc .cc-prose pre code { background: none; padding: 0; color: inherit; }
 .cc .cc-prose img { border-radius: 16px; }
 .cc .cc-prose hr { border: 0; border-top: 1px solid #E2E8F0; margin-block: 2.5em; }
+
+/* FAQ: apariție discretă a răspunsului (doar opacity/transform). */
+@keyframes cc-faq-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.cc .cc-faq-item[open] .cc-faq-body { animation: cc-faq-in 280ms cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { .cc .cc-faq-item[open] .cc-faq-body { animation: none; } }

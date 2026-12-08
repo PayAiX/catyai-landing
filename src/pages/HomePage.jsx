@@ -7,7 +7,7 @@ import { Steps } from './home-commerce/ProcessCircuit';
 import { Proof } from './home-commerce/CaseStudies';
 import { Pricing } from './home-commerce/PricingV2';
 import { OsTeaser } from './home-commerce/OsSignature';
-import { Faq, AuditForm } from './home-commerce/FaqFormFooter';
+import { Faq, FinalCta } from './home-commerce/BusinessFaq';
 import { Team } from './home-commerce/ShopTeam';
 import { Shop, AuditCta } from './home-commerce/MarketplaceShowcase';
 
@@ -35,7 +35,7 @@ export default function HomePage() {
       <Pricing />
       <Team />
       <Faq />
-      <AuditForm />
+      <FinalCta />
     </CommerceShell>
   );
 }

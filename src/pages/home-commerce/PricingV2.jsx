@@ -1,85 +1,123 @@
-import { ArrowRight, Check, Store, ShoppingBag, Receipt, PackagePlus, Percent, CalendarClock, Wallet, Ban } from 'lucide-react';
-import { IconTile } from './ui';
+import { ArrowRight, Check, Minus } from 'lucide-react';
+import { PLANS, ALWAYS, GRID_DATE } from './pricingData';
+import { EnterpriseBand, OptionalServices, Conditions } from './PricingExtras';
 
-// Prețurile — grila oficială din 14.10.2026, NESCHIMBATĂ (fără TVA). Doar prezentarea e nouă.
+// Secțiunea Prețuri: patru planuri, matricea de comparație (doar diferențele din grila aprobată),
+// Enterprise, opționale și condiții comerciale. Prețurile și condițiile sunt cele din pricingData.js.
 
-const PACKAGES = [
-  { name: 'Entry', size: 'până la 1.000 de produse', setup: '1.100 €', monthly: '550 €', included: '30 de produse noi / lună', featured: true },
-  { name: 'Starter', size: '1.000 – 2.000 de produse', setup: '1.600 €', monthly: '750 €', included: '60 de produse noi / lună' },
-  { name: 'Growth', size: '2.000 – 10.000 de produse', setup: '3.200 €', monthly: '1.200 €', included: '150 de produse noi / lună' },
-  { name: 'Pro', size: '10.000 – 50.000 de produse', setup: '6.500 €', monthly: '2.200 €', included: '300 de produse noi / lună' },
+const MAX_CAP = 50000;
+const CTA = '/analiza-catalogului';
+
+// Bară de capacitate pe scară logaritmică: arată vizual diferența reală dintre planuri (mărimea catalogului).
+function Capacity({ cap }) {
+  const pct = Math.max(8, Math.round((Math.log10(cap) / Math.log10(MAX_CAP)) * 100));
+  return (
+    <div aria-hidden="true" className="mt-5">
+      <div className="h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden"><div className="h-full rounded-full bg-[#0B1930]" style={{ width: `${pct}%` }} /></div>
+    </div>
+  );
+}
+
+function Plan({ p }) {
+  return (
+    <article className="cc-reveal group flex flex-col rounded-[28px] bg-white border border-[#E2E8F0] p-7 md:p-8 transition-[box-shadow,border-color] hover:border-[#0B1930]/25 hover:shadow-[0_40px_80px_-50px_rgba(11,25,48,0.55)]">
+      <h3 className="cc-display text-[26px] font-extrabold tracking-tight !text-[#0B1930]">{p.name}</h3>
+      <p className="mt-1 text-[16px] text-[#475569]">{p.size}</p>
+      <Capacity cap={p.cap} />
+      <p className="mt-8 flex items-baseline gap-1.5">
+        <span className="cc-display text-[44px] md:text-[48px] font-extrabold tracking-tight leading-none text-[#0B1930]">{p.monthly}</span>
+        <span className="text-[16px] font-semibold text-[#64748B]">/ lună</span>
+      </p>
+      <p className="mt-3 text-[16px] text-[#334155]"><span className="font-bold text-[#0B1930]">{p.setup}</span> setup, o singură dată</p>
+      <div className="mt-6 rounded-2xl bg-[#F5F7FA] px-4 py-3.5">
+        <p className="text-[15px] text-[#334155]"><span className="font-bold text-[#0B1930]">{p.included} produse noi</span> incluse pe lună</p>
+      </div>
+      <p className="mt-5 text-[15px] text-[#475569]">+ 5% din vânzările aduse de canalele administrate de noi</p>
+      <a href={CTA} className="mt-auto pt-8">
+        <span className="flex items-center justify-center gap-2 rounded-full border-2 border-[#0B1930] py-3.5 text-[15.5px] font-bold text-[#0B1930] transition-colors group-hover:bg-[#0B1930] group-hover:text-white">Solicită analiza <ArrowRight className="w-4 h-4" aria-hidden="true" /></span>
+      </a>
+    </article>
+  );
+}
+
+const MATRIX = [
+  { label: 'Mărimea catalogului', values: PLANS.map((p) => p.size.replace(' de produse', '')) },
+  { label: 'Abonament lunar', values: PLANS.map((p) => p.monthly) },
+  { label: 'Setup, o singură dată', values: PLANS.map((p) => p.setup) },
+  { label: 'Produse noi incluse pe lună', values: PLANS.map((p) => p.included) },
+  ...ALWAYS.map((a) => ({ label: a, values: Array(PLANS.length).fill(true) })),
+  { label: 'Comision din vânzările aduse', values: Array(PLANS.length).fill('5%') },
+  { label: 'eMAG, Trendyol, facturare automată', values: Array(PLANS.length).fill('Opțional') },
 ];
 
-const ALWAYS = ['Audit și corectarea catalogului', 'Feed zilnic pentru Google Shopping', 'Feed pentru asistenții AI', 'Raport lunar explicat'];
+function Cell({ v }) {
+  if (v === true) return <><Check className="w-5 h-5 text-[#157347] mx-auto" strokeWidth={2.25} aria-hidden="true" /><span className="sr-only">Inclus</span></>;
+  if (v === false) return <><Minus className="w-5 h-5 text-[#94A3B8] mx-auto" aria-hidden="true" /><span className="sr-only">Nu</span></>;
+  return v;
+}
 
-const OPTIONS = [
-  { icon: Store, name: 'eMAG', price: '250 € / lună' },
-  { icon: ShoppingBag, name: 'Trendyol', price: '300 € setup + 250 € / lună' },
-  { icon: Receipt, name: 'Facturare automată (SmartBill / FGO)', price: '300 € setup + 150 € / lună' },
-  { icon: PackagePlus, name: 'Produse peste cota inclusă', price: '5 € / bucată, 8 € cu variante' },
-];
-
-const TERMS = [
-  { icon: Percent, text: '5% din vânzările aduse de canalele administrate de noi; pentru eMAG și site doar creșterea peste media ultimelor 3 luni.' },
-  { icon: Ban, text: 'Anulările și retururile nu se comisionează.' },
-  { icon: Wallet, text: 'Bugetul de reclame îl plătești separat, direct către platforme.' },
-  { icon: CalendarClock, text: 'Contract 6 luni, reînnoire automată, preaviz 30 de zile. Setup la semnare. Fără perioadă de probă.' },
-];
+function Matrix() {
+  const cols = PLANS.map((p) => p.name);
+  return (
+    <div className="cc-reveal mt-20">
+      <h3 className="cc-display text-[28px] md:text-[36px] font-extrabold tracking-tight !text-[#0B1930]">Compară planurile</h3>
+      <p className="mt-3 text-[17px] text-[#475569] max-w-3xl">Planurile diferă prin mărimea catalogului, setup, abonament și produsele noi incluse. Restul serviciului este același. Pentru peste 50.000 de produse, vezi Enterprise.</p>
+      <div className="relative mt-8 overflow-x-auto rounded-[24px] border border-[#E2E8F0]">
+        <table className="w-full min-w-[720px] text-left">
+          <caption className="sr-only">Comparația planurilor CatyAI</caption>
+          <thead>
+            <tr className="bg-[#F5F7FA]">
+              <th scope="col" className="sticky left-0 bg-[#F5F7FA] px-6 py-5 text-[14px] font-bold uppercase tracking-[0.08em] text-[#64748B] w-[30%]">Ce primești</th>
+              {cols.map((c) => <th key={c} scope="col" className="px-4 py-5 text-center text-[17px] font-extrabold text-[#0B1930]">{c}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {MATRIX.map((r) => (
+              <tr key={r.label} className="border-t border-[#E2E8F0]">
+                <th scope="row" className="sticky left-0 bg-white px-6 py-4 text-[16px] font-semibold text-[#0B1930]">{r.label}</th>
+                {r.values.map((v, i) => <td key={i} className="px-4 py-4 text-center text-[15.5px] text-[#334155]"><Cell v={v} /></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
 
 export function Pricing() {
   return (
-    <section id="preturi" className="cc-section" aria-labelledby="cc-pricing">
-      <div className="cc-wrap">
-        <div className="cc-reveal grid lg:grid-cols-[1fr_auto] gap-6 items-end mb-12">
-          <div className="max-w-3xl">
-            <p className="cc-kicker mb-4">Prețuri</p>
-            <h2 id="cc-pricing" className="cc-h2 mb-4">Costurile se văd înainte de formular.</h2>
-            <p className="cc-lead">Setup o singură dată, abonament lunar după mărimea catalogului și 5% din vânzările aduse de noi. Prețuri fără TVA.</p>
+    <section id="preturi" aria-labelledby="cc-pricing">
+      <div className="bg-white py-24 md:py-32">
+        <div className="mx-auto max-w-[1360px] px-5 md:px-8">
+          <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
+            <div className="lg:col-span-7">
+              <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">Prețuri</p>
+              <h2 id="cc-pricing" className="cc-display text-[40px] md:text-[56px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">Tehnologie enterprise. Investiție transparentă.</h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-[17px] md:text-[18px] leading-relaxed text-[#475569]">O infrastructură comercială inteligentă, adaptată dimensiunii și ambițiilor magazinului tău.</p>
+              <p className="mt-3 text-[15px] text-[#64748B]">Prețuri fără TVA · grila oficială din {GRID_DATE}</p>
+            </div>
           </div>
-          <a href="/pricing" className="font-bold text-sm inline-flex items-center gap-1.5 hover:underline underline-offset-4">Grila completă <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" /></a>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {PACKAGES.map((p) => (
-            <article key={p.name} className={`cc-reveal relative rounded-[22px] p-6 flex flex-col ${p.featured ? 'bg-[var(--cc-navy)] text-white shadow-[0_40px_70px_-50px_rgba(11,35,66,0.9)]' : 'cc-card'}`}>
-              {p.featured && <span className="absolute -top-3 left-6 rounded-full bg-[var(--cc-orange)] px-3 py-1 text-[11px] font-bold text-[var(--cc-navy)]">Punct de pornire</span>}
-              <h3 className={`text-xl font-extrabold ${p.featured ? '!text-white' : ''}`}>{p.name}</h3>
-              <p className={`text-[13px] mb-5 ${p.featured ? 'text-white/70' : 'text-[var(--cc-ink-soft)]'}`}>{p.size}</p>
-              <p className="cc-display text-4xl font-extrabold tracking-tight">{p.monthly}<span className={`text-base font-semibold ${p.featured ? 'text-white/70' : 'text-[var(--cc-ink-mute)]'}`}> / lună</span></p>
-              <p className={`text-[13px] mt-1 mb-5 ${p.featured ? 'text-white/70' : 'text-[var(--cc-ink-soft)]'}`}>Setup {p.setup}, o singură dată</p>
-              <ul className={`space-y-2 text-[13.5px] pt-5 border-t ${p.featured ? 'border-white/15' : 'border-[var(--cc-line)]'}`}>
-                <li className="flex gap-2 font-semibold"><Check className={`w-4 h-4 mt-0.5 shrink-0 ${p.featured ? 'text-[var(--cc-orange)]' : 'text-[var(--cc-ok)]'}`} strokeWidth={2} aria-hidden="true" />{p.included}</li>
-                {ALWAYS.map((a) => <li key={a} className="flex gap-2"><Check className={`w-4 h-4 mt-0.5 shrink-0 ${p.featured ? 'text-[var(--cc-orange)]' : 'text-[var(--cc-ok)]'}`} strokeWidth={2} aria-hidden="true" />{a}</li>)}
-              </ul>
-              <a href="/#analiza" className={`mt-6 cc-btn justify-center ${p.featured ? 'cc-btn-primary' : 'cc-btn-ghost'}`}>Solicită analiza</a>
-            </article>
-          ))}
-        </div>
-        <p className="cc-reveal mt-5 rounded-2xl bg-[var(--cc-cream)] px-5 py-4 text-[14px]"><span className="font-extrabold">Enterprise</span> · peste 50.000 de produse · ofertă personalizată pentru setup, abonament și produse incluse.</p>
-
-        <div className="grid lg:grid-cols-2 gap-6 mt-10">
-          <div className="cc-reveal cc-card p-6">
-            <h3 className="text-lg font-extrabold mb-4">Opționale</h3>
-            <ul className="divide-y divide-[var(--cc-line)]">
-              {OPTIONS.map((o) => (
-                <li key={o.name} className="flex items-center gap-3 py-3">
-                  <IconTile icon={o.icon} tone="cream" size="sm" />
-                  <span className="flex-1 text-[14px] font-semibold">{o.name}</span>
-                  <span className="text-[13.5px] text-[var(--cc-ink-soft)] text-right">{o.price}</span>
-                </li>
-              ))}
+          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            {PLANS.map((p) => <Plan key={p.name} p={p} />)}
+          </div>
+          <div className="cc-reveal mt-6 rounded-[24px] bg-[#F5F7FA] p-6 md:p-7 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-10">
+            <p className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#64748B] shrink-0">Inclus în fiecare plan</p>
+            <ul className="flex flex-wrap gap-x-8 gap-y-3">
+              {ALWAYS.map((a) => <li key={a} className="flex items-center gap-2 text-[16px] font-semibold text-[#0B1930]"><Check className="w-5 h-5 text-[#157347]" strokeWidth={2.25} aria-hidden="true" />{a}</li>)}
             </ul>
           </div>
-          <div className="cc-reveal cc-card p-6">
-            <h3 className="text-lg font-extrabold mb-4">Comision și condiții</h3>
-            <ul className="space-y-3.5">
-              {TERMS.map((t) => (
-                <li key={t.text} className="flex gap-3 text-[14px] text-[var(--cc-ink-soft)] leading-relaxed"><IconTile icon={t.icon} tone="cream" size="sm" />{t.text}</li>
-              ))}
-            </ul>
-          </div>
+          <Matrix />
         </div>
-        <p className="text-xs text-[var(--cc-ink-mute)] mt-5">Grila oficială din 14.10.2026. Prețuri fără TVA.</p>
+      </div>
+      <EnterpriseBand />
+      <div className="bg-white py-24 md:py-28">
+        <div className="mx-auto max-w-[1360px] px-5 md:px-8 space-y-20">
+          <OptionalServices />
+          <Conditions />
+        </div>
       </div>
     </section>
   );

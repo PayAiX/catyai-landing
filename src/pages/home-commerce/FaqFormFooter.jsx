@@ -1,40 +1,17 @@
 import { useState } from 'react';
-import { ArrowRight, Plus, CheckCircle2, Repeat, UserCheck, Bot, Percent, FileSignature, SearchCheck, Gift, MailCheck, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Gift, MailCheck, ShieldCheck } from 'lucide-react';
 import { IconTile } from './ui';
 
-const FAQ_ICONS = [Repeat, UserCheck, Bot, Percent, FileSignature, SearchCheck];
 const FORM_PROMISES = [
   { icon: Gift, text: 'Analiza e gratuită' },
   { icon: ShieldCheck, text: 'Fără obligații' },
   { icon: MailCheck, text: 'Rezultatul vine pe e-mail' },
 ];
-import { FAQ, FINAL_CTA, PLATFORMS, CATALOG_SIZES } from './content';
+import { FINAL_CTA, PLATFORMS, CATALOG_SIZES } from './content';
 
 const LEADS_API = 'https://api.catyai.io/api/leads/catalog-audit';
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-
-/* 8a. Întrebări frecvente — <details> nativ: tastatură și cititoare de ecran fără JS. */
-export function Faq() {
-  return (
-    <section className="cc-section cc-cream" aria-labelledby="cc-faq">
-      <div className="cc-wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-12">
-        <div className="cc-reveal">
-          <p className="cc-kicker mb-4">Întrebări frecvente</p>
-          <h2 id="cc-faq" className="cc-h2">Ce ne întreabă magazinele înainte de contract.</h2>
-        </div>
-        <div className="cc-reveal cc-faq">
-          {FAQ.map((f, i) => (
-            <details key={f.q}>
-              <summary><span className="flex items-center gap-3"><IconTile icon={FAQ_ICONS[i] ?? Plus} tone="cream" size="sm" />{f.q}</span><Plus className="cc-plus w-5 h-5" aria-hidden="true" /></summary>
-              <p className="pb-6 -mt-1 pl-12 text-[var(--cc-ink-soft)] leading-relaxed max-w-2xl">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function readUtm() {
   if (typeof window === 'undefined') return {};
