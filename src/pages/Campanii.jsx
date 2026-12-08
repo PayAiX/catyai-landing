@@ -4,6 +4,7 @@ import SEO from '../components/SEO'
 import GlobalHeader from '../components/GlobalHeader'
 import FooterV9 from '../components/FooterV9'
 import { pageUrl, alternatesFor } from '../lib/localeUrls'
+import { officialPricing } from './campanii/officialPricing'
 
 // Pagina /campanii — campanii Google Shopping prin CSS, comparator de prețuri,
 // vizibilitate AI și grila oficială de prețuri (10.10.2026).
@@ -118,7 +119,7 @@ const T = {
         { q: 'Do I need to change anything in my online store?', a: 'No. We work on the product feed you already have (or we build it for you). We don\'t install scripts in your site and we don\'t touch your platform — whether it\'s GoMag, Shopify, WooCommerce or anything else.' },
         { q: 'How long until my products appear?', a: 'CSS activation and listing in the comparison engine takes 24–48 hours from receiving a valid feed. The first feed optimization (if needed) usually adds another 1–2 days.' },
         { q: 'What does "AI visibility" mean concretely?', a: 'AI assistants (ChatGPT, Gemini, Perplexity) recommend products based on data they can read and understand. We make sure your catalog has correctly structured data, real prices and indexable pages — the conditions for an AI to be able to cite you. We monitor your presence in AI answers and report on it.' },
-        { q: 'Can I cancel anytime?', a: 'The minimum period is 6 months for the Entry and Starter plans (the real time in which a channel like this reaches performance). After that, the collaboration continues monthly, with no obligations.' },
+        { q: 'Can I cancel anytime?', a: 'The contract runs for 6 months on every plan (the real time in which a channel like this reaches performance), with automatic renewal and 30 days\' notice.' },
       ],
     },
     finalCta: {
@@ -232,7 +233,7 @@ const T = {
         { q: 'Trebuie să modific ceva în magazinul meu online?', a: 'Nu. Lucrăm pe baza feedului de produse pe care îl ai deja (sau îl construim noi). Nu instalăm scripturi în site și nu atingem platforma ta — indiferent dacă e GoMag, Shopify, WooCommerce sau altceva.' },
         { q: 'Cât durează până apar produsele mele?', a: 'Activarea CSS și listarea în comparator durează 24–48 de ore de la primirea feedului valid. Prima optimizare de feed (dacă e necesară) adaugă, de regulă, încă 1–2 zile.' },
         { q: 'Ce înseamnă «vizibilitate AI» concret?', a: 'Asistenții AI (ChatGPT, Gemini, Perplexity) recomandă produse pe baza datelor pe care le pot citi și înțelege. Noi ne asigurăm că catalogul tău are date structurate corecte, prețuri reale și pagini indexabile — condițiile ca un AI să te poată cita. Monitorizăm prezența ta în răspunsurile AI și raportăm.' },
-        { q: 'Pot renunța oricând?', a: 'Perioada minimă este de 6 luni pentru pachetele Entry și Starter (timpul real în care un canal de acest tip ajunge la performanță). După aceea, colaborarea continuă lunar, fără obligații.' },
+        { q: 'Pot renunța oricând?', a: 'Contractul are 6 luni la toate planurile (timpul real în care un canal de acest tip ajunge la performanță), cu reînnoire automată și preaviz de 30 de zile.' },
       ],
     },
     finalCta: {
@@ -346,7 +347,7 @@ const T = {
         { q: '¿Tengo que modificar algo en mi tienda online?', a: 'No. Trabajamos sobre el feed de productos que ya tienes (o lo construimos nosotros). No instalamos scripts en tu sitio y no tocamos tu plataforma — sea GoMag, Shopify, WooCommerce o cualquier otra.' },
         { q: '¿Cuánto tardan en aparecer mis productos?', a: 'La activación CSS y el listado en el comparador tarda 24–48 horas desde la recepción del feed válido. La primera optimización del feed (si es necesaria) suele añadir otros 1–2 días.' },
         { q: '¿Qué significa «visibilidad en IA» concretamente?', a: 'Los asistentes de IA (ChatGPT, Gemini, Perplexity) recomiendan productos basándose en los datos que pueden leer y entender. Nos aseguramos de que tu catálogo tenga datos estructurados correctos, precios reales y páginas indexables — las condiciones para que una IA pueda citarte. Monitorizamos tu presencia en las respuestas de la IA e informamos.' },
-        { q: '¿Puedo darme de baja cuando quiera?', a: 'El período mínimo es de 6 meses para los planes Entry y Starter (el tiempo real en el que un canal de este tipo alcanza rendimiento). Después, la colaboración continúa mes a mes, sin obligaciones.' },
+        { q: '¿Puedo darme de baja cuando quiera?', a: 'El contrato es de 6 meses en todos los planes (el tiempo real en el que un canal de este tipo alcanza rendimiento), con renovación automática y preaviso de 30 días.' },
       ],
     },
     finalCta: {
@@ -460,7 +461,7 @@ const T = {
         { q: 'Tenho de mudar algo na minha loja online?', a: 'Não. Trabalhamos com base no feed de produtos que já tens (ou construímo-lo nós). Não instalamos scripts no teu site e não tocamos na tua plataforma — seja GoMag, Shopify, WooCommerce ou outra.' },
         { q: 'Quanto tempo até os meus produtos aparecerem?', a: 'A ativação CSS e a listagem no comparador demoram 24–48 horas a partir da receção do feed válido. A primeira otimização do feed (se necessária) acrescenta, em regra, mais 1–2 dias.' },
         { q: 'O que significa «visibilidade em IA» concretamente?', a: 'Os assistentes de IA (ChatGPT, Gemini, Perplexity) recomendam produtos com base nos dados que conseguem ler e perceber. Garantimos que o teu catálogo tem dados estruturados corretos, preços reais e páginas indexáveis — as condições para uma IA poder citar-te. Monitorizamos a tua presença nas respostas da IA e reportamos.' },
-        { q: 'Posso cancelar a qualquer momento?', a: 'O período mínimo é de 6 meses para os pacotes Entry e Starter (o tempo real em que um canal deste tipo atinge desempenho). Depois, a colaboração continua mês a mês, sem obrigações.' },
+        { q: 'Posso cancelar a qualquer momento?', a: 'O contrato é de 6 meses em todos os planos (o tempo real em que um canal deste tipo atinge desempenho), com renovação automática e pré-aviso de 30 dias.' },
       ],
     },
     finalCta: {
@@ -574,7 +575,7 @@ const T = {
         { q: 'Dois-je modifier quelque chose dans ma boutique en ligne ?', a: 'Non. Nous travaillons sur la base du feed produits que vous avez déjà (ou nous le construisons). Nous n\'installons pas de scripts sur votre site et nous ne touchons pas votre plateforme — que ce soit GoMag, Shopify, WooCommerce ou autre chose.' },
         { q: 'Combien de temps avant que mes produits apparaissent ?', a: 'L\'activation CSS et le listage dans le comparateur prennent 24–48 heures à partir de la réception du feed valide. La première optimisation du feed (si nécessaire) ajoute en général encore 1–2 jours.' },
         { q: 'Que signifie « visibilité IA » concrètement ?', a: 'Les assistants IA (ChatGPT, Gemini, Perplexity) recommandent des produits sur la base des données qu\'ils peuvent lire et comprendre. Nous nous assurons que votre catalogue dispose de données structurées correctes, de prix réels et de pages indexables — les conditions pour qu\'une IA puisse vous citer. Nous surveillons votre présence dans les réponses de l\'IA et nous faisons rapport.' },
-        { q: 'Puis-je arrêter à tout moment ?', a: 'La période minimale est de 6 mois pour les offres Entry et Starter (le temps réel pendant lequel un canal de ce type atteint ses performances). Ensuite, la collaboration continue au mois, sans obligations.' },
+        { q: 'Puis-je arrêter à tout moment ?', a: 'Le contrat est de 6 mois pour toutes les offres (le temps réel pendant lequel un canal de ce type atteint ses performances), avec renouvellement automatique et préavis de 30 jours.' },
       ],
     },
     finalCta: {
@@ -610,7 +611,8 @@ export default function Campanii({ locale }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const t = T[lang] || T.en
+  const base = T[lang] || T.en
+  const t = { ...base, pricing: officialPricing(lang, base.pricing) }
 
   return (
     <>
