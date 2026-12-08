@@ -117,7 +117,7 @@
 .cc-footer-kicker::before { content: ''; width: 28px; height: 3px; background: var(--cc-orange); border-radius: 2px; }
 .cc .cc-footer h2 { color: var(--cc-navy); }
 .cc .cc-footer h3.cc-footer-col-title { font-family: var(--cc-font-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cc-ink-mute); margin-bottom: 1.4rem; }
-.cc-footer-link { color: var(--cc-ink-soft); display: inline-flex; align-items: center; gap: 0.45rem; transition: color 200ms; }
+.cc-footer-link { color: var(--cc-ink-soft); font-weight: 700; display: inline-flex; align-items: center; gap: 0.45rem; transition: color 200ms; }
 .cc-footer-link:hover { color: var(--cc-navy); text-decoration: underline; text-decoration-color: var(--cc-orange); text-underline-offset: 4px; }
 .cc-footer-link:focus-visible, .cc-footer-social:focus-visible { outline: 2px solid var(--cc-navy); outline-offset: 3px; border-radius: 6px; }
 .cc-footer-social { width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: var(--cc-navy); background: var(--cc-white); border: 1px solid var(--cc-line); transition: transform 200ms var(--cc-ease), color 200ms, background-color 200ms, border-color 200ms; }
