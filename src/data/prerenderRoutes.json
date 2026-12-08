@@ -386,12 +386,6 @@
     "description": "Comparație completă: funcționalități, prețuri și integrări. De ce CatyAI este alternativa optimă pentru piața românească față de Tidio și Intercom."
   },
   {
-    "path": "/campanii",
-    "name": "Google Shopping Campaigns & Price Comparison",
-    "title": "Google Shopping Campaigns & Price Comparison — CatyAI",
-    "description": "CatyAI: Google Shopping campaigns through CSS with up to ~20% savings per click, price comparison with EAN/GTIN semantic engine and visibility in AI search."
-  },
-  {
     "path": "/audit-gratuit",
     "name": "Audit gratuit magazin online",
     "title": "Audit gratuit al magazinului online — CatyAI",
@@ -408,12 +402,6 @@
     "name": "Pagina de vânzător pentru selleri eMAG și Trendyol fără site",
     "title": "Nu ai site? Pagina ta de vânzător, vizibilă în Google și în ChatGPT — CatyAI",
     "description": "Selleri eMAG și Trendyol fără site propriu: pagina ta de vânzător cu produsele tale, indexată în Google și citibilă de ChatGPT. Clientul cumpără tot de la tine, pe marketplace. Audit gratuit de catalog."
-  },
-  {
-    "path": "/ro/campanii",
-    "name": "Campanii Google Shopping & Comparator de Prețuri (RO)",
-    "title": "Campanii Google Shopping & Comparator de Prețuri — CatyAI",
-    "description": "CatyAI: campanii Google Shopping prin CSS cu până la ~20% economie pe clic, comparator de prețuri cu motor semantic EAN/GTIN și vizibilitate în căutările AI."
   },
   {
     "path": "/blog/catyai-vs-chatbots-traditionale-8-agenti-ai",

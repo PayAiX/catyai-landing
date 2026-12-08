@@ -63,7 +63,6 @@ const GoogleShoppingFeed = lazy(() => import('./pages/GoogleShoppingFeed'))
 const ChatGPTFeed = lazy(() => import('./pages/ChatGPTFeed'))
 const FeedAuditResult = lazy(() => import('./pages/FeedAuditResult'))
 const FacebookInstagramFeed = lazy(() => import('./pages/FacebookInstagramFeed'))
-const Campanii = lazy(() => import('./pages/Campanii'))
 const AuditGratuit = lazy(() => import('./pages/AuditGratuit'))
 const VanzatoriMarketplace = lazy(() => import('./pages/VanzatoriMarketplace'))
 
@@ -3334,7 +3333,7 @@ function AppContent() {
             <Route path="/google-shopping-feed" element={<GoogleShoppingFeed />} />
             <Route path="/facebook-instagram-feed" element={<FacebookInstagramFeed />} />
             <Route path="/chatgpt-feed" element={<ChatGPTFeed />} />
-            <Route path="/campanii" element={<Campanii />} />
+            <Route path="/campanii" element={<Navigate to="/" replace />} />
             <Route path="/audit-gratuit" element={<AuditGratuit />} />
             <Route path="/pentru-vanzatori-marketplace" element={<VanzatoriMarketplace />} />
             <Route path="/ro/pentru-vanzatori-marketplace" element={<VanzatoriMarketplace locale="ro" />} />
@@ -3347,7 +3346,7 @@ function AppContent() {
             <Route path="/ro/mcp" element={<McpPage locale="ro" />} />
             <Route path="/ro/geo-gateway" element={<GeoGateway locale="ro" />} />
             <Route path="/ro/trust-gateway" element={<TrustGateway locale="ro" />} />
-            <Route path="/ro/campanii" element={<Campanii locale="ro" />} />
+            <Route path="/ro/campanii" element={<Navigate to="/" replace />} />
             <Route path="/marketplace" element={<Navigate to="/agentic-marketplace" replace />} />
             <Route path="/research/zero-trust-ai-ads-en" element={<ZeroTrustAiAdsEn />} />
             <Route path="/blog" element={<Blog />} />
