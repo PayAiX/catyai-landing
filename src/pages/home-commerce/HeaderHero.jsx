@@ -21,15 +21,15 @@ export function CommerceHeader() {
         <a href="/" aria-label="CatyAI Commerce — acasă" className="flex items-center">
           <img src="/brand/catyai-logo-640.png" alt="CatyAI" width="200" height="48" className="h-[44px] w-auto" />
         </a>
-        <nav aria-label="Navigare principală" className="cc-nav hidden lg:flex items-center gap-8">
+        <nav aria-label="Navigare principală" className="cc-nav hidden xl:flex items-center gap-5 whitespace-nowrap text-[14.5px]">
           {NAV.map((item) => (
             <a key={item.href} href={item.href} className="cc-nav-link">{item.label}</a>
           ))}
-          <a href="/#analiza" className="cc-btn cc-btn-primary !py-2.5 !px-5 text-sm">Solicită analiza catalogului</a>
+          <a href="/#analiza" className="cc-btn cc-btn-primary !py-2.5 !px-5 text-sm">Solicită analiza</a>
         </nav>
         <button
           type="button"
-          className="lg:hidden p-2 rounded-lg text-[var(--cc-navy)]"
+          className="xl:hidden p-2 rounded-lg text-[var(--cc-navy)]"
           aria-expanded={isOpen}
           aria-controls="cc-mobile-nav"
           aria-label={isOpen ? 'Închide meniul' : 'Deschide meniul'}
@@ -39,7 +39,7 @@ export function CommerceHeader() {
         </button>
       </div>
       {isOpen && (
-        <nav id="cc-mobile-nav" aria-label="Navigare mobilă" className="lg:hidden border-t border-[var(--cc-line)] bg-white">
+        <nav id="cc-mobile-nav" aria-label="Navigare mobilă" className="xl:hidden border-t border-[var(--cc-line)] bg-white">
           <div className="cc-wrap py-4 flex flex-col gap-1">
             {NAV.map((item) => (
               <a key={item.href} href={item.href} onClick={() => setIsOpen(false)} className="py-3 font-semibold">{item.label}</a>

@@ -7,14 +7,15 @@ export const NAV = [
   { label: 'Cum funcționează', href: '/#cum-lucram' },
   { label: 'Servicii', href: '/#servicii' },
   { label: 'Platformă', href: '/commercial-intelligence-os' },
+  { label: 'Marketplace', href: '/#shop' },
   { label: 'Rezultate', href: '/#dovezi' },
   { label: 'Prețuri', href: '/#preturi' },
-  { label: 'Despre noi', href: '/about' },
+  { label: 'Despre noi', href: '/#echipa' },
 ];
 
 export const HERO = {
-  kicker: 'CatyAI Commerce · Commercial Intelligence OS',
-  title: 'Produsele magazinului tău, pregătite să fie găsite în Google Shopping, pe marketplace-uri și de asistenții AI.',
+  kicker: 'AI-Powered eCommerce Distribution, Performance & Profitability',
+  title: 'Produsele magazinului tău, pregătite să fie găsite în Google Shopping, pe marketplace-uri și de asistenții AI (ChatGPT, Claude).',
   subtitle:
     'Pentru magazine online cu sute sau mii de produse. Punem ordine în informațiile despre produse, corectăm ce le limitează vizibilitatea și îți arătăm care merită promovate mai mult.',
   ctaPrimary: 'Solicită analiza catalogului',
@@ -50,7 +51,7 @@ export const SOCIAL = { id: 'social', name: 'Social: Meta și TikTok', line: 'Ca
 export const SERVICES = [
   { id: 'catalog-core', name: 'Catalog Core', line: 'Pune ordine în informațiile despre produse: titluri, descrieri, coduri, categorii, imagini.', now: 'Audit, corectarea titlurilor și descrierilor, validarea codurilor de bare, feed zilnic.', next: 'Verificarea continuă a calității, cu alertă la fiecare abatere.' },
   { id: 'site-seo', name: 'Site și SEO', line: 'Face fișele de produs ușor de citit pentru oameni și pentru motoarele de căutare.', now: 'Optimizarea fișelor de produs, date structurate, verificări de viteză.' },
-  { id: 'google-shopping', name: 'Google Shopping CSS', line: 'Duce produsele în Google Shopping și susține promovarea lor.', now: 'Feed pentru Merchant Center, listare prin CSS, etichete de produs pentru campanii.' },
+  { id: 'google-shopping', name: 'Google Shopping CSS și Google Ads', line: 'Duce produsele în Google Shopping și susține promovarea lor.', now: 'Feed pentru Merchant Center, listare prin CSS, etichete de produs pentru campanii.' },
   { id: 'marketplace', name: 'Marketplace-uri', line: 'Ține prețul, stocul și comenzile aliniate între magazin și marketplace.', now: 'eMAG și Trendyol: preț, stoc, comenzi, facturare.', next: 'Alte marketplace-uri, la cerere.' },
   { id: 'geo-gateway', name: 'GEO Gateway', line: 'Pregătește informațiile despre produse pentru asistenții AI.', now: 'Feed de produse pentru asistenții AI.', next: 'Măsurarea apariției în răspunsurile AI.' },
   { id: 'trust-gateway', name: 'Trust Gateway', line: 'Verifică datele despre magazin și produse înainte să plece spre canale.', now: 'Verificarea datelor înainte de publicare.' },
