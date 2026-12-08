@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { LAYERS } from './data';
 import LayerVisual from './LayerVisuals';
 
@@ -45,13 +47,30 @@ function Layer({ l, last }) {
 }
 
 export default function Architecture() {
+  const ref = useRef(null);
+  // Linkurile spre #arhitectura (ex. din hero) deschid secțiunea pliată.
+  useEffect(() => {
+    const open = () => { if (window.location.hash === '#arhitectura' && ref.current) ref.current.open = true; };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, []);
   return (
-    <section id="arhitectura" aria-labelledby="ci-arch" className="relative bg-[#071222] text-white scroll-mt-20">
-      <div className="mx-auto max-w-[1360px] px-5 md:px-8 pt-8 pb-24 md:pb-32">
+    <section id="arhitectura" aria-labelledby="ci-arch-summary" className="relative bg-[#F5F7FA] scroll-mt-20">
+      <details ref={ref} className="group mx-auto max-w-[1360px] px-5 md:px-8 py-10">
+        <summary id="ci-arch-summary" className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-[24px] bg-white px-7 py-6 ring-1 ring-[#E2E8F0] hover:ring-[#0B1930]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1930] transition [&::-webkit-details-marker]:hidden">
+          <span>
+            <span className="block text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900]">Pentru echipele tehnice</span>
+            <span className="mt-2 block text-[22px] md:text-[26px] font-extrabold tracking-tight text-[#0B1930]">Explorează arhitectura tehnologică</span>
+            <span className="mt-1 block text-[16px] text-[#475569]">Cele cinci straturi ale sistemului și motoarele care le alimentează.</span>
+          </span>
+          <ChevronDown className="w-7 h-7 shrink-0 text-[#0B1930] transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+      <div className="mt-6 rounded-[28px] bg-[#071222] text-white px-5 md:px-10 pt-12 pb-14">
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-14 md:mb-16">
           <div className="lg:col-span-7">
             <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">Commercial Intelligence Architecture</p>
-            <h2 id="ci-arch" className="cc-display text-[36px] md:text-[52px] font-extrabold tracking-tight leading-[1.04] !text-white">Cinci straturi. Un singur circuit comercial.</h2>
+            <h3 id="ci-arch" className="cc-display text-[30px] md:text-[40px] font-extrabold tracking-tight leading-[1.04] !text-white">Cinci straturi tehnologice, un singur sistem.</h3>
           </div>
           <p className="lg:col-span-5 text-[17px] leading-relaxed text-white/60">Motoarele nu sunt produse separate: fiecare strat folosește rezultatul celui de dedesubt și îl predă celui de deasupra, până la execuția autorizată.</p>
         </div>
@@ -60,6 +79,7 @@ export default function Architecture() {
         </ol>
         <p className="mt-8 text-[13px] text-white/40">Vizualurile din dreapta fiecărui strat sunt exemple ilustrative. Disponibilitatea fiecărei funcții diferă în funcție de comerciant și integrare.</p>
       </div>
+      </details>
     </section>
   );
 }

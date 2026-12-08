@@ -76,7 +76,7 @@ export default function Hero() {
           <p className="mt-7 max-w-xl text-[18px] md:text-[19px] leading-relaxed text-white/65">Un singur sistem leagă produsele, cumpărătorii, cererea și economia reală a fiecărei comenzi. Deciziile sunt explicabile, autorizate și verificate înainte să ajungă în canale.</p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <a href={AUDIT_URL} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF7900] px-8 py-4 text-[17px] font-bold text-[#071222] hover:bg-[#FF8D26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Solicită o analiză comercială <ArrowRight className="w-5 h-5" aria-hidden="true" /></a>
-            <a href="#arhitectura" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-8 py-4 text-[17px] font-bold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Explorează arhitectura <ArrowDown className="w-5 h-5" aria-hidden="true" /></a>
+            <a href="#arhitectura" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-8 py-4 text-[17px] font-bold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Explorează arhitectura tehnologică <ArrowDown className="w-5 h-5" aria-hidden="true" /></a>
           </div>
         </div>
         <ArchitectureVisual />

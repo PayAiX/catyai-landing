@@ -1,7 +1,7 @@
 import CommerceShell from './home-commerce/CommerceShell';
 import Hero from './ci-os/Hero';
 import Architecture from './ci-os/Architecture';
-import IntelligenceBento from './ci-os/IntelligenceBento';
+import CommercialExperiences from './ci-os/CommercialExperiences';
 import DecisionLoop from './ci-os/DecisionLoop';
 import ProfitSignature from './ci-os/ProfitSignature';
 import { Channels, CommandCenter, FinalCta } from './ci-os/ChannelsCommand';
@@ -17,14 +17,14 @@ const DESCRIPTION = 'Conectează produsele, intenția de cumpărare, publicitate
 
 export default function CommercialIntelligenceOS() {
   return (
-    <CommerceShell url="https://catyai.io/commercial-intelligence-os" title={TITLE} description={DESCRIPTION} footerCta={false}>
+    <CommerceShell url="https://catyai.io/commercial-intelligence-os" title={TITLE} description={DESCRIPTION}>
       <Hero />
-      <Architecture />
-      <IntelligenceBento />
+      <CommercialExperiences />
       <DecisionLoop />
       <ProfitSignature />
       <Channels />
       <CommandCenter />
+      <Architecture />
       <FinalCta />
     </CommerceShell>
   );
