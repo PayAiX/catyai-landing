@@ -385,10 +385,40 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://catyai.io/chatbot-romania</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://catyai.io/whatsapp</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://catyai.io/fraud-shield</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://catyai.io/no-website</loc>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://catyai.io/compare</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://catyai.io/compare"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://catyai.io/ro/compare"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://catyai.io/compare"/>
+    <lastmod>2026-10-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://catyai.io/widget</loc>
     <lastmod>2026-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
