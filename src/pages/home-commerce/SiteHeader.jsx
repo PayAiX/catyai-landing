@@ -1,0 +1,154 @@
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, Menu, X, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { AUDIT_URL } from '../../data/links';
+
+// Navigația principală catyai.io (P0, 9.12.2026): logo oficial fără efecte, 76 px, container 1360 px
+// (aliniat cu secțiunile), dropdown-uri pentru Platformă și Servicii, CTA portocaliu fără glow,
+// fundal constant la scroll (apare doar linia de separare), meniu mobil complet.
+
+const MENU = [
+  {
+    label: 'Platformă',
+    items: [
+      { label: 'Commercial Intelligence OS', text: 'Sistemul care leagă produsele, cumpărătorii, concurența și profitul.', href: '/commercial-intelligence-os' },
+      { label: 'Profit Intelligence', text: 'Contribuția economică a fiecărei comenzi, cu proveniența datelor.', href: '/profit-intelligence' },
+      { label: 'CatyAI Shop', text: 'Marketplace cu căutare în limbaj natural și comparație de oferte.', href: 'https://shop.catyai.io/', external: true },
+    ],
+  },
+  {
+    label: 'Servicii',
+    items: [
+      { label: 'Catalog Core', text: 'Date de produs complete și corecte, pe toate canalele.', href: '/#servicii' },
+      { label: 'Google Shopping CSS', text: 'Distribuție în Google Shopping prin programul CSS.', href: '/#servicii' },
+      { label: 'Marketplace-uri', text: 'Produse pregătite pentru eMAG și Trendyol.', href: '/#servicii' },
+      { label: 'GEO Gateway', text: 'Catalog citibil de asistenții AI.', href: '/#servicii' },
+    ],
+  },
+  { label: 'Cum funcționează', href: '/#cum-lucram' },
+  { label: 'Rezultate', href: '/#dovezi' },
+  { label: 'Prețuri', href: '/pricing' },
+  { label: 'Despre noi', href: '/#echipa' },
+];
+
+const linkProps = (item) => (item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+
+function Dropdown({ group, isOpen, onToggle, onClose }) {
+  const id = `nav-${group.label.toLowerCase()}`;
+  return (
+    <li className="relative" onMouseEnter={() => onToggle(true)} onMouseLeave={() => onToggle(false)}>
+      <button type="button" className="site-nav-link inline-flex items-center gap-1" aria-expanded={isOpen} aria-controls={id} onClick={() => onToggle(!isOpen)}>
+        {group.label}
+        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+      <div id={id} className={`site-dropdown ${isOpen ? 'is-open' : ''}`}>
+        <ul className="w-[380px] rounded-2xl bg-white p-2 ring-1 ring-[#E2E8F0] shadow-[0_24px_48px_-24px_rgba(11,25,48,0.28)]">
+          {group.items.map((item) => (
+            <li key={item.label}>
+              <a href={item.href} {...linkProps(item)} onClick={onClose} className="group/item block rounded-xl px-4 py-3 hover:bg-[#F5F7FA] focus-visible:bg-[#F5F7FA] focus-visible:outline-none">
+                <span className="flex items-center gap-1.5 text-[15px] font-semibold text-[#0B1930]">
+                  {item.label}
+                  {item.external && <ArrowUpRight className="w-3.5 h-3.5 text-[#94A3B8]" aria-hidden="true" />}
+                </span>
+                <span className="mt-0.5 block text-[14px] leading-snug text-[#64748B]">{item.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
+
+function MobileMenu({ onClose }) {
+  return (
+    <nav id="site-mobile-nav" aria-label="Navigare mobilă" className="xl:hidden border-t border-[#E2E8F0] bg-white max-h-[calc(100dvh-76px)] overflow-y-auto">
+      <div className="mx-auto max-w-[1360px] px-5 md:px-8 py-6">
+        {MENU.filter((m) => m.items).map((group) => (
+          <div key={group.label} className="mb-6">
+            <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#94A3B8] mb-2">{group.label}</p>
+            <ul>
+              {group.items.map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} {...linkProps(item)} onClick={onClose} className="flex items-center justify-between py-3 text-[17px] font-semibold text-[#0B1930] border-b border-[#F1F5F9]">
+                    {item.label}
+                    {item.external && <ArrowUpRight className="w-4 h-4 text-[#94A3B8]" aria-hidden="true" />}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <ul className="mb-6">
+          {MENU.filter((m) => !m.items).map((item) => (
+            <li key={item.label}><a href={item.href} onClick={onClose} className="block py-3 text-[17px] font-semibold text-[#0B1930] border-b border-[#F1F5F9]">{item.label}</a></li>
+          ))}
+        </ul>
+        <a href={AUDIT_URL} onClick={onClose} className="site-cta flex w-full justify-center !py-4 !text-[16px]">Solicită o analiză comercială <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
+      </div>
+    </nav>
+  );
+}
+
+export function SiteHeader() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
+  const navRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Închide dropdown-ul la Escape și la click în afara navigației.
+  useEffect(() => {
+    if (!openMenu) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setOpenMenu(null); };
+    const onClick = (e) => { if (navRef.current && !navRef.current.contains(e.target)) setOpenMenu(null); };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onClick); };
+  }, [openMenu]);
+
+  const closeAll = () => { setOpenMenu(null); setIsMobileOpen(false); };
+
+  return (
+    <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
+      <div className="mx-auto max-w-[1360px] px-5 md:px-8 h-[76px] flex items-center justify-between gap-8">
+        <a href="/" aria-label="CatyAI — pagina principală" className="flex items-center gap-4 shrink-0">
+          <picture>
+            <source srcSet="/brand/catyai-wordmark.webp" type="image/webp" />
+            <img src="/brand/catyai-wordmark.png" alt="CatyAI" width="400" height="80" className="h-[34px] w-auto" />
+          </picture>
+          <span className="hidden 2xl:block h-7 w-px bg-[#E2E8F0]" aria-hidden="true" />
+          <span className="hidden 2xl:block text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#64748B] leading-tight">Commercial<br />Intelligence OS</span>
+        </a>
+        <nav ref={navRef} aria-label="Navigare principală" className="hidden xl:block">
+          <ul className="flex items-center gap-7">
+            {MENU.map((item) => (item.items ? (
+              <Dropdown key={item.label} group={item} isOpen={openMenu === item.label} onToggle={(v) => setOpenMenu(v ? item.label : null)} onClose={closeAll} />
+            ) : (
+              <li key={item.label}><a href={item.href} className="site-nav-link">{item.label}</a></li>
+            )))}
+          </ul>
+        </nav>
+        <div className="flex items-center gap-3">
+          <a href={AUDIT_URL} className="site-cta hidden sm:inline-flex">Solicită o analiză</a>
+          <button
+            type="button"
+            className="xl:hidden grid place-items-center w-11 h-11 rounded-xl text-[#0B1930] hover:bg-[#F5F7FA]"
+            aria-expanded={isMobileOpen}
+            aria-controls="site-mobile-nav"
+            aria-label={isMobileOpen ? 'Închide meniul' : 'Deschide meniul'}
+            onClick={() => setIsMobileOpen((v) => !v)}
+          >
+            {isMobileOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+      {isMobileOpen && <MobileMenu onClose={closeAll} />}
+    </header>
+  );
+}

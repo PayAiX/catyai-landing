@@ -72,6 +72,17 @@
 }
 
 /* Header */
+/* Navigația principală (SiteHeader): fundal constant, linia de separare apare la scroll. */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.97); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid transparent; transition: border-color 200ms; font-family: var(--cc-font-body); }
+.site-header.is-scrolled { border-bottom-color: #E2E8F0; }
+.site-nav-link { position: relative; color: #334155; font-size: 15px; font-weight: 500; line-height: 1; padding-block: 0.5rem; transition: color 150ms; }
+.site-nav-link:hover, .site-nav-link[aria-expanded="true"] { color: #0B1930; }
+.site-nav-link:focus-visible, .site-cta:focus-visible { outline: 2px solid #0B1930; outline-offset: 4px; border-radius: 6px; }
+.site-dropdown { position: absolute; left: -1rem; top: 100%; padding-top: 0.75rem; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 150ms, transform 150ms, visibility 0s linear 150ms; }
+.site-dropdown.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity 150ms, transform 150ms; }
+.site-cta { align-items: center; gap: 0.5rem; border-radius: 999px; background: #FF7900; color: #0B1930; font-size: 15px; font-weight: 700; padding: 0.7rem 1.35rem; transition: background-color 150ms; }
+.site-cta:hover { background: #F06E00; }
+@media (prefers-reduced-motion: reduce) { .site-dropdown, .site-dropdown.is-open { transition: none; } }
 .cc-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.88); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color 200ms; }
 .cc-header.is-scrolled { border-bottom-color: var(--cc-line); }
 .cc-nav a.cc-nav-link { color: var(--cc-ink-soft); font-weight: 500; font-size: 0.95rem; position: relative; }

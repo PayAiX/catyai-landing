@@ -1,57 +1,11 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, Menu, X, Check, RefreshCw, Search } from 'lucide-react';
-import { NAV, HERO } from './content';
+import { ArrowRight, Check, RefreshCw, Search } from 'lucide-react';
+import { HERO } from './content';
 import { Photo } from './ui';
 import { DEMO_PRODUCT as P } from './demo';
 import { AUDIT_URL } from '../../data/links';
 
-export function CommerceHeader() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  return (
-    <header className={`cc-header ${isScrolled ? 'is-scrolled' : ''}`}>
-      <div className="cc-wrap flex items-center justify-between h-[76px]">
-        <a href="/" aria-label="CatyAI Commerce — acasă" className="flex items-center">
-          <img src="/brand/catyai-logo-v3.png" alt="CatyAI — Commercial Intelligence OS" width="896" height="200" className="h-[46px] w-auto" />
-        </a>
-        <nav aria-label="Navigare principală" className="cc-nav hidden xl:flex items-center gap-5 whitespace-nowrap text-[14.5px]">
-          {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="cc-nav-link">{item.label}</a>
-          ))}
-          <a href={AUDIT_URL} className="cc-btn cc-btn-primary !py-2.5 !px-5 text-sm">Solicită analiza</a>
-        </nav>
-        <button
-          type="button"
-          className="xl:hidden p-2 rounded-lg text-[var(--cc-navy)]"
-          aria-expanded={isOpen}
-          aria-controls="cc-mobile-nav"
-          aria-label={isOpen ? 'Închide meniul' : 'Deschide meniul'}
-          onClick={() => setIsOpen((v) => !v)}
-        >
-          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
-      {isOpen && (
-        <nav id="cc-mobile-nav" aria-label="Navigare mobilă" className="xl:hidden border-t border-[var(--cc-line)] bg-white">
-          <div className="cc-wrap py-4 flex flex-col gap-1">
-            {NAV.map((item) => (
-              <a key={item.href} href={item.href} onClick={() => setIsOpen(false)} className="py-3 font-semibold">{item.label}</a>
-            ))}
-            <a href={AUDIT_URL} onClick={() => setIsOpen(false)} className="cc-btn cc-btn-primary justify-center mt-2">Solicită analiza catalogului</a>
-          </div>
-        </nav>
-      )}
-    </header>
-  );
-}
+// Navigația principală e în SiteHeader (redesign P0, 9.12.2026); numele vechi rămâne pentru importuri.
+export { SiteHeader as CommerceHeader } from './SiteHeader';
 
 export function Hero() {
   return (

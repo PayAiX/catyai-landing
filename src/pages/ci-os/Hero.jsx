@@ -1,86 +1,124 @@
-import { ArrowRight, ArrowDown, Fingerprint, Search, TrendingUp, Coins, Crosshair, ShieldCheck, Workflow } from 'lucide-react';
+import { ArrowRight, Check, X, ShieldCheck, TrendingDown } from 'lucide-react';
 import { AUDIT_URL } from '../../data/links';
+import { PRODUCTS, COMPARISON, SNAPSHOT_DATE } from '../home-commerce/shopShowcase';
+import { HERO_RECORD as R } from './commercialData';
 
-// Hero: vizualul arhitecturii reale (specificația aprobată, secțiunea 4):
-// produs → economie; produs + cumpărători + cerere + economie → decizie → GUARD → execuție;
-// rezultatul măsurat se întoarce în inteligență (bucla punctată).
+// Hero CI OS (P0, 9.12.2026): produsul CatyAI, nu o schemă. Compoziția editorială e făcută din ferestre
+// ale produsului cu date reale din catalogul CatyAI Shop: analiza ofertelor (Sony WH-1000XM5, 3 magazine,
+// instantaneu SNAPSHOT_DATE) și fișa de calitate a unui produs (lookup public).
+// Nu folosește capturi ACC (neacceptate încă) și nu afișează indicatori financiari fără sursă.
 
-const W = 600;
-const H = 480;
-const NODES = [
-  { id: 'product', x: 96, y: 86, icon: Fingerprint, name: 'Product Intelligence', sub: 'identitate · catalog' },
-  { id: 'buyer', x: 96, y: 222, icon: Search, name: 'Buyer Intelligence', sub: 'intenție de căutare' },
-  { id: 'demand', x: 96, y: 358, icon: TrendingUp, name: 'Demand Intelligence', sub: 'cerere · tendințe' },
-  { id: 'profit', x: 318, y: 86, icon: Coins, name: 'Profit Intelligence', sub: 'contribuție economică', accent: true },
-  { id: 'decision', x: 318, y: 262, icon: Crosshair, name: 'Commercial Decision', sub: 'unde se investește' },
-  { id: 'guard', x: 510, y: 262, icon: ShieldCheck, name: 'GUARD', sub: 'limite autorizate', accent: true },
-  { id: 'exec', x: 510, y: 412, icon: Workflow, name: 'Execuție', sub: 'jurnalizată · verificată', small: true },
-];
+const OFFERS = COMPARISON.offers.map((id) => PRODUCTS[id]);
+const toNumber = (price) => Number(price.replace(/[^\d,]/g, '').replace(',', '.'));
+const BEST = OFFERS[0];
+const HIGHEST = OFFERS[OFFERS.length - 1];
+const GAP = Math.round(toNumber(HIGHEST.price) - toNumber(BEST.price));
 
-// Coordonate în viewBox; muchiile urmează fluxul descris în specificație.
-const EDGES = [
-  'M168 86 H246',
-  'M318 120 V228',
-  'M168 222 C230 222 230 262 246 262',
-  'M168 358 C230 358 230 262 246 262',
-  'M390 262 H446',
-  'M510 296 V378',
-];
-const FEEDBACK = 'M510 448 V466 H12 V86 H22';
-
-function Node({ n }) {
-  const Icon = n.icon;
+function WindowBar({ title }) {
   return (
-    <div
-      className={`ci-node absolute -translate-x-1/2 -translate-y-1/2 rounded-2xl border backdrop-blur-sm px-3 py-2.5 md:px-3.5 md:py-3 ${n.small ? 'w-[118px] md:w-[136px]' : 'w-[128px] md:w-[150px]'} ${n.accent ? 'border-[#FF7900]/50 bg-[#FF7900]/[0.08] shadow-[0_0_40px_-12px_rgba(255,121,0,0.55)]' : 'border-white/12 bg-[#0B1930]/85'}`}
-      style={{ left: `${(n.x / W) * 100}%`, top: `${(n.y / H) * 100}%` }}
-    >
-      <span className="flex items-center gap-2">
-        <Icon className={`w-4 h-4 shrink-0 ${n.accent ? 'text-[#FF7900]' : 'text-white/70'}`} strokeWidth={1.75} aria-hidden="true" />
-        <span className="text-[11px] md:text-[12.5px] font-bold leading-tight text-white">{n.name}</span>
-      </span>
-      <span className="mt-1 hidden sm:block text-[10px] md:text-[11px] leading-tight text-white/45">{n.sub}</span>
+    <div className="flex items-center gap-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5">
+      <span className="flex gap-1.5" aria-hidden="true"><span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" /><span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" /><span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" /></span>
+      <span className="text-[12.5px] font-semibold text-[#64748B]">{title}</span>
     </div>
   );
 }
 
-function ArchitectureVisual() {
+function OfferWindow() {
+  const image = PRODUCTS[COMPARISON.image];
   return (
-    <figure className="relative w-full max-w-[640px] mx-auto" aria-labelledby="ci-hero-fig">
-      <div className="relative w-full" style={{ aspectRatio: `${W} / ${H}` }}>
-        <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 w-full h-full" aria-hidden="true">
-          <defs>
-            <marker id="ci-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#FF7900" /></marker>
-          </defs>
-          {EDGES.map((d) => <path key={d} d={d} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1.5" />)}
-          {EDGES.map((d) => <path key={`f-${d}`} d={d} fill="none" stroke="#FF7900" strokeWidth="1.5" className="ci-flow" markerEnd="url(#ci-arrow)" />)}
-          <path d={FEEDBACK} fill="none" stroke="rgba(148,163,184,0.55)" strokeWidth="1.25" className="ci-flow-slow" />
-          <text x="40" y="456" fill="rgba(148,163,184,0.8)" fontSize="11" fontFamily="Inter, sans-serif" letterSpacing="1.5">MĂSURARE → URMĂTOAREA EVALUARE</text>
-        </svg>
-        {NODES.map((n) => <Node key={n.id} n={n} />)}
+    <div className="rounded-[20px] bg-white overflow-hidden shadow-[0_40px_80px_-40px_rgba(0,0,0,0.55)]">
+      <WindowBar title="CatyAI · Analiza ofertelor" />
+      <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[200px_minmax(0,1fr)]">
+        <div className="bg-[#F8FAFC] grid place-items-center p-5">
+          <img src={image.img} srcSet={image.srcSet} sizes="200px" alt={COMPARISON.label} width="640" height="640" fetchPriority="high" className="w-[170px] h-auto object-contain mix-blend-multiply" />
+        </div>
+        <div className="min-w-0 p-5 sm:p-6">
+          <p className="text-[13px] font-semibold text-[#64748B]">Același model · {OFFERS.length} magazine · toate în stoc</p>
+          <p className="mt-1 text-[20px] font-extrabold tracking-tight text-[#0B1930]">{COMPARISON.label}</p>
+          <ul className="mt-4 space-y-2">
+            {OFFERS.map((o, i) => (
+              <li key={o.id} className={`flex items-center justify-between gap-4 rounded-xl px-3.5 py-2.5 ${i === 0 ? 'bg-[#ECFDF5] ring-1 ring-[#A7F3D0]' : 'bg-[#F8FAFC]'}`}>
+                <span className="min-w-0">
+                  <span className="block text-[14.5px] font-bold text-[#0B1930]">{o.merchant}</span>
+                  <span className="block truncate text-[12.5px] text-[#64748B]">{o.title}</span>
+                </span>
+                <span className="shrink-0 text-[16px] font-extrabold tabular-nums text-[#0B1930]">{o.price}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 flex items-start gap-2 rounded-xl bg-[#FFF4EA] px-3.5 py-2.5 text-[14px] text-[#7C2D12]">
+            <TrendingDown className="w-4 h-4 mt-0.5 shrink-0 text-[#FF7900]" aria-hidden="true" />
+            <span><strong className="font-bold">Cea mai bună ofertă: {BEST.merchant}</strong>, cu {GAP} lei sub cel mai mare preț.</span>
+          </p>
+        </div>
       </div>
-      <figcaption id="ci-hero-fig" className="mt-4 text-[12.5px] text-white/40 text-center">Arhitectura circuitului comercial CatyAI. Schemă conceptuală, nu captură din producție.</figcaption>
+    </div>
+  );
+}
+
+function RecordWindow() {
+  const image = PRODUCTS[R.image];
+  const passed = R.quality.filter(([, ok]) => ok).length;
+  return (
+    <div className="rounded-[20px] bg-white overflow-hidden shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] ring-1 ring-black/5">
+      <WindowBar title="CatyAI · Fișă de produs" />
+      <div className="p-4 flex gap-4">
+        <div className="w-[76px] h-[76px] shrink-0 rounded-xl bg-[#F8FAFC] grid place-items-center p-1.5">
+          <img src={image.img} srcSet={image.srcSet} sizes="76px" alt={R.name} width="640" height="640" loading="lazy" className="w-full h-full object-contain mix-blend-multiply" />
+        </div>
+        <div className="min-w-0">
+          <p className="text-[12.5px] text-[#64748B] truncate">{R.category.join(' › ')}</p>
+          <p className="mt-0.5 text-[15px] font-bold leading-snug text-[#0B1930]">{R.name}</p>
+          <p className="mt-1 text-[13px] text-[#64748B]">{R.price} · {R.merchant}</p>
+        </div>
+      </div>
+      <div className="border-t border-[#E2E8F0] px-4 py-3">
+        <p className="flex items-baseline justify-between text-[13px]"><span className="font-bold text-[#0B1930]">Calitatea datelor</span><span className="font-extrabold tabular-nums text-[#0B1930]">{passed}/{R.quality.length}</span></p>
+        <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
+          {R.quality.map(([label, ok]) => (
+            <li key={label} className="flex items-center gap-1.5 text-[12.5px]">
+              {ok ? <Check className="w-3.5 h-3.5 text-[#10B981]" strokeWidth={3} aria-label="prezent" /> : <X className="w-3.5 h-3.5 text-[#EA580C]" strokeWidth={3} aria-label="lipsă" />}
+              <span className={ok ? 'text-[#475569]' : 'font-bold text-[#C2410C]'}>{label}{ok ? '' : ' — lipsă'}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="flex items-center gap-1.5 bg-[#F8FAFC] px-4 py-2 text-[12px] text-[#64748B]"><ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />Verificat {R.verifiedAt} · fișă semnată digital</p>
+    </div>
+  );
+}
+
+function ProductComposition() {
+  return (
+    <figure className="relative" aria-labelledby="ci-hero-caption">
+      <div className="relative lg:pl-14 lg:pb-[215px]">
+        <OfferWindow />
+        <div className="mt-5 sm:max-w-[360px] lg:mt-0 lg:absolute lg:left-0 lg:bottom-0 lg:w-[268px]">
+          <RecordWindow />
+        </div>
+      </div>
+      <figcaption id="ci-hero-caption" className="mt-5 text-[13px] leading-relaxed text-white/55 lg:pl-[300px] lg:-mt-[150px] lg:min-h-[150px]">Ferestre ale produsului CatyAI cu date reale din catalogul CatyAI Shop: oferte din {SNAPSHOT_DATE}, fișa de produs verificată la {R.verifiedAt}.</figcaption>
     </figure>
   );
 }
 
 export default function Hero() {
   return (
-    <header className="relative overflow-hidden bg-[#071222] text-white">
-      <div className="ci-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="pointer-events-none absolute right-[-10%] top-[-20%] w-[760px] h-[760px] rounded-full bg-[#FF7900]/[0.10] blur-[160px]" aria-hidden="true" />
-      <div className="relative mx-auto max-w-[1360px] px-5 md:px-8 pt-32 pb-20 md:pt-40 md:pb-28 grid lg:grid-cols-[1fr_1.05fr] gap-14 lg:gap-10 items-center">
+    <section aria-labelledby="os-hero" className="bg-[#0B1930] text-white">
+      <div className="mx-auto max-w-[1360px] px-5 md:px-8 pt-14 pb-16 md:pt-20 md:pb-24 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)] gap-12 lg:gap-14 items-center">
         <div>
-          <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-6">CatyAI Commercial Intelligence OS</p>
-          <h1 id="os-hero" className="cc-display text-[42px] md:text-[64px] xl:text-[72px] font-extrabold tracking-tight leading-[1.02] !text-white">Transformăm complexitatea comerțului în avantaj competitiv.</h1>
-          <p className="mt-7 max-w-xl text-[18px] md:text-[19px] leading-relaxed text-white/65">Un singur sistem leagă produsele, cumpărătorii, cererea și economia reală a fiecărei comenzi. Deciziile sunt explicabile, autorizate și verificate înainte să ajungă în canale.</p>
-          <div className="mt-10 flex flex-col sm:flex-row gap-4">
-            <a href={AUDIT_URL} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF7900] px-8 py-4 text-[17px] font-bold text-[#071222] hover:bg-[#FF8D26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Solicită o analiză comercială <ArrowRight className="w-5 h-5" aria-hidden="true" /></a>
-            <a href="#arhitectura" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-8 py-4 text-[17px] font-bold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Explorează arhitectura tehnologică <ArrowDown className="w-5 h-5" aria-hidden="true" /></a>
+          <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-6">CatyAI Commercial Intelligence OS</p>
+          <h1 id="os-hero" className="cc-display text-[38px] sm:text-[46px] lg:text-[44px] xl:text-[48px] font-extrabold tracking-tight leading-[1.05] !text-white">
+            Mai multă inteligență comercială.<span className="block text-white/70">Decizii mai profitabile.</span>
+          </h1>
+          <p className="mt-6 max-w-[34rem] text-[17px] md:text-[19px] leading-relaxed text-white/70">Produse, cumpărători, concurență, publicitate și profitabilitate. O singură platformă care conectează întregul ecosistem comercial.</p>
+          <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+            <a href={AUDIT_URL} className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#FF7900] px-6 py-3.5 text-[16px] font-bold text-[#0B1930] hover:bg-[#F06E00] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Solicită o analiză comercială <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
+            <a href="#ci-experiences" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/30 px-6 py-3.5 text-[16px] font-bold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Descoperă platforma</a>
           </div>
         </div>
-        <ArchitectureVisual />
+        <ProductComposition />
       </div>
-    </header>
+    </section>
   );
 }

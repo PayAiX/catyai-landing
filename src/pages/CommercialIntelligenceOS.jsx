@@ -4,7 +4,8 @@ import Architecture from './ci-os/Architecture';
 import CommercialExperiences from './ci-os/CommercialExperiences';
 import DecisionLoop from './ci-os/DecisionLoop';
 import ProfitSignature from './ci-os/ProfitSignature';
-import { Channels, CommandCenter, FinalCta } from './ci-os/ChannelsCommand';
+import Ecosystem from './ci-os/Ecosystem';
+import { CommandCenter, FinalCta } from './ci-os/ChannelsCommand';
 import './ci-os/ci-os.css';
 
 // Pagina /commercial-intelligence-os — pagina produsului strategic CatyAI (art direction enterprise, 08.12.2026).
@@ -22,7 +23,7 @@ export default function CommercialIntelligenceOS() {
       <CommercialExperiences />
       <DecisionLoop />
       <ProfitSignature />
-      <Channels />
+      <Ecosystem />
       <CommandCenter />
       <Architecture />
       <FinalCta />

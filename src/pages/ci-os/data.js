@@ -90,25 +90,6 @@ export const LOOP = [
 // Canale. Operaționale = enumerate în specificația aprobată ca parte a ecosistemului existent.
 // Parțiale = integrări de platformă găsite în codul CatyAI; disponibilitatea se confirmă în analiza inițială
 // (de validat cu KIMI CTO). Planificate = direcții de extindere, NU integrări active.
-export const CHANNELS = {
-  operational: [
-    { name: 'Google Ads', kind: 'Publicitate' },
-    { name: 'Google Merchant Center', kind: 'Google Shopping · CSS' },
-    { name: 'GoMag', kind: 'Platformă de magazin' },
-    { name: 'eMAG', kind: 'Marketplace' },
-    { name: 'Trendyol', kind: 'Marketplace' },
-  ],
-  partial: [
-    { name: 'Shopify', kind: 'Platformă de magazin' },
-    { name: 'WooCommerce', kind: 'Platformă de magazin' },
-  ],
-  planned: [
-    { name: 'Meta Ads', kind: 'Publicitate' },
-    { name: 'TikTok Ads', kind: 'Publicitate' },
-    { name: 'ChatGPT Ads', kind: 'Publicitate' },
-  ],
-};
-
 export const ACC_MODULES = ['Executive Overview', 'Live P&L', 'Live Orders', 'Campaign Intelligence', 'Product Intelligence', 'Buyer Intelligence', 'Attribution Center', 'Engine Control', 'Traffic Control', 'GUARD Center', 'Decision Center', 'Approval Center', 'Client Management'];
 
 // Exemplu ilustrativ de contribuție economică pentru o comandă (cifre demonstrative, NU rezultate reale).

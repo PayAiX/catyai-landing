@@ -66,3 +66,23 @@ export const BUYER_SEARCH = {
     },
   ],
 };
+
+// Hero — fișa reală Lancôme La vie est belle 100 ml (lookup public, 9.12.2026; verified_at 8.12.2026).
+// Calitatea datelor = câmpurile prezente în fișă; gtin = null în feed.
+export const HERO_RECORD = {
+  image: 'lancome',
+  name: 'Lancôme La vie est belle, apă de parfum 100 ml',
+  category: ['Parfumuri', 'Parfumuri pentru femei', 'Apă de parfum'],
+  price: '465,00 lei',
+  merchant: 'notino.ro',
+  verifiedAt: '8.12.2026',
+  quality: [
+    ['Brand', true],
+    ['Categorie', true],
+    ['Preț', true],
+    ['Stoc', true],
+    ['Imagine', true],
+    ['Descriere', true],
+    ['GTIN', false],
+  ],
+};

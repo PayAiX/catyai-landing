@@ -1,47 +1,8 @@
-import { ArrowRight, CircleCheck, CircleDashed, Clock, LayoutDashboard, Lock } from 'lucide-react';
-import { CHANNELS, ACC_MODULES } from './data';
+import { ArrowRight, LayoutDashboard, Lock } from 'lucide-react';
+import { ACC_MODULES } from './data';
 import { AUDIT_URL } from '../../data/links';
 
-// Canale (cu statut), Admin Command Center (preview — fără capturi aprobate încă) și CTA final.
-// Numele canalelor apar ca text: logo-urile oficiale se folosesc doar cu acordul titularilor.
-
-const TIERS = [
-  { key: 'operational', title: 'Integrări operaționale', note: 'Parte din ecosistemul existent. Funcțiile disponibile diferă în funcție de comerciant.', icon: CircleCheck, color: '#157347', bg: '#F0FBF5' },
-  { key: 'partial', title: 'Integrări parțiale', note: 'Integrare de platformă; compatibilitatea se confirmă în analiza inițială.', icon: CircleDashed, color: '#B45309', bg: '#FFF7ED' },
-  { key: 'planned', title: 'Planificate', note: 'Direcții de extindere, nu integrări active.', icon: Clock, color: '#64748B', bg: '#F5F7FA' },
-];
-
-export function Channels() {
-  return (
-    <section aria-labelledby="ci-channels" className="bg-white py-24 md:py-32 border-t border-[#EEF2F6]">
-      <div className="mx-auto max-w-[1360px] px-5 md:px-8">
-        <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
-          <div className="lg:col-span-7">
-            <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">Channel Intelligence</p>
-            <h2 id="ci-channels" className="cc-display text-[36px] md:text-[52px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">Canalele comerciale, cu statutul lor real.</h2>
-          </div>
-          <p className="lg:col-span-5 text-[16px] leading-relaxed text-[#475569]">Separăm ce funcționează azi de ce urmează. Numele platformelor sunt mărci ale titularilor lor și nu indică un parteneriat.</p>
-        </div>
-        <div className="grid lg:grid-cols-[1.4fr_1fr_1fr] gap-5">
-          {TIERS.map((t) => (
-            <article key={t.key} className="cc-reveal rounded-[28px] border border-[#E2E8F0] p-7 flex flex-col">
-              <p className="flex items-center gap-2 text-[14px] font-bold" style={{ color: t.color }}><t.icon className="w-5 h-5" strokeWidth={2} aria-hidden="true" />{t.title}</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#64748B]">{t.note}</p>
-              <ul className={`mt-6 grid gap-2.5 ${t.key === 'operational' ? 'sm:grid-cols-2' : ''}`}>
-                {CHANNELS[t.key].map((c) => (
-                  <li key={c.name} className="rounded-2xl px-4 py-3.5" style={{ background: t.bg }}>
-                    <span className="block text-[17px] font-extrabold tracking-tight text-[#0B1930]">{c.name}</span>
-                    <span className="block text-[12.5px] text-[#64748B]">{c.kind}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+// Admin Command Center (preview — fără capturi aprobate încă) și CTA final.
 
 export function CommandCenter() {
   return (
