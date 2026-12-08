@@ -8,10 +8,10 @@ import { DEMO_PRODUCT as P } from './demo';
 
 const STEP_VISUAL = [
   { icon: ClipboardList, photo: 'profit-birou', alt: 'Antreprenor care verifică documente și costuri la birou', ui: ['Feed citit: 1.402 produse', '214 probleme găsite', 'Raport de audit trimis'] },
-  { icon: ListOrdered, photo: 'os-echipa', alt: 'Echipă care analizează la masă fotografii de produs și grafice', ui: ['1. Coduri de bare lipsă', '2. Prețuri nesincronizate', '3. Descrieri incomplete'] },
+  { icon: ListOrdered, photo: 'os-echipa', overlayTop: true, alt: 'Echipă care analizează la masă fotografii de produs și grafice', ui: ['1. Coduri de bare lipsă', '2. Prețuri nesincronizate', '3. Descrieri incomplete'] },
   { icon: Wrench, photo: 'problema', alt: 'Cutie de produs cu etichetă goală, ținută în mână într-un depozit', ui: ['Titluri rescrise', 'GTIN validate', 'Atribute completate'] },
-  { icon: Radio, photo: 'command-center', alt: 'Specialistă care lucrează concentrată la laptop, lângă fereastră', ui: ['Google Shopping: activ', 'eMAG: activ', 'Asistenți AI: feed publicat'] },
-  { icon: BarChart3, photo: 'proces', alt: 'Doi specialiști analizează împreună datele de catalog la laptop', ui: ['Raport lunar', 'Ce s-a corectat', 'Ce urmează'] },
+  { icon: Radio, photo: 'command-center', alt: 'Specialistă care își notează pașii de lucru, lângă fereastră', ui: ['Google Shopping: activ', 'eMAG: activ', 'Asistenți AI: feed publicat'] },
+  { icon: BarChart3, photo: 'proces', alt: 'Doi specialiști analizează împreună fișe de produs tipărite', ui: ['Raport lunar', 'Ce s-a corectat', 'Ce urmează'] },
 ];
 
 export function Steps() {
@@ -29,8 +29,8 @@ export function Steps() {
             return (
               <li key={s.name} className={`cc-reveal grid lg:grid-cols-[0.9fr_1.1fr] gap-6 items-stretch rounded-[24px] border border-[var(--cc-line)] bg-white p-4 md:p-5 ${i % 2 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
                 <div className="relative overflow-hidden rounded-[18px] min-h-[220px]">
-                  <Photo name={v.photo} alt={v.alt} sizes="(min-width: 1024px) 45vw, 100vw" className="absolute inset-0 w-full h-full object-cover" />
-                  <ul className="absolute left-4 bottom-4 right-4 sm:right-auto rounded-xl bg-white/95 backdrop-blur p-3 space-y-1 shadow-[0_18px_40px_-24px_rgba(11,35,66,0.6)]" aria-hidden="true">
+                  <Photo name={v.photo} alt={v.alt} sizes="(min-width: 1024px) 45vw, 100vw" className="absolute inset-0 w-full h-full object-cover object-[50%_28%]" />
+                  <ul className={`absolute left-4 ${v.overlayTop ? 'top-4' : 'bottom-4'} right-4 sm:right-auto rounded-xl bg-white/95 backdrop-blur p-3 space-y-1 shadow-[0_18px_40px_-24px_rgba(11,35,66,0.6)]`} aria-hidden="true">
                     {v.ui.map((t) => <li key={t} className="flex items-center gap-2 text-[12px] font-semibold"><Check className="w-3.5 h-3.5 text-[var(--cc-ok)]" strokeWidth={2} />{t}</li>)}
                   </ul>
                 </div>

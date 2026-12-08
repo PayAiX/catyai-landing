@@ -161,7 +161,7 @@ export default function CommercialIntelligenceOS() {
       {/* 7. Admin Command Center */}
       <section className="cc-section" aria-labelledby="os-command">
         <div className="cc-wrap grid lg:grid-cols-2 gap-14 items-center">
-          <Photo name="command-center" alt="Specialistă care lucrează concentrată la laptop, lângă fereastră" sizes="(min-width: 1024px) 560px, 100vw" className="cc-reveal w-full aspect-[4/3] object-cover rounded-[28px] shadow-[0_30px_60px_-45px_rgba(11,35,66,0.55)]" />
+          <Photo name="command-center" alt="Specialistă care își notează pașii de lucru, lângă fereastră" sizes="(min-width: 1024px) 560px, 100vw" className="cc-reveal w-full aspect-[4/3] object-cover rounded-[28px] shadow-[0_30px_60px_-45px_rgba(11,35,66,0.55)]" />
           <div className="cc-reveal">
             <p className="cc-kicker mb-4">Admin Command Center</p>
             <h2 id="os-command" className="cc-h2 mb-5">Un singur centru de comandă.</h2>

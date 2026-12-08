@@ -61,7 +61,7 @@ export default function ProfitIntelligence() {
           </div>
           <div className="cc-reveal relative">
             <div className="absolute -inset-5 rounded-[36px] bg-[var(--cc-cream)] rotate-2" aria-hidden="true" />
-            <Photo name="profit-birou" priority alt="Antreprenor care verifică facturi și costuri cu un calculator, lângă laptop" sizes="(min-width: 1024px) 560px, 100vw" className="relative w-full aspect-square object-cover rounded-[28px] shadow-[0_40px_80px_-50px_rgba(11,35,66,0.6)]" />
+            <Photo name="profit-birou" priority alt="Antreprenor care verifică facturi și costuri cu un calculator" sizes="(min-width: 1024px) 560px, 100vw" className="relative w-full aspect-square object-cover rounded-[28px] shadow-[0_40px_80px_-50px_rgba(11,35,66,0.6)]" />
           </div>
         </div>
       </section>
@@ -142,7 +142,7 @@ export default function ProfitIntelligence() {
             <p className="cc-lead mb-4">Un centru de comandă dedicat comercianților și echipei CatyAI: Live P&amp;L, Live Orders, Campaign Intelligence, Product Intelligence, Buyer Intelligence, Attribution Center, Decision Center, Approval Center și Executive Overview.</p>
             <p className="text-sm text-[var(--cc-ink-mute)]">Fiecare indicator este proiectat să afișeze sursa, perioada, ultima actualizare și nivelul de încredere. Profitul net rămâne necunoscut dacă lipsesc costurile fixe. Canalele neconectate sunt afișate explicit ca atare. Imaginea este ilustrativă.</p>
           </div>
-          <Photo name="command-center" alt="Specialistă care lucrează concentrată la laptop, lângă fereastră" sizes="(min-width: 1024px) 560px, 100vw" className="cc-reveal w-full aspect-[4/3] object-cover rounded-[28px] shadow-[0_30px_60px_-45px_rgba(11,35,66,0.55)]" />
+          <Photo name="command-center" alt="Specialistă care își notează pașii de lucru, lângă fereastră" sizes="(min-width: 1024px) 560px, 100vw" className="cc-reveal w-full aspect-[4/3] object-cover rounded-[28px] shadow-[0_30px_60px_-45px_rgba(11,35,66,0.55)]" />
         </div>
       </section>
 

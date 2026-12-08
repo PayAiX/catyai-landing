@@ -88,7 +88,7 @@ function HeroVisual() {
       <Photo
         name="hero"
         priority
-        alt="Proprietara unui magazin online pregătește produse pentru fotografiere în studio"
+        alt="Proprietara unui magazin online aranjează flacoane de parfum și cutii pentru o ședință foto de produs"
         sizes="(min-width: 1024px) 560px, 100vw"
         className="relative w-full aspect-square object-cover rounded-[28px] shadow-[0_40px_80px_-50px_rgba(11,35,66,0.6)]"
       />
