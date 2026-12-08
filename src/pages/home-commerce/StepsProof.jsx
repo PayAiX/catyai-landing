@@ -72,7 +72,7 @@ function CaseCard({ c, index }) {
   return (
     <article className="cc-reveal rounded-[24px] border border-white/15 bg-white/[0.04] overflow-hidden grid lg:grid-cols-[320px_1fr]">
       <div className="p-7 bg-white/[0.05] border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col">
-        <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[var(--cc-orange)] mb-2">Caz {index + 1}</p>
+        <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[var(--cc-orange)] mb-2">Caz {index + 1}{c.store && <span className="text-white/80"> · {c.store}</span>}</p>
         <h3 className="text-xl font-extrabold !text-white leading-snug">{c.sector}</h3>
         <p className="text-[13px] text-white/60 mt-1">{c.meta}</p>
         <div className="mt-6 flex items-end gap-3">
@@ -87,7 +87,7 @@ function CaseCard({ c, index }) {
         <CaseList title="Înainte" items={c.before} tone="before" />
         <CaseList title="Ce am făcut" items={c.work} tone="work" />
         <CaseList title="După" items={c.after} tone="after" />
-        <p className="md:col-span-3 text-[12px] text-white/50 border-t border-white/10 pt-4">Sursa: {c.source}. Numele magazinului e omis.</p>
+        <p className="md:col-span-3 text-[12px] text-white/50 border-t border-white/10 pt-4">Sursa: {c.source}.{c.store ? '' : ' Numele magazinului e omis.'}</p>
       </div>
     </article>
   );

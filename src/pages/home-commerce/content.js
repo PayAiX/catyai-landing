@@ -71,11 +71,12 @@ export const PROOF = {
   kicker: 'Rezultate',
   title: 'Trei magazine, rezultate măsurate pe catalog.',
   body:
-    'Cazuri reale, cu perioadă și sursă. Numele magazinelor sunt omise; cifrele vin din Google Merchant Center, Search Console, Lighthouse și panourile magazinelor. Nu publicăm cifre de vânzări fără atribuire măsurată.',
+    'Cazuri reale, cu perioadă și sursă. Cifrele vin din Google Merchant Center, Search Console, Lighthouse și panourile magazinelor. Nu publicăm cifre de vânzări fără atribuire măsurată.',
   // Surse interne (repo Caty.AI, docs/audit): caietele de sarcini GoTrendy (13.10), luxoryavelar (14.10, raport 6.10), ToateSmart (14.10).
   cases: [
     {
       id: 'cosmetice',
+      store: 'GoTrendy.ro',
       sector: 'Cosmetice, parfumuri, bijuterii și ceasuri',
       meta: 'GoMag + Trendyol · 185 de produse active la început',
       period: '13 – 31 octombrie 2026',
