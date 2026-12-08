@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import SEO from '../../components/SEO';
 import { CommerceHeader } from './HeaderHero';
-import { CommerceFooter } from './CommerceFooter';
+import FooterV9 from '../../components/FooterV9';
 import './commerce.css';
 
 // Cadrul comun al paginilor CatyAI Commerce: SEO, fonturi, iconițe noi, header, footer,
@@ -54,8 +54,8 @@ export default function CommerceShell({ url, title, description, seo = {}, child
         <a href="#continut" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-white px-4 py-2 rounded-lg font-semibold">Sari la conținut</a>
         <CommerceHeader />
         <main id="continut">{children}</main>
-        <CommerceFooter />
       </div>
+      <FooterV9 lang="ro" theme="commerce" />
     </>
   );
 }

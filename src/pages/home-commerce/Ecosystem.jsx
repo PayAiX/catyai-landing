@@ -33,7 +33,7 @@ function Tile({ tile }) {
   const s = BY_ID[tile.id];
   const { icon: Icon, Visual } = tile;
   return (
-    <article id={tile.id} className={`cc-reveal ${tile.span} rounded-[28px] bg-white border border-[#E2E8F0] p-6 md:p-8 flex flex-col`}>
+    <article id={tile.id} className={`cc-reveal scroll-mt-28 ${tile.span} rounded-[28px] bg-white border border-[#E2E8F0] p-6 md:p-8 flex flex-col`}>
       <header className={`${tile.wide ? 'lg:flex lg:items-end lg:justify-between lg:gap-10' : ''} mb-6`}>
         <div className="max-w-xl">
           <div className="flex items-center gap-3 mb-3">

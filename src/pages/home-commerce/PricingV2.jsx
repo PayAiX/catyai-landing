@@ -1,11 +1,11 @@
 import { ArrowRight, Check, Minus } from 'lucide-react';
-import { PLANS, ALWAYS, GRID_DATE } from './pricingData';
+import { PLANS, ALWAYS, GRID_DATE, COMMISSION } from '../../data/commercialOffer';
 import { EnterpriseBand, OptionalServices, Conditions } from './PricingExtras';
 
 // Secțiunea Prețuri: patru planuri, matricea de comparație (doar diferențele din grila aprobată),
-// Enterprise, opționale și condiții comerciale. Prețurile și condițiile sunt cele din pricingData.js.
+// Enterprise, opționale și condiții comerciale. Toate valorile vin din src/data/commercialOffer.js.
 
-const MAX_CAP = 50000;
+const MAX_CAP = PLANS[PLANS.length - 1].catalogMax;
 const CTA = '/analiza-catalogului';
 
 // Bară de capacitate pe scară logaritmică: arată vizual diferența reală dintre planuri (mărimea catalogului).
@@ -23,16 +23,16 @@ function Plan({ p }) {
     <article className="cc-reveal group flex flex-col rounded-[28px] bg-white border border-[#E2E8F0] p-7 md:p-8 transition-[box-shadow,border-color] hover:border-[#0B1930]/25 hover:shadow-[0_40px_80px_-50px_rgba(11,25,48,0.55)]">
       <h3 className="cc-display text-[26px] font-extrabold tracking-tight !text-[#0B1930]">{p.name}</h3>
       <p className="mt-1 text-[16px] text-[#475569]">{p.size}</p>
-      <Capacity cap={p.cap} />
+      <Capacity cap={p.catalogMax} />
       <p className="mt-8 flex items-baseline gap-1.5">
-        <span className="cc-display text-[44px] md:text-[48px] font-extrabold tracking-tight leading-none text-[#0B1930]">{p.monthly}</span>
+        <span className="cc-display text-[44px] md:text-[48px] font-extrabold tracking-tight leading-none text-[#0B1930]">{p.monthlyLabel}</span>
         <span className="text-[16px] font-semibold text-[#64748B]">/ lună</span>
       </p>
-      <p className="mt-3 text-[16px] text-[#334155]"><span className="font-bold text-[#0B1930]">{p.setup}</span> setup, o singură dată</p>
+      <p className="mt-3 text-[16px] text-[#334155]"><span className="font-bold text-[#0B1930]">{p.setupLabel}</span> setup, o singură dată</p>
       <div className="mt-6 rounded-2xl bg-[#F5F7FA] px-4 py-3.5">
-        <p className="text-[15px] text-[#334155]"><span className="font-bold text-[#0B1930]">{p.included} produse noi</span> incluse pe lună</p>
+        <p className="text-[15px] text-[#334155]"><span className="font-bold text-[#0B1930]">{p.includedLabel} produse noi</span> incluse pe lună</p>
       </div>
-      <p className="mt-5 text-[15px] text-[#475569]">+ 5% din vânzările aduse de canalele administrate de noi</p>
+      <p className="mt-5 text-[15px] text-[#475569]">+ {COMMISSION.label} din vânzările aduse de canalele administrate de noi</p>
       <a href={CTA} className="mt-auto pt-8">
         <span className="flex items-center justify-center gap-2 rounded-full border-2 border-[#0B1930] py-3.5 text-[15.5px] font-bold text-[#0B1930] transition-colors group-hover:bg-[#0B1930] group-hover:text-white">Solicită analiza <ArrowRight className="w-4 h-4" aria-hidden="true" /></span>
       </a>
@@ -41,12 +41,12 @@ function Plan({ p }) {
 }
 
 const MATRIX = [
-  { label: 'Mărimea catalogului', values: PLANS.map((p) => p.size.replace(' de produse', '')) },
-  { label: 'Abonament lunar', values: PLANS.map((p) => p.monthly) },
-  { label: 'Setup, o singură dată', values: PLANS.map((p) => p.setup) },
-  { label: 'Produse noi incluse pe lună', values: PLANS.map((p) => p.included) },
+  { label: 'Mărimea catalogului', values: PLANS.map((p) => p.sizeShort) },
+  { label: 'Abonament lunar', values: PLANS.map((p) => p.monthlyLabel) },
+  { label: 'Setup, o singură dată', values: PLANS.map((p) => p.setupLabel) },
+  { label: 'Produse noi incluse pe lună', values: PLANS.map((p) => p.includedLabel) },
   ...ALWAYS.map((a) => ({ label: a, values: Array(PLANS.length).fill(true) })),
-  { label: 'Comision din vânzările aduse', values: Array(PLANS.length).fill('5%') },
+  { label: 'Comision din vânzările aduse', values: Array(PLANS.length).fill(COMMISSION.label) },
   { label: 'eMAG, Trendyol, facturare automată', values: Array(PLANS.length).fill('Opțional') },
 ];
 
@@ -56,7 +56,7 @@ function Cell({ v }) {
   return v;
 }
 
-function Matrix() {
+export function Matrix() {
   const cols = PLANS.map((p) => p.name);
   return (
     <div className="cc-reveal mt-20">
@@ -85,6 +85,22 @@ function Matrix() {
   );
 }
 
+export function PlanGrid() {
+  return (
+    <>
+      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        {PLANS.map((p) => <Plan key={p.name} p={p} />)}
+      </div>
+      <div className="cc-reveal mt-6 rounded-[24px] bg-[#F5F7FA] p-6 md:p-7 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-10">
+        <p className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#64748B] shrink-0">Inclus în fiecare plan</p>
+        <ul className="flex flex-wrap gap-x-8 gap-y-3">
+          {ALWAYS.map((a) => <li key={a} className="flex items-center gap-2 text-[16px] font-semibold text-[#0B1930]"><Check className="w-5 h-5 text-[#157347]" strokeWidth={2.25} aria-hidden="true" />{a}</li>)}
+        </ul>
+      </div>
+    </>
+  );
+}
+
 export function Pricing() {
   return (
     <section id="preturi" aria-labelledby="cc-pricing">
@@ -100,15 +116,7 @@ export function Pricing() {
               <p className="mt-3 text-[15px] text-[#64748B]">Prețuri fără TVA · grila oficială din {GRID_DATE}</p>
             </div>
           </div>
-          <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
-            {PLANS.map((p) => <Plan key={p.name} p={p} />)}
-          </div>
-          <div className="cc-reveal mt-6 rounded-[24px] bg-[#F5F7FA] p-6 md:p-7 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-10">
-            <p className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#64748B] shrink-0">Inclus în fiecare plan</p>
-            <ul className="flex flex-wrap gap-x-8 gap-y-3">
-              {ALWAYS.map((a) => <li key={a} className="flex items-center gap-2 text-[16px] font-semibold text-[#0B1930]"><Check className="w-5 h-5 text-[#157347]" strokeWidth={2.25} aria-hidden="true" />{a}</li>)}
-            </ul>
-          </div>
+          <PlanGrid />
           <Matrix />
         </div>
       </div>

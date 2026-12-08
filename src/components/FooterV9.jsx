@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Mail, Globe } from 'lucide-react'
 import { MERCHANT_COUNT, productsShortM } from '../lib/catalogStats';
+import { COMPANY } from '../pages/legal/company';
 
 // Cifrele din sursa unică (actualizate la build). Nu hardcoda.
 const N_M = String(MERCHANT_COUNT);
@@ -133,28 +134,89 @@ const css = `
   white-space: nowrap;
   text-align: center;
 }
+.fv9-accent { color: #C8A165; }
+
+/* Tema „commerce” (paginile noi): Deep Navy, portocaliu CatyAI, Plus Jakarta Sans + Inter. */
+.fv9-commerce { background: #0B1930; border-top-color: rgba(255,255,255,0.08); font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+.fv9-commerce .fv9-accent { color: #FF7900; }
+.fv9-commerce .fv9-heading { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 800; color: #fff; }
+.fv9-commerce .fv9-newsletter-input { border-radius: 999px; padding-left: 1.25rem; }
+.fv9-commerce .fv9-newsletter-input:focus { border-color: rgba(255,121,0,0.55); }
+.fv9-commerce .fv9-btn { background: #FF7900; color: #071222; font-weight: 700; border-radius: 999px; transition: background-color 0.2s ease; }
+.fv9-commerce .fv9-btn:hover { opacity: 1; background: #FF8D26; }
+.fv9-commerce .fv9-btn:focus-visible, .fv9-commerce .fv9-link:focus-visible, .fv9-commerce .fv9-social:focus-visible { outline: 2px solid #FF7900; outline-offset: 3px; }
+.fv9-commerce .fv9-col-title { font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: 0.16em; color: rgba(255,255,255,0.45); }
+.fv9-commerce .fv9-link { color: rgba(255,255,255,0.72); }
+.fv9-commerce .fv9-link:hover { color: #fff; text-decoration: underline; text-decoration-color: #FF7900; text-underline-offset: 4px; }
+.fv9-commerce .fv9-social { border-radius: 12px; border-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.75); }
+.fv9-commerce .fv9-social:hover { background: #fff; border-color: #fff; color: #071222; }
+.fv9-commerce .fv9-wordmark { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,121,0,0.16) 50%, rgba(11,25,48,0.95) 100%); -webkit-background-clip: text; background-clip: text; }
+.fv9-commerce .fv9-bottom { background: #0B1930; }
 `
 
-export default function FooterV9({ lang = 'en' }) {
-  const t = translations[lang] || translations.en
+// Conținutul footerului pe paginile noi (tema „commerce”): doar pagini și secțiuni din designul actual.
+// Paginile încă nerefăcute (GEO/Trust Gateway, Despre, Contact) sunt înlocuite cu secțiunile homepage-ului.
+const COMMERCE = {
+  tagline: 'Transformă datele comerciale\nîn decizii mai bune.',
+  newsletter: 'Începe cu analiza catalogului: ce date lipsesc, ce produse merită corectate și unde se pierde vizibilitate.',
+  desc: 'Infrastructură de inteligență comercială pentru magazine online: catalog, canale, publicitate și profitabilitate.',
+  columns: [
+    { title: 'Platformă', links: [['CI OS', '/commercial-intelligence-os'], ['Profit Intelligence', '/profit-intelligence'], ['Catalog Core', '/#catalog-core'], ['GEO Gateway', '/#geo-gateway'], ['Trust Gateway', '/#trust-gateway'], ['Commerce Intelligence', '/#commerce-intelligence']] },
+    { title: 'Soluții', links: [['Google Shopping CSS', '/#google-shopping'], ['Google Ads', '/#google-shopping'], ['Marketplace Intelligence', '/#marketplace'], ['CatyAI Shop', 'https://shop.catyai.io/'], ['Social Commerce', '/#social']] },
+    { title: 'Resurse', links: [['Blog', '/blog'], ['Documentație', 'https://docs.catyai.io'], ['Analiza catalogului', '/analiza-catalogului'], ['Întrebări frecvente', '/#intrebari'], ['Prețuri', '/pricing']] },
+    { title: 'Companie', links: [['Leadership', '/#echipa'], ['Contact', 'mailto:contact@catyai.io'], ['Confidențialitate', '/privacy'], ['Termeni și condiții', '/terms'], ['GDPR', '/gdpr'], ['Politica de cookies', '/privacy#cookie-uri']] },
+  ],
+}
+
+function CommerceColumns() {
+  return COMMERCE.columns.map((col) => (
+    <div key={col.title} className="md:col-span-2">
+      <h4 className="fv9-col-title">{col.title}</h4>
+      <ul className="space-y-3 text-sm">
+        {col.links.map(([label, href]) => {
+          const ext = href.startsWith('http')
+          return (
+            <li key={label}>
+              <a href={href} className="fv9-link" {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                {label}{ext && <ArrowUpRight className="w-3 h-3" aria-hidden="true" />}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  ))
+}
+
+export default function FooterV9({ lang = 'en', theme }) {
+  const isCommerce = theme === 'commerce'
+  const base = translations[lang] || translations.en
+  const t = isCommerce ? { ...base, tagline: COMMERCE.tagline, newsletter: COMMERCE.newsletter, desc: COMMERCE.desc } : base
+  const wrap = isCommerce ? 'max-w-[1360px] mx-auto px-5 md:px-8' : 'max-w-6xl mx-auto px-6'
 
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: css }} />
-      <footer className="fv9-footer">
+      <footer className={`fv9-footer${isCommerce ? ' fv9-commerce' : ''}`}>
         {/* Pre-footer: status + newsletter */}
-        <div className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12 border-b border-white/5">
+        <div className={`${wrap} py-16 grid md:grid-cols-2 gap-12 border-b border-white/5`}>
           <div>
-            <div className="flex items-center gap-2 mb-2">
+            {!isCommerce && <div className="flex items-center gap-2 mb-2">
               <span className="fv9-status-dot"></span>
               <span className="text-xs font-mono uppercase tracking-widest text-emerald-400">All systems operational</span>
-            </div>
-            <p className="text-xs font-mono uppercase tracking-widest mb-4" style={{ color: '#C8A165' }}>{t.liveStats}</p>
-            <h3 className="text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight mb-3">
+            </div>}
+            <p className="fv9-accent text-xs font-mono uppercase tracking-widest mb-4">{t.liveStats}</p>
+            <h3 className="fv9-heading text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight mb-3">
               {t.tagline.split('\n').map((line, i) => <span key={i}>{line}{i === 0 && <br />}</span>)}
             </h3>
             <p className="text-slate-400 max-w-md">{t.newsletter}</p>
           </div>
+          {isCommerce ? (
+            <div className="flex flex-col justify-center md:items-end gap-4">
+              <a href="/analiza-catalogului" className="fv9-btn inline-flex items-center gap-2 px-7 py-4 text-[16px]">Solicită analiza catalogului <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
+              <a href="mailto:contact@catyai.io" className="fv9-link text-sm"><Mail className="w-4 h-4" aria-hidden="true" /> contact@catyai.io</a>
+            </div>
+          ) : (
           <div className="flex flex-col justify-center">
             <form className="flex flex-col sm:flex-row gap-3" onSubmit={e => { e.preventDefault(); e.target.querySelector('button').textContent = 'Subscribed ✓' }}>
               <input type="email" required placeholder="you@company.com"
@@ -165,20 +227,27 @@ export default function FooterV9({ lang = 'en' }) {
             </form>
             <p className="text-xs text-slate-600 mt-3 font-mono">{t.noSpam}</p>
           </div>
+          )}
         </div>
 
         {/* Main columns */}
-        <div className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-12 gap-8">
+        <div className={`${wrap} py-16 grid md:grid-cols-12 gap-8`}>
           <div className="md:col-span-4">
+            {isCommerce ? (
+              <a href="/" aria-label="CatyAI, pagina principală" className="inline-block mb-5">
+                <img src="/brand/catyai-logo-on-navy.png" alt="CatyAI — Commercial Intelligence OS" width="896" height="200" loading="lazy" className="h-12 w-auto" />
+              </a>
+            ) : (
             <div className="flex items-center gap-2 mb-4">
               <picture>
                 <source srcSet="/logo-caty.webp" type="image/webp" />
                 <img src="/logo-caty.png" alt="CatyAI" style={{ width: 30, height: 30, objectFit: 'contain' }} />
               </picture>
               <span style={{ fontSize: '1.2rem', fontWeight: 700, letterSpacing: '-0.02em', color: '#f1f5f9' }}>
-                Caty<span style={{ color: '#C8A165' }}>AI</span>
+                Caty<span className="fv9-accent">AI</span>
               </span>
             </div>
+            )}
             <p className="text-slate-400 text-sm leading-relaxed mb-6 max-w-xs">{t.desc}</p>
             <div className="flex items-center gap-3">
               <a href="https://linkedin.com/company/payai-x" className="fv9-social" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
@@ -193,6 +262,7 @@ export default function FooterV9({ lang = 'en' }) {
             </div>
           </div>
 
+          {isCommerce ? <CommerceColumns /> : (<>
           <div className="md:col-span-2">
             <h4 className="fv9-col-title">{t.product}</h4>
             <ul className="space-y-3 text-sm">
@@ -235,6 +305,7 @@ export default function FooterV9({ lang = 'en' }) {
               <li><a href="/licensing" className="fv9-link">Licensing <ArrowUpRight className="w-3 h-3" /></a></li>
             </ul>
           </div>
+          </>)}
         </div>
 
         {/* Oversized wordmark */}
@@ -243,15 +314,16 @@ export default function FooterV9({ lang = 'en' }) {
         </div>
 
         {/* Legal bottom row */}
-        <div className="border-t border-white/5 bg-[#010A1F]">
-          <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-slate-600">
+        <div className="fv9-bottom border-t border-white/5 bg-[#010A1F]">
+          <div className={`${wrap} py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-slate-600`}>
             <div className="flex items-center gap-4">
-              <span>© {new Date().getFullYear()} PayAi-X S.R.L. · contact@catyai.io</span>
+              <span>{isCommerce ? `© ${new Date().getFullYear()} ${COMPANY.name} · CUI ${COMPANY.cui} · Nr. Reg. Com. ${COMPANY.regCom}` : `© ${new Date().getFullYear()} PayAi-X S.R.L. · contact@catyai.io`}</span>
             </div>
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5">
                 <Globe className="w-3 h-3" /> RO
               </span>
+{!isCommerce && <>
               <span>·</span>
               <span>v3.0.18</span>
               <span>·</span>
@@ -259,6 +331,7 @@ export default function FooterV9({ lang = 'en' }) {
                 <span className="fv9-status-dot" style={{ width: '6px', height: '6px' }}></span>
                 Status
               </a>
+              </>}
             </div>
           </div>
         </div>

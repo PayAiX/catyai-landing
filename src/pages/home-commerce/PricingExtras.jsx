@@ -1,5 +1,5 @@
 import { ArrowRight, Percent, Wrench, Wallet, Receipt, CalendarClock, Building2 } from 'lucide-react';
-import { ENTERPRISE, OPTIONS, CONDITIONS, GRID_DATE } from './pricingData';
+import { ENTERPRISE, OPTIONS, CONDITIONS, GRID_DATE } from '../../data/commercialOffer';
 
 // Enterprise (bandă Deep Navy, full-width), servicii opționale și condiții comerciale.
 // Numele platformelor apar ca text: logo-urile oficiale se adaugă doar cu acordul titularilor.
@@ -43,8 +43,8 @@ export function OptionalServices() {
           <li key={o.name} className="cc-reveal flex flex-col rounded-[28px] border border-[#E2E8F0] p-7">
             <p className="cc-display text-[24px] font-extrabold tracking-tight text-[#0B1930]">{o.brand}</p>
             <p className="mt-1 text-[16px] text-[#475569]">{o.name}</p>
-            <p className="mt-8 flex items-baseline gap-1.5"><span className="cc-display text-[36px] font-extrabold tracking-tight leading-none text-[#0B1930]">{o.price}</span><span className="text-[15px] font-semibold text-[#64748B]">{o.unit}</span></p>
-            <p className="mt-3 text-[15px] text-[#334155] min-h-[1.5em]">{o.setup ? <>+ {o.setup}</> : 'Fără setup'}</p>
+            <p className="mt-8 flex items-baseline gap-1.5"><span className="cc-display text-[36px] font-extrabold tracking-tight leading-none text-[#0B1930]">{o.priceLabel}</span><span className="text-[15px] font-semibold text-[#64748B]">{o.unit}</span></p>
+            <p className="mt-3 text-[15px] text-[#334155] min-h-[1.5em]">{o.setupLabel ? <>+ {o.setupLabel}</> : 'Fără setup'}</p>
           </li>
         ))}
       </ul>

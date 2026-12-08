@@ -1,5 +1,6 @@
 import { Plus, ArrowRight } from 'lucide-react';
 import { FAQ_GROUPS } from './faqData';
+import Rich from './Rich';
 
 // FAQ pe categorii (accordion cu <details> nativ: tastatură și cititoare de ecran fără JS) și CTA-ul final.
 
@@ -31,7 +32,7 @@ export function Faq() {
                       {f.q}
                       <span className="grid place-items-center w-10 h-10 shrink-0 rounded-full border border-[#E2E8F0] transition-[transform,background-color,border-color] duration-300 group-open:rotate-45 group-open:bg-[#0B1930] group-open:border-[#0B1930] group-open:text-white"><Plus className="w-5 h-5" aria-hidden="true" /></span>
                     </summary>
-                    <p className="cc-faq-body pb-7 pr-16 text-[17px] leading-relaxed text-[#475569] max-w-3xl">{f.a}</p>
+                    <p className="cc-faq-body pb-7 pr-16 text-[17px] leading-relaxed text-[#475569] max-w-3xl"><Rich text={f.a} /></p>
                   </details>
                 ))}
               </div>

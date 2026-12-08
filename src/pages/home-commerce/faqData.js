@@ -1,8 +1,9 @@
 import { FAQ } from './content';
 
 // Întrebări frecvente pe categorii. Răspunsurile aprobate (content.js → FAQ) sunt preluate identic, după
-// întrebare. Răspunsurile marcate `fresh: true` sunt NOI: compuse doar din afirmații deja publicate pe
-// site (hero, soluție, prețuri, CatyAI Shop) și trebuie confirmate de owner înainte de publicare.
+// întrebare. Răspunsurile marcate `fresh: true` urmează direcția editorială a ownerului (8.12.2026) și
+// trebuie verificate față de contracte și oferta aprobată înainte de publicare.
+// Platformele numite = cele cu integrare în codul CatyAI (GoMag, Shopify, WooCommerce); de validat cu KIMI CTO.
 
 const approved = (q) => {
   const f = FAQ.find((x) => x.q === q);
@@ -16,15 +17,15 @@ export const FAQ_GROUPS = [
     title: 'Tehnologie și integrare',
     items: [
       approved('Trebuie să schimb platforma?'),
-      { q: 'Cu ce platforme de magazin lucrați?', a: 'Cu magazine pe GoMag, Shopify, WooCommerce, MerchantPro, PrestaShop și alte platforme. Ce depinde de platformă îți spunem la analiza catalogului, înainte de contract.', fresh: true },
+      { q: 'Cu ce platforme funcționează CatyAI?', a: 'CatyAI folosește integrări comerciale, API-uri și feeduri de produse. Avem integrări directe pentru GoMag, Shopify și WooCommerce; pentru celelalte platforme lucrăm prin feedul de produse. Compatibilitatea fiecărui magazin se verifică în analiza inițială.', fresh: true },
     ],
   },
   {
     id: 'agentii',
     title: 'Diferența față de agențiile tradiționale',
     items: [
-      { q: 'Prin ce diferă CatyAI de o agenție de marketing?', a: 'Pornim de la catalog, nu de la reclame: punem ordine în informațiile despre produse, corectăm ce le limitează vizibilitatea și arătăm care produse merită promovate mai mult. Este un serviciu administrat: noi facem munca, tu aprobi ce se publică.', fresh: true },
-      { q: 'Primesc încă un panou de administrat?', a: 'Nu. Tehnologia e în spate; primești un raport lunar explicat și aprobi modificările înainte de publicare.', fresh: true },
+      { q: 'Prin ce diferă CatyAI de o agenție de marketing?', a: 'O agenție tradițională gestionează în principal campanii și activități de marketing. CatyAI conectează catalogul, calitatea datelor, cererea, publicitatea, comenzile și profitabilitatea într-o infrastructură proprie de inteligență comercială.', fresh: true },
+      { q: 'Este încă un panou pe care trebuie să îl administrez?', a: 'CatyAI este conceput să reducă activitățile comerciale repetitive prin automatizare și centralizarea informațiilor. Nivelul de automatizare depinde de integrările și serviciile contractate.', fresh: true },
     ],
   },
   {
@@ -36,8 +37,8 @@ export const FAQ_GROUPS = [
     id: 'publicitate',
     title: 'Publicitate și profitabilitate',
     items: [
-      { q: 'Cine plătește bugetul de reclame?', a: 'Tu, separat, direct către platforme. Bugetul nu trece prin CatyAI.', fresh: true },
-      { q: 'Garantați o anumită creștere a vânzărilor?', a: 'Nu promitem cifre. Îți arătăm, la analiza catalogului, ce am corecta mai întâi și de ce; deciziile de promovare se iau pe datele magazinului și le aprobi tu.', fresh: true },
+      { q: 'Cine plătește bugetul de publicitate?', a: 'Bugetul publicitar este separat de abonamentul CatyAI și este suportat de comerciant, conform condițiilor comerciale aprobate.', fresh: true },
+      { q: 'Garantați creșterea vânzărilor?', a: 'Nu garantăm rezultate numerice sau volume de vânzări. Obiectivul CatyAI este identificarea oportunităților comerciale, optimizarea investițiilor și reducerea deciziilor neprofitabile.', fresh: true },
     ],
   },
   {
@@ -45,7 +46,7 @@ export const FAQ_GROUPS = [
     title: 'Costuri și comisioane',
     items: [
       approved('Cum se calculează comisionul?'),
-      { q: 'Ce costuri am în total?', a: 'Setup o singură dată (de la 1.100 €), abonament lunar după mărimea catalogului (de la 550 €/lună) și 5% din vânzările aduse de noi. Bugetul de reclame îl plătești separat, direct către platforme. Prețurile sunt fără TVA.', fresh: true },
+      { q: 'Care sunt costurile totale?', a: 'Costurile sunt prezentate transparent și includ implementarea inițială, abonamentul, comisionul aplicabil și serviciile opționale contractate. Bugetele publicitare și TVA sunt tratate conform ofertei comerciale. Detaliile sunt pe [pagina de prețuri](/pricing).', fresh: true },
     ],
   },
   {
@@ -54,7 +55,7 @@ export const FAQ_GROUPS = [
     items: [
       approved('Pe ce perioadă e contractul?'),
       approved('Există perioadă de probă?'),
-      { q: 'Cum începem?', a: 'Cu analiza catalogului: ne trimiți adresa magazinului, primești analiza pe e-mail și, dacă vrei, o discutăm 30 de minute. Abia apoi vorbim despre contract.', fresh: true },
+      { q: 'Cum începem?', a: 'Prin analiza catalogului, a infrastructurii comerciale, a calității datelor și a canalelor existente. Pe baza analizei stabilim configurația potrivită pentru comerciant.', fresh: true },
     ],
   },
   {
@@ -62,7 +63,7 @@ export const FAQ_GROUPS = [
     title: 'GEO și Agentic Commerce',
     items: [
       approved('Ce poate și ce nu poate face GEO Gateway?'),
-      { q: 'Ce înseamnă comerțul asistat de AI pentru magazinul meu?', a: 'Tot mai mulți cumpărători descriu ce caută unui asistent AI în loc să tasteze cuvinte cheie. Ca produsele tale să poată fi găsite și comparate acolo, informațiile despre ele trebuie să fie complete, corecte și ușor de citit. Asta pregătim; alegerea recomandărilor rămâne a fiecărei platforme.', fresh: true },
+      { q: 'Ce înseamnă comerț asistat de AI?', a: 'Comerțul asistat de AI permite utilizarea inteligenței artificiale pentru descoperirea produselor, analiza ofertelor, înțelegerea intenției cumpărătorilor și susținerea deciziilor comerciale. Nu promitem includerea garantată în recomandările platformelor AI.', fresh: true },
     ],
   },
 ];

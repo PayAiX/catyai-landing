@@ -1,3 +1,5 @@
+import { fromPrice } from '../../data/commercialOffer';
+
 // Textele paginii principale CatyAI Commerce.
 // Sursa: „CatyAI Commerce — direcția de rebranding (răspuns la brief, 26.11.2026)”, secțiunile 2–8,
 // și „structura completă pentru rebranding (26.11.2026)”, secțiunea 3 (stare componente).
@@ -20,7 +22,7 @@ export const HERO = {
     'Pentru magazine online cu sute sau mii de produse. Punem ordine în informațiile despre produse, corectăm ce le limitează vizibilitatea și îți arătăm care merită promovate mai mult.',
   ctaPrimary: 'Solicită analiza catalogului',
   ctaSecondary: 'Vezi cum funcționează',
-  note: 'De la 550 €/lună. Fără schimbarea platformei.',
+  note: `${fromPrice()}. Fără schimbarea platformei.`,
 };
 
 export const PROBLEM = {
@@ -109,22 +111,6 @@ export const PROOF = {
       source: 'Merchant Center 21.10 și 12.11.2026; Lighthouse 20–22.11.2026; panoul GoMag, noiembrie 2026',
     },
   ],
-};
-
-export const PRICING = {
-  kicker: 'Preț de pornire',
-  title: 'Costurile se văd înainte de formular.',
-  body:
-    'Setup de la 1.100 €, abonament de la 550 €/lună, plus 5% din vânzările aduse de noi. Bugetul de reclame îl plătești separat, direct către platforme.',
-  packages: [
-    { name: 'Entry', size: 'până la 1.000 de produse', setup: '1.100 €', monthly: '550 €' },
-    { name: 'Starter', size: '1.000 – 2.000', setup: '1.600 €', monthly: '750 €' },
-    { name: 'Growth', size: '2.000 – 10.000', setup: '3.200 €', monthly: '1.200 €' },
-    { name: 'Pro', size: '10.000 – 50.000', setup: '6.500 €', monthly: '2.200 €' },
-    { name: 'Enterprise', size: 'peste 50.000', setup: 'ofertă', monthly: 'personalizat' },
-  ],
-  footnote: 'Prețuri fără TVA. Grila oficială din 14.10.2026. Contract 6 luni, preaviz 30 de zile.',
-  cta: 'Vezi grila completă și opționalele',
 };
 
 export const FAQ = [

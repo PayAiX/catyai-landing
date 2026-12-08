@@ -2,30 +2,10 @@ import { Fragment } from 'react';
 import { Scale, Mail, Building2, AlertTriangle } from 'lucide-react';
 import CommerceShell from '../home-commerce/CommerceShell';
 import { COMPANY, LEGAL_REVIEW_PENDING, LEGAL_PAGES } from './company';
+import Rich from '../home-commerce/Rich';
 
 // Șablonul comun al paginilor legale (Confidențialitate, Termeni, GDPR): antet, date operator,
 // cuprins fix pe desktop, secțiuni numerotate. Conținutul vine din *.content.js (blocuri simple).
-
-const LINK = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
-
-// Text cu [legături](url) și **îngroșat**; fără HTML brut.
-export function Rich({ text }) {
-  const out = [];
-  let last = 0;
-  for (const m of text.matchAll(LINK)) {
-    if (m.index > last) out.push(text.slice(last, m.index));
-    if (m[1]) {
-      const href = m[2];
-      const ext = /^https?:/.test(href);
-      out.push(<a key={m.index} href={href} {...(ext ? { target: '_blank', rel: 'noopener' } : {})} className="font-semibold text-[#0B1930] underline decoration-[#FF7900]/60 underline-offset-4 hover:decoration-[#FF7900]">{m[1]}</a>);
-    } else {
-      out.push(<strong key={m.index} className="font-semibold text-[#0B1930]">{m[3]}</strong>);
-    }
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) out.push(text.slice(last));
-  return <>{out}</>;
-}
 
 function Block({ b }) {
   if (b.h) return <h3 className="mt-8 mb-3 text-[19px] font-bold !text-[#0B1930]">{b.h}</h3>;
