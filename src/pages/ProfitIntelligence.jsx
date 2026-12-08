@@ -48,7 +48,7 @@ export default function ProfitIntelligence() {
   return (
     <CommerceShell url="https://catyai.io/profit-intelligence" title={TITLE} description={DESCRIPTION}>
       {/* 01 Hero */}
-      <section className="cc-hero-bg" aria-labelledby="pi-hero">
+      <section className="cc-hero-bg overflow-x-clip" aria-labelledby="pi-hero">
         <div className="cc-wrap grid lg:grid-cols-2 gap-14 items-center pt-16 pb-20 md:pt-24 md:pb-28">
           <div className="cc-reveal">
             <p className="cc-kicker mb-6">CatyAI Commercial Intelligence OS</p>

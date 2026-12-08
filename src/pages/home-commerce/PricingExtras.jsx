@@ -15,7 +15,7 @@ export function EnterpriseBand() {
           <p className="flex items-center gap-2 text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5"><Building2 className="w-4 h-4" strokeWidth={2} aria-hidden="true" />{ENTERPRISE.name}</p>
           <h3 className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white">Pentru cataloage extinse și operațiuni comerciale complexe.</h3>
           <p className="mt-6 text-[17px] md:text-[18px] leading-relaxed text-white/70 max-w-2xl">Peste 50.000 de produse. Setup-ul, abonamentul și numărul de produse incluse se stabilesc într-o ofertă personalizată, după analiza catalogului.</p>
-          <a href="/contact" className="mt-9 inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-7 py-4 text-[16px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Discută cu echipa CatyAI <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
+          <a href="mailto:contact@catyai.io?subject=CatyAI%20Enterprise" className="mt-9 inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-7 py-4 text-[16px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Discută cu echipa CatyAI <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
         </div>
         <div className="cc-reveal lg:col-span-5 rounded-[28px] bg-white/[0.04] border border-white/10 p-7 md:p-9">
           <p className="cc-display text-[56px] md:text-[72px] font-extrabold tracking-tight leading-none text-white">50.000<span className="text-[#FF7900]">+</span></p>

@@ -16,7 +16,7 @@ export function Photo({ name, alt, priority = false, className = '', sizes = PHO
       width={width}
       height={height}
       loading={priority ? 'eager' : 'lazy'}
-      fetchpriority={priority ? 'high' : undefined}
+      fetchPriority={priority ? 'high' : undefined}
       decoding="async"
       className={className}
     />

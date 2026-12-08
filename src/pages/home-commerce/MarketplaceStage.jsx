@@ -19,7 +19,7 @@ function Stock({ inStock, small }) {
 
 function ProductImage({ p, className = '' }) {
   return (
-    <img src={p.img} alt={`${p.brand} ${p.name}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" width="400" height="400" className={`${p.fit === 'cover' ? 'object-cover' : 'object-contain mix-blend-multiply'} ${className}`} />
+    <img src={p.img} srcSet={p.srcSet} sizes="(min-width: 1024px) 260px, 45vw" alt={`${p.brand} ${p.name}`} loading="lazy" decoding="async" width="400" height="400" className={`${p.fit === 'cover' ? 'object-cover' : 'object-contain mix-blend-multiply'} ${className}`} />
   );
 }
 
