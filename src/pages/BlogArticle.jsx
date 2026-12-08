@@ -4,6 +4,7 @@ import CommerceShell from './home-commerce/CommerceShell';
 import BlogCover from './blog/BlogCover';
 import { blogArticles, topicLabel } from './blog/blogData';
 import articleContent from '../data/articleContent.json';
+import { AUDIT_URL } from '../data/links';
 
 // Pagina de articol. Conținutul HTML vine din articleContent.json (sursă proprie, sincronizată de
 // scripts/sync-blog-articles.mjs) și e randat ca până acum; aici se schimbă doar prezentarea.
@@ -91,7 +92,7 @@ export default function BlogArticle() {
               <p className="mt-3 text-[16.5px] leading-relaxed text-white/70">Solicită o analiză a catalogului: îți arătăm ce produse pierd vizibilitate și de ce.</p>
             </div>
             <div className="md:col-span-4 md:text-right">
-              <a href="/analiza-catalogului" className="inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-6 py-3.5 text-[15px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Solicită analiza <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
+              <a href={AUDIT_URL} className="inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-6 py-3.5 text-[15px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Solicită analiza <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
             </div>
           </div>
         </div>

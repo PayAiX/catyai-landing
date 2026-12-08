@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, Mail, Globe } from 'lucide-react'
 import { MERCHANT_COUNT, productsShortM } from '../lib/catalogStats';
 import { COMPANY } from '../pages/legal/company';
+import { AUDIT_URL } from '../data/links';
 
 // Cifrele din sursa unică (actualizate la build). Nu hardcoda.
 const N_M = String(MERCHANT_COUNT);
@@ -163,7 +164,7 @@ const COMMERCE = {
   columns: [
     { title: 'Platformă', links: [['CI OS', '/commercial-intelligence-os'], ['Profit Intelligence', '/profit-intelligence'], ['Catalog Core', '/#catalog-core'], ['GEO Gateway', '/#geo-gateway'], ['Trust Gateway', '/#trust-gateway'], ['Commerce Intelligence', '/#commerce-intelligence']] },
     { title: 'Soluții', links: [['Google Shopping CSS', '/#google-shopping'], ['Google Ads', '/#google-shopping'], ['Marketplace Intelligence', '/#marketplace'], ['CatyAI Shop', 'https://shop.catyai.io/'], ['Social Commerce', '/#social']] },
-    { title: 'Resurse', links: [['Blog', '/blog'], ['Documentație', 'https://docs.catyai.io'], ['Analiza catalogului', '/analiza-catalogului'], ['Întrebări frecvente', '/#intrebari'], ['Prețuri', '/pricing']] },
+    { title: 'Resurse', links: [['Blog', '/blog'], ['Documentație', 'https://docs.catyai.io'], ['Analiza catalogului', AUDIT_URL], ['Întrebări frecvente', '/#intrebari'], ['Prețuri', '/pricing']] },
     { title: 'Companie', links: [['Leadership', '/#echipa'], ['Contact', 'mailto:contact@catyai.io'], ['Confidențialitate', '/privacy'], ['Termeni și condiții', '/terms'], ['GDPR', '/gdpr'], ['Politica de cookies', '/privacy#cookie-uri']] },
   ],
 }
@@ -213,7 +214,7 @@ export default function FooterV9({ lang = 'en', theme }) {
           </div>
           {isCommerce ? (
             <div className="flex flex-col justify-center md:items-end gap-4">
-              <a href="/analiza-catalogului" className="fv9-btn inline-flex items-center gap-2 px-7 py-4 text-[16px]">Solicită analiza catalogului <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
+              <a href={AUDIT_URL} className="fv9-btn inline-flex items-center gap-2 px-7 py-4 text-[16px]">Solicită analiza catalogului <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
               <a href="mailto:contact@catyai.io" className="fv9-link text-sm"><Mail className="w-4 h-4" aria-hidden="true" /> contact@catyai.io</a>
             </div>
           ) : (

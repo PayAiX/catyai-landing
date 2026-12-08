@@ -3,6 +3,7 @@ import { ArrowRight, Menu, X, Check, RefreshCw, Search } from 'lucide-react';
 import { NAV, HERO } from './content';
 import { Photo } from './ui';
 import { DEMO_PRODUCT as P } from './demo';
+import { AUDIT_URL } from '../../data/links';
 
 export function CommerceHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -25,7 +26,7 @@ export function CommerceHeader() {
           {NAV.map((item) => (
             <a key={item.href} href={item.href} className="cc-nav-link">{item.label}</a>
           ))}
-          <a href="/analiza-catalogului" className="cc-btn cc-btn-primary !py-2.5 !px-5 text-sm">Solicită analiza</a>
+          <a href={AUDIT_URL} className="cc-btn cc-btn-primary !py-2.5 !px-5 text-sm">Solicită analiza</a>
         </nav>
         <button
           type="button"
@@ -44,7 +45,7 @@ export function CommerceHeader() {
             {NAV.map((item) => (
               <a key={item.href} href={item.href} onClick={() => setIsOpen(false)} className="py-3 font-semibold">{item.label}</a>
             ))}
-            <a href="/analiza-catalogului" onClick={() => setIsOpen(false)} className="cc-btn cc-btn-primary justify-center mt-2">Solicită analiza catalogului</a>
+            <a href={AUDIT_URL} onClick={() => setIsOpen(false)} className="cc-btn cc-btn-primary justify-center mt-2">Solicită analiza catalogului</a>
           </div>
         </nav>
       )}
@@ -61,7 +62,7 @@ export function Hero() {
           <h1 id="cc-hero-title" className="cc-h1 mb-6">{HERO.title}</h1>
           <p className="cc-lead max-w-xl mb-9">{HERO.subtitle}</p>
           <div className="flex flex-wrap gap-3">
-            <a href="/analiza-catalogului" className="cc-btn cc-btn-primary">
+            <a href={AUDIT_URL} className="cc-btn cc-btn-primary">
               {HERO.ctaPrimary} <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" />
             </a>
             <a href="/#cum-lucram" className="cc-btn cc-btn-ghost">{HERO.ctaSecondary}</a>

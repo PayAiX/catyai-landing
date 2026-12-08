@@ -1,12 +1,13 @@
 import { ArrowRight, Check, Minus } from 'lucide-react';
 import { PLANS, ALWAYS, GRID_DATE, COMMISSION } from '../../data/commercialOffer';
 import { EnterpriseBand, OptionalServices, Conditions } from './PricingExtras';
+import { AUDIT_URL } from '../../data/links';
 
 // Secțiunea Prețuri: patru planuri, matricea de comparație (doar diferențele din grila aprobată),
 // Enterprise, opționale și condiții comerciale. Toate valorile vin din src/data/commercialOffer.js.
 
 const MAX_CAP = PLANS[PLANS.length - 1].catalogMax;
-const CTA = '/analiza-catalogului';
+const CTA = AUDIT_URL;
 
 // Bară de capacitate pe scară logaritmică: arată vizual diferența reală dintre planuri (mărimea catalogului).
 function Capacity({ cap }) {

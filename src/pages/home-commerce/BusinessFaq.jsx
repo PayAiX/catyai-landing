@@ -1,6 +1,7 @@
 import { Plus, ArrowRight } from 'lucide-react';
 import { FAQ_GROUPS } from './faqData';
 import Rich from './Rich';
+import { AUDIT_URL } from '../../data/links';
 
 // FAQ pe categorii (accordion cu <details> nativ: tastatură și cititoare de ecran fără JS) și CTA-ul final.
 
@@ -53,7 +54,7 @@ export function FinalCta() {
         <h2 id="cc-final" className="mx-auto max-w-5xl cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-white">Următoarea etapă a afacerii tale începe cu inteligența comercială.</h2>
         <p className="mx-auto mt-7 max-w-3xl text-[18px] md:text-[20px] leading-relaxed text-white/70">Descoperă oportunitățile din catalogul tău, competitivitatea produselor și potențialul economic al investițiilor comerciale.</p>
         <div className="mt-11 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="/analiza-catalogului" className="inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-8 py-4 text-[17px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Solicită o analiză comercială <ArrowRight className="w-5 h-5" aria-hidden="true" /></a>
+          <a href={AUDIT_URL} className="inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-8 py-4 text-[17px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Solicită o analiză comercială <ArrowRight className="w-5 h-5" aria-hidden="true" /></a>
           <a href="/commercial-intelligence-os" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-8 py-4 text-[17px] font-bold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Descoperă CatyAI Commercial Intelligence OS</a>
         </div>
       </div>

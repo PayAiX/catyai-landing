@@ -13,7 +13,8 @@ import ComparisonTable from './components/ComparisonTable'
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const TermsOfService = lazy(() => import('./pages/TermsOfService'))
 const GDPRPolicy = lazy(() => import('./pages/GDPRPolicy'))
-const AnalizaCatalogului = lazy(() => import('./pages/AnalizaCatalogului'))
+import ExternalRedirect from './components/ExternalRedirect'
+import { AUDIT_URL } from './data/links'
 const Licensing = lazy(() => import('./pages/Licensing'))
 const LicenseAGPL = lazy(() => import('./pages/LicenseAGPL'))
 const SiteAnalyzer = lazy(() => import('./pages/SiteAnalyzer'))
@@ -3303,7 +3304,7 @@ function AppContent() {
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="/gdpr" element={<GDPRPolicy />} />
-            <Route path="/analiza-catalogului" element={<AnalizaCatalogului />} />
+            <Route path="/analiza-catalogului" element={<ExternalRedirect to={AUDIT_URL} />} />
             <Route path="/geo-gateway" element={<GeoGateway />} />
             <Route path="/ecommerce" element={<EcommercePage />} />
             <Route path="/healthcare" element={<HealthcarePage />} />
@@ -3332,7 +3333,7 @@ function AppContent() {
             <Route path="/facebook-instagram-feed" element={<FacebookInstagramFeed />} />
             <Route path="/chatgpt-feed" element={<ChatGPTFeed />} />
             <Route path="/campanii" element={<Navigate to="/" replace />} />
-            <Route path="/audit-gratuit" element={<Navigate to="/analiza-catalogului" replace />} />
+            <Route path="/audit-gratuit" element={<ExternalRedirect to={AUDIT_URL} />} />
             <Route path="/pentru-vanzatori-marketplace" element={<Navigate to="/" replace />} />
             <Route path="/ro/pentru-vanzatori-marketplace" element={<Navigate to="/" replace />} />
             <Route path="/feed-audit/:auditId" element={<FeedAuditResult />} />

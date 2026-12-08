@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import CommerceShell from './home-commerce/CommerceShell';
 import { CommercialCircuit, ProfitWaterfall, DevTag } from './home-commerce/Diagrams';
 import { Photo } from './home-commerce/ui';
+import { AUDIT_URL } from '../data/links';
 
 // Pagina /commercial-intelligence-os — sursa: Downloads/CATYAI-COMMERCIAL-INTELLIGENCE-OS.md (08.12.2026).
 // Regulă din document: fără cifre demonstrative ca rezultate reale, fără garanții de ROAS/profit;
@@ -69,7 +70,7 @@ export default function CommercialIntelligenceOS() {
               CatyAI Commercial Intelligence OS reunește datele comerciale, inteligența produselor, intenția de cumpărare, economia comenzilor și optimizarea publicității într-un singur sistem de decizie. Obiectivul: creștere comercială sustenabilă, nu trafic sau vânzări cu orice preț.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="/analiza-catalogului" className="cc-btn cc-btn-primary">Solicită o demonstrație <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
+              <a href={AUDIT_URL} className="cc-btn cc-btn-primary">Solicită o demonstrație <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
               <a href="#ecosistem" className="cc-btn cc-btn-ghost">Descoperă platforma</a>
             </div>
             <p className="mt-6 text-sm font-semibold text-[var(--cc-ink-soft)]">Intelligence. Growth. Profit.</p>
@@ -185,7 +186,7 @@ export default function CommercialIntelligenceOS() {
           <div className="cc-reveal cc-card p-8 md:p-10">
             <h2 id="os-cta" className="cc-h2 mb-4">Transformă datele comerciale în decizii mai bune.</h2>
             <p className="cc-lead mb-7">Descoperă ce oportunități există în catalogul tău, ce date lipsesc și cum poate fi evaluată profitabilitatea investițiilor comerciale.</p>
-            <a href="/analiza-catalogului" className="cc-btn cc-btn-primary">Solicită o demonstrație CatyAI <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
+            <a href={AUDIT_URL} className="cc-btn cc-btn-primary">Solicită o demonstrație CatyAI <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
           </div>
         </div>
       </section>

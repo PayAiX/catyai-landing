@@ -6,6 +6,7 @@ import { FAQ_GROUPS } from './home-commerce/faqData';
 import Rich from './home-commerce/Rich';
 import CostEstimator from './pricing/CostEstimator';
 import { GRID_DATE, VAT_NOTE, COMMISSION, CONTRACT, MIN_SETUP, MAX_SETUP, fromPrice, eur } from '../data/commercialOffer';
+import { AUDIT_URL } from '../data/links';
 
 // /pricing — pagina comercială completă. Toate valorile vin din src/data/commercialOffer.js,
 // aceeași sursă ca secțiunea Prețuri de pe homepage (grila oficială din 14.10.2026).
@@ -31,7 +32,7 @@ function Hero() {
           <h1 className="cc-display text-[44px] md:text-[64px] lg:text-[72px] font-extrabold tracking-tight leading-[1.02] !text-white">Tehnologie enterprise. Investiție transparentă.</h1>
           <p className="mt-7 max-w-2xl text-[18px] md:text-[20px] leading-relaxed text-white/70">Plătești după mărimea catalogului, nu după numărul de funcții. Fiecare plan include aceleași servicii de bază.</p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
-            <a href="/analiza-catalogului" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF7900] px-8 py-4 text-[17px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Solicită analiza catalogului <ArrowRight className="w-5 h-5" aria-hidden="true" /></a>
+            <a href={AUDIT_URL} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF7900] px-8 py-4 text-[17px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Solicită analiza catalogului <ArrowRight className="w-5 h-5" aria-hidden="true" /></a>
             <a href="#estimare" className="inline-flex items-center justify-center rounded-full border border-white/25 px-8 py-4 text-[17px] font-bold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Calculează costul</a>
           </div>
         </div>
@@ -116,7 +117,7 @@ function ClosingCta() {
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-8 items-center">
         <h2 id="cc-pcta" className="lg:col-span-8 cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white">Începem cu analiza gratuită a catalogului. Apoi stabilim planul potrivit.</h2>
         <div className="lg:col-span-4 lg:text-right">
-          <a href="/analiza-catalogului" className="inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-8 py-4 text-[17px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Solicită analiza <ArrowRight className="w-5 h-5" aria-hidden="true" /></a>
+          <a href={AUDIT_URL} className="inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-8 py-4 text-[17px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Solicită analiza <ArrowRight className="w-5 h-5" aria-hidden="true" /></a>
         </div>
       </div>
     </section>
