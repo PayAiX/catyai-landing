@@ -39,7 +39,7 @@ const COLUMNS = [
     links: [
       ['Blog', '/blog'],
       ['Documentație', 'https://docs.catyai.io'],
-      ['Analiza catalogului', '/#analiza'],
+      ['Analiza catalogului', '/analiza-catalogului'],
     ],
   },
   {

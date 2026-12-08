@@ -1,190 +1,103 @@
-import { useState, useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { blogArticles } from './Blog';
-import SEO from '../components/SEO';
-import GlobalHeader from '../components/GlobalHeader';
-import FooterV9 from '../components/FooterV9';
-
-// Import article content from synced JSON
+import { ArrowLeft, ArrowRight, Clock3 } from 'lucide-react';
+import CommerceShell from './home-commerce/CommerceShell';
+import BlogCover from './blog/BlogCover';
+import { blogArticles, topicLabel } from './blog/blogData';
 import articleContent from '../data/articleContent.json';
+
+// Pagina de articol. Conținutul HTML vine din articleContent.json (sursă proprie, sincronizată de
+// scripts/sync-blog-articles.mjs) și e randat ca până acum; aici se schimbă doar prezentarea.
+
+function Related({ items }) {
+  if (!items.length) return null;
+  return (
+    <section className="py-16 md:py-20 bg-[#F5F7FA]" aria-labelledby="cc-related">
+      <div className="mx-auto max-w-[1280px] px-5 md:px-8">
+        <h2 id="cc-related" className="cc-display text-[28px] md:text-[36px] font-extrabold tracking-tight !text-[#0B1930] mb-8">Citește și</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {items.map((a) => (
+            <Link key={a.slug} to={`/blog/${a.slug}`} className="group flex flex-col rounded-[24px] bg-white border border-[#E2E8F0] overflow-hidden hover:shadow-[0_30px_60px_-36px_rgba(11,25,48,0.5)] transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF7900]">
+              <div className="aspect-[16/9] overflow-hidden"><BlogCover article={a} /></div>
+              <div className="p-6">
+                <p className="text-[13px] font-semibold text-[#B45309]">{topicLabel(a.topic)}</p>
+                <h3 className="mt-2 text-[18px] font-bold leading-snug !text-[#0B1930] line-clamp-3">{a.title}</h3>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function BlogArticle() {
   const { slug } = useParams();
-  const [lang, setLang] = useState(() => localStorage.getItem('caty-lang') || 'en');
-  const [scrolled, setScrolled] = useState(false);
+  const article = blogArticles.find((a) => a.slug === slug);
+  if (!article) return <Navigate to="/blog" replace />;
 
-  useEffect(() => {
-    const stored = localStorage.getItem('caty-lang');
-    if (stored) setLang(stored);
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const article = blogArticles.find(a => a.slug === slug);
   const content = articleContent[slug];
-
-  if (!article) {
-    return <Navigate to="/blog" replace />;
-  }
-
-  // If no content found, show a basic article page
-  const hasContent = content && content.content;
-
-  // Find related articles (same category or next/prev)
-  const currentIndex = blogArticles.findIndex(a => a.slug === slug);
-  const relatedArticles = blogArticles.filter((a, i) => i !== currentIndex).slice(0, 3);
+  const html = content?.content;
+  const sameTopic = blogArticles.filter((a) => a.slug !== slug && a.topic === article.topic);
+  const related = (sameTopic.length >= 3 ? sameTopic : blogArticles.filter((a) => a.slug !== slug)).slice(0, 3);
+  const url = `https://catyai.io/blog/${slug}`;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900">
-      <GlobalHeader lang={lang} setLang={setLang} scrolled={scrolled} />
-      <SEO
-        title={article.title}
-        description={content?.metaDescription || article.excerpt}
-        image={article.image}
-        url={`https://catyai.io/blog/${slug}`}
-        type="article"
-        article={{
-          publishedTime: article.date,
-          author: 'CatyAI Team',
-          tags: article.keywords
-        }}
-        breadcrumbs={[
-          { name: 'Home', url: 'https://catyai.io/' },
+    <CommerceShell
+      url={url}
+      title={`${article.title} · Blog CatyAI`}
+      description={content?.metaDescription || article.excerpt}
+      seo={{
+        image: article.cover ? `https://catyai.io${article.cover}` : 'https://catyai.io/og-image.png',
+        type: 'article',
+        article: { publishedTime: article.dateIso || article.date, author: 'CatyAI', tags: article.keywords },
+        breadcrumbs: [
+          { name: 'Acasă', url: 'https://catyai.io/' },
           { name: 'Blog', url: 'https://catyai.io/blog' },
-          { name: article.title, url: `https://catyai.io/blog/${slug}` }
-        ]}
-      />
+          { name: article.title, url },
+        ],
+      }}
+    >
+      {content?.schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(content.schema) }} />}
+      {content?.faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(content.faqSchema) }} />}
 
-      {/* Schema.org JSON-LD */}
-      {content?.schema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(content.schema) }}
-        />
-      )}
-      {content?.faqSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(content.faqSchema) }}
-        />
-      )}
-
-      {/* Hero */}
-      <section className="pt-32 pb-12 px-4">
-        <div className="max-w-4xl mx-auto">
-          <Link to="/blog" className="inline-flex items-center text-gold hover:text-gold/80 mb-8">
-            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Back to Blog
-          </Link>
-
-          <span className="inline-block px-3 py-1 bg-gold/20 text-gold text-sm rounded-full mb-4">
-            {article.category}
-          </span>
-
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
-            {article.title}
-          </h1>
-
-          <div className="flex items-center gap-4 text-gray-400 mb-8">
-            <span>{article.date}</span>
-            <span>-</span>
-            <span>{article.readTime}</span>
-          </div>
-
-          <div className="aspect-video rounded-xl overflow-hidden mb-8">
-            <img
-              src={article.image}
-              alt={article.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
+      <header className="bg-[#F5F7FA]">
+        <div className="mx-auto max-w-[920px] px-5 md:px-8 pt-32 md:pt-40 pb-10">
+          <Link to="/blog" className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#475569] hover:text-[#0B1930]"><ArrowLeft className="w-4 h-4" aria-hidden="true" />Toate articolele</Link>
+          <p className="mt-8 text-[13px] font-bold uppercase tracking-[0.16em] text-[#FF7900]">{topicLabel(article.topic)}</p>
+          <h1 className="mt-4 cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.08] !text-[#0B1930]">{article.title}</h1>
+          <p className="mt-5 text-[18px] leading-relaxed text-[#475569]">{article.excerpt}</p>
+          <p className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-[#64748B]">
+            <span className="font-semibold text-[#0B1930]">CatyAI</span>
+            <time dateTime={article.dateIso ?? undefined}>{article.dateLabel}</time>
+            <span className="inline-flex items-center gap-1"><Clock3 className="w-4 h-4" strokeWidth={2} aria-hidden="true" />{article.readLabel}</span>
+          </p>
         </div>
-      </section>
+        <div className="mx-auto max-w-[1120px] px-5 md:px-8">
+          <div className="aspect-[21/9] rounded-[28px] overflow-hidden translate-y-10 shadow-[0_40px_80px_-50px_rgba(11,25,48,0.6)]"><BlogCover article={article} priority /></div>
+        </div>
+      </header>
 
-      {/* Content */}
-      <section className="px-4 pb-16">
-        <div className="max-w-4xl mx-auto">
-          {hasContent ? (
-            <article className="prose prose-lg prose-invert max-w-none">
-              <div
-                className="text-gray-300 leading-relaxed
-                  [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:mt-12 [&>h2]:mb-6
-                  [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:text-white [&>h3]:mt-8 [&>h3]:mb-4
-                  [&>p]:mb-4
-                  [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-4 [&>ul>li]:mb-2
-                  [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-4 [&>ol>li]:mb-2
-                  [&>blockquote]:border-l-4 [&>blockquote]:border-gold [&>blockquote]:pl-4 [&>blockquote]:italic [&>blockquote]:text-gray-400
-                  [&_strong]:text-white [&_strong]:font-semibold
-                  [&_a]:text-gold [&_a]:hover:text-gold/80"
-                dangerouslySetInnerHTML={{ __html: content.content }}
-              />
-            </article>
-          ) : (
-            <div className="text-center py-12">
-              <p className="text-gray-400 mb-4">This article is coming soon.</p>
-              <Link to="/blog" className="text-gold hover:text-gold/80">
-                Browse other articles
-              </Link>
+      <div className="bg-white pt-24 pb-16">
+        {html
+          ? <article className="cc-prose mx-auto max-w-[760px] px-5 md:px-8" dangerouslySetInnerHTML={{ __html: html }} />
+          : <p className="mx-auto max-w-[760px] px-5 md:px-8 text-[17px] text-[#64748B]">Conținutul acestui articol nu este încă disponibil. <Link to="/blog" className="font-semibold text-[#0B1930] underline underline-offset-4">Vezi celelalte articole</Link>.</p>}
+      </div>
+
+      <section className="bg-white pb-20">
+        <div className="mx-auto max-w-[1120px] px-5 md:px-8">
+          <div className="rounded-[32px] bg-[#071222] p-8 md:p-12 grid md:grid-cols-12 gap-6 items-center">
+            <div className="md:col-span-8">
+              <h2 className="cc-display text-[26px] md:text-[34px] font-extrabold tracking-tight leading-tight !text-white">Vrei să vezi cum arată catalogul tău pentru Google și pentru asistenții AI?</h2>
+              <p className="mt-3 text-[16.5px] leading-relaxed text-white/70">Solicită o analiză a catalogului: îți arătăm ce produse pierd vizibilitate și de ce.</p>
             </div>
-          )}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="px-4 pb-16">
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-gradient-to-r from-gold to-[#D4B57A] rounded-2xl p-8 md:p-12 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-              Ready to Boost Your Conversions?
-            </h2>
-            <p className="text-gray-800 mb-6">
-              Join thousands of e-commerce stores using CatyAI to sell more, 24/7.
-            </p>
-            <a
-              href="https://app.catyai.io/register"
-              className="inline-block px-8 py-3 bg-[#010A1F] text-white font-semibold rounded-lg hover:bg-[#0A1628] transition-colors"
-            >
-              Start Free Trial
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Related Articles */}
-      {relatedArticles.length > 0 && (
-        <section className="px-4 pb-20">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-2xl font-bold text-white mb-8">Related Articles</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {relatedArticles.map((relArticle) => (
-                <Link
-                  key={relArticle.slug}
-                  to={`/blog/${relArticle.slug}`}
-                  className="group block bg-[#0A1628]/50 rounded-xl overflow-hidden border border-[#1a2744] hover:border-gold/50 transition-all"
-                >
-                  <div className="aspect-video overflow-hidden">
-                    <img
-                      src={relArticle.image}
-                      alt={relArticle.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <h3 className="text-white font-semibold group-hover:text-gold transition-colors line-clamp-2">
-                      {relArticle.title}
-                    </h3>
-                    <p className="text-sm text-gray-500 mt-2">{relArticle.readTime}</p>
-                  </div>
-                </Link>
-              ))}
+            <div className="md:col-span-4 md:text-right">
+              <a href="/analiza-catalogului" className="inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-6 py-3.5 text-[15px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Solicită analiza <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
             </div>
           </div>
-        </section>
-      )}
-      <FooterV9 lang={lang} />
-    </div>
+        </div>
+      </section>
+
+      <Related items={related} />
+    </CommerceShell>
   );
 }

@@ -33,12 +33,12 @@ function useWhiteBody() {
   }, []);
 }
 
-export default function CommerceShell({ url, title, description, children }) {
+export default function CommerceShell({ url, title, description, seo = {}, children }) {
   useReveal();
   useWhiteBody();
   return (
     <>
-      <SEO url={url} title={title} description={description} image="https://catyai.io/og-image.png" lang="ro" />
+      <SEO url={url} title={title} description={description} image="https://catyai.io/og-image.png" lang="ro" {...seo} />
       <Helmet>
         <html lang="ro" />
         <title>{title}</title>

@@ -8,8 +8,8 @@
   {
     "path": "/blog",
     "name": "Blog",
-    "title": "Blog — CatyAI",
-    "description": "Insights on AI customer service, GEO (Generative Engine Optimization), and e-commerce automation from the CatyAI team."
+    "title": "Blog CatyAI · Comerț agentic, GEO și e-commerce",
+    "description": "Ghiduri și analize despre comerțul asistat de AI, vizibilitatea produselor în Google Shopping și în asistenții AI, marketplace-uri și profitabilitatea magazinelor online."
   },
   {
     "path": "/press",
@@ -355,15 +355,21 @@
   },
   {
     "path": "/privacy",
-    "name": "Privacy"
+    "name": "Privacy",
+    "title": "Politica de confidențialitate · CatyAI",
+    "description": "Ce date personale colectează PAYAI-X S.R.L. prin catyai.io și serviciile CatyAI, în ce scopuri, cât timp le păstrează și ce drepturi ai."
   },
   {
     "path": "/terms",
-    "name": "Terms"
+    "name": "Terms",
+    "title": "Termeni și condiții · CatyAI",
+    "description": "Termenii și condițiile de utilizare a site-ului catyai.io și a serviciilor CatyAI, furnizate de PAYAI-X S.R.L."
   },
   {
     "path": "/gdpr",
-    "name": "GDPR"
+    "name": "GDPR",
+    "title": "Politica GDPR · CatyAI",
+    "description": "Cum prelucrează PAYAI-X S.R.L. datele personale conform Regulamentului (UE) 2016/679: temeiuri, categorii de date, drepturi și transferuri."
   },
   {
     "path": "/licensing",
@@ -803,5 +809,11 @@
     "name": "Profit Intelligence",
     "title": "CatyAI Profit Intelligence | AI pentru profit în e-commerce",
     "description": "Analizează profitul comenzilor, costurile produselor și performanța publicității cu CatyAI Commercial Intelligence OS."
+  },
+  {
+    "path": "/analiza-catalogului",
+    "name": "Analiza catalogului",
+    "title": "Analiza catalogului · gratuită · CatyAI",
+    "description": "Trimite adresa magazinului și primești pe e-mail o analiză a catalogului: fișe de produs, coduri, prețuri, canale de vânzare și asistenți AI."
   }
 ]

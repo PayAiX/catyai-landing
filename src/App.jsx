@@ -13,6 +13,7 @@ import ComparisonTable from './components/ComparisonTable'
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const TermsOfService = lazy(() => import('./pages/TermsOfService'))
 const GDPRPolicy = lazy(() => import('./pages/GDPRPolicy'))
+const AnalizaCatalogului = lazy(() => import('./pages/AnalizaCatalogului'))
 const Licensing = lazy(() => import('./pages/Licensing'))
 const LicenseAGPL = lazy(() => import('./pages/LicenseAGPL'))
 const SiteAnalyzer = lazy(() => import('./pages/SiteAnalyzer'))
@@ -3255,7 +3256,7 @@ function AppContent() {
   const location = useLocation()
 
   // Pages with their own layout (no shared Header/Footer)
-  const standalonePages = ['/', '/commercial-intelligence-os', '/profit-intelligence', '/geo-gateway', '/ecommerce', '/healthcare', '/enterprise', '/platform', '/solutions', '/partners', '/company', '/investor-relations', '/protocol', '/nap', '/trust-center', '/white-label', '/agency-network', '/technology-partners', '/careers', '/api-reference', '/licensing', '/pricing', '/contact', '/press', '/research/zero-trust-ai-ads-en', '/check', '/mcp', '/agentic-marketplace', '/trust-gateway', '/marketplace', '/google-shopping-feed', '/facebook-instagram-feed', '/chatgpt-feed',
+  const standalonePages = ['/', '/privacy', '/terms', '/gdpr', '/analiza-catalogului', '/commercial-intelligence-os', '/profit-intelligence', '/geo-gateway', '/ecommerce', '/healthcare', '/enterprise', '/platform', '/solutions', '/partners', '/company', '/investor-relations', '/protocol', '/nap', '/trust-center', '/white-label', '/agency-network', '/technology-partners', '/careers', '/api-reference', '/licensing', '/pricing', '/contact', '/press', '/research/zero-trust-ai-ads-en', '/check', '/mcp', '/agentic-marketplace', '/trust-gateway', '/marketplace', '/google-shopping-feed', '/facebook-instagram-feed', '/chatgpt-feed',
     // versiunile RO (6 oct 2026) — listă explicită, ca /ro/<altceva> să ajungă la NotFound
     '/ro/chatgpt-feed', '/ro/google-shopping-feed', '/ro/facebook-instagram-feed', '/ro/mcp', '/ro/geo-gateway', '/ro/trust-gateway']
   // S3 website hosting redirecționează /pagina → /pagina/ (index.html din folder),
@@ -3299,6 +3300,10 @@ function AppContent() {
             <Route path="/" element={<HomePage />} />
             <Route path="/commercial-intelligence-os" element={<CommercialIntelligenceOS />} />
             <Route path="/profit-intelligence" element={<ProfitIntelligence />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<TermsOfService />} />
+            <Route path="/gdpr" element={<GDPRPolicy />} />
+            <Route path="/analiza-catalogului" element={<AnalizaCatalogului />} />
             <Route path="/geo-gateway" element={<GeoGateway />} />
             <Route path="/ecommerce" element={<EcommercePage />} />
             <Route path="/healthcare" element={<HealthcarePage />} />
