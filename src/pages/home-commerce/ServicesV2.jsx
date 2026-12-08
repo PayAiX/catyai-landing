@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import { SOLUTION, SERVICES } from './content';
 import { IconTile } from './ui';
+import { ServiceVisual } from './ServiceVisuals';
 
 // „Un serviciu administrat” (4 etape) și „Șapte componente” — fiecare cu iconiță Lucide
 // și o micro-interfață HTML care arată rezultatul. Valorile din micro-interfețe sunt ilustrative.
@@ -80,44 +81,16 @@ export function Solution() {
   );
 }
 
-// Miniatura fiecărei componente: o bucată de interfață care arată rezultatul pentru comerciant.
+// Iconița și rezultatul fiecărei componente; miniatura vine din ServiceVisuals.
 const SERVICE_META = {
-  'catalog-core': { icon: Layers, result: 'Fișă unică verificată pe produs', mini: () => <MiniBars labels={['Complete', 'De corectat', 'Oprite']} values={[78, 16, 6]} /> },
-  'site-seo': { icon: FileSearch, result: 'Fișe ușor de citit pentru oameni și motoare', mini: () => <MiniChecks items={['Date structurate', 'Titlu și meta', 'Viteză verificată']} /> },
-  'google-shopping': { icon: ShoppingBag, result: 'Produse aprobate în Merchant Center', mini: () => <MiniStatus rows={[['Aprobate', 'ok'], ['În verificare', 'plan'], ['Respinse', 'bad']]} /> },
-  marketplace: { icon: Store, result: 'Preț și stoc aliniate între canale', mini: () => <MiniSync /> },
-  'geo-gateway': { icon: Bot, result: 'Catalog citibil de asistenții AI', mini: () => <MiniChecks items={['Feed pentru asistenți AI', 'Fișiere pentru roboții AI']} /> },
-  'trust-gateway': { icon: ShieldCheck, result: 'Date verificate înainte de publicare', mini: () => <MiniChecks items={['Preț verificat', 'Stoc verificat', 'Răspuns semnat']} /> },
-  'commerce-intelligence': { icon: Lightbulb, result: 'Ce să corectezi sau să promovezi întâi', mini: () => <MiniStatus rows={[['Bestseller', 'ok'], ['Sezon', 'plan'], ['Fără vânzări', 'bad']]} /> },
+  'catalog-core': { icon: Layers, result: 'Fișă unică verificată pe produs' },
+  'site-seo': { icon: FileSearch, result: 'Fișe ușor de citit pentru oameni și motoare' },
+  'google-shopping': { icon: ShoppingBag, result: 'Produse aprobate în Merchant Center' },
+  marketplace: { icon: Store, result: 'Preț și stoc aliniate între canale' },
+  'geo-gateway': { icon: Bot, result: 'Catalog citibil de asistenții AI' },
+  'trust-gateway': { icon: ShieldCheck, result: 'Date verificate înainte de publicare' },
+  'commerce-intelligence': { icon: Lightbulb, result: 'Ce să corectezi sau să promovezi întâi' },
 };
-
-function MiniBars({ labels, values }) {
-  return (
-    <ul className="space-y-1.5">
-      {labels.map((l, i) => (
-        <li key={l} className="grid grid-cols-[78px_1fr] items-center gap-2 text-[11px] text-[var(--cc-ink-soft)]">
-          {l}<span className="h-1.5 rounded-full bg-[var(--cc-cream-2)] overflow-hidden"><span className={`block h-full rounded-full ${i === 0 ? 'bg-[var(--cc-navy)]' : 'bg-[var(--cc-orange)]'}`} style={{ width: `${values[i]}%` }} /></span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-function MiniChecks({ items }) {
-  return <ul className="space-y-1">{items.map((t) => <Row key={t} ok>{t}</Row>)}</ul>;
-}
-function MiniStatus({ rows }) {
-  const dot = { ok: 'bg-[var(--cc-ok)]', plan: 'bg-[#d9a21b]', bad: 'bg-[#c2410c]' };
-  return <ul className="space-y-1">{rows.map(([t, s]) => <li key={t} className="flex items-center gap-2 text-[12px]"><span className={`w-2 h-2 rounded-full ${dot[s]}`} aria-hidden="true" />{t}</li>)}</ul>;
-}
-function MiniSync() {
-  return (
-    <div className="flex items-center justify-between text-[11px] font-semibold">
-      <span className="rounded-md bg-[var(--cc-cream)] px-2 py-1">Magazin</span>
-      <span className="flex-1 mx-2 border-t-2 border-dashed border-[var(--cc-orange)]" aria-hidden="true" />
-      <span className="rounded-md bg-[var(--cc-cream)] px-2 py-1">eMAG · Trendyol</span>
-    </div>
-  );
-}
 
 export function Services() {
   return (
@@ -131,27 +104,28 @@ export function Services() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-5">
           {SERVICES.map((s, i) => {
             const meta = SERVICE_META[s.id];
-            const Mini = meta.mini;
             return (
-              <article key={s.id} id={s.id} className={`cc-reveal cc-card cc-card-lift p-6 flex flex-col ${i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
-                <div className="flex items-start gap-4 mb-4">
-                  <IconTile icon={meta.icon} tone={i === 0 ? 'orange' : 'navy'} />
-                  <div>
-                    <h3 className="text-lg font-extrabold leading-tight">{s.name}</h3>
-                    <p className="text-[14px] text-[var(--cc-ink-soft)] leading-relaxed mt-1">{s.line}</p>
-                  </div>
+              <article key={s.id} id={s.id} className={`cc-reveal cc-card cc-card-lift flex flex-col overflow-hidden ${i < 2 || i > 4 ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
+                <div className="relative bg-[var(--cc-cream)] px-5 pt-5 pb-6 border-b border-[var(--cc-line)]" aria-hidden="true">
+                  <ServiceVisual id={s.id} />
                 </div>
-                <div className="rounded-xl border border-[var(--cc-line)] bg-[var(--cc-white)] p-3.5 mb-4" aria-hidden="true"><Mini /></div>
-                <p className="text-[13px] font-semibold mb-3 flex items-center gap-1.5"><ArrowRight className="w-3.5 h-3.5 text-[var(--cc-orange)]" strokeWidth={2} aria-hidden="true" />Primești: {meta.result}</p>
-                <div className="mt-auto space-y-2 pt-3 border-t border-[var(--cc-line)]">
-                  <p className="text-[12.5px] text-[var(--cc-ink-soft)]"><span className="cc-tag cc-tag-ok mr-2"><span className="cc-tag-dot" />Disponibil acum</span>{s.now}</p>
-                  {s.next && <p className="text-[12.5px] text-[var(--cc-ink-soft)]"><span className="cc-tag cc-tag-plan mr-2"><span className="cc-tag-dot" />În dezvoltare</span>{s.next}</p>}
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex items-center gap-3 mb-3">
+                    <IconTile icon={meta.icon} tone={i === 0 ? 'orange' : 'navy'} size="sm" />
+                    <h3 className="text-lg font-extrabold leading-tight">{s.name}</h3>
+                  </div>
+                  <p className="text-[14px] text-[var(--cc-ink-soft)] leading-relaxed">{s.line}</p>
+                  <p className="mt-4 rounded-xl bg-[var(--cc-orange-soft)]/60 px-3.5 py-2.5 text-[13px] font-semibold flex items-start gap-2"><ArrowRight className="w-4 h-4 mt-0.5 text-[#a3471a] shrink-0" strokeWidth={2} aria-hidden="true" /><span><span className="text-[#a3471a]">Primești:</span> {meta.result}</span></p>
+                  <dl className="mt-auto pt-5 space-y-2.5">
+                    <div><dt className="cc-tag cc-tag-ok mb-1"><span className="cc-tag-dot" />Disponibil acum</dt><dd className="text-[12.5px] text-[var(--cc-ink-soft)] leading-relaxed">{s.now}</dd></div>
+                    {s.next && <div><dt className="cc-tag cc-tag-plan mb-1"><span className="cc-tag-dot" />În dezvoltare</dt><dd className="text-[12.5px] text-[var(--cc-ink-soft)] leading-relaxed">{s.next}</dd></div>}
+                  </dl>
                 </div>
               </article>
             );
           })}
         </div>
-        <p className="text-sm text-[var(--cc-ink-mute)] mt-8">Reclamele Meta (Facebook și Instagram) le livrează partenerul nostru, contractate separat. Miniaturile sunt ilustrative.</p>
+        <p className="text-sm text-[var(--cc-ink-mute)] mt-8">Reclamele Meta (Facebook și Instagram) le livrează partenerul nostru, contractate separat. Interfețele din carduri sunt ilustrative, cu date demonstrative.</p>
       </div>
     </section>
   );
