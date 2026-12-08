@@ -129,7 +129,7 @@ function TrendIcon({ icon, className }) {
 
 /* Commerce Intelligence — ce să promovezi întâi. */
 function IntelligenceVisual() {
-  const rows = [['Ambre Doux 100 ml', 'Promovează', 'ok', ArrowUpRight], ['Set cadou 3 piese', 'Sezon', 'plan', Minus], ['Cedre Blanc 50 ml', 'Oprește din Ads', 'bad', ArrowDownRight]];
+  const rows = [['Pantofi sport albi, 39', 'Promovează', 'ok', ArrowUpRight], ['Lumânare parfumată 180 g', 'Sezon', 'plan', Minus], ['Căști wireless X2', 'Oprește din Ads', 'bad', ArrowDownRight]];
   return (
     <Panel title="Prioritate săptămâna aceasta" meta="top 3">
       <ol className="space-y-1.5">
@@ -146,6 +146,23 @@ function IntelligenceVisual() {
   );
 }
 
+/* Social — același catalog în Meta și TikTok; miniaturi din categorii diferite. */
+const SOCIAL_THUMBS = ['pantof', 'rucsac', 'casti', 'lumanare'].map((n) => `/brand/img/mix-${n}.webp`);
+function SocialVisual() {
+  const rows = [['Facebook și Instagram', 'Prin partener', 'ok'], ['TikTok', 'În pregătire', 'plan']];
+  return (
+    <Panel title="Catalog pentru social" meta="aceleași produse">
+      <div className="flex gap-2 mb-3">
+        {SOCIAL_THUMBS.map((src) => <img key={src} src={src} alt="" width="160" height="160" loading="lazy" className="w-12 h-12 rounded-lg object-cover bg-[#f3f1ed]" />)}
+        <span className="w-12 h-12 rounded-lg bg-[var(--cc-cream)] grid place-items-center text-[11px] font-bold text-[var(--cc-ink-mute)]">+1.399</span>
+      </div>
+      <ul className="space-y-1.5">
+        {rows.map(([k, label, tone]) => <li key={k} className="flex items-center justify-between text-[11.5px]"><span className="font-semibold">{k}</span><Chip tone={tone}>{label}</Chip></li>)}
+      </ul>
+    </Panel>
+  );
+}
+
 const SERVICE_VISUALS = {
   'catalog-core': CatalogVisual,
   'site-seo': SeoVisual,
@@ -154,6 +171,7 @@ const SERVICE_VISUALS = {
   'geo-gateway': GeoVisual,
   'trust-gateway': TrustVisual,
   'commerce-intelligence': IntelligenceVisual,
+  social: SocialVisual,
 };
 
 export function ServiceVisual({ id }) {

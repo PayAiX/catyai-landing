@@ -1,8 +1,8 @@
 import {
   Database, ScanSearch, Share2, LineChart, Layers, FileSearch, ShoppingBag, Store, Bot, ShieldCheck, Lightbulb,
-  Check, X, ArrowRight, ToggleRight, TrendingUp,
+  Check, X, ArrowRight, ToggleRight, TrendingUp, Megaphone,
 } from 'lucide-react';
-import { SOLUTION, SERVICES } from './content';
+import { SOLUTION, SERVICES, SOCIAL } from './content';
 import { IconTile } from './ui';
 import { ServiceVisual } from './ServiceVisuals';
 
@@ -90,7 +90,32 @@ const SERVICE_META = {
   'geo-gateway': { icon: Bot, result: 'Catalog citibil de asistenții AI' },
   'trust-gateway': { icon: ShieldCheck, result: 'Date verificate înainte de publicare' },
   'commerce-intelligence': { icon: Lightbulb, result: 'Ce să corectezi sau să promovezi întâi' },
+  social: { icon: Megaphone, result: 'Reclame sociale pe același catalog corect', badge: 'Extensie' },
 };
+
+function ServiceCard({ s, meta, featured }) {
+  return (
+    <article id={s.id} className="cc-reveal cc-card cc-card-lift overflow-hidden flex flex-col">
+      <div className="bg-[var(--cc-cream)] px-6 py-6 border-b border-[var(--cc-line)] min-h-[214px] flex items-center justify-center" aria-hidden="true">
+        <div className="w-full max-w-[400px]"><ServiceVisual id={s.id} /></div>
+      </div>
+      <div className="p-6 flex flex-col flex-1">
+        <div className="flex items-center gap-3 mb-3">
+          <IconTile icon={meta.icon} tone={featured ? 'orange' : 'navy'} size="sm" />
+          <h3 className="text-[18px] font-extrabold leading-tight">{s.name}</h3>
+          {meta.badge && <span className="ml-auto rounded-full border border-dashed border-[var(--cc-ink-mute)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--cc-ink-mute)]">{meta.badge}</span>}
+        </div>
+        <p className="text-[14.5px] text-[var(--cc-ink-soft)] leading-relaxed">{s.line}</p>
+        <p className="mt-3 text-[13.5px] font-semibold flex items-start gap-1.5"><ArrowRight className="w-4 h-4 mt-0.5 text-[var(--cc-orange)] shrink-0" strokeWidth={2} aria-hidden="true" />Primești: {meta.result}</p>
+        <div className="flex-1 min-h-4" aria-hidden="true" />
+        <dl className="pt-4 border-t border-[var(--cc-line)] grid sm:grid-cols-2 gap-3">
+          <div><dt className="cc-tag cc-tag-ok mb-1"><span className="cc-tag-dot" />Disponibil acum</dt><dd className="text-[12.5px] text-[var(--cc-ink-soft)] leading-snug">{s.now}</dd></div>
+          {s.next && <div><dt className="cc-tag cc-tag-plan mb-1"><span className="cc-tag-dot" />Urmează</dt><dd className="text-[12.5px] text-[var(--cc-ink-soft)] leading-snug">{s.next}</dd></div>}
+        </dl>
+      </div>
+    </article>
+  );
+}
 
 export function Services() {
   return (
@@ -99,33 +124,13 @@ export function Services() {
         <div className="cc-reveal max-w-3xl mb-12">
           <p className="cc-kicker mb-4">Servicii</p>
           <h2 id="cc-services" className="cc-h2 mb-5">Șapte componente, un singur serviciu.</h2>
-          <p className="cc-lead">Fiecare componentă spune ce livrăm azi, ce primești și ce e încă în dezvoltare.</p>
+          <p className="cc-lead">Fiecare componentă arată ce livrăm azi, ce primești și ce urmează. Plus extensia pentru rețelele sociale.</p>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-5">
-          {SERVICES.map((s, i) => {
-            const meta = SERVICE_META[s.id];
-            return (
-              <article key={s.id} id={s.id} className={`cc-reveal cc-card cc-card-lift flex flex-col overflow-hidden ${i < 2 || i > 4 ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
-                <div className="relative bg-[var(--cc-cream)] px-5 pt-5 pb-6 border-b border-[var(--cc-line)]" aria-hidden="true">
-                  <ServiceVisual id={s.id} />
-                </div>
-                <div className="p-6 flex flex-col flex-1">
-                  <div className="flex items-center gap-3 mb-3">
-                    <IconTile icon={meta.icon} tone={i === 0 ? 'orange' : 'navy'} size="sm" />
-                    <h3 className="text-lg font-extrabold leading-tight">{s.name}</h3>
-                  </div>
-                  <p className="text-[14px] text-[var(--cc-ink-soft)] leading-relaxed">{s.line}</p>
-                  <p className="mt-4 rounded-xl bg-[var(--cc-orange-soft)]/60 px-3.5 py-2.5 text-[13px] font-semibold flex items-start gap-2"><ArrowRight className="w-4 h-4 mt-0.5 text-[#a3471a] shrink-0" strokeWidth={2} aria-hidden="true" /><span><span className="text-[#a3471a]">Primești:</span> {meta.result}</span></p>
-                  <dl className="mt-auto pt-5 space-y-2.5">
-                    <div><dt className="cc-tag cc-tag-ok mb-1"><span className="cc-tag-dot" />Disponibil acum</dt><dd className="text-[12.5px] text-[var(--cc-ink-soft)] leading-relaxed">{s.now}</dd></div>
-                    {s.next && <div><dt className="cc-tag cc-tag-plan mb-1"><span className="cc-tag-dot" />În dezvoltare</dt><dd className="text-[12.5px] text-[var(--cc-ink-soft)] leading-relaxed">{s.next}</dd></div>}
-                  </dl>
-                </div>
-              </article>
-            );
-          })}
+        <div className="grid lg:grid-cols-2 gap-5">
+          {SERVICES.map((s, i) => <ServiceCard key={s.id} s={s} meta={SERVICE_META[s.id]} featured={i === 0} />)}
+          <ServiceCard s={SOCIAL} meta={SERVICE_META.social} />
         </div>
-        <p className="text-sm text-[var(--cc-ink-mute)] mt-8">Reclamele Meta (Facebook și Instagram) le livrează partenerul nostru, contractate separat. Interfețele din carduri sunt ilustrative, cu date demonstrative.</p>
+        <p className="text-sm text-[var(--cc-ink-mute)] mt-8">Interfețele din carduri sunt ilustrative, cu date demonstrative. Lucrăm cu magazine din orice categorie: modă, încălțăminte, electronice, casă, cosmetice, cadouri.</p>
       </div>
     </section>
   );

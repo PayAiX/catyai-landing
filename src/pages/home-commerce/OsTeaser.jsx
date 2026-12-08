@@ -29,10 +29,10 @@ const KPIS = [
 ];
 
 const ROWS = [
-  { product: 'Ambre Doux 100 ml', signal: 'Cerere în creștere', decision: 'Promovează', tone: 'ok' },
-  { product: 'Cedre Blanc 50 ml', signal: 'Contribuție negativă', decision: 'Oprește din Ads', tone: 'bad' },
+  { product: 'Pantofi sport albi', signal: 'Cerere în creștere', decision: 'Promovează', tone: 'ok' },
+  { product: 'Căști wireless X2', signal: 'Contribuție negativă', decision: 'Oprește din Ads', tone: 'bad' },
   { product: 'Set cadou 3 piese', signal: 'Cost necunoscut', decision: 'Cere costul', tone: 'plan' },
-  { product: 'Musc Clair 100 ml', signal: 'Preț peste piață', decision: 'Verifică prețul', tone: 'plan' },
+  { product: 'Rucsac piele 15"', signal: 'Preț peste piață', decision: 'Verifică prețul', tone: 'plan' },
 ];
 
 const TONE = {
