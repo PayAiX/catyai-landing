@@ -55,8 +55,43 @@ export function Steps() {
   );
 }
 
-// Indicatorul de progres apare doar unde cifra îl susține (26 din 76).
-const PROOF_PROGRESS = { '26 din 76': 26 / 76 };
+function CaseList({ title, items, tone }) {
+  const Icon = tone === 'after' ? Check : tone === 'before' ? X : ArrowRight;
+  const color = tone === 'after' ? 'text-[#5fd39a]' : tone === 'before' ? 'text-[#ff9a5c]' : 'text-white/60';
+  return (
+    <div>
+      <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-white/55 mb-2">{title}</p>
+      <ul className="space-y-1.5">
+        {items.map((t) => <li key={t} className="flex gap-2 text-[13.5px] text-white/85 leading-snug"><Icon className={`w-4 h-4 mt-0.5 shrink-0 ${color}`} strokeWidth={2} aria-hidden="true" />{t}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+function CaseCard({ c, index }) {
+  return (
+    <article className="cc-reveal rounded-[24px] border border-white/15 bg-white/[0.04] overflow-hidden grid lg:grid-cols-[320px_1fr]">
+      <div className="p-7 bg-white/[0.05] border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col">
+        <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-[var(--cc-orange)] mb-2">Caz {index + 1}</p>
+        <h3 className="text-xl font-extrabold !text-white leading-snug">{c.sector}</h3>
+        <p className="text-[13px] text-white/60 mt-1">{c.meta}</p>
+        <div className="mt-6 flex items-end gap-3">
+          <span className="cc-display text-3xl font-extrabold text-white/40 line-through decoration-2">{c.headline.before}</span>
+          <ArrowRight className="w-6 h-6 mb-1.5 text-[var(--cc-orange)]" strokeWidth={2} aria-hidden="true" />
+          <span className="cc-display text-5xl font-extrabold text-[var(--cc-orange)] tracking-tight">{c.headline.after}</span>
+        </div>
+        <p className="mt-2 text-[14px] text-white/80">{c.headline.unit}</p>
+        <p className="mt-auto pt-6 text-[12px] text-white/55">{c.period}</p>
+      </div>
+      <div className="p-7 grid md:grid-cols-3 gap-6">
+        <CaseList title="Înainte" items={c.before} tone="before" />
+        <CaseList title="Ce am făcut" items={c.work} tone="work" />
+        <CaseList title="După" items={c.after} tone="after" />
+        <p className="md:col-span-3 text-[12px] text-white/50 border-t border-white/10 pt-4">Sursa: {c.source}. Numele magazinului e omis.</p>
+      </div>
+    </article>
+  );
+}
 
 export function Proof() {
   return (
@@ -67,23 +102,8 @@ export function Proof() {
           <h2 id="cc-proof" className="cc-h2 !text-white mb-5">{PROOF.title}</h2>
           <p className="text-lg leading-relaxed text-white/75">{PROOF.body}</p>
         </div>
-        <div className="grid md:grid-cols-3 gap-5 mb-12">
-          {PROOF.items.map((p) => {
-            const progress = PROOF_PROGRESS[p.value];
-            return (
-              <figure key={p.value} className="cc-reveal rounded-[var(--cc-radius)] border border-white/15 bg-white/[0.05] p-7 flex flex-col">
-                <p className="cc-display text-5xl font-extrabold text-[var(--cc-orange)] tracking-tight">{p.value}</p>
-                <figcaption className="mt-3 text-white/85 leading-relaxed">{p.label}</figcaption>
-                {progress && (
-                  <div className="mt-5" aria-hidden="true">
-                    <div className="h-2 rounded-full bg-white/10 overflow-hidden"><div className="h-full rounded-full bg-[var(--cc-orange)]" style={{ width: `${Math.round(progress * 100)}%` }} /></div>
-                    <p className="mt-1.5 text-[11px] text-white/55">{Math.round(progress * 100)}% din produsele auditate aveau probleme</p>
-                  </div>
-                )}
-                <p className="mt-auto pt-5 text-xs text-white/55">Sursa: {p.source}</p>
-              </figure>
-            );
-          })}
+        <div className="space-y-5 mb-12">
+          {PROOF.cases.map((c, i) => <CaseCard key={c.id} c={c} index={i} />)}
         </div>
         <BeforeAfter />
       </div>

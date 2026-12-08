@@ -68,14 +68,45 @@ export const STEPS = [
 
 // Dovezi de muncă pe catalog — NU rezultate comerciale (brief 5.6).
 export const PROOF = {
-  kicker: 'Ce găsim de obicei într-un catalog',
-  title: 'Dovezi de muncă pe catalog, cu sursă.',
+  kicker: 'Rezultate',
+  title: 'Trei magazine, rezultate măsurate pe catalog.',
   body:
-    'Exemplele de mai jos arată munca pe catalog, nu rezultate de vânzări. Cifre de vânzări publicăm doar când avem perioadă, sursă și acordul scris al magazinului.',
-  items: [
-    { value: '26 din 76', label: 'produse cu probleme de feed, găsite și corectate la auditul unui magazin online', source: 'Studiu de caz CS.04, payai-x.com' },
-    { value: '28', label: 'descrieri de produs rescrise pentru un alt magazin online', source: 'Panoul GoMag al magazinului, 6 oct 2026' },
-    { value: '2 canale', label: 'în care feedurile noastre sunt acceptate: Google Merchant Center și ChatGPT', source: 'Starea feedurilor la 26.11.2026' },
+    'Cazuri reale, cu perioadă și sursă. Numele magazinelor sunt omise; cifrele vin din Google Merchant Center, Search Console, Lighthouse și panourile magazinelor. Nu publicăm cifre de vânzări fără atribuire măsurată.',
+  // Surse interne (repo Caty.AI, docs/audit): caietele de sarcini GoTrendy (13.10), luxoryavelar (14.10, raport 6.10), ToateSmart (14.10).
+  cases: [
+    {
+      id: 'cosmetice',
+      sector: 'Cosmetice, parfumuri, bijuterii și ceasuri',
+      meta: 'GoMag + Trendyol · 185 de produse active la început',
+      period: '13 – 31 octombrie 2026',
+      headline: { before: '0', after: '255', unit: 'produse aprobate în Google Merchant Center' },
+      before: ['0 din 185 de produse aprobate în Merchant Center', 'Stocul suprascris în fiecare noapte de sistemul de facturare', 'Fără feed de produse pentru ChatGPT'],
+      work: ['Verificarea codurilor EAN/GTIN și a prefixelor GS1 pe 185 de produse', 'Feed zilnic cu categorii Google și etichete', 'Legarea produselor Trendyol de catalogul GoMag'],
+      after: ['255 din 255 de produse aprobate (31 oct), 265 la 8 nov', 'Calitatea magazinului în Merchant Center: „Excelent”', '185 din 185 de produse cu coduri de bare verificate (11 oct)'],
+      source: 'Google Merchant Center, citiri din 13.10, 29.10, 31.10, 6.11 și 8.11.2026',
+    },
+    {
+      id: 'electrocasnice',
+      sector: 'Electrocasnice mici, îngrijire personală și bucătărie',
+      meta: 'Magazin nou pe GoMag · 76 de produse',
+      period: '30 septembrie – 24 octombrie 2026',
+      headline: { before: '0', after: '48 / 49', unit: 'produse eligibile în Google Shopping Ads' },
+      before: ['Pagina principală fără titlu, fără descriere meta, fără H1', 'Cod de bare pe 1 din 76 de produse; marca scrisă în 5 feluri', 'Fără cont Merchant Center și fără Search Console'],
+      work: ['Descrieri meta și descrieri complete pe 76 din 76 de produse, 28 rescrise integral', '19 coduri EAN GS1 proprii, categorie Google pe 52 din 52', 'Cont Merchant Center, GA4 și Search Console configurate'],
+      after: ['48 din 49 de produse eligibile în Shopping Ads (24 oct), de la 0 (19 oct)', 'Feed cu 53 de produse, 53 din 53 categorisite', '6 produse riscante scoase din feed înainte de respingere'],
+      source: 'Raportul de audit din 6.10.2026; Merchant Center, 19 și 24.10.2026',
+    },
+    {
+      id: 'incuietori',
+      sector: 'Încuietori inteligente și accesorii pentru casă',
+      meta: 'GoMag · marcă proprie · 61 de produse active',
+      period: '7 octombrie – 22 noiembrie 2026',
+      headline: { before: '0', after: '61', unit: 'produse aprobate în Merchant Center, din 61 limitate' },
+      before: ['0 produse aprobate, 61 „limitate” în Merchant Center (21 oct)', 'Scor Lighthouse mobil 33–45, deplasare a paginii (CLS) 0,49–0,63', '73 din 73 de produse neselectate pentru Shopping (11 oct)'],
+      work: ['Trecerea produselor pe marca proprie, cu coduri GS1 și date de siguranță GPSR', 'Feed zilnic pentru Google și feed pentru ChatGPT (61 de produse, 58 GTIN valide)', '28 de descrieri scurte și 28 de denumiri; corecturi de viteză'],
+      after: ['61 din 61 de produse aprobate (12 nov)', 'Lighthouse 60–64 și CLS 0 (22 nov)', '46 din 61 de comenzi de pe site din noiembrie atribuite pe canal (75%)'],
+      source: 'Merchant Center 21.10 și 12.11.2026; Lighthouse 20–22.11.2026; panoul GoMag, noiembrie 2026',
+    },
   ],
 };
 
