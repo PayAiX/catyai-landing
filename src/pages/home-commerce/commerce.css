@@ -1,0 +1,127 @@
+/* CatyAI Commerce — pagina principală pe fundal alb/crem (rebranding 08.12.2026).
+   Paleta vine din logo-ul nou: bleumarin + portocaliu. Portocaliul NU se folosește
+   pentru text mic pe alb (contrast ~3:1); doar fundal de buton cu text bleumarin,
+   accente grafice și cifre mari. */
+.cc {
+  --cc-navy: #0b2342;
+  --cc-navy-2: #1c3a63;
+  --cc-ink-soft: #4a5a70;
+  --cc-ink-mute: #6b7686;
+  --cc-orange: #f26a0f;
+  --cc-orange-soft: #fde7d6;
+  --cc-cream: #faf6ef;
+  --cc-cream-2: #f3ece0;
+  --cc-line: #e6ded1;
+  --cc-white: #ffffff;
+  --cc-ok: #1f7a4d;
+  --cc-ok-soft: #e3f3ea;
+  --cc-plan: #7a5a12;
+  --cc-plan-soft: #f8efd9;
+
+  --cc-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --cc-font-body: 'Inter', system-ui, sans-serif;
+
+  --cc-text-hero: clamp(2.2rem, 1.3rem + 2.6vw, 3.5rem);
+  --cc-text-h2: clamp(1.8rem, 1.1rem + 2.2vw, 2.9rem);
+  --cc-space-section: clamp(4.5rem, 3rem + 5vw, 8.5rem);
+  --cc-radius: 18px;
+  --cc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  background: var(--cc-white);
+  color: var(--cc-navy);
+  font-family: var(--cc-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+.cc h1, .cc h2, .cc h3 { font-family: var(--cc-font-display); letter-spacing: -0.02em; color: var(--cc-navy); }
+.cc-h1 { font-size: var(--cc-text-hero); line-height: 1.04; font-weight: 800; }
+.cc-h2 { font-size: var(--cc-text-h2); line-height: 1.1; font-weight: 800; }
+.cc-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cc-navy-2); display: inline-flex; align-items: center; gap: 0.6rem; }
+.cc-kicker::before { content: ''; width: 28px; height: 3px; background: var(--cc-orange); border-radius: 2px; }
+.cc-lead { color: var(--cc-ink-soft); font-size: 1.125rem; line-height: 1.7; }
+.cc-section { padding-block: var(--cc-space-section); }
+.cc-cream { background: var(--cc-cream); }
+.cc-wrap { max-width: 1180px; margin-inline: auto; padding-inline: 1.5rem; }
+
+/* Butoane */
+.cc-btn { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; border-radius: 999px; padding: 0.95rem 1.6rem; transition: transform 200ms var(--cc-ease), box-shadow 200ms var(--cc-ease), background-color 200ms; }
+.cc-btn:focus-visible { outline: 3px solid var(--cc-navy); outline-offset: 3px; }
+.cc-btn-primary { background: var(--cc-orange); color: var(--cc-navy); box-shadow: 0 10px 24px -12px rgba(242, 106, 15, 0.7); }
+.cc-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(242, 106, 15, 0.8); }
+.cc-btn-primary:active { transform: translateY(0); }
+.cc-btn-ghost { color: var(--cc-navy); border: 1.5px solid var(--cc-navy); }
+.cc-btn-ghost:hover { background: var(--cc-navy); color: var(--cc-white); }
+.cc-btn-ghost .cc-arrow, .cc-btn-primary .cc-arrow { transition: transform 200ms var(--cc-ease); }
+.cc-btn:hover .cc-arrow { transform: translateX(3px); }
+
+/* Carduri și etichete */
+.cc-card { background: var(--cc-white); border: 1px solid var(--cc-line); border-radius: var(--cc-radius); }
+.cc-card-lift { transition: transform 250ms var(--cc-ease), box-shadow 250ms var(--cc-ease), border-color 250ms; }
+.cc-card-lift:hover { transform: translateY(-4px); border-color: var(--cc-navy-2); box-shadow: 0 22px 40px -28px rgba(11, 35, 66, 0.45); }
+.cc-tag { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; }
+.cc-tag-ok { background: var(--cc-ok-soft); color: var(--cc-ok); }
+.cc-tag-plan { background: var(--cc-plan-soft); color: var(--cc-plan); }
+.cc-tag-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Fundal hero: grilă fină + pată crem */
+.cc-hero-bg {
+  background:
+    radial-gradient(60% 70% at 85% 30%, var(--cc-cream) 0%, transparent 70%),
+    linear-gradient(rgba(11, 35, 66, 0.045) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(11, 35, 66, 0.045) 1px, transparent 1px) 0 0 / 40px 40px,
+    var(--cc-white);
+}
+
+/* Header */
+.cc-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 255, 255, 0.88); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid transparent; transition: border-color 200ms; }
+.cc-header.is-scrolled { border-bottom-color: var(--cc-line); }
+.cc-nav a.cc-nav-link { color: var(--cc-ink-soft); font-weight: 500; font-size: 0.95rem; position: relative; }
+.cc-nav a.cc-nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--cc-orange); transform: scaleX(0); transform-origin: left; transition: transform 250ms var(--cc-ease); }
+.cc-nav a.cc-nav-link:hover { color: var(--cc-navy); }
+.cc-nav a.cc-nav-link:hover::after { transform: scaleX(1); }
+
+/* Problema: diferențe marcate */
+.cc-diff { background: var(--cc-orange-soft); border-radius: 6px; padding: 0 0.3rem; box-shadow: inset 0 -2px 0 var(--cc-orange); }
+.cc-missing { color: #a3471a; font-style: italic; }
+
+/* Flux (soluția) */
+.cc-flow-line { stroke: var(--cc-orange); stroke-width: 2; stroke-dasharray: 6 8; animation: cc-dash 1.6s linear infinite; }
+@keyframes cc-dash { to { stroke-dashoffset: -28; } }
+
+/* FAQ */
+.cc-faq details { border-bottom: 1px solid var(--cc-line); }
+.cc-faq summary { list-style: none; cursor: pointer; padding: 1.35rem 0; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-family: var(--cc-font-display); font-size: 1.08rem; }
+.cc-faq summary::-webkit-details-marker { display: none; }
+.cc-faq summary .cc-plus { transition: transform 250ms var(--cc-ease); color: var(--cc-orange); flex-shrink: 0; }
+.cc-faq details[open] summary .cc-plus { transform: rotate(45deg); }
+.cc-faq summary:focus-visible { outline: 3px solid var(--cc-navy); outline-offset: 4px; border-radius: 6px; }
+
+/* Formular */
+.cc-input { width: 100%; border: 1.5px solid var(--cc-line); background: var(--cc-white); border-radius: 12px; padding: 0.85rem 1rem; color: var(--cc-navy); transition: border-color 200ms, box-shadow 200ms; }
+.cc-input:focus { outline: none; border-color: var(--cc-navy-2); box-shadow: 0 0 0 4px rgba(28, 58, 99, 0.12); }
+.cc-label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--cc-navy); margin-bottom: 0.4rem; }
+
+/* Apariție la scroll */
+.cc-reveal { opacity: 0; transform: translateY(22px); transition: opacity 700ms var(--cc-ease), transform 700ms var(--cc-ease); }
+.cc-reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cc-reveal { opacity: 1; transform: none; transition: none; }
+  .cc-flow-line { animation: none; }
+  .cc-btn, .cc-card-lift { transition: none; }
+}
+.cc-display { font-family: var(--cc-font-display); }
+
+/* Footer — structura FooterV9, pe fundal crem (cerut 08.12) */
+.cc-footer { --cc-footer-bg: var(--cc-cream); --cc-footer-bg-2: var(--cc-cream-2); --cc-footer-ink: var(--cc-ink-soft); --cc-footer-mute: var(--cc-ink-mute); background: var(--cc-footer-bg); color: var(--cc-navy); overflow: hidden; border-top: 1px solid var(--cc-line); }
+.cc-footer .cc-footer-sep { border-color: var(--cc-line); }
+.cc-footer-kicker { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cc-navy-2); display: inline-flex; align-items: center; gap: 0.6rem; }
+.cc-footer-kicker::before { content: ''; width: 28px; height: 3px; background: var(--cc-orange); border-radius: 2px; }
+.cc .cc-footer h2 { color: var(--cc-navy); }
+.cc .cc-footer h3.cc-footer-col-title { font-family: var(--cc-font-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cc-ink-mute); margin-bottom: 1.4rem; }
+.cc-footer-link { color: var(--cc-ink-soft); display: inline-flex; align-items: center; gap: 0.45rem; transition: color 200ms; }
+.cc-footer-link:hover { color: var(--cc-navy); text-decoration: underline; text-decoration-color: var(--cc-orange); text-underline-offset: 4px; }
+.cc-footer-link:focus-visible, .cc-footer-social:focus-visible { outline: 2px solid var(--cc-navy); outline-offset: 3px; border-radius: 6px; }
+.cc-footer-social { width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; color: var(--cc-navy); background: var(--cc-white); border: 1px solid var(--cc-line); transition: transform 200ms var(--cc-ease), color 200ms, background-color 200ms, border-color 200ms; }
+.cc-footer-social:hover { color: var(--cc-white); background: var(--cc-navy); border-color: var(--cc-navy); transform: translateY(-2px); }
+.cc-footer-wordmark { font-family: var(--cc-font-display); font-size: clamp(6rem, 22vw, 22rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.85; text-align: center; white-space: nowrap;
+  background: linear-gradient(180deg, rgba(11,35,66,0.16) 0%, rgba(11,35,66,0.07) 55%, rgba(250,246,239,0.9) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.cc-footer-wordmark span { background: linear-gradient(180deg, rgba(242,106,15,0.38) 0%, rgba(242,106,15,0.14) 55%, rgba(250,246,239,0.9) 100%); -webkit-background-clip: text; background-clip: text; }
