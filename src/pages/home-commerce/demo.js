@@ -17,6 +17,7 @@ export const DEMO_PRODUCT = {
   title: 'Atelier Lumen Ambre Doux, Eau de Parfum, 100 ml',
   photo: '/brand/img/produs-demo-600.webp',
   photoSmall: '/brand/img/produs-demo-300.webp',
+  gallery: ['/brand/img/produs-demo-300.webp', '/brand/img/produs-demo-2-300.webp', '/brand/img/produs-demo-3-300.webp'],
   merchant: 'magazinul-tau.ro',
   sitePrice: '249,00 lei',
 };

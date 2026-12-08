@@ -79,7 +79,7 @@ function MarketplaceCard() {
         <div className="grid grid-cols-[1fr_44px] gap-2">
           <ProductShot className="aspect-[4/3.4]" />
           <div className="flex flex-col gap-2" aria-hidden="true">
-            {[0, 1, 2].map((n) => <img key={n} src={P.photoSmall} alt="" width="300" height="300" loading="lazy" className={`w-11 h-11 rounded-lg object-cover bg-[#f3f1ed] ${n === 0 ? 'ring-2 ring-[var(--cc-navy)]' : 'opacity-60'}`} />)}
+            {P.gallery.map((src, n) => <img key={src} src={src} alt="" width="300" height="300" loading="lazy" className={`w-11 h-11 rounded-lg object-cover bg-[#f3f1ed] ${n === 0 ? 'ring-2 ring-[var(--cc-navy)]' : 'opacity-60'}`} />)}
           </div>
         </div>
         <p className="mt-3 text-[11px] font-bold uppercase tracking-wide text-[var(--cc-ink-mute)]">{P.brand}</p>
