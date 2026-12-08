@@ -1,65 +1,6 @@
-import { ArrowUpRight, Scale, Bot, Store, ScanSearch, ExternalLink } from 'lucide-react';
-import { IconTile } from './ui';
+import { ExternalLink } from 'lucide-react';
 
-// „CatyAI Shop” (Agentic Marketplace, shop.catyai.io) și „Cine livrează serviciul” (echipa, fără fotografii).
-// Cifrele marketplace-ului sunt cele afișate public pe shop.catyai.io la data din notă.
-
-const SHOP_STATS = [
-  { value: '3.835.599', label: 'produse comparate' },
-  { value: '181', label: 'magazine' },
-];
-
-const SHOP_POINTS = [
-  { icon: Scale, title: 'Comparație de preț', text: 'Același produs, la magazinele care îl vând, cu prețul și stocul din feed.' },
-  { icon: Bot, title: 'Citibil de asistenții AI', text: 'Pagini de produs cu date structurate, ușor de citit pentru ChatGPT, Claude sau Perplexity.' },
-  { icon: Store, title: 'Cumpărarea rămâne la magazin', text: 'Butonul duce direct pe site-ul comerciantului; noi nu intermediem plata.' },
-];
-
-export function Shop() {
-  return (
-    <section id="shop" className="cc-section" aria-labelledby="cc-shop">
-      <div className="cc-wrap">
-        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 items-center">
-          <div className="cc-reveal">
-            <p className="cc-kicker mb-4">CatyAI Shop · Agentic Marketplace</p>
-            <h2 id="cc-shop" className="cc-h2 mb-5">Marketplace-ul nostru, construit pentru căutările făcute de AI.</h2>
-            <p className="cc-lead mb-8">shop.catyai.io compară prețuri la milioane de produse și le prezintă într-o formă pe care asistenții AI o pot citi corect. Produsele clienților noștri pot apărea și aici, pe lângă Google Shopping și marketplace-uri.</p>
-            <ul className="space-y-4 mb-8">
-              {SHOP_POINTS.map((p) => (
-                <li key={p.title} className="flex gap-4">
-                  <IconTile icon={p.icon} tone="cream" size="sm" />
-                  <div><p className="font-bold text-[15px]">{p.title}</p><p className="text-[14px] text-[var(--cc-ink-soft)] leading-relaxed">{p.text}</p></div>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-3">
-              <a href="https://shop.catyai.io/" className="cc-btn cc-btn-primary" target="_blank" rel="noopener">Vezi CatyAI Shop <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
-              <a href="https://shop.catyai.io/audit/" className="cc-btn cc-btn-ghost" target="_blank" rel="noopener">Audit automat gratuit</a>
-            </div>
-          </div>
-
-          <div className="cc-reveal rounded-[24px] bg-[var(--cc-navy)] text-white p-7 md:p-9 shadow-[0_50px_90px_-60px_rgba(11,35,66,0.9)]">
-            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-white/60 mb-6">shop.catyai.io, în cifre</p>
-            <dl className="grid sm:grid-cols-[1.5fr_1fr] gap-6 mb-8">
-              {SHOP_STATS.map((s) => (
-                <div key={s.label}>
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd><span className="cc-display block text-4xl font-extrabold tracking-tight text-[var(--cc-orange)]">{s.value}</span><span className="text-white/75 text-[14px]">{s.label}</span></dd>
-                </div>
-              ))}
-            </dl>
-            <div className="rounded-2xl bg-white/[0.06] border border-white/15 p-5">
-              <p className="flex items-center gap-2 font-bold mb-1.5"><ScanSearch className="w-4 h-4 text-[var(--cc-orange)]" strokeWidth={1.75} aria-hidden="true" />Auditul automat al magazinului</p>
-              <p className="text-[14px] text-white/75 leading-relaxed">Introduci adresa magazinului și vezi cum arată produsele pentru Google Shopping și pentru asistenții AI, înainte de orice discuție.</p>
-              <a href="https://shop.catyai.io/audit/" target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-bold text-white hover:underline underline-offset-4">Pornește auditul <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" /></a>
-            </div>
-            <p className="mt-5 text-xs text-white/50">Sursa: cifrele afișate pe shop.catyai.io la 8 decembrie 2026.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+// „Cine livrează serviciul” (echipa, fără fotografii). Secțiunea CatyAI Shop e în MarketplaceShowcase.jsx.
 
 // Fără fotografii, la cererea ownerului; inițiale în loc de portret.
 const TEAM = [

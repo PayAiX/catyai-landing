@@ -1,6 +1,8 @@
 {
-  "totalMerchants": 191,
-  "totalProducts": 3971435,
-  "fetched_at": "2026-10-08T08:54:15.528Z",
+  "totalMerchants": 179,
+  "totalProducts": 3879406,
+  "totalCategories": 175,
+  "aiReadyProducts": 2304956,
+  "fetched_at": "2026-12-08T19:25:06.481Z",
   "source": "https://api.catyai.io/api/public/catalog-stats"
 }

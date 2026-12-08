@@ -8,7 +8,8 @@ import { Proof } from './home-commerce/CaseStudies';
 import { Pricing } from './home-commerce/PricingV2';
 import { OsTeaser } from './home-commerce/OsSignature';
 import { Faq, AuditForm } from './home-commerce/FaqFormFooter';
-import { Shop, Team } from './home-commerce/ShopTeam';
+import { Team } from './home-commerce/ShopTeam';
+import { Shop, AuditCta } from './home-commerce/MarketplaceShowcase';
 
 // Pagina principală CatyAI Commerce (rebranding 08.12.2026, fundal alb/crem, logo nou).
 // Ordinea secțiunilor urmează brieful „ajustări” și răspunsul din 26.11.2026 (secțiunea 5);
@@ -28,6 +29,7 @@ export default function HomePage() {
       <Services />
       <OsTeaser />
       <Shop />
+      <AuditCta />
       <Steps />
       <Proof />
       <Pricing />

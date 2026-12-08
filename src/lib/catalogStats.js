@@ -14,6 +14,10 @@ import stats from '../data/catalog-stats.json'
 
 export const MERCHANT_COUNT = stats.totalMerchants
 export const PRODUCT_COUNT = stats.totalProducts
+// Pot lipsi (null) dacă sursa nu a răspuns la build; componentele ascund cifra.
+export const CATEGORY_COUNT = stats.totalCategories ?? null
+export const AI_READY_COUNT = stats.totalProducts && stats.aiReadyProducts ? stats.aiReadyProducts : null
+export const STATS_FETCHED_AT = stats.fetched_at
 
 const INTL_LOCALE = { en: 'en-US', ro: 'ro-RO', es: 'es-ES', pt: 'pt-PT', fr: 'fr-FR' }
 const DECIMAL_COMMA = new Set(['ro', 'es', 'pt', 'fr'])
