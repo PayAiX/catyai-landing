@@ -1,0 +1,31 @@
+/* Pagina Commercial Intelligence OS — fluxuri animate discret, grilă tehnică, straturi. */
+
+.ci-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 40%, transparent 100%);
+}
+
+.ci-flow { stroke-dasharray: 5 9; animation: ci-dash 1.8s linear infinite; }
+.ci-flow-slow { stroke-dasharray: 3 10; animation: ci-dash 3.2s linear infinite; }
+@keyframes ci-dash { to { stroke-dashoffset: -28; } }
+
+.ci-node { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s, box-shadow 0.35s; }
+.ci-node:hover { transform: translate(-50%, -50%) scale(1.04); }
+.ci-pulse { animation: ci-pulse 2.6s ease-in-out infinite; }
+@keyframes ci-pulse { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.35); } }
+
+.ci-bar { transform-origin: bottom; transform: scaleY(0); transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.is-visible .ci-bar { transform: scaleY(1); }
+
+.ci-layer { transition: border-color 0.3s, background-color 0.3s; }
+.ci-layer:hover { border-color: rgba(255, 255, 255, 0.22); background-color: rgba(255, 255, 255, 0.035); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ci-flow, .ci-flow-slow, .ci-pulse { animation: none; }
+  .ci-node, .ci-layer { transition: none; }
+  .ci-node:hover { transform: translate(-50%, -50%); }
+  .ci-bar { transform: none; transition: none; }
+}

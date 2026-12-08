@@ -309,10 +309,12 @@ export default function FooterV9({ lang = 'en', theme }) {
           </>)}
         </div>
 
-        {/* Oversized wordmark */}
-        <div className="overflow-hidden -mb-4 select-none pointer-events-none">
-          <div className="fv9-wordmark">CatyAI</div>
-        </div>
+        {/* Oversized wordmark — doar pe paginile vechi; pe tema commerce e scos (art direction 08.12.2026) */}
+        {!isCommerce && (
+          <div className="overflow-hidden -mb-4 select-none pointer-events-none">
+            <div className="fv9-wordmark">CatyAI</div>
+          </div>
+        )}
 
         {/* Legal bottom row */}
         <div className="fv9-bottom border-t border-white/5 bg-[#010A1F]">
