@@ -2,7 +2,7 @@ import CommerceShell from './home-commerce/CommerceShell';
 import { Hero } from './home-commerce/HeaderHero';
 import { Problem } from './home-commerce/ProductCards';
 import { Solution, Services } from './home-commerce/ServicesV2';
-import { Steps } from './home-commerce/StepsProof';
+import { Steps } from './home-commerce/ProcessCircuit';
 import { Proof } from './home-commerce/CaseStudies';
 import { Pricing } from './home-commerce/PricingV2';
 import { OsTeaser } from './home-commerce/OsTeaser';
