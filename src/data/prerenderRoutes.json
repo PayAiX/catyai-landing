@@ -809,5 +809,17 @@
     "name": "Profit Intelligence",
     "title": "CatyAI Profit Intelligence | AI pentru profit în e-commerce",
     "description": "Analizează profitul comenzilor, costurile produselor și performanța publicității cu CatyAI Commercial Intelligence OS."
+  },
+  {
+    "path": "/catalog-intelligence",
+    "name": "Catalog Intelligence",
+    "title": "CatyAI Catalog Intelligence | Produse înțelese, descoperite și cumpărate",
+    "description": "CatyAI transformă catalogul de produse într-o sursă clară și coerentă pentru cumpărători, Google Shopping, marketplace-uri și asistenții AI."
+  },
+  {
+    "path": "/traffic-intelligence",
+    "name": "Traffic Intelligence",
+    "title": "CatyAI Traffic Intelligence | Nu orice vizitator este un cumpărător",
+    "description": "Mai puțin trafic inutil, mai multe oportunități comerciale relevante. CatyAI separă vizitele de cererea reală pentru produsele tale."
   }
 ]

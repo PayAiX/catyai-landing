@@ -4,6 +4,7 @@ import CommercialExperiences from './ci-os/CommercialExperiences';
 import DecisionLoop from './ci-os/DecisionLoop';
 import ProfitSignature from './ci-os/ProfitSignature';
 import Ecosystem from './ci-os/Ecosystem';
+import RelatedPages from './intel-shared/RelatedPages';
 import { CommandCenter, FinalCta } from './ci-os/ChannelsCommand';
 import './ci-os/ci-os.css';
 
@@ -23,6 +24,7 @@ export default function CommercialIntelligenceOS() {
       <ProfitSignature />
       <Ecosystem />
       <CommandCenter />
+      <RelatedPages />
       <FinalCta />
     </CommerceShell>
   );

@@ -144,6 +144,10 @@ export function OsTeaser() {
           <a href="/commercial-intelligence-os" className="inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-7 py-4 text-[16px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Descoperă Commercial Intelligence OS <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
           <a href="/profit-intelligence" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-4 text-[16px] font-bold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Descoperă Profit Intelligence</a>
         </div>
+        <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+          <a href="/catalog-intelligence" className="font-semibold text-white/75 hover:text-white underline-offset-4 hover:underline">Catalog Intelligence →</a>
+          <a href="/traffic-intelligence" className="font-semibold text-white/75 hover:text-white underline-offset-4 hover:underline">Traffic Intelligence →</a>
+        </p>
       </div>
     </section>
   );

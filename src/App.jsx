@@ -43,6 +43,8 @@ const EcommercePage = lazy(() => import('./pages/EcommercePage'))
 const HomePage = lazy(() => import('./pages/HomePage'))
 const CommercialIntelligenceOS = lazy(() => import('./pages/CommercialIntelligenceOS'))
 const ProfitIntelligence = lazy(() => import('./pages/ProfitIntelligence'))
+const CatalogIntelligence = lazy(() => import('./pages/CatalogIntelligence'))
+const TrafficIntelligence = lazy(() => import('./pages/TrafficIntelligence'))
 const CareersPage = lazy(() => import('./pages/Careers'))
 const ApiReferencePage = lazy(() => import('./pages/ApiReference'))
 const ZeroTrustAiAdsEn = lazy(() => import('./pages/research/ZeroTrustAiAdsEn'))
@@ -3257,7 +3259,7 @@ function AppContent() {
   const location = useLocation()
 
   // Pages with their own layout (no shared Header/Footer)
-  const standalonePages = ['/', '/privacy', '/terms', '/gdpr', '/analiza-catalogului', '/commercial-intelligence-os', '/profit-intelligence', '/geo-gateway', '/ecommerce', '/healthcare', '/enterprise', '/platform', '/solutions', '/partners', '/company', '/investor-relations', '/protocol', '/nap', '/trust-center', '/white-label', '/agency-network', '/technology-partners', '/careers', '/api-reference', '/licensing', '/pricing', '/contact', '/press', '/research/zero-trust-ai-ads-en', '/check', '/mcp', '/agentic-marketplace', '/trust-gateway', '/marketplace', '/google-shopping-feed', '/facebook-instagram-feed', '/chatgpt-feed', '/campanii', '/audit-gratuit', '/pentru-vanzatori-marketplace',
+  const standalonePages = ['/', '/privacy', '/terms', '/gdpr', '/analiza-catalogului', '/commercial-intelligence-os', '/profit-intelligence', '/catalog-intelligence', '/traffic-intelligence', '/geo-gateway', '/ecommerce', '/healthcare', '/enterprise', '/platform', '/solutions', '/partners', '/company', '/investor-relations', '/protocol', '/nap', '/trust-center', '/white-label', '/agency-network', '/technology-partners', '/careers', '/api-reference', '/licensing', '/pricing', '/contact', '/press', '/research/zero-trust-ai-ads-en', '/check', '/mcp', '/agentic-marketplace', '/trust-gateway', '/marketplace', '/google-shopping-feed', '/facebook-instagram-feed', '/chatgpt-feed', '/campanii', '/audit-gratuit', '/pentru-vanzatori-marketplace',
     // versiunile RO (6 oct 2026) — listă explicită, ca /ro/<altceva> să ajungă la NotFound
     '/ro/chatgpt-feed', '/ro/google-shopping-feed', '/ro/facebook-instagram-feed', '/ro/mcp', '/ro/geo-gateway', '/ro/trust-gateway', '/ro/campanii', '/ro/pentru-vanzatori-marketplace']
   // S3 website hosting redirecționează /pagina → /pagina/ (index.html din folder),
@@ -3301,6 +3303,8 @@ function AppContent() {
             <Route path="/" element={<HomePage />} />
             <Route path="/commercial-intelligence-os" element={<CommercialIntelligenceOS />} />
             <Route path="/profit-intelligence" element={<ProfitIntelligence />} />
+            <Route path="/catalog-intelligence" element={<CatalogIntelligence />} />
+            <Route path="/traffic-intelligence" element={<TrafficIntelligence />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="/gdpr" element={<GDPRPolicy />} />

@@ -13,6 +13,8 @@ const MENU = [
     items: [
       { label: 'Commercial Intelligence OS', text: 'Sistemul care leagă produsele, cumpărătorii, concurența și profitul.', href: '/commercial-intelligence-os' },
       { label: 'Profit Intelligence', text: 'Contribuția economică a fiecărei comenzi, cu proveniența datelor.', href: '/profit-intelligence' },
+      { label: 'Catalog Intelligence', text: 'Produse înțelese, descoperite și cumpărate, pe toate canalele.', href: '/catalog-intelligence' },
+      { label: 'Traffic Intelligence', text: 'Mai puțin trafic inutil, mai multe oportunități comerciale.', href: '/traffic-intelligence' },
       { label: 'CatyAI Shop', text: 'Marketplace cu căutare în limbaj natural și comparație de oferte.', href: 'https://shop.catyai.io/', external: true },
     ],
   },

@@ -23,6 +23,8 @@ const COLUMNS = [
     links: [
       ['Commercial Intelligence OS', '/commercial-intelligence-os'],
       ['Profit Intelligence', '/profit-intelligence'],
+      ['Catalog Intelligence', '/catalog-intelligence'],
+      ['Traffic Intelligence', '/traffic-intelligence'],
       ['CatyAI Shop · Agentic Marketplace', 'https://shop.catyai.io/'],
       ['Audit automat gratuit', AUDIT_URL],
     ],
