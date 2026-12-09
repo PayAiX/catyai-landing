@@ -53,7 +53,7 @@ export default function CommerceShell({ title, description, seo = {}, children }
   const skip = locale === 'en' ? 'Skip to content' : 'Sari la conținut';
   return (
     <>
-      <SEO url={canonical} title={title} description={description} image="https://catyai.io/og-image.png" lang={locale} {...seo} {...entities} />
+      <SEO url={canonical} title={title} description={description} image="https://catyai.io/catyai-og-20261209.png" lang={locale} {...seo} {...entities} />
       <Helmet>
         <html lang={locale} />
         <title>{title}</title>
@@ -62,9 +62,9 @@ export default function CommerceShell({ title, description, seo = {}, children }
         <link rel="alternate" hrefLang="x-default" href={urls.ro} />
         <meta property="og:locale" content={locale === 'en' ? 'en_GB' : 'ro_RO'} />
         <meta name="theme-color" content="#ffffff" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png?v=20261209" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png?v=20261209" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png?v=20261209" />
         <link rel="preload" as="image" href="/brand/catyai-logo-v3.png" />
       </Helmet>
       <div className="cc min-h-screen">

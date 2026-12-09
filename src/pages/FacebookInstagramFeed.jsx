@@ -310,7 +310,7 @@ export default function FacebookInstagramFeed({ locale }) {
                 <p className="text-[17px] text-[#8b96ab] mt-6 leading-relaxed max-w-xl">{t.heroSub}</p>
                 <div className="mt-9 flex flex-wrap gap-3">
                   <a href="#contact" className="font-bold px-6 py-3 rounded-lg transition bg-[#d4b07a] text-[#0a0f1c] hover:bg-[#e7cfa3]" style={{ boxShadow: '0 8px 30px -10px rgba(212,176,122,.5)' }}>{t.heroCta}</a>
-                  <a href="/google-shopping-feed" className="font-semibold border border-[#1f293f] bg-[#111a2c] px-6 py-3 rounded-lg text-white hover:border-[#5c6883] transition">{t.heroCtaAlt}</a>
+                  <a href="/google-shopping-feed/" className="font-semibold border border-[#1f293f] bg-[#111a2c] px-6 py-3 rounded-lg text-white hover:border-[#5c6883] transition">{t.heroCtaAlt}</a>
                 </div>
                 <PartnerBadges locale={lang} className="mt-6" />
                 <div className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[13px] text-[#8b96ab]">
@@ -378,7 +378,7 @@ export default function FacebookInstagramFeed({ locale }) {
               <div className="bg-[#111a2c] border border-[#1f293f] rounded-2xl p-8 sm:p-10">
                 <div className="text-[11px] text-[#d4b07a] uppercase font-mono tracking-widest">{t.crossTitle}</div>
                 <p className="text-[#8b96ab] leading-relaxed mt-4 max-w-3xl">{t.crossText}</p>
-                <a href="/google-shopping-feed" className="inline-block mt-6 font-semibold text-[#e7cfa3] hover:text-white transition">{t.crossCta}</a>
+                <a href="/google-shopping-feed/" className="inline-block mt-6 font-semibold text-[#e7cfa3] hover:text-white transition">{t.crossCta}</a>
               </div>
             </div>
           </section>

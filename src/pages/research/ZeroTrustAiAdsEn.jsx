@@ -69,7 +69,7 @@ const techArticleSchema = {
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://catyai.io/research/zero-trust-ai-ads-en"
+    "@id": "https://catyai.io/research/zero-trust-ai-ads-en/"
   },
   "about": [
     { "@type": "Thing", "name": "Cryptographic provenance" },
@@ -117,7 +117,7 @@ export default function ZeroTrustAiAdsEn() {
         <title>The Zero-Trust Future of AI Advertising — CatyAI Research</title>
         <meta name="description" content="OpenAI's programmatic Ads Manager creates a billion-dollar liability gap for commercial hallucinations. Verifiable, merchant-signed commercial data is the only legally defensible path." />
         <meta name="author" content="Ioan Adrian Vitan" />
-        <link rel="canonical" href="https://catyai.io/research/zero-trust-ai-ads-en" />
+        <link rel="canonical" href="https://catyai.io/research/zero-trust-ai-ads-en/" />
         <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
         <meta name="googlebot" content="index,follow" />
         <meta name="GPTBot" content="index,follow" />
@@ -126,7 +126,7 @@ export default function ZeroTrustAiAdsEn() {
         <meta property="og:type" content="article" />
         <meta property="og:title" content="The Zero-Trust Future of AI Advertising" />
         <meta property="og:description" content="Verifiable commercial data for the post-OpenAI-Ads era." />
-        <meta property="og:url" content="https://catyai.io/research/zero-trust-ai-ads-en" />
+        <meta property="og:url" content="https://catyai.io/research/zero-trust-ai-ads-en/" />
         <meta property="og:image" content="https://catyai.io/og-zero-trust-ai-ads.png" />
         <meta property="og:site_name" content="CatyAI" />
         <meta property="article:published_time" content="2026-05-07T00:00:00Z" />

@@ -254,7 +254,7 @@ function LicenseAGPL() {
               legal@payai-x.com
             </a>
             <a
-              href="/contact"
+              href="/contact/"
               className="inline-flex items-center gap-2 px-6 py-3 border border-[#1a2744] hover:border-gray-600 text-white font-medium rounded-lg transition-colors"
             >
               Contact Sales

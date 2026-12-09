@@ -141,7 +141,7 @@ export default function ChatbotRomania() {
                   Începe Gratuit - 100 sesiuni/lună
                 </a>
                 <Link
-                  to="/contact"
+                  to="/contact/"
                   className="px-8 py-4 border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:border-blue-600 hover:text-blue-600 transition-colors"
                 >
                   Solicită Demo

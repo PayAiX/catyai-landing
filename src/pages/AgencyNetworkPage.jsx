@@ -216,7 +216,7 @@ export default function AgencyNetworkPage() {
       <SEO
         title="Agency Network — Authorized Reseller Program | CatyAI"
         description="Become an authorized CatyAI reseller. Earn 20-30% recurring revenue while delivering enterprise-grade AI infrastructure to your clients."
-        canonical="https://catyai.io/agency-network"
+        canonical="https://catyai.io/agency-network/"
       />
       <style>{`
         .an-page {
@@ -666,7 +666,7 @@ export default function AgencyNetworkPage() {
                 <p className="an-sub">{t.sub}</p>
                 <div className="an-cta-row">
                   <a href="#apply" className="an-btn an-btn-primary">{t.cta1}</a>
-                  <Link to="/white-label" className="an-btn an-btn-ghost">{t.cta2}</Link>
+                  <Link to="/white-label/" className="an-btn an-btn-ghost">{t.cta2}</Link>
                 </div>
               </div>
 

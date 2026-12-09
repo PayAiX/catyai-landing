@@ -931,7 +931,7 @@ export default function EcommercePage() {
 
           <div style={{ display: 'flex', gap: '0.875rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
             <Link
-              to="/contact"
+              to="/contact/"
               style={{
                 padding: '0.9rem 2rem',
                 borderRadius: '12px',
@@ -1115,7 +1115,7 @@ export default function EcommercePage() {
           </p>
           <div style={{ display: 'flex', gap: '0.875rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link
-              to="/contact"
+              to="/contact/"
               style={{
                 padding: '0.9rem 2rem',
                 borderRadius: '12px',
@@ -1131,7 +1131,7 @@ export default function EcommercePage() {
               {t.finalBtn}
             </Link>
             <Link
-              to="/pricing"
+              to="/pricing/"
               style={{
                 padding: '0.9rem 2rem',
                 borderRadius: '12px',

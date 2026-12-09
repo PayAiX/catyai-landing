@@ -43,7 +43,7 @@ export default function CompanyPage() {
       <SEO
         title="Company — Engineered for Absolute Trust | CatyAI"
         description="Operated by PAYAI-X S.R.L. (Romania), CatyAI is the enterprise AI infrastructure engineered for absolute trust. Security practices aligned with industry standards and privacy by design."
-        url="https://catyai.io/company"
+        url="https://catyai.io/company/"
       />
       <style>{`
         .co-page { background: #010A1F; color: #e8e8f0; font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; }
@@ -298,7 +298,7 @@ export default function CompanyPage() {
                 <a href="/security-whitepaper.html" target="_blank" rel="noopener noreferrer" className="co-cta-primary">
                   Read our Whitepaper
                 </a>
-                <Link to="/trust-center" className="co-cta-secondary">Trust Center →</Link>
+                <Link to="/trust-center/" className="co-cta-secondary">Trust Center →</Link>
               </div>
             </div>
 

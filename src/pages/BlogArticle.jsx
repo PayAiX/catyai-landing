@@ -17,7 +17,7 @@ function Related({ items }) {
         <h2 id="cc-related" className="cc-display text-[28px] md:text-[36px] font-extrabold tracking-tight !text-[#0B1930] mb-8">Citește și</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {items.map((a) => (
-            <Link key={a.slug} to={`/blog/${a.slug}`} className="group flex flex-col rounded-[24px] bg-white border border-[#E2E8F0] overflow-hidden hover:shadow-[0_30px_60px_-36px_rgba(11,25,48,0.5)] transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF7900]">
+            <Link key={a.slug} to={`/blog/${a.slug}/`} className="group flex flex-col rounded-[24px] bg-white border border-[#E2E8F0] overflow-hidden hover:shadow-[0_30px_60px_-36px_rgba(11,25,48,0.5)] transition-shadow focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF7900]">
               <div className="aspect-[16/9] overflow-hidden"><BlogCover article={a} /></div>
               <div className="p-6">
                 <p className="text-[13px] font-semibold text-[#B45309]">{topicLabel(a.topic)}</p>
@@ -34,7 +34,7 @@ function Related({ items }) {
 export default function BlogArticle() {
   const { slug } = useParams();
   const article = blogArticles.find((a) => a.slug === slug);
-  if (!article) return <Navigate to="/blog" replace />;
+  if (!article) return <Navigate to="/blog/" replace />;
 
   const content = articleContent[slug];
   const html = content?.content;
@@ -48,12 +48,12 @@ export default function BlogArticle() {
       title={`${article.title} · Blog CatyAI`}
       description={content?.metaDescription || article.excerpt}
       seo={{
-        image: article.cover ? `https://catyai.io${article.cover}` : 'https://catyai.io/og-image.png',
+        image: article.cover ? `https://catyai.io${article.cover}` : 'https://catyai.io/catyai-og-20261209.png',
         type: 'article',
         article: { type: 'BlogPosting', publishedTime: article.dateIso || article.date, modifiedTime: article.dateModified, author: 'CatyAI', tags: article.keywords },
         breadcrumbs: [
           { name: 'Acasă', url: 'https://catyai.io/' },
-          { name: 'Blog', url: 'https://catyai.io/blog' },
+          { name: 'Blog', url: 'https://catyai.io/blog/' },
           { name: article.title, url },
         ],
       }}
@@ -64,7 +64,7 @@ export default function BlogArticle() {
 
       <header className="bg-[#F5F7FA]">
         <div className="mx-auto max-w-[920px] px-5 md:px-8 pt-32 md:pt-40 pb-10">
-          <Link to="/blog" className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#475569] hover:text-[#0B1930]"><ArrowLeft className="w-4 h-4" aria-hidden="true" />Toate articolele</Link>
+          <Link to="/blog/" className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#475569] hover:text-[#0B1930]"><ArrowLeft className="w-4 h-4" aria-hidden="true" />Toate articolele</Link>
           <p className="mt-8 text-[13px] font-bold uppercase tracking-[0.16em] text-[#FF7900]">{topicLabel(article.topic)}</p>
           <h1 className="mt-4 cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.08] !text-[#0B1930]">{article.title}</h1>
           <p className="mt-5 text-[18px] leading-relaxed text-[#475569]">{article.excerpt}</p>
@@ -82,7 +82,7 @@ export default function BlogArticle() {
       <div className="bg-white pt-24 pb-16">
         {html
           ? <article className="cc-prose mx-auto max-w-[760px] px-5 md:px-8" dangerouslySetInnerHTML={{ __html: html }} />
-          : <p className="mx-auto max-w-[760px] px-5 md:px-8 text-[17px] text-[#64748B]">Conținutul acestui articol nu este încă disponibil. <Link to="/blog" className="font-semibold text-[#0B1930] underline underline-offset-4">Vezi celelalte articole</Link>.</p>}
+          : <p className="mx-auto max-w-[760px] px-5 md:px-8 text-[17px] text-[#64748B]">Conținutul acestui articol nu este încă disponibil. <Link to="/blog/" className="font-semibold text-[#0B1930] underline underline-offset-4">Vezi celelalte articole</Link>.</p>}
       </div>
 
       <section className="bg-white pb-20">

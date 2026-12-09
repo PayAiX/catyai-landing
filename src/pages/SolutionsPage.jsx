@@ -87,7 +87,7 @@ export default function SolutionsPage() {
       <SEO
         title="Solutions — Built for Your Industry | CatyAI"
         description="AI infrastructure tailored for Healthcare, Enterprise SaaS, and E-commerce, built for scale."
-        canonical="https://catyai.io/solutions"
+        canonical="https://catyai.io/solutions/"
       />
       <style>{`
         .sol-hero {
@@ -464,7 +464,7 @@ export default function SolutionsPage() {
         <p className="sol-cta-sub">We'll map the right configuration for your industry, compliance requirements, and growth targets.</p>
         <div className="sol-cta-row">
           <a href="https://app.catyai.io/register" className="sol-cta-primary">Book a Call</a>
-          <Link to="/pricing" className="sol-cta-secondary">View Pricing</Link>
+          <Link to="/pricing/" className="sol-cta-secondary">View Pricing</Link>
         </div>
       </section>
 

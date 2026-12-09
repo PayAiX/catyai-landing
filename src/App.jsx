@@ -1564,14 +1564,14 @@ function Header() {
                   {/* Invisible bridge to cover gap */}
                   <div className="absolute top-full left-0 w-64 h-2" />
                   <div className="absolute top-full left-0 mt-2 w-64 bg-[#010A1F] border border-[#1a2744] rounded-xl shadow-xl overflow-hidden">
-                  <Link to="/geo-gateway" className="flex items-center gap-3 px-4 py-3 hover:bg-[#0A1628] transition-colors" onClick={() => setProductsOpen(false)}>
+                  <Link to="/geo-gateway/" className="flex items-center gap-3 px-4 py-3 hover:bg-[#0A1628] transition-colors" onClick={() => setProductsOpen(false)}>
                     <span className="text-2xl">🌍</span>
                     <div>
                       <div className="text-white font-medium">{t.nav.geoGateway}</div>
                       <div className="text-gray-400 text-xs">{t.nav.geoGatewayDesc}</div>
                     </div>
                   </Link>
-                  <Link to="/infrastructura" className="flex items-center gap-3 px-4 py-3 hover:bg-[#0A1628] transition-colors" onClick={() => setProductsOpen(false)}>
+                  <Link to="/infrastructura/" className="flex items-center gap-3 px-4 py-3 hover:bg-[#0A1628] transition-colors" onClick={() => setProductsOpen(false)}>
                     <span className="text-lg">🧠</span>
                     <div>
                       <div className="text-sm font-medium text-white">Infrastructură</div>
@@ -1611,7 +1611,7 @@ function Header() {
             <div className="flex flex-col gap-4">
               {/* Mobile Products Section */}
               <div className="text-gray-500 text-xs uppercase tracking-wider">{t.nav.products}</div>
-              <Link to="/geo-gateway" className="text-white hover:text-gray-200 font-medium pl-3" onClick={() => setMobileMenuOpen(false)}>🌍 {t.nav.geoGateway}</Link>
+              <Link to="/geo-gateway/" className="text-white hover:text-gray-200 font-medium pl-3" onClick={() => setMobileMenuOpen(false)}>🌍 {t.nav.geoGateway}</Link>
 
               <hr className="border-[#1a2744]" />
               <a href="#solutions" className="text-gray-300 hover:text-white" onClick={() => setMobileMenuOpen(false)}>{t.nav.pricing}</a>
@@ -2755,7 +2755,7 @@ function ProduseNoi() {
       ...t.products3.geoGateway,
       color: 'from-gold to-[#D4B57A]',
       borderColor: 'border-gold/30 hover:border-gold/60',
-      link: '/geo-gateway',
+      link: '/geo-gateway/',
       icon: '🌍'
     }
   ]
@@ -3091,7 +3091,7 @@ function AppContent() {
             <Route path="/ro/geo-gateway" element={<GeoGateway locale="ro" />} />
             <Route path="/ro/trust-gateway" element={<TrustGateway locale="ro" />} />
             <Route path="/ro/campanii" element={<Navigate to="/" replace />} />
-            <Route path="/marketplace" element={<Navigate to="/agentic-marketplace" replace />} />
+            <Route path="/marketplace" element={<Navigate to="/agentic-marketplace/" replace />} />
             <Route path="/research/zero-trust-ai-ads-en" element={<ZeroTrustAiAdsEn />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogArticle />} />

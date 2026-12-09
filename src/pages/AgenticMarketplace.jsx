@@ -578,7 +578,7 @@ export default function AgenticMarketplace() {
 
   return (
     <>
-      <SEO title={t.meta.title} description={t.meta.desc} canonical="https://catyai.io/agentic-marketplace" />
+      <SEO title={t.meta.title} description={t.meta.desc} canonical="https://catyai.io/agentic-marketplace/" />
       <Helmet><script type="application/ld+json">{JSON.stringify(JSON_LD)}</script></Helmet>
 
       <div className="min-h-screen bg-[#0a0f1c] text-[#c7d0e0] font-sans antialiased">

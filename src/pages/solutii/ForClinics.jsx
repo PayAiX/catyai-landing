@@ -7,7 +7,7 @@ const jsonLd = {
   applicationCategory: 'BusinessApplication',
   description: 'AI assistant that handles appointment booking and answers questions about services and insurance 24/7. No dedicated receptionist needed.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
-  availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/clinici-medicale', serviceType: 'AI Medical Appointment Assistant' },
+  availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/clinici-medicale/', serviceType: 'AI Medical Appointment Assistant' },
   provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
@@ -19,7 +19,7 @@ const T = {
     heroLead: '24/7 appointment booking — patients always get a response, your reception is never overwhelmed.',
     heroSub: 'AI assistant that handles bookings, answers insurance and service questions — around the clock. No dedicated staff needed.',
     ctaPrimary: 'Start free — 2 minute setup →',
-    ctaSecondary: { label: 'See pricing', to: '/pricing' },
+    ctaSecondary: { label: 'See pricing', to: '/pricing/' },
     painsTitle: 'Problems costing you patients every day',
     painsSub: 'Sound familiar? CatyAI handles all of these automatically.',
     pains: [
@@ -54,7 +54,7 @@ const T = {
     heroLead: 'Programări 24/7 — pacienții primesc mereu răspuns, recepția ta nu e niciodată copleșită.',
     heroSub: 'Asistent AI care preia programări și răspunde la întrebări despre servicii și asigurări — non-stop, fără personal dedicat.',
     ctaPrimary: 'Începe gratuit — setup în 2 minute →',
-    ctaSecondary: { label: 'Vezi prețurile', to: '/pricing' },
+    ctaSecondary: { label: 'Vezi prețurile', to: '/pricing/' },
     painsTitle: 'Probleme care te costă pacienți zilnic',
     pains: [
       { icon: '📞', title: 'Pacienți care sună la 22:00.', desc: 'Au nevoie de o programare urgentă. Nu răspunde nimeni. Până dimineața s-au programat la altă clinică — și tu n-ai știut că au încercat.' },

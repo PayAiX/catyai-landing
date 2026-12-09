@@ -14,10 +14,10 @@ const MENU_COPY = {
       id: 'platforma',
       label: 'Platformă',
       items: [
-        { label: 'Commercial Intelligence OS', text: 'Sistemul care leagă produsele, cumpărătorii, concurența și profitul.', href: '/commercial-intelligence-os' },
-        { label: 'Profit Intelligence', text: 'Contribuția economică a fiecărei comenzi, cu proveniența datelor.', href: '/profit-intelligence' },
-        { label: 'Catalog Intelligence', text: 'Produse înțelese, descoperite și cumpărate, pe toate canalele.', href: '/catalog-intelligence' },
-        { label: 'Traffic Intelligence', text: 'Mai puțin trafic inutil, mai multe oportunități comerciale.', href: '/traffic-intelligence' },
+        { label: 'Commercial Intelligence OS', text: 'Sistemul care leagă produsele, cumpărătorii, concurența și profitul.', href: '/commercial-intelligence-os/' },
+        { label: 'Profit Intelligence', text: 'Contribuția economică a fiecărei comenzi, cu proveniența datelor.', href: '/profit-intelligence/' },
+        { label: 'Catalog Intelligence', text: 'Produse înțelese, descoperite și cumpărate, pe toate canalele.', href: '/catalog-intelligence/' },
+        { label: 'Traffic Intelligence', text: 'Mai puțin trafic inutil, mai multe oportunități comerciale.', href: '/traffic-intelligence/' },
         { label: 'CatyAI Shop', text: 'Marketplace cu căutare în limbaj natural și comparație de oferte.', href: 'https://shop.catyai.io/', external: true },
       ],
     },
@@ -33,7 +33,7 @@ const MENU_COPY = {
     },
     { label: 'Cum funcționează', href: '/#cum-lucram' },
     { label: 'Rezultate', href: '/#dovezi' },
-    { label: 'Prețuri', href: '/pricing' },
+    { label: 'Prețuri', href: '/pricing/' },
     { label: 'Despre noi', href: '/#echipa' },
   ],
   en: [
@@ -41,10 +41,10 @@ const MENU_COPY = {
       id: 'platforma',
       label: 'Platform',
       items: [
-        { label: 'Commercial Intelligence OS', text: 'The system that connects products, buyers, competition and profit.', href: '/commercial-intelligence-os' },
-        { label: 'Profit Intelligence', text: 'The economic contribution of every order, with data provenance.', href: '/profit-intelligence' },
-        { label: 'Catalog Intelligence', text: 'Products that are understood, discovered and bought, on every channel.', href: '/catalog-intelligence' },
-        { label: 'Traffic Intelligence', text: 'Less wasted traffic, more relevant commercial opportunities.', href: '/traffic-intelligence' },
+        { label: 'Commercial Intelligence OS', text: 'The system that connects products, buyers, competition and profit.', href: '/commercial-intelligence-os/' },
+        { label: 'Profit Intelligence', text: 'The economic contribution of every order, with data provenance.', href: '/profit-intelligence/' },
+        { label: 'Catalog Intelligence', text: 'Products that are understood, discovered and bought, on every channel.', href: '/catalog-intelligence/' },
+        { label: 'Traffic Intelligence', text: 'Less wasted traffic, more relevant commercial opportunities.', href: '/traffic-intelligence/' },
         { label: 'CatyAI Shop', text: 'A marketplace with natural-language search and offer comparison.', href: 'https://shop.catyai.io/', external: true },
       ],
     },
@@ -60,7 +60,7 @@ const MENU_COPY = {
     },
     { label: 'How it works', href: '/#cum-lucram' },
     { label: 'Results', href: '/#dovezi' },
-    { label: 'Pricing', href: '/pricing' },
+    { label: 'Pricing', href: '/pricing/' },
     { label: 'About us', href: '/#echipa' },
   ],
 };
@@ -79,7 +79,7 @@ function menuFor(locale) {
 // Comutatorul RO / EN: duce la aceeași pagină în cealaltă limbă (sau la prima pagină, dacă nu există).
 function LangSwitch({ pathname, locale, label }) {
   const base = stripLocale(pathname);
-  const targets = { ro: base, en: EN_PAGES.includes(base) ? localizePath(base, 'en') : '/en' };
+  const targets = { ro: localizePath(base, 'ro'), en: EN_PAGES.includes(base) ? localizePath(base, 'en') : '/en/' };
   return (
     <ul aria-label={label} className="flex items-center rounded-full bg-[#F1F5F9] p-0.5 text-[12.5px] font-bold">
       {['ro', 'en'].map((l) => (
@@ -185,7 +185,7 @@ export function SiteHeader() {
   return (
     <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
       <div className="mx-auto max-w-[1360px] px-5 md:px-8 h-[76px] flex items-center justify-between gap-8">
-        <a href={locale === 'en' ? '/en' : '/'} aria-label={ui.home} className="flex items-center gap-4 shrink-0">
+        <a href={locale === 'en' ? '/en/' : '/'} aria-label={ui.home} className="flex items-center gap-4 shrink-0">
           <picture>
             <source srcSet="/brand/catyai-wordmark.webp" type="image/webp" />
             <img src="/brand/catyai-wordmark.png" alt="CatyAI" width="400" height="80" className="h-[34px] w-auto" />

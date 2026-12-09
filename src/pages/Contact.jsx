@@ -202,7 +202,7 @@ export default function Contact() {
       <SEO
         title="Contact CatyAI - Get in Touch"
         description="Contact the CatyAI team for sales inquiries, technical support, or partnership opportunities. We're here to help."
-        url="https://catyai.io/contact"
+        url="https://catyai.io/contact/"
       />
 
       <GlobalHeader lang={lang} />

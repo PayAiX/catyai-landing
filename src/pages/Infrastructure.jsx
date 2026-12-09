@@ -72,12 +72,12 @@ export default function Infrastructure() {
           content="Monitorizare continuă a vizibilității în AI (ChatGPT, Claude), date de business verificate și llms.txt dinamic. Afacerea ta, prezentată corect de asistenții AI."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://catyai.io/infrastructura" />
-        <meta property="og:image" content="https://catyai.io/og-image.png" />
+        <meta property="og:url" content="https://catyai.io/infrastructura/" />
+        <meta property="og:image" content="https://catyai.io/catyai-og-20261209.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/png" />
-        <link rel="canonical" href="https://catyai.io/infrastructura" />
+        <link rel="canonical" href="https://catyai.io/infrastructura/" />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 
@@ -199,13 +199,13 @@ export default function Infrastructure() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                to="/features"
+                to="/features/"
                 className="px-8 py-3 rounded-lg border border-gold/30 text-gold font-semibold text-base hover:bg-gold/10 transition-colors"
               >
                 Discover how it works →
               </Link>
               <Link
-                to="/pricing"
+                to="/pricing/"
                 className="px-8 py-3 rounded-lg bg-gold text-[#010A1F] font-bold text-base hover:bg-gold/90 transition-colors"
               >
                 Start free — 2 minute setup

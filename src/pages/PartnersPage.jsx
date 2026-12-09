@@ -60,7 +60,7 @@ export default function PartnersPage() {
       <SEO
         title="Partner Program — White-Label & Reseller | CatyAI"
         description="Own the GEO standard in your market. White-label CatyAI for your agency, resell AI infrastructure, or build native integrations through our Technology Partner program."
-        canonical="https://catyai.io/partners"
+        canonical="https://catyai.io/partners/"
       />
       <style>{`
         .par-hero {

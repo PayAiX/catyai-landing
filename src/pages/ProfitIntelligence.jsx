@@ -78,7 +78,7 @@ export default function ProfitIntelligence() {
   const locale = useLocale();
   const c = COPY[locale];
   return (
-    <CommerceShell url="https://catyai.io/profit-intelligence" title={c.title} description={c.description} seo={{
+    <CommerceShell url="https://catyai.io/profit-intelligence/" title={c.title} description={c.description} seo={{
       faq: piData(locale).FAQ.map((f) => ({ question: f.q, answer: f.a })),
       about: ({ url }) => serviceId(url),
       graph: ({ url, description }) => [serviceNode({ url, name: 'CatyAI Profit Intelligence', description, locale }), softwareNode(locale)],

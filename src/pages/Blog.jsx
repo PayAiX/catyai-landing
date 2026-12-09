@@ -19,7 +19,7 @@ function Meta({ a, light }) {
 
 function Featured({ a }) {
   return (
-    <Link to={`/blog/${a.slug}`} className="group grid lg:grid-cols-12 rounded-[32px] bg-[#0B1930] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7900]">
+    <Link to={`/blog/${a.slug}/`} className="group grid lg:grid-cols-12 rounded-[32px] bg-[#0B1930] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7900]">
       <div className="lg:col-span-7 aspect-[16/9] lg:aspect-auto lg:min-h-[420px] overflow-hidden">
         <BlogCover article={a} priority className="transition-transform duration-700 group-hover:scale-[1.03]" />
       </div>
@@ -36,7 +36,7 @@ function Featured({ a }) {
 
 function Card({ a }) {
   return (
-    <Link to={`/blog/${a.slug}`} className="group flex flex-col rounded-[24px] bg-white border border-[#E2E8F0] overflow-hidden hover:border-[#0B1930]/25 hover:shadow-[0_30px_60px_-36px_rgba(11,25,48,0.5)] transition-[box-shadow,border-color] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7900]">
+    <Link to={`/blog/${a.slug}/`} className="group flex flex-col rounded-[24px] bg-white border border-[#E2E8F0] overflow-hidden hover:border-[#0B1930]/25 hover:shadow-[0_30px_60px_-36px_rgba(11,25,48,0.5)] transition-[box-shadow,border-color] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7900]">
       <div className="aspect-[16/9] overflow-hidden"><BlogCover article={a} className="transition-transform duration-700 group-hover:scale-[1.04]" /></div>
       <div className="flex-1 flex flex-col p-6">
         <Meta a={a} />
@@ -72,7 +72,7 @@ export default function Blog() {
   const grid = filtered ? list : rest;
 
   return (
-    <CommerceShell url="https://catyai.io/blog" title="Blog CatyAI · Comerț agentic, GEO și e-commerce" description="Ghiduri și analize despre comerțul asistat de AI, vizibilitatea produselor în Google Shopping și în asistenții AI, marketplace-uri și profitabilitatea magazinelor online.">
+    <CommerceShell url="https://catyai.io/blog/" title="Blog CatyAI · Comerț agentic, GEO și e-commerce" description="Ghiduri și analize despre comerțul asistat de AI, vizibilitatea produselor în Google Shopping și în asistenții AI, marketplace-uri și profitabilitatea magazinelor online.">
       <header className="bg-[#F5F7FA]">
         <div className="mx-auto max-w-[1360px] px-5 md:px-8 pt-32 pb-14 md:pt-40 md:pb-16 grid lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">

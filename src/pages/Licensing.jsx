@@ -33,7 +33,7 @@ export default function Licensing() {
       <SEO
         title="Licensing — CatyAI Legal Information"
         description="CatyAI dual licensing: Community (AGPL-3.0) for research and personal use, Enterprise (Proprietary) for commercial SaaS, white-label, and OEM."
-        canonical="https://catyai.io/licensing"
+        canonical="https://catyai.io/licensing/"
       />
       <style>{`
         .lic-page { background: #010A1F; min-height: 100vh; }
@@ -290,7 +290,7 @@ export default function Licensing() {
                 <div className="lic-tier-row"><span>Cost:</span><span className="free">FREE</span></div>
                 <div className="lic-tier-row"><span>For:</span><span>Research, personal, non-commercial</span></div>
               </div>
-              <Link to="/license-agpl" className="lic-tier-link">
+              <Link to="/license-agpl/" className="lic-tier-link">
                 View Full License Text →
               </Link>
               <div className="lic-feat-label">Features</div>

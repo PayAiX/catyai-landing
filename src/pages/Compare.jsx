@@ -294,7 +294,7 @@ export default function Compare({ locale }) {
             <div className="hidden md:flex items-center gap-6">
               <Link to="/#features" className="text-gray-300 hover:text-white transition-colors text-sm">{t.nav.features}</Link>
               <Link to="/#pricing" className="text-gray-300 hover:text-white transition-colors text-sm">{t.nav.pricing}</Link>
-              <Link to="/contact" className="text-gray-300 hover:text-white transition-colors text-sm">{t.nav.contact}</Link>
+              <Link to="/contact/" className="text-gray-300 hover:text-white transition-colors text-sm">{t.nav.contact}</Link>
               <a href="https://app.catyai.io" className="px-4 py-2 bg-primary-500 text-white rounded-lg font-medium hover:bg-primary-600 transition-colors text-sm">
                 {t.nav.dashboard}
               </a>

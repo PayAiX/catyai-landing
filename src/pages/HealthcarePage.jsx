@@ -730,7 +730,7 @@ export default function HealthcarePage() {
             {t.heroBody}
           </p>
           <div style={{ display: 'flex', gap: '0.875rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
-            <Link to="/contact" style={{ padding: '0.9rem 2rem', borderRadius: '12px', background: '#C8A165', color: '#010A1F', fontWeight: 700, fontSize: '0.95rem', boxShadow: '0 4px 24px rgba(200,161,101,0.4)', transition: 'all 0.2s', textDecoration: 'none', display: 'inline-block' }}>
+            <Link to="/contact/" style={{ padding: '0.9rem 2rem', borderRadius: '12px', background: '#C8A165', color: '#010A1F', fontWeight: 700, fontSize: '0.95rem', boxShadow: '0 4px 24px rgba(200,161,101,0.4)', transition: 'all 0.2s', textDecoration: 'none', display: 'inline-block' }}>
               {t.heroCta}
             </Link>
             <a href="#features" style={{ padding: '0.9rem 2rem', borderRadius: '12px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', color: '#f8fafc', fontWeight: 600, fontSize: '0.95rem', backdropFilter: 'blur(8px)', transition: 'all 0.2s', textDecoration: 'none', display: 'inline-block' }}>
@@ -849,7 +849,7 @@ export default function HealthcarePage() {
             {t.finalBody}
           </p>
           <div style={{ display: 'flex', gap: '0.875rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/contact" style={{ padding: '0.875rem 2rem', borderRadius: '12px', background: '#C8A165', color: '#010A1F', fontWeight: 700, fontSize: '0.95rem', boxShadow: '0 4px 24px rgba(200,161,101,0.35)', textDecoration: 'none', display: 'inline-block' }}>
+            <Link to="/contact/" style={{ padding: '0.875rem 2rem', borderRadius: '12px', background: '#C8A165', color: '#010A1F', fontWeight: 700, fontSize: '0.95rem', boxShadow: '0 4px 24px rgba(200,161,101,0.35)', textDecoration: 'none', display: 'inline-block' }}>
               {t.finalBtn}
             </Link>
             <Link to="/trust" style={{ padding: '0.875rem 2rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', fontWeight: 600, fontSize: '0.95rem', textDecoration: 'none', display: 'inline-block' }}>

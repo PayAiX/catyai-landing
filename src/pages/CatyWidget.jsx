@@ -537,7 +537,7 @@ export default function CatyWidget() {
             <p className="wgt-sub">{t.heroSubtitle}</p>
             <div className="wgt-cta-row">
               <a href="https://app.catyai.io/register" className="wgt-btn-primary">{t.heroCta}</a>
-              <Link to="/contact" className="wgt-btn-ghost">{t.heroCtaSecondary}</Link>
+              <Link to="/contact/" className="wgt-btn-ghost">{t.heroCtaSecondary}</Link>
             </div>
             <div className="wgt-trust">
               <span>{t.trustBadge1}</span>
@@ -718,7 +718,7 @@ export default function CatyWidget() {
           <h2 className="wgt-cta-h">{t.ctaTitle}</h2>
           <p className="wgt-cta-sub">{t.ctaSubtitle}</p>
           <a href="https://app.catyai.io/register" className="wgt-btn-primary">{t.ctaButton}</a>
-          <Link to="/contact" className="wgt-cta-demo">{t.ctaDemo}</Link>
+          <Link to="/contact/" className="wgt-cta-demo">{t.ctaDemo}</Link>
         </section>
 
         <FooterV9 />

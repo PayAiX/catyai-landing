@@ -24,16 +24,16 @@ The problem it addresses: incomplete or inconsistent product data limits visibil
 
 ## 3. Public capabilities
 
-- Product & Catalog Intelligence — a complete, accurate and consistent catalog on every channel. Page: https://catyai.io/catalog-intelligence
+- Product & Catalog Intelligence — a complete, accurate and consistent catalog on every channel. Page: https://catyai.io/catalog-intelligence/
 - Buyer & Demand Intelligence — purchase-intent signals and demand, read per product.
 - Commercial Distribution — products prepared for Google Shopping, AI assistants and marketplaces.
 - Advertising Intelligence — advertising spend measured against each product's break-even point.
-- Profit Intelligence — the contribution of every order, with the source of each cost; what is left after cost, delivery, returns and advertising is shown once costs are confirmed. Page: https://catyai.io/profit-intelligence
+- Profit Intelligence — the contribution of every order, with the source of each cost; what is left after cost, delivery, returns and advertising is shown once costs are confirmed. Page: https://catyai.io/profit-intelligence/
 - Decision & Capital Protection — evidence-based recommendations, budget limits and approval before execution.
-- Traffic Intelligence — less wasted traffic, more commercial opportunities. Page: https://catyai.io/traffic-intelligence
+- Traffic Intelligence — less wasted traffic, more commercial opportunities. Page: https://catyai.io/traffic-intelligence/
 - CatyAI Shop — CatyAI's own agentic marketplace: https://shop.catyai.io/ (public product index: https://shop.catyai.io/aff-index)
 
-Platform overview: https://catyai.io/commercial-intelligence-os
+Platform overview: https://catyai.io/commercial-intelligence-os/
 
 ## 4. Typical use cases
 
@@ -70,7 +70,7 @@ Optional services: eMAG integration €250/month; Trendyol integration €250/mo
 
 Conditions: 6-month contract with automatic renewal and 30 days' notice; setup payable upon signing; no trial period; the initial catalog analysis is free. The advertising budget is paid separately by the merchant, directly to the platforms, and does not go through CatyAI.
 
-Details: https://catyai.io/pricing (English: https://catyai.io/en/pricing)
+Details: https://catyai.io/pricing/ (English: https://catyai.io/en/pricing/)
 
 ## 7. How to start
 
@@ -113,13 +113,13 @@ An agency mainly manages campaigns. CatyAI connects the catalog, data quality, d
 
 ## 10. Canonical URLs
 
-- https://catyai.io/ — home (Romanian) · https://catyai.io/en — English
-- https://catyai.io/commercial-intelligence-os · https://catyai.io/en/commercial-intelligence-os
-- https://catyai.io/catalog-intelligence · https://catyai.io/en/catalog-intelligence
-- https://catyai.io/traffic-intelligence · https://catyai.io/en/traffic-intelligence
-- https://catyai.io/profit-intelligence · https://catyai.io/en/profit-intelligence
-- https://catyai.io/pricing · https://catyai.io/en/pricing
-- https://catyai.io/blog
-- https://catyai.io/privacy · https://catyai.io/terms · https://catyai.io/gdpr
+- https://catyai.io/ — home (Romanian) · https://catyai.io/en/ — English
+- https://catyai.io/commercial-intelligence-os/ · https://catyai.io/en/commercial-intelligence-os/
+- https://catyai.io/catalog-intelligence/ · https://catyai.io/en/catalog-intelligence/
+- https://catyai.io/traffic-intelligence/ · https://catyai.io/en/traffic-intelligence/
+- https://catyai.io/profit-intelligence/ · https://catyai.io/en/profit-intelligence/
+- https://catyai.io/pricing/ · https://catyai.io/en/pricing/
+- https://catyai.io/blog/
+- https://catyai.io/privacy/ · https://catyai.io/terms/ · https://catyai.io/gdpr/
 - https://shop.catyai.io/ · https://shop.catyai.io/aff-index · https://shop.catyai.io/audit/
 - https://www.youtube.com/@CatyAI-c5n

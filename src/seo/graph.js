@@ -11,8 +11,8 @@ export const ID = {
   org: `${SITE}/#organization`,
   logo: `${SITE}/#logo`,
   website: `${SITE}/#website`,
-  os: `${SITE}/commercial-intelligence-os#software`,
-  offers: `${SITE}/pricing#offers`,
+  os: `${SITE}/commercial-intelligence-os/#software`,
+  offers: `${SITE}/pricing/#offers`,
   person: (slug) => `${SITE}/#person-${slug}`,
 };
 
@@ -112,7 +112,7 @@ export const softwareNode = (locale) => ({
   '@type': 'SoftwareApplication',
   '@id': ID.os,
   name: 'CatyAI Commercial Intelligence OS',
-  url: `${SITE}/commercial-intelligence-os`,
+  url: `${SITE}/commercial-intelligence-os/`,
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
   description: OS_TEXT[locale] ?? OS_TEXT.ro,
@@ -125,7 +125,7 @@ export const softwareNode = (locale) => ({
     lowPrice: Math.min(...monthly),
     highPrice: Math.max(...monthly),
     offerCount: PLANS.length,
-    url: `${SITE}/pricing`,
+    url: `${SITE}/pricing/`,
   },
 });
 
@@ -173,7 +173,7 @@ export const serviceNode = ({ url, name, description, locale }) => ({
   provider: { '@id': ID.org },
   isRelatedTo: { '@id': ID.os },
   areaServed: { '@type': 'Country', name: locale === 'en' ? 'Romania' : 'România' },
-  offers: { '@type': 'Offer', url: `${SITE}${locale === 'en' ? '/en' : ''}/pricing`, seller: { '@id': ID.org } },
+  offers: { '@type': 'Offer', url: `${SITE}${locale === 'en' ? '/en/' : ''}/pricing/`, seller: { '@id': ID.org } },
 });
 
 // Textul vizibil al FAQ poate conține legături Markdown; în date structurate rămâne doar textul.

@@ -7,7 +7,7 @@ const jsonLd = {
   applicationCategory: 'BusinessApplication',
   description: 'AI assistant that answers product questions, recovers abandoned carts on WhatsApp, and increases conversion. Works with Shopify, WooCommerce, GoMag.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
-  availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/ecommerce', serviceType: 'AI E-commerce Sales Assistant' },
+  availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/ecommerce/', serviceType: 'AI E-commerce Sales Assistant' },
   provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
@@ -48,7 +48,7 @@ const T = {
     finalTitle: 'More sales, less support tickets',
     finalSub: 'CatyAI turns visitors into buyers — and buyers into repeat customers.',
     finalPrimary: 'Start free →',
-    finalSecondary: { label: 'Compare with alternatives', to: '/compare' },
+    finalSecondary: { label: 'Compare with alternatives', to: '/compare/' },
   },
   ro: {
     meta: { title: 'CatyAI pentru magazine online — Asistent AI care răspunde 24/7 | Shopify, WooCommerce, GoMag', desc: 'CatyAI răspunde instant la întrebări despre produse, stoc și livrare și urmărește automat coșurile abandonate pe WhatsApp. Setup în 5 minute.' },
@@ -82,7 +82,7 @@ const T = {
     ],
     finalTitle: 'Mai multe vânzări, mai puține tichete de suport.',
     finalPrimary: 'Începe gratuit →',
-    finalSecondary: { label: 'Compară cu alternativele', to: '/ro/compare' },
+    finalSecondary: { label: 'Compară cu alternativele', to: '/ro/compare/' },
   },
 }
 

@@ -283,7 +283,7 @@ export default function TrustGateway({ locale }) {
             <p className="tg-sub">{t.sub}</p>
             <div className="tg-btns">
               <a href="https://api.catyai.io/.well-known/jwks.json" target="_blank" rel="noopener noreferrer" className="tg-btn tg-btn-primary">{t.ctaPrimary} ↗</a>
-              <Link to="/research/zero-trust-ai-ads-en" className="tg-btn tg-btn-ghost">{t.ctaSecondary}</Link>
+              <Link to="/research/zero-trust-ai-ads-en/" className="tg-btn tg-btn-ghost">{t.ctaSecondary}</Link>
             </div>
           </div>
         </section>
@@ -358,11 +358,11 @@ export default function TrustGateway({ locale }) {
             <h2 className="tg-h2">{t.chainH2}</h2>
             <p className="tg-lead">{t.chainLead}</p>
             <div className="tg-nav" style={{ textAlign: 'left' }}>
-              <Link to="/geo-gateway" className="tg-navcard">
+              <Link to="/geo-gateway/" className="tg-navcard">
                 <div className="lbl">{t.prevLabel}</div>
                 <div className="t">{t.prevTitle} →</div>
               </Link>
-              <Link to="/agentic-marketplace" className="tg-navcard next">
+              <Link to="/agentic-marketplace/" className="tg-navcard next">
                 <div className="lbl">{t.nextLabel}</div>
                 <div className="t">{t.nextTitle} →</div>
               </Link>

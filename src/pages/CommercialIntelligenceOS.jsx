@@ -30,7 +30,7 @@ export default function CommercialIntelligenceOS() {
   const locale = useLocale();
   const entities = { about: ID.os, graph: () => [softwareNode(locale)] };
   return (
-    <CommerceShell url="https://catyai.io/commercial-intelligence-os" title={seo.title} description={seo.description} seo={entities}>
+    <CommerceShell url="https://catyai.io/commercial-intelligence-os/" title={seo.title} description={seo.description} seo={entities}>
       <Hero />
       <CommercialExperiences />
       <DecisionLoop />
