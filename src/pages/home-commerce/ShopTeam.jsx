@@ -5,7 +5,7 @@ import { ExternalLink } from 'lucide-react';
 // Portretele au fost furnizate de owner (9.12.2026); monograma rămâne rezervă pentru `photo: null`.
 const TEAM = [
   {
-    name: 'Adrian Vitan Lopes',
+    name: 'Adrian Vitan',
     initials: 'AV',
     role: 'Fondator PayAi-X · arhitectul platformei CatyAI',
     text: 'Construiește tehnologia din spatele serviciului: preluarea catalogului, feedurile pentru Google și asistenții AI, integrările cu eMAG și Trendyol și sistemul de decizie comercială.',
