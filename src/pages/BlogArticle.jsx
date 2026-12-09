@@ -48,7 +48,7 @@ export default function BlogArticle() {
       title={`${article.title} · Blog CatyAI`}
       description={content?.metaDescription || article.excerpt}
       seo={{
-        image: article.cover ? `https://catyai.io${article.cover}` : 'https://catyai.io/catyai-og-20261209.png',
+        image: article.cover ? `https://catyai.io${article.cover}` : 'https://catyai.io/catyai-og-20261209-v2.png',
         type: 'article',
         article: { type: 'BlogPosting', publishedTime: article.dateIso || article.date, modifiedTime: article.dateModified, author: 'CatyAI', tags: article.keywords },
         // Schema din conținut (FAQ etc.) intră în graful unic; Article vechi nu se repetă (BlogPosting vine din SEO).

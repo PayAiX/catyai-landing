@@ -105,7 +105,7 @@ export default function Press() {
         <meta name="description" content="CatyAI & PayAi-X Newsroom. Featured in Ziarul Financiar, AIthority, Start-up.ro. Media kit, brand assets, and press coverage." />
         <meta property="og:title" content="Press & Newsroom — CatyAI" />
         <meta property="og:description" content="CatyAI & PayAi-X Newsroom. Featured in Ziarul Financiar, AIthority, Start-up.ro. Media kit, brand assets, and press coverage." />
-        <meta property="og:image" content="https://catyai.io/catyai-og-20261209.png" />
+        <meta property="og:image" content="https://catyai.io/catyai-og-20261209-v2.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/png" />
