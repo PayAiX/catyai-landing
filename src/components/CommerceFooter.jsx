@@ -1,10 +1,10 @@
-import { ArrowUpRight, ArrowRight, Mail, Globe } from 'lucide-react';
+import { ArrowUpRight, Mail, Globe } from 'lucide-react';
 import { AUDIT_URL } from '../data/links';
 import '../pages/home-commerce/commerce.css';
 
 // Footer unic catyai.io (cerut de owner 9.12.2026, folosit pe toate paginile prin FooterV9).
-// Footer CatyAI Commerce — aceeași structură ca FooterV9 de pe catyai.io (bloc de deschidere,
-// 4 coloane + brand, wordmark supradimensionat, rând legal), în pe fundal crem, cu accente bleumarin + portocaliu.
+// Footer Deep Navy #071222 (corecție senior 9.12.2026): coloane + brand și rând legal. Fără bloc CTA
+// (fiecare pagină își are CTA-ul final) și fără wordmark supradimensionat.
 // Fără formular de newsletter fals și fără „All systems operational” / cifre live neverificate.
 
 const COLUMNS = [
@@ -44,7 +44,6 @@ const COLUMNS = [
     links: [
       ['Blog', '/blog'],
       ['Documentație', 'https://docs.catyai.io'],
-      ['Analiza catalogului', AUDIT_URL],
     ],
   },
   {
@@ -78,32 +77,11 @@ const isExternal = (href) => href.startsWith('http');
 export default function CommerceFooter() {
   return (
     <div className="cc">
-    <footer className="cc-footer" aria-labelledby="cc-footer-title">
-      {/* Bloc de deschidere: mesaj + pas următor */}
-      <div className="cc-wrap py-16 grid md:grid-cols-2 gap-10 border-b cc-footer-sep">
-        <div>
-          <p className="cc-footer-kicker mb-4">Intelligence. Growth. Profit.</p>
-          <h2 id="cc-footer-title" className="cc-display text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mb-3">
-            Transformă datele comerciale<br />în decizii mai bune.
-          </h2>
-          <p className="text-[var(--cc-footer-ink)] max-w-md">
-            Începe cu o analiză a catalogului: ce date lipsesc, ce produse merită corectate și unde se pierde vizibilitate.
-          </p>
-        </div>
-        <div className="flex flex-col justify-center gap-3 md:items-end">
-          <a href={AUDIT_URL} className="cc-btn cc-btn-primary">
-            Solicită analiza catalogului <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" />
-          </a>
-          <a href="mailto:contact@catyai.io" className="cc-footer-link text-sm">
-            <Mail className="w-4 h-4" aria-hidden="true" /> contact@catyai.io
-          </a>
-        </div>
-      </div>
-
+    <footer className="cc-footer" aria-label="Subsol CatyAI">
       {/* Coloane */}
-      <div className="cc-wrap py-16 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.6fr_repeat(5,1fr)] gap-10">
-        <div className="sm:col-span-2 md:col-span-3 lg:col-span-1">
-          <img src="/brand/catyai-logo-v3.png" alt="CatyAI — Commercial Intelligence OS" width="896" height="200" loading="lazy" className="h-12 w-auto mb-5" />
+      <div className="cc-wrap py-14 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.6fr_repeat(5,1fr)] gap-10">
+        <div className="col-span-2 md:col-span-3 lg:col-span-1">
+          <img src="/brand/catyai-logo-on-navy.png" alt="CatyAI — Commercial Intelligence OS" width="896" height="200" loading="lazy" className="h-11 w-auto mb-5" />
           <p className="text-sm leading-relaxed text-[var(--cc-footer-ink)] max-w-xs mb-6">
             Serviciu administrat de catalog și distribuție pentru magazine online cu sute sau mii de produse.
           </p>
@@ -125,18 +103,13 @@ export default function CommerceFooter() {
               {col.links.map(([label, href]) => (
                 <li key={label}>
                   <a href={href} className="cc-footer-link" {...(isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                    {label} <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    {label}{isExternal(href) && <ArrowUpRight className="w-3 h-3" aria-hidden="true" />}
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
         ))}
-      </div>
-
-      {/* Wordmark supradimensionat, ca pe footer-ul actual */}
-      <div className="overflow-hidden -mb-4 select-none pointer-events-none" aria-hidden="true">
-        <div className="cc-footer-wordmark">Caty<span>AI</span></div>
       </div>
 
       {/* Rând legal */}

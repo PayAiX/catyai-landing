@@ -1,116 +1,111 @@
 import { useState } from 'react';
-import { Check, Minus, ShieldCheck, X } from 'lucide-react';
+import { Check, MoveHorizontal, X } from 'lucide-react';
 import { PRODUCTS } from '../home-commerce/shopShowcase';
 import { SAMPLES, LOOKUP_DATE } from './data';
-import { Kicker, WindowBar } from '../profit-intel/ui';
 import { WRAP } from '../profit-intel/format';
 
-// Înainte / după pe un produs real: comutator de produs + comutator de stare.
-// Arată rezultatul (fișa), niciodată pașii prin care se ajunge la ea.
+// Înainte / după: același produs, două fișe. Cursorul (input range, accesibil din tastatură)
+// extinde o fișă peste cealaltă. Arată rezultatul, nu procesul.
 
-const MODES = [['before', 'Înainte'], ['after', 'După']];
+// Conținutul fiecărei stări stă în jumătatea ei (înainte = stânga, după = dreapta), ca la poziția
+// implicită (50%) ambele fișe să fie complet lizibile; cursorul extinde una peste cealaltă.
 
-function Field({ label, children }) {
+function BeforeBody({ s, p }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)] gap-1 sm:gap-4 py-3">
-      <dt className="text-[12px] font-bold uppercase tracking-[0.1em] text-[#94A3B8]">{label}</dt>
-      <dd className="text-[15px] text-[#0B1930] min-w-0">{children}</dd>
+    <div className="p-7 lg:p-10 flex flex-col">
+      <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#94A3B8]">Feedul comerciantului</p>
+      <div className="mt-5 grid place-items-center rounded-2xl bg-[#E9ECF1] p-5"><img src={p.img} srcSet={p.srcSet} sizes="240px" alt="" width="640" height="640" loading="lazy" className="w-[55%] max-w-[200px] aspect-square object-contain mix-blend-multiply grayscale opacity-60" /></div>
+      <p className="mt-5 font-mono text-[15px] lg:text-[16px] leading-snug text-[#64748B] break-words">{s.record.feedTitle}</p>
+      <p className="mt-4 text-[14.5px] text-[#94A3B8]">Categorie: {s.record.category[0]} · Caracteristici: —</p>
+      <p className="mt-4 text-[14.5px] leading-relaxed text-[#64748B]">{s.beforeNote}</p>
     </div>
   );
 }
 
-function Empty({ children = 'Lipsește' }) {
-  return <span className="inline-flex items-center gap-1.5 text-[14px] text-[#B45309]"><Minus className="w-4 h-4" aria-hidden="true" />{children}</span>;
-}
-
-function BeforeCard({ s }) {
+function AfterBody({ s, p }) {
+  const r = s.record;
   return (
-    <dl className="divide-y divide-[#F1F5F9]">
-      <Field label="Titlu"><span className="font-mono text-[13.5px] text-[#475569] break-words">{s.before.title}</span></Field>
-      <Field label="Categorie">{s.before.category}</Field>
-      <Field label="Caracteristici"><Empty>Nestructurate</Empty><p className="mt-1 text-[13.5px] text-[#64748B]">{s.before.description}</p></Field>
-      <Field label="Răspunde la">{s.before.answers.length ? null : <Empty>Nicio întrebare a cumpărătorului</Empty>}</Field>
-    </dl>
+    <div className="p-7 lg:p-10 flex flex-col">
+      <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#C2410C]">{r.category.join(' › ')}</p>
+      <div className="mt-5 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-5 items-center">
+        <span className="grid place-items-center rounded-2xl bg-[radial-gradient(circle_at_50%_45%,#FFFFFF_0%,#F1F4F8_80%)] p-3 ring-1 ring-[#EEF1F5]"><img src={p.img} srcSet={p.srcSet} sizes="200px" alt={`${r.brand} ${r.model}`} width="640" height="640" loading="lazy" className="w-full aspect-square object-contain mix-blend-multiply" /></span>
+        <div className="min-w-0">
+          <p className="cc-display text-[24px] lg:text-[30px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{r.brand} {r.model}</p>
+          <p className="mt-2 text-[22px] font-extrabold tabular-nums text-[#0B1930]">{r.price}</p>
+          <p className="text-[13.5px] font-semibold text-[#047857]">În stoc · {r.merchant}</p>
+        </div>
+      </div>
+      <ul className="mt-5 flex flex-wrap gap-1.5">{r.features.map((f) => <li key={f} className="rounded-full bg-[#F1F5F9] px-3 py-1.5 text-[13.5px] font-semibold text-[#0B1930]">{f}</li>)}</ul>
+      <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+        {r.quality.map(([k, ok]) => (
+          <li key={k} className={`flex items-center gap-1 ${ok ? 'text-[#64748B]' : 'font-bold text-[#B45309]'}`}>
+            {ok ? <Check className="w-3.5 h-3.5 text-[#10B981]" aria-hidden="true" /> : <X className="w-3.5 h-3.5" aria-hidden="true" />}{k}{!ok && ' lipsește'}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
-function AfterCard({ s }) {
-  const a = s.after;
+// Desktop: cele două fișe suprapuse, fiecare în jumătatea ei, cu cursor de comparație.
+function Slider({ s, p }) {
+  const [pos, setPos] = useState(50);
   return (
-    <dl className="divide-y divide-[#F1F5F9]">
-      <Field label="Titlu"><span className="font-bold">{a.title}</span></Field>
-      <Field label="Categorie">{a.category}</Field>
-      <Field label="Caracteristici">
-        <ul className="flex flex-wrap gap-1.5">{a.attributes.map((t) => <li key={t} className="rounded-full bg-[#F1F5F9] px-2.5 py-1 text-[13px] font-semibold text-[#0B1930]">{t}</li>)}</ul>
-      </Field>
-      {a.answers.length > 0 && (
-        <Field label="Răspunde la">
-          <ul className="space-y-1">{a.answers.map((t) => <li key={t} className="text-[14px] text-[#475569]">„{t}”</li>)}</ul>
-        </Field>
-      )}
-      <Field label="Ofertă">{a.price} · {a.merchant} · în stoc</Field>
-      <Field label="Completitudine">
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-1">
-          {a.quality.map(([k, ok]) => (
-            <li key={k} className={`flex items-center gap-1.5 text-[13px] ${ok ? 'text-[#334155]' : 'font-semibold text-[#B45309]'}`}>
-              {ok ? <Check className="w-3.5 h-3.5 text-[#10B981]" aria-hidden="true" /> : <X className="w-3.5 h-3.5" aria-hidden="true" />}{k}{!ok && <span className="sr-only"> (lipsă)</span>}
-            </li>
-          ))}
-        </ul>
-      </Field>
-    </dl>
+    <div className="relative hidden md:grid rounded-[28px] overflow-hidden ring-1 ring-[#E2E8F0] shadow-[0_50px_100px_-60px_rgba(11,25,48,0.55)] select-none">
+      <div className="[grid-area:1/1] grid grid-cols-2 bg-[#F1F3F6]"><BeforeBody s={s} p={p} /><div /></div>
+      <div className="[grid-area:1/1] grid grid-cols-2 bg-white" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}><div /><AfterBody s={s} p={p} /></div>
+      <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#FF7900]" style={{ left: `${pos}%` }} aria-hidden="true">
+        <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 grid place-items-center w-11 h-11 rounded-full bg-[#FF7900] text-[#0B1930] shadow-lg"><MoveHorizontal className="w-5 h-5" /></span>
+      </div>
+      <span className="pointer-events-none absolute right-5 top-5 rounded-full bg-[#0B1930] px-3 py-1 text-[12px] font-bold text-white" aria-hidden="true">După</span>
+      <input type="range" min="0" max="100" value={pos} onChange={(e) => setPos(Number(e.target.value))}
+        aria-label="Compară fișa din feed cu fișa publicată" aria-valuetext={pos <= 5 ? 'Doar fișa publicată' : pos >= 95 ? 'Doar fișa din feed' : 'Ambele fișe'}
+        className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" />
+    </div>
   );
 }
 
-function Toggle({ value, onChange, options, label }) {
+// Mobil: fișele una sub alta, fără cursor (comparația rămâne lizibilă pe ecran îngust).
+function Stacked({ s, p }) {
   return (
-    <div role="group" aria-label={label} className="inline-flex rounded-full bg-[#F1F5F9] p-1">
-      {options.map(([k, text]) => (
-        <button key={k} type="button" aria-pressed={value === k} onClick={() => onChange(k)}
-          className={`rounded-full px-4 py-2 text-[14px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1930] ${value === k ? 'bg-[#0B1930] text-white' : 'text-[#475569] hover:text-[#0B1930]'}`}>
-          {text}
-        </button>
-      ))}
+    <div className="md:hidden space-y-3">
+      <div className="rounded-[22px] bg-[#F1F3F6] ring-1 ring-[#E2E8F0] overflow-hidden"><BeforeBody s={s} p={p} /></div>
+      <div className="rounded-[22px] bg-white ring-2 ring-[#0B1930] overflow-hidden"><AfterBody s={s} p={p} /></div>
     </div>
   );
 }
 
 export default function BeforeAfter() {
   const [sampleId, setSampleId] = useState(SAMPLES[0].id);
-  const [mode, setMode] = useState('after');
   const s = SAMPLES.find((x) => x.id === sampleId);
   const p = PRODUCTS[s.image];
-  const isAfter = mode === 'after';
   return (
-    <section id="inainte-dupa" aria-labelledby="cat-ba" className="bg-[#F5F7FA] py-20 md:py-28 scroll-mt-20">
+    <section id="inainte-dupa" aria-labelledby="cat-ba" className="bg-[#F5F7FA] py-16 md:py-24 scroll-mt-20">
       <div className={WRAP}>
-        <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-6 lg:gap-16 items-end mb-10">
+        <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-5 lg:gap-16 items-end">
           <div>
-            <Kicker>Înainte și după</Kicker>
-            <h2 id="cat-ba" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">Același produs. O fișă pe care cumpărătorul o înțelege.</h2>
+            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-4">Diferența comercială</p>
+            <h2 id="cat-ba" className="cc-display text-[32px] md:text-[44px] font-extrabold tracking-tight leading-[1.06] text-[#0B1930]">Același produs. Altă șansă de a fi cumpărat.</h2>
           </div>
-          <p className="text-[16px] leading-relaxed text-[#475569]">Comută între fișa din feedul comerciantului și fișa publicată în CatyAI Shop. Produsele sunt reale.</p>
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
-          <Toggle label="Alege produsul" value={sampleId} onChange={setSampleId} options={SAMPLES.map((x) => [x.id, x.label])} />
-          <Toggle label="Starea fișei" value={mode} onChange={setMode} options={MODES} />
-        </div>
-        <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-5">
-          <figure className="relative rounded-[22px] bg-white ring-1 ring-[#E2E8F0] p-8 grid place-items-center">
-            <img src={p.img} srcSet={p.srcSet} sizes="(min-width: 1024px) 420px, 90vw" alt={s.label} width="640" height="640" loading="lazy"
-              className={`w-full max-w-[360px] aspect-square object-contain mix-blend-multiply transition-[filter,opacity] duration-500 ${isAfter ? '' : 'grayscale opacity-60'}`} />
-            <figcaption className={`absolute left-5 top-5 rounded-full px-3 py-1 text-[12px] font-bold ${isAfter ? 'bg-[#ECFDF5] text-[#047857]' : 'bg-[#F1F5F9] text-[#64748B]'}`}>{isAfter ? 'Fișă publicată' : 'Feedul comerciantului'}</figcaption>
-          </figure>
-          <div className="rounded-[22px] bg-white ring-1 ring-[#E2E8F0] overflow-hidden">
-            <WindowBar title={isAfter ? 'Fișa de produs · după' : 'Fișa de produs · înainte'}>
-              {isAfter && <span className="inline-flex items-center gap-1 text-[11.5px] font-bold text-[#047857]"><ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />Verificată {s.after.verifiedAt}</span>}
-            </WindowBar>
-            <div key={`${sampleId}-${mode}`} className="cc-swap px-5 sm:px-6 py-2" aria-live="polite">
-              {isAfter ? <AfterCard s={s} /> : <BeforeCard s={s} />}
-            </div>
+          <div role="group" aria-label="Alege produsul" className="flex flex-wrap gap-2 lg:justify-end">
+            {SAMPLES.map((x) => (
+              <button key={x.id} type="button" aria-pressed={sampleId === x.id} onClick={() => setSampleId(x.id)}
+                className={`rounded-full px-4 py-2.5 text-[14.5px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1930] ${sampleId === x.id ? 'bg-[#0B1930] text-white' : 'bg-white text-[#475569] ring-1 ring-[#E2E8F0] hover:text-[#0B1930]'}`}>{x.label}</button>
+            ))}
           </div>
         </div>
-        <p className="mt-4 text-[13px] text-[#64748B]">„Înainte” = titlul exact din feedul comerciantului. „După” = fișa publică din CatyAI Shop, consultată la {LOOKUP_DATE}. Nicio caracteristică nu este adăugată din afara informațiilor despre produs.</p>
+
+        <figure className="mt-8 md:mt-10">
+          <Slider key={sampleId} s={s} p={p} />
+          <Stacked s={s} p={p} />
+          <figcaption className="mt-3 text-[13px] text-[#64748B]">Pe ecranele mari, trage cursorul. „Înainte” = titlul exact din feedul comerciantului. „După” = fișa publică din CatyAI Shop, consultată la {LOOKUP_DATE}. Nicio caracteristică adăugată din afara informațiilor despre produs.</figcaption>
+        </figure>
+
+        <ol className="mt-10 grid md:grid-cols-3 gap-x-10 gap-y-6 border-t border-[#E2E8F0] pt-8">
+          {s.gains.map((g, i) => (
+            <li key={g} className="flex gap-4"><span className="cc-display text-[26px] font-extrabold text-[#FF7900] tabular-nums leading-none">0{i + 1}</span><span className="text-[16.5px] font-semibold leading-snug text-[#0B1930]">{g}</span></li>
+          ))}
+        </ol>
       </div>
     </section>
   );
