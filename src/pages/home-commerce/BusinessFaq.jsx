@@ -3,6 +3,7 @@ import { FAQ_GROUPS_BY_LOCALE } from './faqData';
 import Rich from './Rich';
 import { AUDIT_URL } from '../../data/links';
 import { useT, useLocalize } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 const COPY = {
   ro: {
@@ -30,7 +31,7 @@ export function Faq() {
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">{c.kicker}</p>
-            <h2 id="cc-faq" className="cc-display text-[40px] md:text-[52px] font-extrabold tracking-tight leading-[1.06] !text-[#0B1930]">{c.title}</h2>
+            <h2 id="cc-faq" className="cc-display text-[40px] md:text-[52px] font-extrabold tracking-tight leading-[1.06] !text-[#0B1930]">{tightEnd(c.title)}</h2>
             <nav aria-label={c.nav} className="mt-10 hidden lg:block">
               <ul className="space-y-1">
                 {FAQ_GROUPS.map((g) => (

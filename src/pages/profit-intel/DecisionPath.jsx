@@ -6,6 +6,7 @@ import { JOURNEY_PRODUCT as J } from './data';
 import { piData } from './dataLocale';
 import { Kicker, DemoBadge, VerdictPill, WindowBar } from './ui';
 import { WRAP, dec, moneyFor } from './format';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // „De la date la decizie": același produs real (Tissot, fișa din catalog) pe toți cei cinci pași.
 // Pasul 1 e real; pașii 2–5 folosesc scenariul demonstrativ din data.js.
@@ -140,7 +141,7 @@ export default function DecisionPath() {
       <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-12 lg:gap-16`}>
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Kicker>{c.kicker}</Kicker>
-          <h2 id="pi-path" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{c.title}</h2>
+          <h2 id="pi-path" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{tightEnd(c.title)}</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-[#475569]">{c.text}</p>
           <p className="mt-5"><DemoBadge>{c.demo}</DemoBadge></p>
         </div>

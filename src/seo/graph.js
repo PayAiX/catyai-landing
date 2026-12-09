@@ -173,8 +173,28 @@ export const serviceNode = ({ url, name, description, locale }) => ({
   provider: { '@id': ID.org },
   isRelatedTo: { '@id': ID.os },
   areaServed: { '@type': 'Country', name: locale === 'en' ? 'Romania' : 'România' },
-  offers: { '@type': 'Offer', url: `${SITE}${locale === 'en' ? '/en/' : ''}/pricing/`, seller: { '@id': ID.org } },
+  offers: { '@type': 'Offer', url: `${SITE}${locale === 'en' ? '/en' : ''}/pricing/`, seller: { '@id': ID.org } },
 });
 
 // Textul vizibil al FAQ poate conține legături Markdown; în date structurate rămâne doar textul.
 export const plainText = (text) => String(text).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '');
+
+// JSON-LD vechi (pagini legacy) integrat în graful unic al paginii: fără @context, fără
+// Organization/WebSite duplicat (le înlocuim cu referința la entitatea canonică).
+const isOwnEntity = (node) => node && typeof node === 'object' && !Array.isArray(node)
+  && ['Organization', 'WebSite', 'Corporation'].includes(node['@type'])
+  && (!node['@id'] || node['@id'] === ID.org || node['@id'] === ID.website)
+  && /cat[ay] ?ai|payai/i.test(`${node.name ?? ''} ${node.url ?? ''}`);
+
+const toRef = (value) => {
+  if (Array.isArray(value)) return value.map(toRef);
+  if (!value || typeof value !== 'object') return value;
+  if (isOwnEntity(value)) return { '@id': value['@type'] === 'WebSite' ? ID.website : ID.org };
+  return Object.fromEntries(Object.entries(value).filter(([k]) => k !== '@context').map(([k, v]) => [k, toRef(v)]));
+};
+
+export function legacyNodes(jsonLd) {
+  if (!jsonLd) return [];
+  const list = (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).flatMap((node) => node?.['@graph'] ?? [node]);
+  return list.filter((node) => !isOwnEntity(node)).map(toRef);
+}

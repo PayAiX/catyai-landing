@@ -92,7 +92,7 @@ export default function CommerceFooter() {
       {/* Rând legal */}
       <div className="border-t cc-footer-sep bg-[var(--cc-footer-bg-2)]">
         <div className="cc-wrap py-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-[var(--cc-footer-mute)]">
-          <span>© {new Date().getFullYear()} PayAi-X S.R.L. · CatyAI Commerce · contact@catyai.io</span>
+          <span>© {import.meta.env.VITE_BUILD_YEAR} PayAi-X S.R.L. · CatyAI Commerce · contact@catyai.io</span>
           <span className="flex items-center gap-1.5"><Globe className="w-3 h-3" aria-hidden="true" /> {t.country}</span>
         </div>
       </div>

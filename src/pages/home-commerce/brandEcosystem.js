@@ -5,7 +5,7 @@
 //
 // Grupul „Tehnologii AI utilizate” a fost scos la cererea ownerului (9.12.2026).
 // Statut (corecție legal & trust, 9.12.2026): Anthropic și OpenAI apar ca tehnologii utilizate, nu ca parteneri
-// oficiali, până la documentele de parteneriat. Google CSS Partner apare ca text, fără insignă neautorizată. Google Partner NU apare (neconfirmat). Integrările urmează statutul din ci-os/channels.js (Shopify și WooCommerce active, owner 9.12.2026).
+// oficiali, până la documentele de parteneriat. Google CSS Partner apare ca text, fără insignă neautorizată. Google Partner NU apare (neconfirmat). Integrările urmează statutul din ci-os/channels.js (verificat cu CTO 9.12.2026: eMAG = la cerere; Shopify, WooCommerce, Meta, ChatGPT Ads = planificat, mutate în „Integrări în dezvoltare”).
 // Gemini, SmartBill, FGO, AWS și Cloudflare au fișiere în bibliotecă, dar nu sunt afișate: Gemini nu apare
 // în rutarea LLM a platformei, iar SmartBill/FGO nu sunt integrări confirmate în cod.
 
@@ -26,22 +26,18 @@ export const ECOSYSTEM = [
   {
     id: 'used',
     title: 'Platforme și tehnologii utilizate',
-    note: 'Integrări operaționale și modele AI folosite de platformă',
+    note: 'Integrări operaționale, eMAG la cerere și modele AI folosite de platformă',
     items: [
       { name: 'Google Shopping', logo: `${B}/advertising/google-shopping.svg`, w: 225, h: 37, hPx: 26 },
       { name: 'Google Ads', logo: `${B}/advertising/google-ads.svg`, w: 251, h: 313, hPx: 34, label: 'Google Ads' },
       { name: 'Google Merchant Center', logo: null },
       { name: 'GoMag', logo: `${B}/commerce/gomag.svg`, w: 101, h: 34, hPx: 34 },
-      { name: 'Shopify', logo: `${B}/commerce/shopify.svg`, w: 500, h: 143, hPx: 30 },
-      { name: 'WooCommerce', logo: `${B}/commerce/woocommerce.svg`, w: 95, h: 26, hPx: 26 },
       { name: 'eMAG', logo: `${B}/marketplace/emag.svg`, w: 500, h: 133, hPx: 28 },
       { name: 'Trendyol', logo: `${B}/marketplace/trendyol.svg`, w: 111, h: 45, hPx: 32 },
       { name: 'OpenAI', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, hPx: 46 },
       { name: 'ChatGPT', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 40, label: 'ChatGPT' },
       { name: 'Anthropic', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, hPx: 16 },
       { name: 'Claude', logo: `${B}/ai/claude.svg`, w: 690, h: 148, hPx: 24 },
-      { name: 'Meta', logo: `${B}/advertising/meta.svg`, w: 948, h: 191, hPx: 24, scope: 'Facebook și Instagram, prin aplicația Meta CatyAI' },
-      { name: 'ChatGPT Ads', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 38, label: 'ChatGPT Ads', scope: 'Raportarea campaniilor (citire)' },
     ],
   },
   {
@@ -49,6 +45,10 @@ export const ECOSYSTEM = [
     title: 'Integrări în dezvoltare',
     note: 'Stadiul tehnic confirmat',
     items: [
+      { name: 'Shopify', logo: `${B}/commerce/shopify.svg`, w: 500, h: 143, hPx: 30, status: 'Planificat' },
+      { name: 'WooCommerce', logo: `${B}/commerce/woocommerce.svg`, w: 95, h: 26, hPx: 26, status: 'Planificat' },
+      { name: 'Meta', logo: `${B}/advertising/meta.svg`, w: 948, h: 191, hPx: 24, status: 'Planificat' },
+      { name: 'ChatGPT Ads', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 38, label: 'ChatGPT Ads', status: 'Planificat' },
       { name: 'TikTok Ads', logo: `${B}/advertising/tiktok.svg`, w: 1000, h: 291, hPx: 26, status: 'Planificat' },
     ],
   },
@@ -87,13 +87,13 @@ export const HERO_STRIP = {
 // `status` rămâne cheia în română (culoarea punctului); eticheta afișată e `statusLabel`.
 const GROUP_EN = {
   certified: { title: 'Google program', note: 'Distribution in Google Shopping through the Comparison Shopping Service program' },
-  used: { title: 'Platforms and technologies used', note: 'Operational integrations and AI models used by the platform' },
+  used: { title: 'Platforms and technologies used', note: 'Operational integrations, eMAG on request and AI models used by the platform' },
   next: { title: 'Integrations in development', note: 'Confirmed technical status' },
 };
 const STATUS_EN = { 'Certificare Google': 'Google certification', Planificat: 'Planned', Partener: 'Partner' };
 const SCOPE_EN = {
-  Meta: 'Facebook and Instagram, through the CatyAI Meta app',
-  'ChatGPT Ads': 'Campaign reporting (read-only)',
+  Meta: 'Facebook and Instagram, on request',
+  'ChatGPT Ads': 'Campaign reporting, on request',
 };
 
 export const ECOSYSTEM_EN = ECOSYSTEM.map((g) => ({

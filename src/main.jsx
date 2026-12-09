@@ -22,7 +22,13 @@ const container = document.getElementById('root')
 const shell = container.firstElementChild
 const isPrerendered = shell?.className === 'min-h-screen' && shell.firstChild?.nodeType === Node.COMMENT_NODE && shell.firstChild.data === '$'
 
-if (isPrerendered) {
+// Se hidratează doar paginile comerciale (CommerceShell, clasa `cc`): își iau limba din URL, deci HTML-ul
+// prerandat e identic cu ce randează clientul. Paginile vechi își aleg limba din localStorage/navigator
+// (LanguageProvider) și se randează pe client, ca înainte, fără nepotrivire la hidratare.
+const isCommercePage = !!container.querySelector('.cc')
+const canHydrate = isPrerendered && isCommercePage
+
+if (canHydrate) {
   hydrateRoot(container, app, {
     onRecoverableError: (error) => console.error('[hydrate] HTML-ul prerandat a fost înlocuit pe client', { message: error?.message }),
   })

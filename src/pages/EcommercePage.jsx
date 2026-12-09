@@ -82,7 +82,7 @@ const T = {
     faqs: [
       {
         q: 'Does CatyAI work with Shopify and WooCommerce?',
-        a: 'Yes. CatyAI connects natively to Shopify, WooCommerce, PrestaShop, and any platform with a product API or feed. Setup takes under 10 minutes — install the plugin or paste your API key and the sync begins automatically.',
+        a: 'Yes, through your product feed. CatyAI works with any platform that exports a product feed, including Shopify, WooCommerce and PrestaShop. Compatibility is checked for every store during the initial analysis.',
       },
       {
         q: 'How often does inventory sync to AI engines?',
@@ -184,7 +184,7 @@ const T = {
     faqs: [
       {
         q: 'CatyAI funcționează cu Shopify și WooCommerce?',
-        a: 'Da. CatyAI se conectează nativ la Shopify, WooCommerce, PrestaShop și orice platformă cu API de produs sau feed. Configurarea durează sub 10 minute — instalează pluginul sau lipește cheia API și sincronizarea începe automat.',
+        a: 'Da, prin feedul de produse. CatyAI lucrează cu orice platformă care exportă un feed de produse, inclusiv Shopify, WooCommerce și PrestaShop. Compatibilitatea fiecărui magazin se verifică în analiza inițială.',
       },
       {
         q: 'Cât de des se sincronizează inventarul cu motoarele AI?',
@@ -286,7 +286,7 @@ const T = {
     faqs: [
       {
         q: 'CatyAI fonctionne-t-il avec Shopify et WooCommerce ?',
-        a: "Oui. CatyAI se connecte nativement à Shopify, WooCommerce, PrestaShop et toute plateforme avec une API produit ou un flux. La configuration prend moins de 10 minutes — installez le plugin ou collez votre clé API et la synchronisation commence automatiquement.",
+        a: "Oui, via votre flux produits. CatyAI fonctionne avec toute plateforme qui exporte un flux produits, y compris Shopify, WooCommerce et PrestaShop. La compatibilité de chaque boutique est vérifiée lors de l'analyse initiale.",
       },
       {
         q: "À quelle fréquence l'inventaire se synchronise-t-il avec les moteurs IA ?",
@@ -388,7 +388,7 @@ const T = {
     faqs: [
       {
         q: 'Funktioniert CatyAI mit Shopify und WooCommerce?',
-        a: 'Ja. CatyAI verbindet sich nativ mit Shopify, WooCommerce, PrestaShop und jeder Plattform mit einer Produkt-API oder einem Feed. Die Einrichtung dauert unter 10 Minuten — installieren Sie das Plugin oder fügen Sie Ihren API-Schlüssel ein und die Synchronisation beginnt automatisch.',
+        a: 'Ja, über Ihren Produkt-Feed. CatyAI arbeitet mit jeder Plattform, die einen Produkt-Feed exportiert, darunter Shopify, WooCommerce und PrestaShop. Die Kompatibilität jedes Shops wird in der ersten Analyse geprüft.',
       },
       {
         q: 'Wie oft synchronisiert sich das Inventar mit KI-Engines?',
@@ -490,7 +490,7 @@ const T = {
     faqs: [
       {
         q: '¿CatyAI funciona con Shopify y WooCommerce?',
-        a: 'Sí. CatyAI se conecta nativamente a Shopify, WooCommerce, PrestaShop y cualquier plataforma con una API de producto o feed. La configuración toma menos de 10 minutos — instala el plugin o pega tu clave API y la sincronización comienza automáticamente.',
+        a: 'Sí, a través de tu feed de productos. CatyAI funciona con cualquier plataforma que exporte un feed de productos, incluidas Shopify, WooCommerce y PrestaShop. La compatibilidad de cada tienda se verifica en el análisis inicial.',
       },
       {
         q: '¿Con qué frecuencia se sincroniza el inventario con los motores IA?',
@@ -860,6 +860,7 @@ export default function EcommercePage() {
       `}</style>
 
       <SEO
+        url="https://catyai.io/ecommerce/"
         title="E-commerce AI — The Zero-Click Storefront | CatyAI"
         description="Transform your e-commerce into an AI-readable storefront. Sync inventory natively to ChatGPT and Gemini to capture buyers in the Zero-Click era."
       />

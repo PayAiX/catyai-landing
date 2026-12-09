@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Calculator } from 'lucide-react';
 import { PLANS, OPTIONS, CONTRACT, eurFor, localOffer } from '../../data/commercialOffer';
 import { useLocale } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // Estimator orientativ: doar aritmetică pe valorile din grila oficială (commercialOffer.js).
 // Nu include comisionul (depinde de vânzări), bugetul de reclame (plătit direct platformelor) și TVA.
@@ -72,7 +73,7 @@ export default function CostEstimator() {
       <div className="mx-auto max-w-[1360px] px-5 md:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14">
         <div className="lg:col-span-7">
           <p className="flex items-center gap-2 text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5"><Calculator className="w-4 h-4" strokeWidth={2} aria-hidden="true" />{c.kicker}</p>
-          <h2 id="cc-est" className="cc-display text-[36px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-[#0B1930]">{c.title}</h2>
+          <h2 id="cc-est" className="cc-display text-[36px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-[#0B1930]">{tightEnd(c.title)}</h2>
           <fieldset className="mt-10">
             <legend className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#4E5A6D] mb-3">{c.plan}</legend>
             <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">

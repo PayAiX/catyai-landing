@@ -3,6 +3,7 @@ import { READINGS, SNAPSHOT } from './data';
 import { DemoBadge } from '../profit-intel/ui';
 import { WRAP } from '../profit-intel/format';
 import { useLocale } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 const COPY = {
   ro: { kicker: 'Oportunități comerciale', h2: 'Nu toată cererea se tratează la fel.', lead: 'Trei situații reale din catalog. Fiecare cere altă decizie comercială.', badge: 'Verdicte demonstrative', note: (d) => `Căutările sunt exemple. Produsele, prețurile și magazinele sunt reale, din catalogul CatyAI Shop la ${d}. Verdictele sunt ilustrative.` },
@@ -48,7 +49,7 @@ export default function Readings() {
         <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-5 lg:gap-16 items-end mb-10 md:mb-12">
           <div>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-4">{c.kicker}</p>
-            <h2 id="tr-read" className="cc-display text-[32px] md:text-[44px] font-extrabold tracking-tight leading-[1.06] text-[#0B1930]">{c.h2}</h2>
+            <h2 id="tr-read" className="cc-display text-[32px] md:text-[44px] font-extrabold tracking-tight leading-[1.06] text-[#0B1930]">{tightEnd(c.h2)}</h2>
           </div>
           <div>
             <p className="text-[16.5px] leading-relaxed text-[#475569]">{c.lead}</p>

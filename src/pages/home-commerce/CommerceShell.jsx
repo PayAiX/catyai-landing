@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import SEO from '../../components/SEO';
 import { CommerceHeader } from './HeaderHero';
 import FooterV9 from '../../components/FooterV9';
-import { localeFromPath, pageUrls } from '../../i18n';
+import { EN_PAGES, localeFromPath, pageUrls, stripLocale } from '../../i18n';
 import './commerce.css';
 
 // Cadrul comun al paginilor CatyAI Commerce: SEO, fonturi, iconițe noi, header, footer,
@@ -43,6 +43,8 @@ export default function CommerceShell({ title, description, seo = {}, children }
   const { pathname } = useLocation();
   const locale = localeFromPath(pathname);
   const urls = pageUrls(pathname);
+  // hreflang doar pentru paginile care au versiune EN reală (blogul și paginile legale sunt doar în română).
+  const hasEn = EN_PAGES.includes(stripLocale(pathname));
   const canonical = urls[locale];
   // seo.graph / seo.about pot fi funcții de contextul paginii (URL canonic, limbă, meta).
   const ctx = { url: canonical, locale, title, description };
@@ -57,14 +59,10 @@ export default function CommerceShell({ title, description, seo = {}, children }
       <Helmet>
         <html lang={locale} />
         <title>{title}</title>
-        <link rel="alternate" hrefLang="ro" href={urls.ro} />
-        <link rel="alternate" hrefLang="en" href={urls.en} />
-        <link rel="alternate" hrefLang="x-default" href={urls.ro} />
+        {hasEn && <link rel="alternate" hrefLang="ro" href={urls.ro} />}
+        {hasEn && <link rel="alternate" hrefLang="en" href={urls.en} />}
+        {hasEn && <link rel="alternate" hrefLang="x-default" href={urls.ro} />}
         <meta property="og:locale" content={locale === 'en' ? 'en_GB' : 'ro_RO'} />
-        <meta name="theme-color" content="#ffffff" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png?v=20261209" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png?v=20261209" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png?v=20261209" />
         <link rel="preload" as="image" href="/brand/catyai-logo-v3.png" />
       </Helmet>
       <div className="cc min-h-screen">

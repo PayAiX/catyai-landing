@@ -2733,14 +2733,14 @@ function ProduseNoi() {
       ...t.products3.qrFirst,
       color: 'from-gold to-[#D4B57A]',
       borderColor: 'border-gold/30 hover:border-gold/60',
-      link: '/no-website',
+      link: '/features/',
       icon: '📱'
     },
     {
       ...t.products3.webWidget,
       color: 'from-gold to-[#D4B57A]',
       borderColor: 'border-gold/30 hover:border-gold/60',
-      link: '/widget',
+      link: '/features/',
       icon: '🌐',
       popular: true
     },
@@ -2748,7 +2748,7 @@ function ProduseNoi() {
       ...t.products3.fraudAI,
       color: 'from-gold to-[#D4B57A]',
       borderColor: 'border-gold/30 hover:border-gold/60',
-      link: '/fraud-shield',
+      link: '/trust-center/',
       icon: '🛡️'
     },
     {

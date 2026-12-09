@@ -318,6 +318,8 @@ export default function GlobalHeader({ lang, setLang }) {
           display: none;
         }
         @media (min-width: 900px) { .gh-login { display: block; } }
+        /* Mobil îngust: CTA-ul e deja în meniul mobil (.gh-mobile-cta); în bară depășea ecranul. */
+        @media (max-width: 480px) { .gh-actions .gh-cta { display: none; } }
         .gh-login:hover { color: #fff; }
 
         .gh-cta {

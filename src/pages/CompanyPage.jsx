@@ -102,6 +102,8 @@ export default function CompanyPage() {
 
         /* Visual container */
         .co-hero-visual { position: relative; width: 460px; height: 460px; flex-shrink: 0; z-index: 1; }
+        /* Mobil: vizualul fix de 460px depășea ecranul (overflow 94px la 390px); îl scalăm proporțional, fără redesign. */
+        @media (max-width: 520px) { .co-hero { grid-template-columns: minmax(0, 1fr); } .co-hero-visual { zoom: 0.7; } }
 
         .co-scene-frame {
           position: absolute; inset: 20px; border-radius: 24px;

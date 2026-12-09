@@ -5,6 +5,7 @@ import { SCENARIO as S, JOURNEY_PRODUCT as J } from './data';
 import { piData } from './dataLocale';
 import { Kicker } from './ui';
 import { WRAP, dec, moneyFor } from './format';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // Ce rezolvă CatyAI, în patru arii. Fiecare are un fragment de interfață ilustrativ;
 // valorile din fragmente sunt cele ale scenariului demonstrativ.
@@ -107,7 +108,7 @@ export default function Engines() {
       <div className={WRAP}>
         <div className="max-w-3xl mb-12">
           <Kicker dark>{c.kicker}</Kicker>
-          <h2 id="pi-engines" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] !text-white">{c.title}</h2>
+          <h2 id="pi-engines" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] !text-white">{tightEnd(c.title)}</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-white/65">{c.text}</p>
         </div>
         <ul className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-12 gap-5">

@@ -524,6 +524,7 @@ export default function EnterprisePage() {
   return (
     <>
       <SEO
+        url="https://catyai.io/enterprise/"
         title="Enterprise Deployments. Fortress-Grade AI. | CatyAI"
         description="Enterprise-grade GEO infrastructure for global enterprises. Secure your AI visibility with private isolated environments, signed requests, and custom SLAs."
       />

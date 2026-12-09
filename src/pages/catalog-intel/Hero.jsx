@@ -5,6 +5,7 @@ import { Breadcrumbs } from '../intel-shared/PageEnd';
 import { WRAP } from '../profit-intel/format';
 import { AUDIT_URL } from '../../data/links';
 import { useLocale } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // Hero Catalog Intelligence: compoziție editorială cu produsul real (Anna Fellini Gerda) și fișa
 // comercială rezultată. Arată rezultatul final, nu procesul.
@@ -78,7 +79,7 @@ export default function Hero({ crumbs }) {
         <div className="mt-10 lg:mt-14 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-12 lg:gap-20 items-center">
           <div>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">Catalog Intelligence</p>
-            <h1 id="cat-hero" className="cc-display text-[40px] sm:text-[50px] lg:text-[60px] font-extrabold tracking-tight leading-[1.02] !text-white">{c.h1}</h1>
+            <h1 id="cat-hero" className="cc-display text-[40px] sm:text-[50px] lg:text-[60px] font-extrabold tracking-tight leading-[1.02] !text-white">{tightEnd(c.h1)}</h1>
             <p className="mt-6 max-w-[34rem] text-[19px] md:text-[21px] leading-relaxed text-white/75">{c.sub}</p>
             <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-4">
               <a href={AUDIT_URL} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF7900] px-7 py-4 text-[16px] font-bold text-[#0B1930] hover:bg-[#FF8D26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">{c.cta} <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>

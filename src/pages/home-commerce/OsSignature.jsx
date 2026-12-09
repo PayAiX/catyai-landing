@@ -2,6 +2,7 @@ import {
   ArrowRight, Package, Crosshair, TrendingUp, Coins, Megaphone, ShieldCheck, Target, Check, X, Clock3,
 } from 'lucide-react';
 import { useT, useLocalize } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // Secțiunea emblematică „Commercial Intelligence OS”: fundal Deep Navy, dashboard mare ca element dominant.
 // Concept de interfață cu date demonstrative.
@@ -156,7 +157,7 @@ export function OsTeaser() {
         <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-8">
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">CatyAI Commercial Intelligence OS</p>
-            <h2 id="cc-os" className="cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-white">{c.title}</h2>
+            <h2 id="cc-os" className="cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-white">{tightEnd(c.title)}</h2>
           </div>
           <div className="lg:col-span-4">
             <p className="text-[17px] md:text-[18px] leading-relaxed text-white/70">{c.lead}</p>

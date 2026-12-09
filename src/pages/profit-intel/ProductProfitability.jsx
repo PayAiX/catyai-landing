@@ -4,6 +4,7 @@ import { PRODUCT_ROWS, VAT } from './data';
 import { piData } from './dataLocale';
 import { Kicker, DemoBadge, Unknown, VerdictPill } from './ui';
 import { WRAP, dec, moneyFor } from './format';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // „Nu toate produsele merită același buget": produse și prețuri reale din catalog, economia
 // (cost, publicitate) e scenariul demonstrativ din data.js. Verdictele = ADS_ELIGIBILITY din backend.
@@ -133,7 +134,7 @@ export default function ProductProfitability() {
         <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-6 lg:gap-16 items-end mb-10">
           <div>
             <Kicker>{c.kicker}</Kicker>
-            <h2 id="pi-products" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{c.title}</h2>
+            <h2 id="pi-products" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{tightEnd(c.title)}</h2>
           </div>
           <p className="text-[16px] leading-relaxed text-[#475569]">{c.text}</p>
         </div>

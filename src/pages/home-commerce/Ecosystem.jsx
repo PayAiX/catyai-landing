@@ -1,6 +1,7 @@
 import { Layers, FileSearch, ShoppingBag, Store, Bot, ShieldCheck, Lightbulb } from 'lucide-react';
 import { SERVICES, SERVICES_EN } from './content';
 import { useT } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 import {
   CatalogVisual, TrustVisual, IntelligenceVisual, ShoppingVisual, MarketplaceVisual, GeoVisual, SeoVisual,
 } from './EcosystemVisuals';
@@ -54,7 +55,7 @@ function Tile({ tile }) {
         <div className="max-w-xl">
           <div className="flex items-center gap-3 mb-3">
             <span className="grid place-items-center w-10 h-10 rounded-xl bg-[#0B1930] text-white" aria-hidden="true"><Icon className="w-5 h-5" strokeWidth={1.75} /></span>
-            <h3 className="cc-display text-[24px] md:text-[28px] font-extrabold tracking-tight leading-tight !text-[#0B1930]">{tile.title}</h3>
+            <h3 className="cc-display text-[24px] md:text-[28px] font-extrabold tracking-tight leading-tight !text-[#0B1930]">{tightEnd(tile.title)}</h3>
           </div>
           <p className="text-[16px] md:text-[17px] leading-relaxed text-[#475569]">{s.line}</p>
         </div>
@@ -74,7 +75,7 @@ export function Services() {
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
         <div className="cc-reveal max-w-4xl mb-14">
           <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">CatyAI Commerce Ecosystem</p>
-          <h2 id="cc-ecosystem" className="cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930] mb-6">{c.title}</h2>
+          <h2 id="cc-ecosystem" className="cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930] mb-6">{tightEnd(c.title)}</h2>
           <p className="text-[18px] md:text-[20px] leading-relaxed text-[#475569] max-w-3xl">{c.lead}</p>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7">

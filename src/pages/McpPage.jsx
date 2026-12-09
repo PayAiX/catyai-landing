@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
 import SEO from '../components/SEO'
 import FooterV9 from '../components/FooterV9'
 import GlobalHeader from '../components/GlobalHeader'
@@ -513,10 +512,8 @@ export default function McpPage({ locale }) {
         url={pageUrl(SLUG, locale)}
         lang={lang}
         alternates={alternatesFor(SLUG)}
+        jsonLd={SOFTWARE_SCHEMA}
       />
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(SOFTWARE_SCHEMA)}</script>
-      </Helmet>
       <style>{`
         .mcp-page { background: #010A1F; color: #f1f5f9; font-family: 'Inter', sans-serif; }
 

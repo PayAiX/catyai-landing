@@ -1,3 +1,4 @@
+import { legacyNodes, organizationNode } from '../../seo/graph';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import GlobalHeader from '../../components/GlobalHeader';
@@ -96,16 +97,6 @@ const techArticleSchema = {
   ]
 };
 
-const orgSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "PAYAI-X S.R.L.",
-  "url": "https://catyai.io",
-  "logo": "https://catyai.io/logo.png",
-  "founder": { "@type": "Person", "name": "Ioan Adrian Vitan" },
-  "address": { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" },
-  "sameAs": ["https://www.linkedin.com/company/payai-x/", "https://www.payai-x.com"]
-};
 
 export default function ZeroTrustAiAdsEn() {
   const [lang, setLang] = useState('en');
@@ -138,8 +129,7 @@ export default function ZeroTrustAiAdsEn() {
         <meta name="twitter:title" content="The Zero-Trust Future of AI Advertising" />
         <meta name="twitter:description" content="Verifiable commercial data for the post-OpenAI-Ads era." />
         <meta name="twitter:image" content="https://catyai.io/og-zero-trust-ai-ads.png" />
-        <script type="application/ld+json">{JSON.stringify(techArticleSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(orgSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', '@graph': [organizationNode(), ...legacyNodes(techArticleSchema)] })}</script>
       </Helmet>
       <style dangerouslySetInnerHTML={{ __html: styles }} />
       <GlobalHeader lang={lang} setLang={setLang} />

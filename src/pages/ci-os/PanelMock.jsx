@@ -1,4 +1,4 @@
-import { CheckCircle2, Clock, TrendingUp, AlertTriangle } from 'lucide-react';
+import { CheckCircle2, Clock, TrendingDown, TrendingUp, AlertTriangle } from 'lucide-react';
 import { useT } from '../../i18n';
 
 // Mockup ilustrativ al panoului de control. Toate cifrele sunt fictive,
@@ -11,7 +11,7 @@ const COPY = {
     kpis: [
       { label: 'Venituri nete', value: '486.200 lei', delta: '+8,4%', up: true },
       { label: 'Contribuție după costuri', value: '71.900 lei', delta: '+5,1%', up: true },
-      { label: 'Produse care cer atenție', value: '214', delta: '−63', up: true },
+      { label: 'Produse care cer atenție', value: '214', delta: '−63', up: false },
     ],
     chartTitle: 'Venituri pe canal',
     chartNote: 'Contribuția estimată, după costuri confirmate',
@@ -37,7 +37,7 @@ const COPY = {
     kpis: [
       { label: 'Net revenue', value: '€97,600', delta: '+8.4%', up: true },
       { label: 'Contribution after costs', value: '€14,400', delta: '+5.1%', up: true },
-      { label: 'Products needing attention', value: '214', delta: '−63', up: true },
+      { label: 'Products needing attention', value: '214', delta: '−63', up: false },
     ],
     chartTitle: 'Revenue by channel',
     chartNote: 'Estimated contribution, after confirmed costs',
@@ -67,7 +67,7 @@ function KpiTile({ kpi }) {
       <p className="text-[12px] font-semibold text-[#4E5A6D]">{kpi.label}</p>
       <p className="mt-1.5 text-[22px] font-extrabold tracking-tight text-[#0B1930]">{kpi.value}</p>
       <p className="mt-1 inline-flex items-center gap-1 text-[12px] font-bold text-[#047857]">
-        <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />{kpi.delta}
+        {kpi.up ? <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" /> : <TrendingDown className="w-3.5 h-3.5" aria-hidden="true" />}{kpi.delta}
       </p>
     </div>
   );

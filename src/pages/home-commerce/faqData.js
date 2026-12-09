@@ -3,7 +3,7 @@ import { FAQ, FAQ_EN } from './content';
 // Întrebări frecvente pe categorii. Răspunsurile aprobate (content.js → FAQ) sunt preluate identic, după
 // întrebare. Răspunsurile marcate `fresh: true` urmează direcția editorială a ownerului (8.12.2026) și
 // trebuie verificate față de contracte și oferta aprobată înainte de publicare.
-// Platformele numite = cele cu integrare în codul CatyAI (GoMag, Shopify, WooCommerce); de validat cu KIMI CTO.
+// Integrare directă în producție: GoMag (verificat cu CTO 9.12.2026); Shopify/WooCommerce = prin feed.
 
 const approved = (q, list = FAQ) => {
   const f = list.find((x) => x.q === q);
@@ -17,7 +17,7 @@ export const FAQ_GROUPS = [
     title: 'Tehnologie și integrare',
     items: [
       approved('Trebuie să schimb platforma?'),
-      { q: 'Cu ce platforme funcționează CatyAI?', a: 'CatyAI folosește integrări comerciale, API-uri și feeduri de produse. Avem integrări directe pentru GoMag, Shopify și WooCommerce; pentru celelalte platforme lucrăm prin feedul de produse. Compatibilitatea fiecărui magazin se verifică în analiza inițială.', fresh: true },
+      { q: 'Cu ce platforme funcționează CatyAI?', a: 'CatyAI folosește integrări comerciale, API-uri și feeduri de produse. Avem integrare directă pentru GoMag; pentru celelalte platforme, inclusiv Shopify și WooCommerce, lucrăm prin feedul de produse. Compatibilitatea fiecărui magazin se verifică în analiza inițială.', fresh: true },
     ],
   },
   {
@@ -77,7 +77,7 @@ export const FAQ_GROUPS_EN = [
     title: 'Technology and integration',
     items: [
       approvedEn('Do I have to change platforms?'),
-      { q: 'Which platforms does CatyAI work with?', a: 'CatyAI uses commerce integrations, APIs and product feeds. We have direct integrations for GoMag, Shopify and WooCommerce; for other platforms we work through your product feed. Compatibility is checked for every store during the initial analysis.', fresh: true },
+      { q: 'Which platforms does CatyAI work with?', a: 'CatyAI uses commerce integrations, APIs and product feeds. We have a direct integration for GoMag; for other platforms, including Shopify and WooCommerce, we work through your product feed. Compatibility is checked for every store during the initial analysis.', fresh: true },
     ],
   },
   {

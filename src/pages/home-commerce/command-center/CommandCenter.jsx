@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ProductModule, BuyerModule, ProfitModule } from './ModulesInsight';
 import { AdsModule, MarketModule, DecisionModule } from './ModulesAction';
 import { useT } from '../../../i18n';
+import { tightEnd } from '../../intel-shared/tightEnd';
 
 // Command Center (mandat corectiv 9.12.2026): prezentare comercială originală a Commercial Intelligence OS,
 // nu o copie a ACC. Șase module comutabile (tablist ARIA, săgeți), un singur set de date simulat și coerent.
@@ -56,7 +57,7 @@ export default function CommandCenter() {
         <div className="grid lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">Commercial Intelligence OS</p>
-            <h2 id="cc-command" className="cc-display text-[36px] md:text-[52px] font-extrabold tracking-[-0.025em] leading-[1.05] !text-white">{c.title}</h2>
+            <h2 id="cc-command" className="cc-display text-[36px] md:text-[52px] font-extrabold tracking-[-0.025em] leading-[1.05] !text-white">{tightEnd(c.title)}</h2>
           </div>
           <p className="lg:col-span-5 text-[17px] md:text-[19px] leading-relaxed text-white/70">{c.lead}</p>
         </div>

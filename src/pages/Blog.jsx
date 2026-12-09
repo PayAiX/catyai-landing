@@ -4,6 +4,7 @@ import { Search, ArrowRight, Clock3 } from 'lucide-react';
 import CommerceShell from './home-commerce/CommerceShell';
 import BlogCover from './blog/BlogCover';
 import { blogArticles as ARTICLES, TOPICS, topicLabel } from './blog/blogData';
+import { tightEnd } from './intel-shared/tightEnd';
 
 const PAGE = 12;
 
@@ -25,7 +26,7 @@ function Featured({ a }) {
       </div>
       <div className="lg:col-span-5 p-8 md:p-12 flex flex-col justify-center">
         <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#FF7900] mb-4">Articol recomandat</p>
-        <h2 className="cc-display text-[28px] md:text-[36px] font-extrabold tracking-tight leading-[1.12] !text-white">{a.title}</h2>
+        <h2 className="cc-display text-[28px] md:text-[36px] font-extrabold tracking-tight leading-[1.12] !text-white">{tightEnd(a.title)}</h2>
         <p className="mt-4 text-[16.5px] leading-relaxed text-white/70 line-clamp-3">{a.excerpt}</p>
         <div className="mt-6"><Meta a={a} light /></div>
         <span className="mt-8 inline-flex items-center gap-2 text-[15px] font-bold text-white">Citește articolul <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>

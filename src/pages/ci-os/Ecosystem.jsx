@@ -1,6 +1,7 @@
 import { STATUS, GROUPS, STATUS_EN, GROUPS_EN } from './channels';
 import Mark from './ChannelMark';
 import { useT } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 const COPY = {
   ro: {
@@ -23,8 +24,8 @@ const COPY = {
 // Mărcile oficiale vin din Simple Icons (CC0) și sunt afișate monocrom; pentru GoMag, eMAG, Trendyol și
 // ChatGPT nu există un SVG cu licență liberă — se folosește o iconiță neutră de categorie până la
 // obținerea logo-urilor din kiturile oficiale de brand.
-// Statut: Shopify și WooCommerce = active (owner, 9.12.2026); Meta, TikTok,
-// ChatGPT Ads = planificat. Feedul pentru asistenții AI NU este integrarea ChatGPT Ads.
+// Statut: vezi channels.js (verificat cu CTO 9.12.2026; eMAG = la cerere; Shopify, WooCommerce, Meta,
+// ChatGPT Ads, TikTok = planificat). Feedul pentru asistenții AI NU este integrarea ChatGPT Ads.
 
 function Integration({ item, muted }) {
   const s = useT(COPY).status[item.status];
@@ -47,7 +48,7 @@ export default function Ecosystem() {
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-end mb-12 md:mb-14">
           <div className="lg:col-span-7">
             <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#C2410C] mb-5">Channel Intelligence</p>
-            <h2 id="ci-channels" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-[#0B1930]">{c.title}</h2>
+            <h2 id="ci-channels" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-[#0B1930]">{tightEnd(c.title)}</h2>
           </div>
           <p className="lg:col-span-5 text-[17px] leading-relaxed text-[#475569]">{c.lead}</p>
         </div>

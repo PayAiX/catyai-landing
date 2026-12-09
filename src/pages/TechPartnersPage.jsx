@@ -368,7 +368,7 @@ export default function TechPartnersPage() {
                 </h1>
                 <p className="tp-sub">{t.sub}</p>
                 <div className="tp-cta-row">
-                  <Link to="/api-docs" className="tp-btn tp-btn-primary">{t.cta1}</Link>
+                  <Link to="/api-reference/" className="tp-btn tp-btn-primary">{t.cta1}</Link>
                   <Link to="/contact/" className="tp-btn tp-btn-ghost">{t.cta2}</Link>
                 </div>
               </div>
@@ -447,7 +447,7 @@ export default function TechPartnersPage() {
               <p className="tp-section-sub">{t.ctaSub}</p>
               <div className="tp-cta-row-final">
                 <Link to="/contact/" className="tp-btn tp-btn-primary">{t.ctaBtn}</Link>
-                <Link to="/api-docs" className="tp-btn tp-btn-ghost">{t.ctaSecondary}</Link>
+                <Link to="/api-reference/" className="tp-btn tp-btn-ghost">{t.ctaSecondary}</Link>
               </div>
             </div>
           </div>

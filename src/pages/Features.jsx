@@ -1,3 +1,4 @@
+import { legacyNodes } from '../seo/graph';
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 
@@ -127,7 +128,7 @@ export default function FeaturesPage() {
         <meta property="og:url" content="https://catyai.io/features/" />
         <meta property="og:type" content="website" />
         <link rel="canonical" href="https://catyai.io/features/" />
-        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', '@graph': legacyNodes(jsonLd) })}</script>
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 

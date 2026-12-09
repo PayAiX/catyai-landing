@@ -1,6 +1,7 @@
 import { pricingContent } from './pricingContent';
 import { localOffer } from '../../data/commercialOffer';
 import { useLocale } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // „Ce presupune implementarea CatyAI?” — pentru ce se plătește setup-ul. Sumele vin din grila oficială.
 
@@ -25,7 +26,7 @@ export default function Implementation() {
       <div className="mx-auto max-w-[1360px] px-5 md:px-8 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4">
           <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">{c.kicker}</p>
-          <h2 id="pv-setup" className="cc-display text-[32px] md:text-[44px] font-extrabold tracking-tight leading-[1.08] !text-[#0B1930]">{c.title}</h2>
+          <h2 id="pv-setup" className="cc-display text-[32px] md:text-[44px] font-extrabold tracking-tight leading-[1.08] !text-[#0B1930]">{tightEnd(c.title)}</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-[#475569]">{c.text(CONTRACT.setupDue)}</p>
           <dl className="mt-8 divide-y divide-[#E2E8F0] rounded-2xl bg-white ring-1 ring-[#E2E8F0]">
             {PLANS.map((p) => (

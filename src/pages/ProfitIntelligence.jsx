@@ -12,6 +12,7 @@ import { WRAP } from './profit-intel/format';
 import { useLocale } from '../i18n';
 import { serviceId, serviceNode, softwareNode } from '../seo/graph';
 import { AUDIT_URL } from '../data/links';
+import { tightEnd } from './intel-shared/tightEnd';
 
 // Pagina /profit-intelligence — redesign enterprise (mandat 9.12.2026, PR #150).
 // Produsele și prețurile sunt reale (catalogul CatyAI Shop); costurile și rezultatele sunt un scenariu
@@ -40,7 +41,7 @@ function Faq({ c, FAQ }) {
   return (
     <section aria-labelledby="pi-faq" className="bg-white py-20 md:py-28">
       <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16`}>
-        <h2 id="pi-faq" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{c.faq}</h2>
+        <h2 id="pi-faq" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{tightEnd(c.faq)}</h2>
         <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
           {FAQ.map((f) => (
             <details key={f.q} className="group">
@@ -62,7 +63,7 @@ function FinalCta({ c }) {
     <section aria-labelledby="pi-cta" className="bg-[#0B1930] text-white py-20 md:py-28">
       <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] gap-10 items-end`}>
         <div>
-          <h2 id="pi-cta" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white max-w-[52rem]">{c.ctaTitle}</h2>
+          <h2 id="pi-cta" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white max-w-[52rem]">{tightEnd(c.ctaTitle)}</h2>
           <p className="mt-5 max-w-[40rem] text-[17px] leading-relaxed text-white/70">{c.ctaText}</p>
         </div>
         <div className="flex flex-col gap-4 lg:items-end">

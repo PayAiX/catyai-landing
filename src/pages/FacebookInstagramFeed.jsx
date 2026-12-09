@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { Helmet } from 'react-helmet-async'
 import SEO from '../components/SEO'
 import FooterV9 from '../components/FooterV9'
 import GlobalHeader from '../components/GlobalHeader'
@@ -290,8 +289,7 @@ export default function FacebookInstagramFeed({ locale }) {
 
   return (
     <>
-      <SEO title={t.meta.title} description={t.meta.desc} url={pageUrl(SLUG, locale)} lang={lang} alternates={alternatesFor(SLUG)} />
-      <Helmet><script type="application/ld+json">{JSON.stringify(JSON_LD)}</script></Helmet>
+      <SEO title={t.meta.title} description={t.meta.desc} url={pageUrl(SLUG, locale)} lang={lang} alternates={alternatesFor(SLUG)} jsonLd={JSON_LD} />
 
       <div className="min-h-screen bg-[#0a0f1c] text-[#c7d0e0] font-sans antialiased">
         <GlobalHeader lang={lang} setLang={setLang} scrolled={scrolled} />
