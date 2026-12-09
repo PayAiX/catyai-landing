@@ -47,16 +47,17 @@ export const ECOSYSTEM = [
 ];
 
 // Banda de credibilitate de sub vitrina din hero (PREMIUM HERO RECONSTRUCTION, 9.12.2026).
-// A = statut confirmat de owner (aceeași bază ca ECOSYSTEM.certified); insigna Google CSS Partner
-// apare abia după verificarea dreptului de utilizare, până atunci doar text.
+// A = statut confirmat de owner (aceeași bază ca ECOSYSTEM.certified); fără insigne oficiale recreate:
+// insignele Google / Anthropic / OpenAI se pun doar din fișierele oficiale, cu drept de utilizare.
+// Google Partner (Google Ads) NU apare până la confirmarea ownerului.
 // B = platforme și tehnologii folosite efectiv (fără statut de partener).
 export const HERO_STRIP = {
   partners: {
     title: 'Parteneriate și certificări',
     items: [
-      { name: 'Google CSS Partner', logo: null },
-      { name: 'Anthropic', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, size: 'h-[14px]' },
-      { name: 'OpenAI', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, size: 'h-10' },
+      { name: 'Google CSS Partner', badge: 'Google CSS Partner', logo: `${B}/advertising/google-shopping.svg`, w: 225, h: 37, size: 'h-7', text: 'Partener Comparison Shopping Service: produsele clienților ajung în Google Shopping prin CatyAI.' },
+      { name: 'Anthropic', badge: 'Anthropic · Partener', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, size: 'h-[18px]', text: 'Modelele Claude susțin analizele și asistenții comerciali ai platformei.' },
+      { name: 'OpenAI', badge: 'OpenAI · Partener', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, size: 'h-14', text: 'Modelele OpenAI completează rutarea AI a platformei CatyAI.' },
     ],
   },
   platforms: {
