@@ -50,7 +50,7 @@ export default function BlogArticle() {
       seo={{
         image: article.cover ? `https://catyai.io${article.cover}` : 'https://catyai.io/og-image.png',
         type: 'article',
-        article: { publishedTime: article.dateIso || article.date, author: 'CatyAI', tags: article.keywords },
+        article: { type: 'BlogPosting', publishedTime: article.dateIso || article.date, modifiedTime: article.dateModified, author: 'CatyAI', tags: article.keywords },
         breadcrumbs: [
           { name: 'Acasă', url: 'https://catyai.io/' },
           { name: 'Blog', url: 'https://catyai.io/blog' },
@@ -58,7 +58,8 @@ export default function BlogArticle() {
         ],
       }}
     >
-      {content?.schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(content.schema) }} />}
+      {/* Articolul e descris o singură dată (BlogPosting, din SEO); schema veche Article din conținut nu se mai repetă. */}
+      {content?.schema && content.schema['@type'] !== 'Article' && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(content.schema) }} />}
       {content?.faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(content.faqSchema) }} />}
 
       <header className="bg-[#F5F7FA]">

@@ -44,10 +44,16 @@ export default function CommerceShell({ title, description, seo = {}, children }
   const locale = localeFromPath(pathname);
   const urls = pageUrls(pathname);
   const canonical = urls[locale];
+  // seo.graph / seo.about pot fi funcții de contextul paginii (URL canonic, limbă, meta).
+  const ctx = { url: canonical, locale, title, description };
+  const entities = {
+    graph: typeof seo.graph === 'function' ? seo.graph(ctx) : (seo.graph ?? []),
+    about: typeof seo.about === 'function' ? seo.about(ctx) : (seo.about ?? null),
+  };
   const skip = locale === 'en' ? 'Skip to content' : 'Sari la conținut';
   return (
     <>
-      <SEO url={canonical} title={title} description={description} image="https://catyai.io/og-image.png" lang={locale} {...seo} />
+      <SEO url={canonical} title={title} description={description} image="https://catyai.io/og-image.png" lang={locale} {...seo} {...entities} />
       <Helmet>
         <html lang={locale} />
         <title>{title}</title>

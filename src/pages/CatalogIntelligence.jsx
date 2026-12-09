@@ -1,4 +1,5 @@
 import CommerceShell from './home-commerce/CommerceShell';
+import RelatedPages from './intel-shared/RelatedPages';
 import Hero from './catalog-intel/Hero';
 import BeforeAfter from './catalog-intel/BeforeAfter';
 import Distribution from './catalog-intel/Distribution';
@@ -6,6 +7,7 @@ import Outcomes from './catalog-intel/Outcomes';
 import { FAQ } from './catalog-intel/data';
 import { Faq, FinalCta } from './intel-shared/PageEnd';
 import { crumbs } from './intel-shared/crumbs';
+import { serviceId, serviceNode, softwareNode } from '../seo/graph';
 import { AUDIT_URL } from '../data/links';
 import { useLocale } from '../i18n';
 
@@ -33,12 +35,13 @@ export default function CatalogIntelligence() {
   const items = crumbs('Catalog Intelligence', PATH, locale);
   const faq = FAQ[locale];
   return (
-    <CommerceShell title={m.title} description={m.description} seo={{ breadcrumbs: items, faq: faq.map((f) => ({ question: f.q, answer: f.a })) }}>
+    <CommerceShell title={m.title} description={m.description} seo={{ breadcrumbs: items, faq: faq.map((f) => ({ question: f.q, answer: f.a })), about: ({ url }) => serviceId(url), graph: ({ url, description }) => [serviceNode({ url, name: 'CatyAI Catalog Intelligence', description, locale }), softwareNode(locale)] }}>
       <Hero crumbs={items} />
       <BeforeAfter />
       <Distribution />
       <Outcomes />
       <Faq id="cat-faq" items={faq} />
+      <RelatedPages />
       <FinalCta id="cat-cta" title={m.cta.title} text={m.cta.text} cta={m.cta.label} href={AUDIT_URL} />
     </CommerceShell>
   );

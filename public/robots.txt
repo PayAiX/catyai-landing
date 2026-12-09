@@ -1,7 +1,9 @@
-# ==========================================
-# CatyAI Enterprise Routing
-# Managed by PayAi-X FZE
-# ==========================================
+# robots.txt — https://catyai.io (CatyAI)
+#
+# Two separate policies:
+#  1. Search and AI answers (indexing, citations, user-requested fetches): allowed.
+#  2. Use of content for AI model training: unchanged from the previous policy (allowed);
+#     any change requires the site owner's decision.
 
 User-agent: *
 Allow: /
@@ -9,29 +11,30 @@ Disallow: /api/private/
 Disallow: /dashboard/
 
 # ------------------------------------------
-# Whitelisted AI & LLM Crawlers
+# 1. Search and AI answer crawlers
 # ------------------------------------------
-User-agent: GPTBot
-Allow: /
-Allow: /.well-known/
-
-User-agent: ClaudeBot
-Allow: /
-Allow: /.well-known/
-
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
 User-agent: PerplexityBot
-Allow: /
-Allow: /.well-known/
-
-User-agent: GoogleOther
-Allow: /
-Allow: /.well-known/
-
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: Applebot
 Allow: /
-Allow: /.well-known/
+Disallow: /api/private/
+Disallow: /dashboard/
 
 # ------------------------------------------
-# System Maps & Context
+# 2. AI training crawlers (current policy: allowed)
+# ------------------------------------------
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: GoogleOther
+Allow: /
+Disallow: /api/private/
+Disallow: /dashboard/
+
+# ------------------------------------------
+# Sitemaps
 # ------------------------------------------
 Sitemap: https://catyai.io/sitemap.xml

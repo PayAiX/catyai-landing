@@ -13,7 +13,9 @@ import { OsTeaser } from './home-commerce/OsSignature';
 import { Faq, FinalCta } from './home-commerce/BusinessFaq';
 import { Team } from './home-commerce/ShopTeam';
 import { Shop, AuditCta } from './home-commerce/MarketplaceShowcase';
-import { useT } from '../i18n';
+import { useLocale, useT } from '../i18n';
+import { FAQ_GROUPS_BY_LOCALE } from './home-commerce/faqData';
+import { ID, personNodes, softwareNode } from '../seo/graph';
 
 // Pagina principală CatyAI Commerce (rebranding 08.12.2026, fundal alb/crem, logo nou).
 // Ordinea secțiunilor urmează brieful „ajustări” și răspunsul din 26.11.2026 (secțiunea 5);
@@ -35,8 +37,11 @@ const SEO = {
 
 export default function HomePage() {
   const seo = useT(SEO);
+  const locale = useLocale();
+  const faq = (FAQ_GROUPS_BY_LOCALE[locale] ?? FAQ_GROUPS_BY_LOCALE.ro).flatMap((g) => g.items).map((f) => ({ question: f.q, answer: f.a }));
+  const entities = { about: ID.org, faq, graph: () => [softwareNode(locale), ...personNodes(locale)] };
   return (
-    <CommerceShell title={seo.title} description={seo.description}>
+    <CommerceShell title={seo.title} description={seo.description} seo={entities}>
       <Hero />
       <TrustBar />
       <Problem />

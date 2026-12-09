@@ -23,7 +23,7 @@ const TEAM = [
     name: 'Bogdan Manea',
     initials: 'BM',
     id: 'ms',
-    linkedin: null,
+    linkedin: 'https://www.linkedin.com/in/bogdan-manea-75b8889',
     photo: '/images/team/bogdan-manea',
   },
 ];

@@ -1,10 +1,12 @@
 import CommerceShell from './home-commerce/CommerceShell';
+import RelatedPages from './intel-shared/RelatedPages';
 import Hero from './traffic-intel/Hero';
 import Readings from './traffic-intel/Readings';
 import Split from './traffic-intel/Split';
 import { FAQ } from './traffic-intel/data';
 import { Faq, FinalCta } from './intel-shared/PageEnd';
 import { crumbs } from './intel-shared/crumbs';
+import { serviceId, serviceNode, softwareNode } from '../seo/graph';
 import { AUDIT_URL } from '../data/links';
 import { useLocale } from '../i18n';
 
@@ -33,11 +35,12 @@ export default function TrafficIntelligence() {
   const items = crumbs('Traffic Intelligence', PATH, locale);
   const faq = FAQ[locale];
   return (
-    <CommerceShell title={m.title} description={m.description} seo={{ breadcrumbs: items, faq: faq.map((f) => ({ question: f.q, answer: f.a })) }}>
+    <CommerceShell title={m.title} description={m.description} seo={{ breadcrumbs: items, faq: faq.map((f) => ({ question: f.q, answer: f.a })), about: ({ url }) => serviceId(url), graph: ({ url, description }) => [serviceNode({ url, name: 'CatyAI Traffic Intelligence', description, locale }), softwareNode(locale)] }}>
       <Hero crumbs={items} />
       <Readings />
       <Split />
       <Faq id="tr-faq" items={faq} />
+      <RelatedPages />
       <FinalCta id="tr-cta" title={m.cta.title} text={m.cta.text} cta={m.cta.label} href={AUDIT_URL} />
     </CommerceShell>
   );

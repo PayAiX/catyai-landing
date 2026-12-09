@@ -1,5 +1,6 @@
 import { ArrowRight, Mail, Plus } from 'lucide-react';
 import CommerceShell from './home-commerce/CommerceShell';
+import RelatedPages from './intel-shared/RelatedPages';
 import Hero from './profit-intel/Hero';
 import RoasWaterfall from './profit-intel/RoasWaterfall';
 import ProductProfitability from './profit-intel/ProductProfitability';
@@ -9,6 +10,7 @@ import CommandCenter from './profit-intel/CommandCenter';
 import { piData } from './profit-intel/dataLocale';
 import { WRAP } from './profit-intel/format';
 import { useLocale } from '../i18n';
+import { serviceId, serviceNode, softwareNode } from '../seo/graph';
 import { AUDIT_URL } from '../data/links';
 
 // Pagina /profit-intelligence — redesign enterprise (mandat 9.12.2026, PR #150).
@@ -76,7 +78,11 @@ export default function ProfitIntelligence() {
   const locale = useLocale();
   const c = COPY[locale];
   return (
-    <CommerceShell url="https://catyai.io/profit-intelligence" title={c.title} description={c.description}>
+    <CommerceShell url="https://catyai.io/profit-intelligence" title={c.title} description={c.description} seo={{
+      faq: piData(locale).FAQ.map((f) => ({ question: f.q, answer: f.a })),
+      about: ({ url }) => serviceId(url),
+      graph: ({ url, description }) => [serviceNode({ url, name: 'CatyAI Profit Intelligence', description, locale }), softwareNode(locale)],
+    }}>
       <Hero />
       <RoasWaterfall />
       <ProductProfitability />
@@ -84,6 +90,7 @@ export default function ProfitIntelligence() {
       <DecisionPath />
       <CommandCenter />
       <Faq c={c} FAQ={piData(locale).FAQ} />
+      <RelatedPages />
       <FinalCta c={c} />
     </CommerceShell>
   );

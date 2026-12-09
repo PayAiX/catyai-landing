@@ -6,7 +6,8 @@ import ProfitSignature from './ci-os/ProfitSignature';
 import Ecosystem from './ci-os/Ecosystem';
 import RelatedPages from './intel-shared/RelatedPages';
 import { CommandCenter, FinalCta } from './ci-os/ChannelsCommand';
-import { useT } from '../i18n';
+import { useLocale, useT } from '../i18n';
+import { ID, softwareNode } from '../seo/graph';
 import './ci-os/ci-os.css';
 
 // Pagina /commercial-intelligence-os — pagina produsului strategic CatyAI (art direction enterprise, 08.12.2026).
@@ -26,8 +27,10 @@ const SEO_COPY = {
 
 export default function CommercialIntelligenceOS() {
   const seo = useT(SEO_COPY);
+  const locale = useLocale();
+  const entities = { about: ID.os, graph: () => [softwareNode(locale)] };
   return (
-    <CommerceShell url="https://catyai.io/commercial-intelligence-os" title={seo.title} description={seo.description}>
+    <CommerceShell url="https://catyai.io/commercial-intelligence-os" title={seo.title} description={seo.description} seo={entities}>
       <Hero />
       <CommercialExperiences />
       <DecisionLoop />

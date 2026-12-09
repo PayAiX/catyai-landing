@@ -11,6 +11,7 @@ import { pricingContent } from './pricing/pricingContent';
 import { VAT_NOTE, VAT_NOTE_EN, COMMISSION, MIN_SETUP, MAX_SETUP, eur, eurFor } from '../data/commercialOffer';
 import { AUDIT_URL } from '../data/links';
 import { useLocale, useLocalize } from '../i18n';
+import { ID, offerCatalogNode, softwareNode } from '../seo/graph';
 
 // /pricing — pagina comercială completă. Toate valorile vin din src/data/commercialOffer.js,
 // aceeași sursă ca secțiunea Prețuri de pe homepage (grila oficială din 14.10.2026).
@@ -75,9 +76,11 @@ function Plans({ c }) {
   );
 }
 
+const pricingFaqItems = (faq) => faq ?? FAQ_GROUPS.filter((g) => FAQ_IDS.includes(g.id)).flatMap((g) => g.items);
+
 function PricingFaq({ c, faq }) {
   const localize = useLocalize();
-  const items = faq ?? FAQ_GROUPS.filter((g) => FAQ_IDS.includes(g.id)).flatMap((g) => g.items);
+  const items = pricingFaqItems(faq);
   return (
     <section aria-labelledby="cc-pfaq" className="bg-white py-24 md:py-28 border-t border-[#EEF2F6]">
       <div className="mx-auto max-w-[1100px] px-5 md:px-8">
@@ -129,7 +132,11 @@ export default function Pricing() {
   const c = COPY[locale];
   const content = pricingContent(locale);
   return (
-    <CommerceShell url={URL} title={c.title} description={c.description}>
+    <CommerceShell url={URL} title={c.title} description={c.description} seo={{
+      about: ID.offers,
+      faq: pricingFaqItems(content.FAQ).map((f) => ({ question: f.q, answer: f.a })),
+      graph: () => [softwareNode(locale), offerCatalogNode(locale)],
+    }}>
       <Hero c={c} HERO={content.HERO} />
       <ValueStack />
       <Implementation />
