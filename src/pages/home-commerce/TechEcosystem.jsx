@@ -10,7 +10,7 @@ const OWN_TECH = [
   { name: 'GEO Gateway', line: 'Catalogul, pregătit pentru căutarea din asistenții AI.' },
 ];
 
-const STATUS_DOT = { 'Integrare parțială': 'bg-[#F59E0B]', Planificat: 'bg-[#CBD5E1]', Partener: 'bg-[#10B981]', 'Certificare Google': 'bg-[#10B981]' };
+const STATUS_DOT = { Planificat: 'bg-[#CBD5E1]', Partener: 'bg-[#10B981]', 'Certificare Google': 'bg-[#10B981]' };
 
 function Logo({ item }) {
   if (!item.logo) return <span className="text-[19px] font-extrabold tracking-tight text-[#0B1930] whitespace-nowrap">{item.name}</span>;

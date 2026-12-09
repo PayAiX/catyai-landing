@@ -5,7 +5,7 @@ import Mark from './ChannelMark';
 // Mărcile oficiale vin din Simple Icons (CC0) și sunt afișate monocrom; pentru GoMag, eMAG, Trendyol și
 // ChatGPT nu există un SVG cu licență liberă — se folosește o iconiță neutră de categorie până la
 // obținerea logo-urilor din kiturile oficiale de brand.
-// Statut: Shopify și WooCommerce = parțial (până la confirmarea tehnică KIMI CTO); Meta, TikTok,
+// Statut: Shopify și WooCommerce = active (owner, 9.12.2026); Meta, TikTok,
 // ChatGPT Ads = planificat. Feedul pentru asistenții AI NU este integrarea ChatGPT Ads.
 
 function Integration({ item, muted }) {
@@ -42,7 +42,7 @@ export default function Ecosystem() {
             </div>
           ))}
         </div>
-        <p className="mt-6 max-w-4xl text-[14px] leading-relaxed text-[#64748B]">Mărcile aparțin titularilor lor; afișarea nu indică un parteneriat oficial. Integrările parțiale se confirmă în analiza inițială. Distribuția catalogului către asistenții AI este un serviciu separat și nu reprezintă o integrare cu ChatGPT Ads.</p>
+        <p className="mt-6 max-w-4xl text-[14px] leading-relaxed text-[#64748B]">Mărcile aparțin titularilor lor; afișarea nu indică un parteneriat oficial. Distribuția catalogului către asistenții AI este un serviciu separat și nu reprezintă o integrare cu ChatGPT Ads.</p>
       </div>
     </section>
   );

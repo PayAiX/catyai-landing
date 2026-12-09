@@ -1,7 +1,8 @@
 import { ShoppingCart, Store, MessageSquareText } from 'lucide-react';
 
 // Canalele CatyAI, pe categorii, cu statutul real (sursa unică pentru CI OS și prima pagină).
-// Shopify și WooCommerce = parțial (până la confirmarea KIMI CTO); Meta, TikTok, ChatGPT Ads = planificat.
+// Shopify (aplicație CatyAI, src/api/shopify-app) și WooCommerce (conector comenzi + write-back) = active,
+// confirmat de owner 9.12.2026 și verificat în codul Caty.AI. Meta, TikTok, ChatGPT Ads = planificat.
 // Feedul pentru asistenții AI NU este integrarea ChatGPT Ads.
 
 export const STATUS = {
@@ -23,8 +24,8 @@ export const GROUPS = [
     title: 'Platforme eCommerce',
     items: [
       { name: 'GoMag', icon: ShoppingCart, status: 'active' },
-      { name: 'Shopify', mark: 'shopify', status: 'partial' },
-      { name: 'WooCommerce', mark: 'woocommerce', status: 'partial' },
+      { name: 'Shopify', mark: 'shopify', status: 'active' },
+      { name: 'WooCommerce', mark: 'woocommerce', status: 'active' },
     ],
   },
   {

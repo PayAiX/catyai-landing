@@ -88,8 +88,7 @@ export const LOOP = [
 ];
 
 // Canale. Operaționale = enumerate în specificația aprobată ca parte a ecosistemului existent.
-// Parțiale = integrări de platformă găsite în codul CatyAI; disponibilitatea se confirmă în analiza inițială
-// (de validat cu KIMI CTO). Planificate = direcții de extindere, NU integrări active.
+// Shopify și WooCommerce sunt active (confirmat de owner 9.12.2026). Planificate = direcții de extindere, NU integrări active.
 export const ACC_MODULES = ['Executive Overview', 'Live P&L', 'Live Orders', 'Campaign Intelligence', 'Product Intelligence', 'Buyer Intelligence', 'Attribution Center', 'Engine Control', 'Traffic Control', 'GUARD Center', 'Decision Center', 'Approval Center', 'Client Management'];
 
 // Exemplu ilustrativ de contribuție economică pentru o comandă (cifre demonstrative, NU rezultate reale).
