@@ -38,13 +38,6 @@ export const PROBLEM = {
   ],
 };
 
-export const SOLUTION = {
-  kicker: 'Soluția',
-  title: 'Un serviciu administrat. Noi facem munca, tu aprobi ce se publică.',
-  body: 'Tehnologia e în spate; nu primești încă un panou de învățat.',
-  steps: ['Catalogul magazinului', 'Verificare și corectare', 'Canalele relevante', 'Monitorizare și decizii'],
-};
-
 // status: 'ok' = disponibil acum, 'plan' = în dezvoltare (din „structura completă”, secțiunea 3).
 // Extensia social (Meta și TikTok): Meta e livrat de un partener, contractat separat (structura de rebranding,
 // 26.11.2026); TikTok e direcție de extindere, nu integrare activă (documentul Commercial Intelligence OS).

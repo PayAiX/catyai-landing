@@ -1,7 +1,8 @@
 import CommerceShell from './home-commerce/CommerceShell';
 import { Hero } from './home-commerce/HeaderHero';
 import { Problem } from './home-commerce/ProductCards';
-import { Solution } from './home-commerce/ServicesV2';
+import ManagedService from './home-commerce/ManagedService';
+import TechEcosystem from './home-commerce/TechEcosystem';
 import { Services } from './home-commerce/Ecosystem';
 import { Steps } from './home-commerce/ProcessCircuit';
 import { Proof } from './home-commerce/CaseStudies';
@@ -25,7 +26,8 @@ export default function HomePage() {
     <CommerceShell url="https://catyai.io/" title={SEO_TITLE} description={SEO_DESCRIPTION}>
       <Hero />
       <Problem />
-      <Solution />
+      <ManagedService />
+      <TechEcosystem />
       <Services />
       <OsTeaser />
       <Shop />
