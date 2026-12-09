@@ -19,39 +19,44 @@ export const SOURCE_NOTE = `Preț și disponibilitate: catalog public, ${SNAPSHO
 const shop = (id) => ({ img: PRODUCTS[id].img, srcSet: PRODUCTS[id].srcSet, w: 640, h: 640 });
 
 // tone: good | info | warn | bad (aceleași culori ca verdictele din platformă)
+// stock: null = disponibilitatea nu e în instantaneu, rândul nu se afișează (fără afirmații neverificate).
 export const SIGNATURE_PRODUCTS = [
   {
-    id: 'sony', ...shop('sonyevo'), category: 'Electronice', brand: 'Sony', name: 'WH-1000XM5, argintiu',
-    alt: 'Căști Sony WH-1000XM5 argintii',
-    price: '1.099,99 lei', priceNote: '3 oferte pentru același model, până la 1.229,99 lei',
-    stock: 'În stoc la 3 din 3 magazine', demand: 'Ridicată',
-    verdict: { label: 'Blocat la oferta cea mai scumpă', tone: 'bad' },
+    id: 'ferragamo', short: 'Ferragamo', ...shop('ferragamo'), category: 'Parfumuri', brand: 'Salvatore Ferragamo', name: 'Signorina Eleganza, 100 ml',
+    alt: 'Apă de parfum Salvatore Ferragamo Signorina Eleganza 100 ml',
+    price: '300,46 lei', priceNote: 'qudo.ro', stock: 'În stoc', demand: 'În creștere',
+    verdict: { label: 'Eligibil', tone: 'good' },
   },
   {
-    id: 'tissot', ...shop('tissot'), category: 'Ceasuri', brand: 'Tissot', name: 'T086 automatic',
+    id: 'gerda', short: 'Anna Fellini', ...shop('gerda'), category: 'Genți', brand: 'Anna Fellini', name: 'Gerda, piele naturală, bej',
+    alt: 'Geantă Anna Fellini Gerda din piele naturală, bej',
+    price: '493,00 lei', priceNote: 'fashiondays.ro', stock: 'În stoc', demand: 'Stabilă',
+    verdict: { label: 'Eligibil provizoriu', tone: 'info' },
+  },
+  {
+    id: 'furla', short: 'Furla', img: '/brand/img/cases/gt-furla.webp', srcSet: null, w: 600, h: 600, category: 'Parfumuri', brand: 'Furla', name: 'Preziosa, apă de parfum 100 ml',
+    alt: 'Apă de parfum Furla Preziosa 100 ml, cu cutia, fotografie originală GoTrendy.ro',
+    price: '244,00 lei', priceNote: 'gotrendy.ro · preț redus de la 350,90 lei', stock: null, demand: 'Ridicată',
+    verdict: { label: 'Eligibil', tone: 'good' },
+  },
+  {
+    id: 'tissot', short: 'Tissot', ...shop('tissot'), category: 'Ceasuri', brand: 'Tissot', name: 'T086 automatic, oțel',
     alt: 'Ceas Tissot T086.407.11.051.00 automatic, cadran negru',
     price: '1.799,00 lei', priceNote: 'bsgmag.ro', stock: 'În stoc', demand: 'Stabilă',
     verdict: { label: 'Eligibil', tone: 'good' },
   },
   {
-    id: 'lancome', ...shop('lancome'), category: 'Parfumuri', brand: 'Lancôme', name: 'La Vie Est Belle, 100 ml',
-    alt: 'Apă de parfum Lancôme La Vie Est Belle 100 ml, cu ambalaj',
+    id: 'lancome', short: 'Lancôme', ...shop('lancome'), category: 'Parfumuri', brand: 'Lancôme', name: 'La Vie Est Belle, 100 ml',
+    alt: 'Apă de parfum Lancôme La Vie Est Belle 100 ml',
     price: '465,00 lei', priceNote: 'notino.ro', stock: 'În stoc', demand: 'În creștere',
     verdict: { label: 'Cost de achiziție necesar', tone: 'warn' },
   },
   {
-    id: 'hue', ...shop('hue'), category: 'Smart Home', brand: 'Philips Hue', name: 'Bec 7 W, E27',
-    alt: 'Bec inteligent Philips Hue 7 W E27, cu ambalaj',
-    price: '233,75 lei', priceNote: 'ozone.ro', stock: 'În stoc', demand: 'Stabilă',
-    verdict: { label: 'Eligibil provizoriu', tone: 'info' },
-  },
-  {
-    id: 'ruj', img: '/brand/img/cases/gt-ruj.webp', srcSet: null, w: 600, h: 600, category: 'Cosmetice', brand: 'CTZN', name: 'Ruj Code Red Kirmizi',
-    alt: 'Ruj CTZN Code Red Kirmizi, fotografie originală GoTrendy.ro',
-    price: '60,48 lei', priceNote: 'gotrendy.ro', stock: null, demand: 'În creștere',
-    verdict: { label: 'Eligibil', tone: 'good' },
+    id: 'jette', short: 'JETTE', img: '/brand/img/cases/gt-jette.webp', srcSet: null, w: 600, h: 600, category: 'Parfumuri', brand: 'JETTE', name: 'Dream, apă de parfum 30 ml',
+    alt: 'Parfum JETTE Dream 30 ml, cu cutia, fotografie originală GoTrendy.ro',
+    price: '151,03 lei', priceNote: 'gotrendy.ro', stock: null, demand: 'Sezonieră',
+    verdict: { label: 'În așteptare: cost estimat', tone: 'warn' },
   },
 ];
 
 export const TONE_DOT = { good: 'bg-[#34D399]', info: 'bg-[#60A5FA]', warn: 'bg-[#FBBF24]', bad: 'bg-[#F87171]' };
-export const TONE_TEXT = { good: 'text-[#047857]', info: 'text-[#1D4ED8]', warn: 'text-[#B45309]', bad: 'text-[#B91C1C]' };

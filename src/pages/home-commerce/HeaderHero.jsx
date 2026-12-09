@@ -1,16 +1,11 @@
-import { HeroShelf, HeroSpotlight } from './HeroSignature';
+import { HeroSpotlight } from './HeroSignature';
 import HeroShowcase from './HeroShowcase';
 
 // Navigația principală e în SiteHeader (redesign P0, 9.12.2026); numele vechi rămâne pentru importuri.
 export { SiteHeader as CommerceHeader } from './SiteHeader';
 
-// HERO „Signature” (9.12.2026): două variante până la alegerea ownerului.
-// A (implicit) = „Raftul comercial”; B = „Produsul în lumină”, vizibilă cu ?hero=b.
-// După alegere rămâne o singură variantă și parametrul dispare.
-const variantFromUrl = () => (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('hero') === 'b' ? 'b' : 'a');
-
 export function Hero() {
-  return variantFromUrl() === 'b' ? <HeroSpotlight /> : <HeroShelf />;
+  return <HeroSpotlight />;
 }
 
 // Platforma (fosta vitrină din hero) în secțiunea ei, mai jos în pagină.
