@@ -11,37 +11,47 @@
 
 const B = '/images/brands';
 
+// Secțiunea „Tehnologie proprie. Ecosistem global.” (mandat corectiv 9.12.2026): trei grupuri.
+// `h` = înălțimea de afișare în px (proporțiile se păstrează); `label` = numele scris lângă simbol,
+// doar pentru mărcile al căror logo oficial e simbolul (ChatGPT). `logo: null` = lipsește fișierul oficial.
 export const ECOSYSTEM = [
   {
     id: 'certified',
-    title: 'Certificări și parteneriate confirmate',
+    title: 'Parteneriate și certificări oficiale',
+    note: 'Statut confirmat de owner',
     items: [
-      { name: 'Google CSS Partner', logo: null, note: 'Certificare Google' },
-      { name: 'Anthropic', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, note: 'Partener' },
-      { name: 'OpenAI', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, size: 'h-16', note: 'Partener' },
+      { name: 'Google CSS Partner', logo: null, status: 'Certificare Google' },
+      { name: 'Anthropic', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, hPx: 20, status: 'Partener' },
+      { name: 'OpenAI', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, hPx: 52, status: 'Partener' },
     ],
   },
   {
-    id: 'live',
-    title: 'Integrări comerciale operaționale',
+    id: 'used',
+    title: 'Platforme și tehnologii utilizate',
+    note: 'Integrări operaționale și modele AI folosite de platformă',
     items: [
-      { name: 'Google Ads', logo: `${B}/advertising/google-ads.svg`, w: 251, h: 313, size: 'h-14', note: 'Integrare activă' },
-      { name: 'Google Merchant Center', logo: null, note: 'Integrare activă' },
-      { name: 'Google Shopping CSS', logo: null, note: 'Integrare activă' },
-      { name: 'GoMag', logo: `${B}/commerce/gomag.svg`, w: 101, h: 34, size: 'h-10', note: 'Integrare activă' },
-      { name: 'eMAG', logo: `${B}/marketplace/emag.svg`, w: 500, h: 133, note: 'Integrare activă' },
-      { name: 'Trendyol', logo: `${B}/marketplace/trendyol.svg`, w: 111, h: 45, size: 'h-9', note: 'Integrare activă' },
+      { name: 'Google Shopping', logo: `${B}/advertising/google-shopping.svg`, w: 225, h: 37, hPx: 26 },
+      { name: 'Google Ads', logo: `${B}/advertising/google-ads.svg`, w: 251, h: 313, hPx: 34, label: 'Google Ads' },
+      { name: 'Google Merchant Center', logo: null },
+      { name: 'GoMag', logo: `${B}/commerce/gomag.svg`, w: 101, h: 34, hPx: 34 },
+      { name: 'eMAG', logo: `${B}/marketplace/emag.svg`, w: 500, h: 133, hPx: 28 },
+      { name: 'Trendyol', logo: `${B}/marketplace/trendyol.svg`, w: 111, h: 45, hPx: 32 },
+      { name: 'OpenAI', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, hPx: 46 },
+      { name: 'ChatGPT', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 40, label: 'ChatGPT' },
+      { name: 'Anthropic', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, hPx: 16 },
+      { name: 'Claude', logo: `${B}/ai/claude.svg`, w: 690, h: 148, hPx: 24 },
     ],
   },
   {
     id: 'next',
     title: 'Integrări în dezvoltare',
+    note: 'Stadiul tehnic confirmat',
     items: [
-      { name: 'Shopify', logo: `${B}/commerce/shopify.svg`, w: 500, h: 143, note: 'Integrare parțială' },
-      { name: 'WooCommerce', logo: `${B}/commerce/woocommerce.svg`, w: 95, h: 26, note: 'Integrare parțială' },
-      { name: 'Meta Ads', logo: `${B}/advertising/meta.svg`, w: 948, h: 191, note: 'Planificat' },
-      { name: 'TikTok Ads', logo: `${B}/advertising/tiktok.svg`, w: 1000, h: 291, note: 'Planificat' },
-      { name: 'ChatGPT Ads', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, label: 'ChatGPT Ads', note: 'Planificat' },
+      { name: 'Shopify', logo: `${B}/commerce/shopify.svg`, w: 500, h: 143, hPx: 30, status: 'Integrare parțială' },
+      { name: 'WooCommerce', logo: `${B}/commerce/woocommerce.svg`, w: 95, h: 26, hPx: 26, status: 'Integrare parțială' },
+      { name: 'Meta', logo: `${B}/advertising/meta.svg`, w: 948, h: 191, hPx: 24, status: 'Planificat' },
+      { name: 'TikTok', logo: `${B}/advertising/tiktok.svg`, w: 1000, h: 291, hPx: 26, status: 'Planificat' },
+      { name: 'ChatGPT Ads', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 38, label: 'ChatGPT Ads', status: 'Planificat' },
     ],
   },
 ];
