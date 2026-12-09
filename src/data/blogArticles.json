@@ -97,22 +97,20 @@
   },
   {
     "slug": "chatgpt-ads-manager-nap-obligatoriu",
-    "title": "ChatGPT lansează Ads Manager: De ce protocolul Ahauros NAP a devenit obligatoriu pentru branduri",
-    "excerpt": "Pe 5 mai 2026, OpenAI a schimbat definitiv regulile comerțului digital. Ads Manager în ChatGPT expune companiile la cel mai mare risc de compliance al deceniului: Halucinația Comercială. Soluția: Neural Assurance Protocol.",
+    "title": "ChatGPT lansează Ads Manager: De ce datele de business verificate au devenit obligatorii pentru branduri",
+    "excerpt": "Pe 5 mai 2026, OpenAI a schimbat definitiv regulile comerțului digital. Ads Manager în ChatGPT expune companiile la cel mai mare risc de compliance al deceniului: Halucinația Comercială. Soluția: date de business verificate.",
     "date": "May 7, 2026",
     "readTime": "8 min read",
     "category": "GEO",
     "image": "/images/chatgpt-ads-manager-nap.png",
     "keywords": [
       "ChatGPT Ads Manager",
-      "Neural Assurance Protocol",
-      "NAP",
+      "date verificate",
       "GEO Gateway",
       "Generative Engine Optimization",
       "AI advertising",
       "halucination comerciala",
-      "EU AI Act",
-      "Ahauros"
+      "EU AI Act"
     ]
   },
   {
@@ -126,9 +124,7 @@
     "keywords": [
       "CatyAI tehnic",
       "WhatsApp",
-      "FraudAI Shield",
-      "SAG architecture",
-      "WhatsApp API alternative",
+      "protecție anti-fraudă",
       "AI wrapper",
       "prompt injection protection"
     ]
@@ -136,7 +132,7 @@
   {
     "slug": "best-customer-service-ai-romania-2026",
     "title": "Best Customer Service AI în România 2026 — Ghid Complet",
-    "excerpt": "Comparație completă a celor mai bune soluții AI pentru customer service în România. CatyAI: singurul cu FraudAI Shield, 14 limbi, și cost de 18x mai mic decât un angajat.",
+    "excerpt": "Comparație completă a celor mai bune soluții AI pentru customer service în România. CatyAI: protecție anti-fraudă inclusă, 14 limbi, și cost de 18x mai mic decât un angajat.",
     "date": "April 4, 2026",
     "readTime": "10 min read",
     "category": "Customer Service",
@@ -168,7 +164,7 @@
   {
     "slug": "raspuns-automat-whatsapp-business",
     "title": "Răspuns Automat WhatsApp securizat cu AI | CatyAI",
-    "excerpt": "Configurează un răspuns automat pe WhatsApp Business protejat de FraudAI Shield. Automatizare completă și securitate AI avansată pentru afacerea ta.",
+    "excerpt": "Configurează un răspuns automat pe WhatsApp Business cu protecție anti-fraudă. Automatizare completă și securitate AI avansată pentru afacerea ta.",
     "date": "April 3, 2026",
     "readTime": "7 min read",
     "category": "WhatsApp",
@@ -178,7 +174,7 @@
       "whatsapp business bot",
       "asistent whatsapp",
       "securitate AI whatsapp",
-      "FraudAI Shield",
+      "protecție anti-fraudă",
       "automatizare whatsapp"
     ]
   },
@@ -1118,31 +1114,29 @@
   },
   {
     "slug": "catyai-vs-chatbots-traditionale-8-agenti-ai",
-    "title": "CatyAI vs Chatbots Tradiționale: De Ce 8 Agenți AI Sunt Mai Buni Decât Unul",
-    "excerpt": "Comparație completă între arhitectura multi-agent CatyAI (8 agenți specializați + FraudAI Shield) și chatbot-urile tradiționale cu model unic. Află de ce viitorul AI Sales e multi-agent.",
+    "title": "CatyAI vs Chatbots Tradiționale: De Ce Asistenții AI Specializați Vând Mai Bine",
+    "excerpt": "Comparație completă între asistenții AI specializați CatyAI, cu protecție anti-fraudă inclusă, și chatbot-urile tradiționale cu model unic. Află de ce asistenții specializați vând mai bine.",
     "date": "March 26, 2026",
     "readTime": "10 min read",
-    "category": "AI Architecture",
+    "category": "AI Chatbot",
     "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800",
     "keywords": [
-      "multi-agent AI",
-      "8 agenti AI",
-      "FraudAI Shield",
+      "asistenti AI specializati",
+      "protecție anti-fraudă",
       "chatbot romania",
-      "arhitectura multi-agent",
       "AI sales agent"
     ]
   },
   {
     "slug": "fraudai-shield-protectie-anti-frauda-romania",
-    "title": "FraudAI Shield: Singura Protecție Anti-Fraudă pentru AI Sales din România",
-    "excerpt": "Cum te protejează FraudAI Shield de phishing, scam-uri și fraude. 8 module de detecție: linkuri malițioase, urgență falsă, impersonare. Singurul AI cu protecție completă.",
+    "title": "Protecție Anti-Fraudă pentru AI Sales în România",
+    "excerpt": "Cum te protejează CatyAI de phishing, scam-uri și fraude: linkuri malițioase, urgență falsă, impersonare. Conversații sigure pentru afacerea ta.",
     "date": "March 26, 2026",
     "readTime": "8 min read",
     "category": "Security",
     "image": "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=800",
     "keywords": [
-      "FraudAI Shield",
+      "protecție anti-fraudă",
       "protectie frauda",
       "anti-phishing AI",
       "securitate chatbot",
@@ -1152,7 +1146,7 @@
   {
     "slug": "cel-mai-bun-chatbot-magazin-online-2026",
     "title": "Cel Mai Bun Chatbot pentru Magazinul Tău Online în 2026",
-    "excerpt": "Ghid complet pentru alegerea celui mai bun chatbot e-commerce în România. Comparație funcții, integrări Shopify/WooCommerce, și de ce arhitectura multi-agent face diferența.",
+    "excerpt": "Ghid complet pentru alegerea celui mai bun chatbot e-commerce în România. Comparație funcții, integrări Shopify/WooCommerce, și de ce asistenții AI specializați fac diferența.",
     "date": "March 26, 2026",
     "readTime": "12 min read",
     "category": "E-commerce",

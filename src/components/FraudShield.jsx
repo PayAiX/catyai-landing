@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react'
 const translations = {
   en: {
     badge: 'Active Protection 24/7',
-    title: 'FraudAI Shield',
+    title: 'Anti-Fraud Protection',
     subtitle: 'Blocks scams before you see them',
     desc: '8 detection modules analyze every message in real-time. You only receive legitimate conversations — the rest are blocked automatically.',
     modules: 'Detection Modules',
@@ -23,7 +23,7 @@ const translations = {
   },
   ro: {
     badge: 'Protecție Activă 24/7',
-    title: 'FraudAI Shield',
+    title: 'Protecție Anti-Fraudă',
     subtitle: 'Blochează escrocheriile înainte să le vezi',
     desc: '8 module de detecție analizează fiecare mesaj în timp real. Tu primești doar conversațiile legitime — restul sunt blocate automat.',
     modules: 'Module Detecție',
@@ -43,7 +43,7 @@ const translations = {
   },
   es: {
     badge: 'Protección Activa 24/7',
-    title: 'FraudAI Shield',
+    title: 'Protección Antifraude',
     subtitle: 'Bloquea estafas antes de que las veas',
     desc: '8 módulos de detección analizan cada mensaje en tiempo real. Solo recibes conversaciones legítimas — el resto se bloquean automáticamente.',
     modules: 'Módulos Detección',

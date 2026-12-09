@@ -4,7 +4,7 @@ import FooterV9 from '../components/FooterV9'
 
 const METRICS = [
   { label: 'AI Session Response Time', value: '< 300ms', desc: 'p95 latency across all AI integrations', icon: '⚡' },
-  { label: 'FraudAI Detection Accuracy', value: '99.2%', desc: 'Across 8 detection modules, live traffic', icon: '🛡️' },
+  { label: 'Anti-fraud Detection Accuracy', value: '99.2%', desc: 'Measured on live traffic', icon: '🛡️' },
   { label: 'GEO Audit Completion', value: '< 4s', desc: 'Full 9-crawler GEO score in under 4 seconds', icon: '🔍' },
   { label: 'llms.txt Serve Time', value: '< 50ms', desc: 'CDN-edge served, globally distributed', icon: '📄' },
   { label: 'Schema.org Injection', value: '< 10ms', desc: 'Dynamic injection at request time', icon: '🏗️' },

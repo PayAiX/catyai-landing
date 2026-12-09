@@ -26,7 +26,7 @@ const PRINCIPLES = [
   {
     n: '05',
     title: 'Protection is not optional.',
-    body: 'Scams, injection attacks, hallucinations — the AI era introduced new threat vectors. FraudAI Shield and SENTINEL are not features. They are the minimum viable defense for any AI-connected business.',
+    body: 'Scams, injection attacks, hallucinations — the AI era introduced new threat vectors. Anti-fraud protection and continuous AI visibility monitoring are not features. They are the minimum viable defense for any AI-connected business.',
   },
   {
     n: '06',

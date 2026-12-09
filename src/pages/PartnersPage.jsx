@@ -46,12 +46,10 @@ const PARTNER_TIERS = [
 ]
 
 export default function PartnersPage() {
-  const [lang, setLang] = useState('en')
-
-  useEffect(() => {
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved) setLang(saved)
-  }, [])
+  const [lang, setLang] = useState(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved ? saved : 'en'
+  })
 
   useEffect(() => {
     localStorage.setItem('catyai_lang', lang)
@@ -399,7 +397,7 @@ export default function PartnersPage() {
               <div className="par-label">Multi-Tenant Engine</div>
               <h2 className="par-title">Manage all your clients<br /><em>from one dashboard.</em></h2>
               <p className="par-desc">
-                The White-Label partner dashboard gives you full visibility and control across every client account — NAP sync status, AI visibility scores, fraud alerts, and billing — in a single pane of glass.
+                The White-Label partner dashboard gives you full visibility and control across every client account — verified business data sync status, AI visibility scores, fraud alerts, and billing — in a single pane of glass.
               </p>
               <div className="par-revenue-grid">
                 <div className="par-revenue-card">

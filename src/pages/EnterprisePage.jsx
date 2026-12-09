@@ -9,22 +9,22 @@ const T = {
     badge: 'Enterprise Neural Infrastructure',
     heroTitle: 'Enterprise Deployments.',
     heroTitle2: 'Fortress-Grade AI.',
-    heroSub: 'SOC2-ready infrastructure for global corporations',
-    heroBody: 'Deploy private, isolated environments with Ed25519-signed requests across your entire enterprise stack. CatyAI delivers custom SLAs, dedicated compliance officers, and cryptographic audit trails for the most demanding global environments.',
+    heroSub: 'Enterprise-grade infrastructure for global corporations',
+    heroBody: 'Deploy private, isolated environments with signed requests across your entire enterprise stack. CatyAI delivers custom SLAs, dedicated compliance officers, and tamper-evident audit trails for the most demanding global environments.',
     heroCta: 'Request Enterprise Access',
     heroCtaAlt: 'Download Security Deck',
-    metrics: ['SOC2 Type II', 'Ed25519 Auth', 'Private Clusters', '99.99% SLA'],
+    metrics: ['Industry-Standard Security', 'Signed Requests', 'Private Clusters', '99.99% SLA'],
     featuresTitle: 'Enterprise Architecture',
     featuresSubtitle: 'Every component hardened for global-scale deployment',
     features: [
       {
         n: '01',
         icon: '🏛️',
-        title: 'SOC2 Type II Infrastructure',
+        title: 'Security Practices',
         tag: 'Compliance Layer',
-        tagline: 'Audit-ready from day one.',
-        body: 'Full SOC2 Type II certification with annual penetration testing, quarterly compliance reports, and a dedicated compliance officer assigned to your account. Every control is documented, tested, and ready for your auditors.',
-        pill: 'SOC2 · Pen-tested · Compliance Officer',
+        tagline: 'Security built in from day one.',
+        body: 'Security practices aligned with industry standards, with documented controls and a dedicated compliance contact assigned to your account to support your internal reviews.',
+        pill: 'Industry Standards · Documented Controls · Compliance Contact',
       },
       {
         n: '02',
@@ -38,11 +38,11 @@ const T = {
       {
         n: '03',
         icon: '✍️',
-        title: 'Ed25519 Authentication',
+        title: 'Signed API Requests',
         tag: 'Security Layer',
-        tagline: 'Cryptographic proof on every request.',
-        body: 'Every API call is signed with Ed25519 asymmetric keys with automated JWKS rotation schedules, replay-attack prevention via timestamp nonces, and a tamper-evident request chain logged to immutable storage.',
-        pill: 'Ed25519 · JWKS · Replay-proof',
+        tagline: 'Verified integrity on every request.',
+        body: 'Every API call is signed and verified, with automatic key rotation, replay protection, and a tamper-evident request log.',
+        pill: 'Signed · Key Rotation · Replay-proof',
       },
       {
         n: '04',
@@ -74,8 +74,7 @@ const T = {
     ],
     complianceTitle: 'Global Compliance Standards',
     complianceItems: [
-      { icon: '🏛️', label: 'SOC2 Type II', desc: 'Annual audit & pen test' },
-      { icon: '🌐', label: 'ISO 27001', desc: 'Information security mgmt' },
+      { icon: '🛡️', label: 'Security practices', desc: 'Aligned with industry standards' },
       { icon: '🇪🇺', label: 'GDPR', desc: 'EU data protection' },
       { icon: '🤖', label: 'EU AI Act', desc: 'Art. 9 risk controls' },
     ],
@@ -112,22 +111,22 @@ const T = {
     badge: 'Infrastructură Neurală Enterprise',
     heroTitle: 'Implementări Enterprise.',
     heroTitle2: 'AI de Grad Fortăreață.',
-    heroSub: 'Infrastructură pregătită SOC2 pentru corporații globale',
-    heroBody: 'Implementează medii private izolate cu cereri semnate Ed25519 în întregul tău stack enterprise. CatyAI oferă SLA-uri personalizate, ofițeri de conformitate dedicați și trasee de audit criptografice pentru cele mai solicitante medii globale.',
+    heroSub: 'Infrastructură de nivel enterprise pentru corporații globale',
+    heroBody: 'Implementează medii private izolate cu cereri semnate în întregul tău stack enterprise. CatyAI oferă SLA-uri personalizate, ofițeri de conformitate dedicați și trasee de audit rezistente la manipulare pentru cele mai solicitante medii globale.',
     heroCta: 'Solicită Acces Enterprise',
     heroCtaAlt: 'Descarcă Documentul de Securitate',
-    metrics: ['SOC2 Tip II', 'Autentificare Ed25519', 'Clustere Private', 'SLA 99,99%'],
+    metrics: ['Securitate la Standarde din Industrie', 'Cereri Semnate', 'Clustere Private', 'SLA 99,99%'],
     featuresTitle: 'Arhitectură Enterprise',
     featuresSubtitle: 'Fiecare componentă consolidată pentru implementare la scară globală',
     features: [
       {
         n: '01',
         icon: '🏛️',
-        title: 'Infrastructură SOC2 Tip II',
+        title: 'Practici de Securitate',
         tag: 'Stratul de Conformitate',
-        tagline: 'Gata de audit din prima zi.',
-        body: 'Certificare completă SOC2 Tip II cu testare anuală de penetrare, rapoarte trimestriale de conformitate și un ofițer de conformitate dedicat atribuit contului tău. Fiecare control este documentat, testat și pregătit pentru auditorii tăi.',
-        pill: 'SOC2 · Pen-testat · Ofițer Conformitate',
+        tagline: 'Securitate integrată din prima zi.',
+        body: 'Practici de securitate aliniate standardelor din industrie, cu controale documentate și o persoană de contact dedicată pentru conformitate, care îți sprijină evaluările interne.',
+        pill: 'Standarde din Industrie · Controale Documentate · Contact Conformitate',
       },
       {
         n: '02',
@@ -141,11 +140,11 @@ const T = {
       {
         n: '03',
         icon: '✍️',
-        title: 'Autentificare Ed25519',
+        title: 'Cereri API Semnate',
         tag: 'Stratul de Securitate',
-        tagline: 'Dovadă criptografică la fiecare cerere.',
-        body: 'Fiecare apel API este semnat cu chei asimetrice Ed25519 cu programe automate de rotație JWKS, prevenirea atacurilor de reluare prin nonce-uri de timp și un lanț de cereri rezistent la manipulare înregistrat în stocare imuabilă.',
-        pill: 'Ed25519 · JWKS · Protecție Reluare',
+        tagline: 'Integritate verificată la fiecare cerere.',
+        body: 'Fiecare apel API este semnat și verificat, cu rotație automată a cheilor, protecție împotriva reluării și un jurnal al cererilor rezistent la manipulare.',
+        pill: 'Semnat · Rotație Chei · Protecție Reluare',
       },
       {
         n: '04',
@@ -177,8 +176,7 @@ const T = {
     ],
     complianceTitle: 'Standarde Globale de Conformitate',
     complianceItems: [
-      { icon: '🏛️', label: 'SOC2 Tip II', desc: 'Audit anual și test de penetrare' },
-      { icon: '🌐', label: 'ISO 27001', desc: 'Managementul securității informațiilor' },
+      { icon: '🛡️', label: 'Practici de securitate', desc: 'Aliniate standardelor din industrie' },
       { icon: '🇪🇺', label: 'GDPR', desc: 'Protecția datelor UE' },
       { icon: '🤖', label: 'EU AI Act', desc: 'Controale de risc Art. 9' },
     ],
@@ -215,22 +213,22 @@ const T = {
     badge: 'Infrastructure Neurale Entreprise',
     heroTitle: 'Déploiements Enterprise.',
     heroTitle2: 'IA de Niveau Forteresse.',
-    heroSub: 'Infrastructure prête SOC2 pour les entreprises mondiales',
-    heroBody: 'Déployez des environnements privés isolés avec des requêtes signées Ed25519 dans toute votre pile enterprise. CatyAI offre des SLA personnalisés, des responsables conformité dédiés et des pistes d\'audit cryptographiques pour les environnements mondiaux les plus exigeants.',
+    heroSub: 'Infrastructure de niveau entreprise pour les entreprises mondiales',
+    heroBody: 'Déployez des environnements privés isolés avec des requêtes signées dans toute votre pile enterprise. CatyAI offre des SLA personnalisés, des responsables conformité dédiés et des pistes d\'audit inviolables pour les environnements mondiaux les plus exigeants.',
     heroCta: 'Demander l\'Accès Enterprise',
     heroCtaAlt: 'Télécharger le Dossier Sécurité',
-    metrics: ['SOC2 Type II', 'Auth Ed25519', 'Clusters Privés', 'SLA 99,99%'],
+    metrics: ['Sécurité aux Standards du Secteur', 'Requêtes Signées', 'Clusters Privés', 'SLA 99,99%'],
     featuresTitle: 'Architecture Enterprise',
     featuresSubtitle: 'Chaque composant renforcé pour un déploiement à l\'échelle mondiale',
     features: [
       {
         n: '01',
         icon: '🏛️',
-        title: 'Infrastructure SOC2 Type II',
+        title: 'Pratiques de Sécurité',
         tag: 'Couche Conformité',
-        tagline: 'Prêt pour l\'audit dès le premier jour.',
-        body: 'Certification SOC2 Type II complète avec tests de pénétration annuels, rapports de conformité trimestriels et un responsable conformité dédié assigné à votre compte. Chaque contrôle est documenté, testé et prêt pour vos auditeurs.',
-        pill: 'SOC2 · Pen-testé · Responsable Conformité',
+        tagline: 'Sécurité intégrée dès le premier jour.',
+        body: 'Pratiques de sécurité alignées sur les standards du secteur, avec des contrôles documentés et un contact conformité dédié pour accompagner vos évaluations internes.',
+        pill: 'Standards du Secteur · Contrôles Documentés · Contact Conformité',
       },
       {
         n: '02',
@@ -244,11 +242,11 @@ const T = {
       {
         n: '03',
         icon: '✍️',
-        title: 'Authentification Ed25519',
+        title: 'Requêtes API Signées',
         tag: 'Couche Sécurité',
-        tagline: 'Preuve cryptographique sur chaque requête.',
-        body: 'Chaque appel API est signé avec des clés asymétriques Ed25519 avec des calendriers de rotation JWKS automatisés, la prévention des attaques par rejeu via des nonces horodatés et une chaîne de requêtes inviolable enregistrée dans un stockage immuable.',
-        pill: 'Ed25519 · JWKS · Anti-rejeu',
+        tagline: 'Intégrité vérifiée sur chaque requête.',
+        body: 'Chaque appel API est signé et vérifié, avec rotation automatique des clés, protection contre le rejeu et un journal des requêtes inviolable.',
+        pill: 'Signé · Rotation des Clés · Anti-rejeu',
       },
       {
         n: '04',
@@ -280,8 +278,7 @@ const T = {
     ],
     complianceTitle: 'Normes Mondiales de Conformité',
     complianceItems: [
-      { icon: '🏛️', label: 'SOC2 Type II', desc: 'Audit annuel et test de pénétration' },
-      { icon: '🌐', label: 'ISO 27001', desc: 'Gestion de la sécurité de l\'information' },
+      { icon: '🛡️', label: 'Pratiques de sécurité', desc: 'Alignées sur les standards du secteur' },
       { icon: '🇪🇺', label: 'RGPD', desc: 'Protection des données UE' },
       { icon: '🤖', label: 'EU AI Act', desc: 'Contrôles de risque Art. 9' },
     ],
@@ -318,22 +315,22 @@ const T = {
     badge: 'Enterprise Neural-Infrastruktur',
     heroTitle: 'Enterprise-Deployments.',
     heroTitle2: 'KI auf Festungsniveau.',
-    heroSub: 'SOC2-bereite Infrastruktur für globale Konzerne',
-    heroBody: 'Deployen Sie private, isolierte Umgebungen mit Ed25519-signierten Anfragen in Ihrem gesamten Enterprise-Stack. CatyAI liefert individuelle SLAs, dedizierte Compliance-Beauftragte und kryptografische Prüfpfade für die anspruchsvollsten globalen Umgebungen.',
+    heroSub: 'Enterprise-Infrastruktur für globale Konzerne',
+    heroBody: 'Deployen Sie private, isolierte Umgebungen mit signierten Anfragen in Ihrem gesamten Enterprise-Stack. CatyAI liefert individuelle SLAs, dedizierte Compliance-Beauftragte und manipulationssichere Prüfpfade für die anspruchsvollsten globalen Umgebungen.',
     heroCta: 'Enterprise-Zugang anfragen',
     heroCtaAlt: 'Sicherheitsdeck herunterladen',
-    metrics: ['SOC2 Typ II', 'Ed25519-Auth', 'Private Cluster', '99,99% SLA'],
+    metrics: ['Sicherheit nach Branchenstandards', 'Signierte Anfragen', 'Private Cluster', '99,99% SLA'],
     featuresTitle: 'Enterprise-Architektur',
     featuresSubtitle: 'Jede Komponente gehärtet für globale Deployments',
     features: [
       {
         n: '01',
         icon: '🏛️',
-        title: 'SOC2 Typ II Infrastruktur',
+        title: 'Sicherheitspraktiken',
         tag: 'Compliance-Schicht',
-        tagline: 'Ab Tag eins auditbereit.',
-        body: 'Vollständige SOC2 Typ II Zertifizierung mit jährlichen Penetrationstests, vierteljährlichen Compliance-Berichten und einem dedizierten Compliance-Beauftragten für Ihr Konto. Jede Kontrolle ist dokumentiert, getestet und für Ihre Prüfer bereit.',
-        pill: 'SOC2 · Pen-getestet · Compliance-Beauftragter',
+        tagline: 'Sicherheit ab Tag eins integriert.',
+        body: 'Sicherheitspraktiken nach Branchenstandards, mit dokumentierten Kontrollen und einem dedizierten Compliance-Ansprechpartner, der Ihre internen Prüfungen unterstützt.',
+        pill: 'Branchenstandards · Dokumentierte Kontrollen · Compliance-Kontakt',
       },
       {
         n: '02',
@@ -347,11 +344,11 @@ const T = {
       {
         n: '03',
         icon: '✍️',
-        title: 'Ed25519-Authentifizierung',
+        title: 'Signierte API-Anfragen',
         tag: 'Sicherheits-Schicht',
-        tagline: 'Kryptografischer Beweis bei jeder Anfrage.',
-        body: 'Jeder API-Aufruf wird mit asymmetrischen Ed25519-Schlüsseln signiert, mit automatisierten JWKS-Rotationsplänen, Replay-Angriff-Prävention durch Zeitstempel-Nonces und einer manipulationssicheren Anfragekette in unveränderlichem Speicher.',
-        pill: 'Ed25519 · JWKS · Replay-Schutz',
+        tagline: 'Verifizierte Integrität bei jeder Anfrage.',
+        body: 'Jeder API-Aufruf wird signiert und verifiziert, mit automatischer Schlüsselrotation, Replay-Schutz und einem manipulationssicheren Anfrageprotokoll.',
+        pill: 'Signiert · Schlüsselrotation · Replay-Schutz',
       },
       {
         n: '04',
@@ -383,8 +380,7 @@ const T = {
     ],
     complianceTitle: 'Globale Compliance-Standards',
     complianceItems: [
-      { icon: '🏛️', label: 'SOC2 Typ II', desc: 'Jährliches Audit & Penetrationstest' },
-      { icon: '🌐', label: 'ISO 27001', desc: 'Informationssicherheitsmanagement' },
+      { icon: '🛡️', label: 'Sicherheitspraktiken', desc: 'Nach Branchenstandards' },
       { icon: '🇪🇺', label: 'DSGVO', desc: 'EU-Datenschutz' },
       { icon: '🤖', label: 'EU AI Act', desc: 'Risikokontrollen Art. 9' },
     ],
@@ -421,22 +417,22 @@ const T = {
     badge: 'Infraestructura Neural Enterprise',
     heroTitle: 'Despliegues Enterprise.',
     heroTitle2: 'IA de Grado Fortaleza.',
-    heroSub: 'Infraestructura lista para SOC2 para corporaciones globales',
-    heroBody: 'Despliega entornos privados aislados con solicitudes firmadas Ed25519 en todo tu stack enterprise. CatyAI ofrece SLAs personalizados, oficiales de cumplimiento dedicados y rastros de auditoría criptográficos para los entornos globales más exigentes.',
+    heroSub: 'Infraestructura de nivel empresarial para corporaciones globales',
+    heroBody: 'Despliega entornos privados aislados con solicitudes firmadas en todo tu stack enterprise. CatyAI ofrece SLAs personalizados, oficiales de cumplimiento dedicados y rastros de auditoría a prueba de manipulaciones para los entornos globales más exigentes.',
     heroCta: 'Solicitar Acceso Enterprise',
     heroCtaAlt: 'Descargar Dossier de Seguridad',
-    metrics: ['SOC2 Tipo II', 'Auth Ed25519', 'Clusters Privados', 'SLA 99,99%'],
+    metrics: ['Seguridad según Estándares del Sector', 'Solicitudes Firmadas', 'Clusters Privados', 'SLA 99,99%'],
     featuresTitle: 'Arquitectura Enterprise',
     featuresSubtitle: 'Cada componente reforzado para despliegue a escala global',
     features: [
       {
         n: '01',
         icon: '🏛️',
-        title: 'Infraestructura SOC2 Tipo II',
+        title: 'Prácticas de Seguridad',
         tag: 'Capa de Cumplimiento',
-        tagline: 'Listo para auditoría desde el primer día.',
-        body: 'Certificación SOC2 Tipo II completa con pruebas de penetración anuales, informes de cumplimiento trimestrales y un oficial de cumplimiento dedicado asignado a tu cuenta. Cada control está documentado, probado y listo para tus auditores.',
-        pill: 'SOC2 · Pen-testeado · Oficial Cumplimiento',
+        tagline: 'Seguridad integrada desde el primer día.',
+        body: 'Prácticas de seguridad alineadas con los estándares del sector, con controles documentados y un contacto de cumplimiento dedicado para apoyar tus evaluaciones internas.',
+        pill: 'Estándares del Sector · Controles Documentados · Contacto de Cumplimiento',
       },
       {
         n: '02',
@@ -450,11 +446,11 @@ const T = {
       {
         n: '03',
         icon: '✍️',
-        title: 'Autenticación Ed25519',
+        title: 'Solicitudes API Firmadas',
         tag: 'Capa de Seguridad',
-        tagline: 'Prueba criptográfica en cada solicitud.',
-        body: 'Cada llamada API se firma con claves asimétricas Ed25519 con calendarios de rotación JWKS automatizados, prevención de ataques de repetición mediante nonces temporales y una cadena de solicitudes resistente a manipulaciones registrada en almacenamiento inmutable.',
-        pill: 'Ed25519 · JWKS · Anti-repetición',
+        tagline: 'Integridad verificada en cada solicitud.',
+        body: 'Cada llamada API se firma y verifica, con rotación automática de claves, protección contra repetición y un registro de solicitudes a prueba de manipulaciones.',
+        pill: 'Firmado · Rotación de Claves · Anti-repetición',
       },
       {
         n: '04',
@@ -486,8 +482,7 @@ const T = {
     ],
     complianceTitle: 'Estándares Globales de Cumplimiento',
     complianceItems: [
-      { icon: '🏛️', label: 'SOC2 Tipo II', desc: 'Auditoría anual y prueba de penetración' },
-      { icon: '🌐', label: 'ISO 27001', desc: 'Gestión de seguridad de la información' },
+      { icon: '🛡️', label: 'Prácticas de seguridad', desc: 'Alineadas con los estándares del sector' },
       { icon: '🇪🇺', label: 'RGPD', desc: 'Protección de datos UE' },
       { icon: '🤖', label: 'EU AI Act', desc: 'Controles de riesgo Art. 9' },
     ],
@@ -523,18 +518,11 @@ const T = {
 
 export default function EnterprisePage() {
   const [lang, setLang] = useState(() => localStorage.getItem('caty-lang') || 'en')
-  const [scrolled, setScrolled] = useState(false)
   const [openFaq, setOpenFaq] = useState(null)
 
   useEffect(() => {
     localStorage.setItem('caty-lang', lang)
   }, [lang])
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
 
   const t = T[lang] || T.en
 
@@ -542,7 +530,7 @@ export default function EnterprisePage() {
     <>
       <SEO
         title="Enterprise Deployments. Fortress-Grade AI. | CatyAI"
-        description="SOC2-ready GEO infrastructure for global enterprises. Secure your AI visibility with private isolated environments, Ed25519 signatures, and custom SLAs."
+        description="Enterprise-grade GEO infrastructure for global enterprises. Secure your AI visibility with private isolated environments, signed requests, and custom SLAs."
       />
 
       <style>{`

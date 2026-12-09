@@ -113,7 +113,7 @@ export default function AICarouselSection() {
       <p className="text-center mt-8 text-xs text-slate-600 font-mono">
         <span className="inline-flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          Live · 6 crawlers active · NAP Protocol v1.0
+          Live · 6 crawlers active · verified business data
         </span>
       </p>
     </section>

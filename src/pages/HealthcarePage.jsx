@@ -12,7 +12,7 @@ const T = {
     heroBody: 'Deploy GDPR-compliant AI that automates patient scheduling with complete data isolation. Built for clinics, hospitals, and healthcare networks that cannot afford errors — in data, in answers, or in trust.',
     heroCta: 'Deploy for Your Clinic',
     heroCtaAlt: 'See Compliance Docs',
-    metrics: ['GDPR Art. 9', 'Zero-Hallucination SLA', 'Ed25519 Signed', 'ISO 27001'],
+    metrics: ['GDPR Art. 9', 'Zero-Hallucination SLA', 'Verified Data', 'Industry-Standard Security'],
     featuresTitle: 'Built for Medical Grade',
     featuresSubtitle: 'Every module designed with patient safety as the first constraint',
     features: [
@@ -57,8 +57,7 @@ const T = {
     complianceItems: [
       { icon: '🇪🇺', label: 'GDPR Art. 9', sub: 'Special category health data' },
       { icon: '🏛️', label: 'HIPAA-ready', sub: 'US health data standards' },
-      { icon: '🔐', label: 'ISO 27001', sub: 'Information security management' },
-      { icon: '✅', label: 'SOC 2 Type II', sub: 'Security & availability controls' },
+      { icon: '🔐', label: 'Security practices', sub: 'Security practices aligned with industry standards' },
     ],
     faqTitle: 'Frequently Asked Questions',
     faqs: [
@@ -95,7 +94,7 @@ const T = {
     heroBody: 'Implementați AI conform GDPR care automatizează programările pacienților cu izolare completă a datelor. Construit pentru clinici, spitale și rețele medicale care nu își permit erori — în date, în răspunsuri sau în încredere.',
     heroCta: 'Implementați pentru Clinica Dvs.',
     heroCtaAlt: 'Vezi Documentația de Conformitate',
-    metrics: ['GDPR Art. 9', 'SLA Zero-Halucinare', 'Semnat Ed25519', 'ISO 27001'],
+    metrics: ['GDPR Art. 9', 'SLA Zero-Halucinare', 'Date Verificate', 'Securitate la Standarde din Industrie'],
     featuresTitle: 'Construit pentru Grad Medical',
     featuresSubtitle: 'Fiecare modul proiectat cu siguranța pacientului ca primă constrângere',
     features: [
@@ -140,8 +139,7 @@ const T = {
     complianceItems: [
       { icon: '🇪🇺', label: 'GDPR Art. 9', sub: 'Date speciale de sănătate' },
       { icon: '🏛️', label: 'Pregătit HIPAA', sub: 'Standarde SUA pentru date medicale' },
-      { icon: '🔐', label: 'ISO 27001', sub: 'Managementul securității informației' },
-      { icon: '✅', label: 'SOC 2 Tip II', sub: 'Controale de securitate și disponibilitate' },
+      { icon: '🔐', label: 'Practici de securitate', sub: 'Practici de securitate aliniate standardelor din industrie' },
     ],
     faqTitle: 'Întrebări Frecvente',
     faqs: [
@@ -178,7 +176,7 @@ const T = {
     heroBody: "Déployez une IA conforme au RGPD qui automatise la prise de rendez-vous des patients avec une isolation complète des données. Conçue pour les cliniques, hôpitaux et réseaux de santé qui ne peuvent se permettre aucune erreur — dans les données, les réponses ou la confiance.",
     heroCta: 'Déployer pour votre Clinique',
     heroCtaAlt: 'Voir la Documentation Conformité',
-    metrics: ['RGPD Art. 9', 'SLA Zéro-Hallucination', 'Signé Ed25519', 'ISO 27001'],
+    metrics: ['RGPD Art. 9', 'SLA Zéro-Hallucination', 'Données Vérifiées', 'Sécurité aux Standards du Secteur'],
     featuresTitle: 'Conçu pour le Grade Médical',
     featuresSubtitle: 'Chaque module pensé avec la sécurité des patients comme première contrainte',
     features: [
@@ -223,8 +221,7 @@ const T = {
     complianceItems: [
       { icon: '🇪🇺', label: 'RGPD Art. 9', sub: 'Données de santé à caractère particulier' },
       { icon: '🏛️', label: 'Prêt HIPAA', sub: 'Normes américaines de santé' },
-      { icon: '🔐', label: 'ISO 27001', sub: 'Gestion de la sécurité de l\'information' },
-      { icon: '✅', label: 'SOC 2 Type II', sub: 'Contrôles de sécurité et disponibilité' },
+      { icon: '🔐', label: 'Pratiques de sécurité', sub: 'Pratiques de sécurité alignées sur les standards du secteur' },
     ],
     faqTitle: 'Questions Fréquentes',
     faqs: [
@@ -261,7 +258,7 @@ const T = {
     heroBody: 'Implementieren Sie DSGVO-konforme KI, die Patientenplanung mit vollständiger Datenisolation automatisiert. Entwickelt für Kliniken, Krankenhäuser und Gesundheitsnetzwerke, die keine Fehler tolerieren können — in Daten, Antworten oder Vertrauen.',
     heroCta: 'Für Ihre Klinik deployen',
     heroCtaAlt: 'Compliance-Docs ansehen',
-    metrics: ['DSGVO Art. 9', 'Zero-Halluzination SLA', 'Ed25519-signiert', 'ISO 27001'],
+    metrics: ['DSGVO Art. 9', 'Zero-Halluzination SLA', 'Verifizierte Daten', 'Sicherheit nach Branchenstandards'],
     featuresTitle: 'Für medizinischen Einsatz gebaut',
     featuresSubtitle: 'Jedes Modul mit Patientensicherheit als oberster Bedingung entwickelt',
     features: [
@@ -306,8 +303,7 @@ const T = {
     complianceItems: [
       { icon: '🇪🇺', label: 'DSGVO Art. 9', sub: 'Besondere Gesundheitsdaten' },
       { icon: '🏛️', label: 'HIPAA-bereit', sub: 'US-Gesundheitsdatenstandards' },
-      { icon: '🔐', label: 'ISO 27001', sub: 'Informationssicherheitsmanagement' },
-      { icon: '✅', label: 'SOC 2 Typ II', sub: 'Sicherheits- und Verfügbarkeitskontrollen' },
+      { icon: '🔐', label: 'Sicherheitspraktiken', sub: 'Sicherheitspraktiken nach Branchenstandards' },
     ],
     faqTitle: 'Häufig gestellte Fragen',
     faqs: [
@@ -344,7 +340,7 @@ const T = {
     heroBody: 'Implementa IA conforme con el RGPD que automatiza la programación de citas con aislamiento completo de datos. Diseñada para clínicas, hospitales y redes de salud que no pueden permitirse errores — en datos, respuestas o confianza.',
     heroCta: 'Implementar para tu Clínica',
     heroCtaAlt: 'Ver Documentación de Cumplimiento',
-    metrics: ['RGPD Art. 9', 'SLA Cero-Alucinación', 'Firmado Ed25519', 'ISO 27001'],
+    metrics: ['RGPD Art. 9', 'SLA Cero-Alucinación', 'Datos Verificados', 'Seguridad según Estándares del Sector'],
     featuresTitle: 'Construido para Grado Médico',
     featuresSubtitle: 'Cada módulo diseñado con la seguridad del paciente como primera restricción',
     features: [
@@ -389,8 +385,7 @@ const T = {
     complianceItems: [
       { icon: '🇪🇺', label: 'RGPD Art. 9', sub: 'Datos especiales de salud' },
       { icon: '🏛️', label: 'Listo HIPAA', sub: 'Estándares de salud de EE.UU.' },
-      { icon: '🔐', label: 'ISO 27001', sub: 'Gestión de seguridad de la información' },
-      { icon: '✅', label: 'SOC 2 Tipo II', sub: 'Controles de seguridad y disponibilidad' },
+      { icon: '🔐', label: 'Prácticas de seguridad', sub: 'Prácticas de seguridad alineadas con los estándares del sector' },
     ],
     faqTitle: 'Preguntas Frecuentes',
     faqs: [
@@ -428,8 +423,6 @@ export default function HealthcarePage() {
   const [openFaq, setOpenFaq] = useState(null)
 
   useEffect(() => {
-    const stored = localStorage.getItem('caty-lang')
-    if (stored && T[stored]) setLang(stored)
     const id = setInterval(() => {
       const l = localStorage.getItem('caty-lang')
       if (l && T[l] && l !== lang) setLang(l)

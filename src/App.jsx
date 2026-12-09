@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo, createContext, useContext, lazy, Suspense } from 'react'
+import { useState, useEffect, useRef, useMemo, lazy, Suspense } from 'react'
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
 import SEO from './components/SEO'
 import FooterComponent from './components/Footer'
@@ -15,6 +15,7 @@ const TermsOfService = lazy(() => import('./pages/TermsOfService'))
 const GDPRPolicy = lazy(() => import('./pages/GDPRPolicy'))
 import ExternalRedirect from './components/ExternalRedirect'
 import { AUDIT_URL } from './data/links'
+import { LanguageContext, useLanguage } from './lib/languageContext'
 const Licensing = lazy(() => import('./pages/Licensing'))
 const LicenseAGPL = lazy(() => import('./pages/LicenseAGPL'))
 const SiteAnalyzer = lazy(() => import('./pages/SiteAnalyzer'))
@@ -78,11 +79,10 @@ const PageLoader = () => (
 )
 
 // Language Context
-const LanguageContext = createContext()
 
 const translations = {
   en: {
-    nav: { home: 'Home', features: 'Features', howItWorks: 'How it Works', pricing: 'Pricing', faq: 'FAQ', products: 'Products', whatsappSecretary: 'WhatsApp AI Secretary', whatsappDesc: 'Full-featured AI secretary', qrFirst: 'QR-First (No Website)', qrFirstDesc: 'No website? No problem.', fraudai: 'FraudAI', fraudaiDesc: 'AI scam protection', catyWidget: 'Caty Widget', catyWidgetDesc: 'AI sales agent for websites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Intelligent geographic routing', login: 'Login', getStarted: 'Start Free' },
+    nav: { home: 'Home', features: 'Features', howItWorks: 'How it Works', pricing: 'Pricing', faq: 'FAQ', products: 'Products', whatsappSecretary: 'WhatsApp AI Secretary', whatsappDesc: 'Full-featured AI secretary', qrFirst: 'QR-First (No Website)', qrFirstDesc: 'No website? No problem.', fraudai: 'Anti-fraud protection', fraudaiDesc: 'AI scam protection', catyWidget: 'Caty Widget', catyWidgetDesc: 'AI sales agent for websites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Intelligent geographic routing', login: 'Login', getStarted: 'Start Free' },
     hero: {
       tagline: 'High-Performance Artificial Intelligence',
       title1: 'We Grow Your Revenue with',
@@ -142,8 +142,8 @@ const translations = {
       feature2Desc: 'Syncs with Google Calendar. Checks availability in real-time. Sends booking confirmations and 30-minute reminders directly on WhatsApp.',
       feature3Title: 'Generates Documents',
       feature3Desc: 'Creates quotes, invoices, booking confirmations, and receipts as PDF. Sends them directly in WhatsApp chat. Payment links included.',
-      feature4Title: 'Blocks Scams with FraudAI',
-      feature4Desc: 'FraudAI Shield with 8 detection modules: phishing links, fake urgency, impersonation, suspicious requests. Protects you before you even see the message.',
+      feature4Title: 'Blocks Scams with Anti-Fraud Protection',
+      feature4Desc: 'Built-in anti-fraud protection flags phishing links, fake urgency, impersonation and suspicious requests. Protects you before you even see the message.',
       feature5Title: 'Extracts Tasks Automatically',
       feature5Desc: '"Call Ion tomorrow at 10" becomes a task with reminder. "Order supplies" gets tracked. Daily digest email with everything extracted.',
       feature6Title: 'Knows Your Business Inside Out',
@@ -163,7 +163,7 @@ const translations = {
       whatsapp: {
         title: 'WhatsApp Secretary',
         desc: 'Responds to customers on WhatsApp. Books appointments, generates documents, blocks scams.',
-        features: ['QR code setup', 'Calendar sync', 'Document generation', 'FraudAI Shield']
+        features: ['QR code setup', 'Calendar sync', 'Document generation', 'Anti-fraud protection']
       }
     },
     integrations: {
@@ -304,11 +304,11 @@ const translations = {
         cta: 'Add to site'
       },
       fraudAI: {
-        name: 'FraudAI',
+        name: 'Anti-fraud protection',
         tagline: 'Anti-scam protection',
         price: 'FREE',
         period: 'forever',
-        features: ['8 detection modules', 'Blocks phishing', 'Real-time alert', 'Zero false positives'],
+        features: ['Scam detection', 'Blocks phishing', 'Real-time alert', 'Zero false positives'],
         cta: 'Activate Free'
       },
       geoGateway: {
@@ -375,7 +375,7 @@ const translations = {
     }
   },
   ro: {
-    nav: { home: 'Acasă', features: 'Funcții', howItWorks: 'Cum funcționează', pricing: 'Prețuri', faq: 'Întrebări', products: 'Produse', whatsappSecretary: 'Secretar AI WhatsApp', whatsappDesc: 'Secretar AI complet', qrFirst: 'QR-First (Fără Site)', qrFirstDesc: 'Fără site? Nicio problemă.', fraudai: 'FraudAI', fraudaiDesc: 'Protecție AI anti-escrocherii', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agent AI vânzări pentru site-uri', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Rutare geografică inteligentă', login: 'Autentificare', getStarted: 'Începe Gratuit' },
+    nav: { home: 'Acasă', features: 'Funcții', howItWorks: 'Cum funcționează', pricing: 'Prețuri', faq: 'Întrebări', products: 'Produse', whatsappSecretary: 'Secretar AI WhatsApp', whatsappDesc: 'Secretar AI complet', qrFirst: 'QR-First (Fără Site)', qrFirstDesc: 'Fără site? Nicio problemă.', fraudai: 'Protecție anti-fraudă', fraudaiDesc: 'Protecție AI anti-escrocherii', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agent AI vânzări pentru site-uri', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Rutare geografică inteligentă', login: 'Autentificare', getStarted: 'Începe Gratuit' },
     hero: {
       tagline: 'Inteligență Artificială de Performanță',
       title1: 'Creștem Veniturile Tale cu',
@@ -435,8 +435,8 @@ const translations = {
       feature2Desc: 'Sincronizare cu Google Calendar. Verifică disponibilitatea în timp real. Trimite confirmări și remindere la 30 minute direct pe WhatsApp.',
       feature3Title: 'Generează Documente',
       feature3Desc: 'Creează oferte, facturi, confirmări rezervări și chitanțe ca PDF. Le trimite direct în chat WhatsApp. Include link-uri de plată.',
-      feature4Title: 'Blochează Escrocherii cu FraudAI',
-      feature4Desc: 'FraudAI Shield cu 8 module de detecție: link-uri phishing, urgențe false, impersonare, cereri suspecte. Te protejează înainte să vezi mesajul.',
+      feature4Title: 'Blochează escrocheriile cu protecție anti-fraudă',
+      feature4Desc: 'Protecția anti-fraudă integrată semnalează link-uri phishing, urgențe false, impersonare și cereri suspecte. Te protejează înainte să vezi mesajul.',
       feature5Title: 'Extrage Sarcini Automat',
       feature5Desc: '"Sună-l pe Ion mâine la 10" devine task cu reminder. "Comandă consumabile" e urmărit. Email zilnic cu tot ce a extras.',
       feature6Title: 'Cunoaște Afacerea Ta în Detaliu',
@@ -456,7 +456,7 @@ const translations = {
       whatsapp: {
         title: 'Secretară pe WhatsApp',
         desc: 'Răspunde clienților pe WhatsApp. Programează întâlniri, generează documente, blochează escrocherii.',
-        features: ['Setup cu cod QR', 'Sincronizare calendar', 'Generare documente', 'FraudAI Shield']
+        features: ['Setup cu cod QR', 'Sincronizare calendar', 'Generare documente', 'Protecție anti-fraudă']
       }
     },
     integrations: {
@@ -597,11 +597,11 @@ const translations = {
         cta: 'Adaugă pe site'
       },
       fraudAI: {
-        name: 'FraudAI',
+        name: 'Protecție anti-fraudă',
         tagline: 'Protecție anti-escrocherii',
         price: 'GRATUIT',
         period: 'pentru totdeauna',
-        features: ['8 module detecție', 'Blochează phishing', 'Alertă în timp real', 'Zero false positive'],
+        features: ['Detecție escrocherii', 'Blochează phishing', 'Alertă în timp real', 'Zero false positive'],
         cta: 'Activează Gratuit'
       },
       geoGateway: {
@@ -668,7 +668,7 @@ const translations = {
     }
   },
   es: {
-    nav: { home: 'Inicio', features: 'Funciones', howItWorks: 'Cómo funciona', pricing: 'Precios', faq: 'FAQ', products: 'Productos', whatsappSecretary: 'Secretario AI WhatsApp', whatsappDesc: 'Secretario AI completo', qrFirst: 'QR-First (Sin Web)', qrFirstDesc: '¿Sin sitio web? Sin problema.', fraudai: 'FraudAI', fraudaiDesc: 'Protección AI anti-estafas', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agente AI de ventas para webs', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Enrutamiento geográfico inteligente', login: 'Iniciar sesión', getStarted: 'Empezar Gratis' },
+    nav: { home: 'Inicio', features: 'Funciones', howItWorks: 'Cómo funciona', pricing: 'Precios', faq: 'FAQ', products: 'Productos', whatsappSecretary: 'Secretario AI WhatsApp', whatsappDesc: 'Secretario AI completo', qrFirst: 'QR-First (Sin Web)', qrFirstDesc: '¿Sin sitio web? Sin problema.', fraudai: 'Protección antifraude', fraudaiDesc: 'Protección AI anti-estafas', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agente AI de ventas para webs', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Enrutamiento geográfico inteligente', login: 'Iniciar sesión', getStarted: 'Empezar Gratis' },
     hero: {
       tagline: 'El empleado digital que vende por ti',
       title1: 'Convierte Conversaciones en',
@@ -729,7 +729,7 @@ const translations = {
       feature3Title: 'Genera Documentos',
       feature3Desc: 'Presupuestos, facturas, confirmaciones en PDF. Enviados directamente en WhatsApp.',
       feature4Title: 'Bloquea Estafas',
-      feature4Desc: 'FraudAI Shield con 8 módulos de detección. Detecta el phishing antes de que lo veas.',
+      feature4Desc: 'Protección antifraude integrada. Detecta el phishing antes de que lo veas.',
       feature5Title: 'Extrae Tareas',
       feature5Desc: '"Llama a Juan mañana" se convierte en una tarea. Resumen diario de todo.',
       feature6Title: 'Conoce Tu Negocio',
@@ -749,7 +749,7 @@ const translations = {
       whatsapp: {
         title: 'Secretaria WhatsApp',
         desc: 'Responde clientes en WhatsApp. Reserva citas, genera documentos, bloquea estafas.',
-        features: ['Setup con código QR', 'Sincronización calendario', 'Generación de documentos', 'FraudAI Shield']
+        features: ['Setup con código QR', 'Sincronización calendario', 'Generación de documentos', 'Protección antifraude']
       }
     },
     integrations: {
@@ -890,11 +890,11 @@ const translations = {
         cta: 'Añadir al sitio'
       },
       fraudAI: {
-        name: 'FraudAI',
+        name: 'Protección antifraude',
         tagline: 'Protección anti-estafas',
         price: 'GRATIS',
         period: 'para siempre',
-        features: ['8 módulos de detección', 'Bloquea phishing', 'Alerta en tiempo real', 'Cero falsos positivos'],
+        features: ['Detección de estafas', 'Bloquea phishing', 'Alerta en tiempo real', 'Cero falsos positivos'],
         cta: 'Activar Gratis'
       },
       geoGateway: {
@@ -961,7 +961,7 @@ const translations = {
     }
   },
   pt: {
-    nav: { home: 'Início', features: 'Recursos', howItWorks: 'Como funciona', pricing: 'Preços', faq: 'FAQ', products: 'Produtos', whatsappSecretary: 'Secretário AI WhatsApp', whatsappDesc: 'Secretário AI completo', qrFirst: 'QR-First (Sem Site)', qrFirstDesc: 'Sem site? Sem problema.', fraudai: 'FraudAI', fraudaiDesc: 'Proteção AI anti-fraudes', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agente AI de vendas para sites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Roteamento geográfico inteligente', login: 'Entrar', getStarted: 'Começar Grátis' },
+    nav: { home: 'Início', features: 'Recursos', howItWorks: 'Como funciona', pricing: 'Preços', faq: 'FAQ', products: 'Produtos', whatsappSecretary: 'Secretário AI WhatsApp', whatsappDesc: 'Secretário AI completo', qrFirst: 'QR-First (Sem Site)', qrFirstDesc: 'Sem site? Sem problema.', fraudai: 'Proteção antifraude', fraudaiDesc: 'Proteção AI anti-fraudes', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agente AI de vendas para sites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Roteamento geográfico inteligente', login: 'Entrar', getStarted: 'Começar Grátis' },
     hero: {
       tagline: 'O funcionário digital que vende por você',
       title1: 'Transforme Conversas em',
@@ -1022,7 +1022,7 @@ const translations = {
       feature3Title: 'Gera Documentos',
       feature3Desc: 'Orçamentos, faturas, confirmações em PDF. Enviados diretamente no WhatsApp.',
       feature4Title: 'Bloqueia Golpes',
-      feature4Desc: 'FraudAI Shield com 8 módulos de detecção. Detecta phishing antes de você ver.',
+      feature4Desc: 'Proteção antifraude integrada. Detecta phishing antes de você ver.',
       feature5Title: 'Extrai Tarefas',
       feature5Desc: '"Liga para o João amanhã" vira uma tarefa. Resumo diário de tudo.',
       feature6Title: 'Conhece Seu Negócio',
@@ -1042,7 +1042,7 @@ const translations = {
       whatsapp: {
         title: 'Secretária WhatsApp',
         desc: 'Responde clientes no WhatsApp. Agenda consultas, gera documentos, bloqueia golpes.',
-        features: ['Setup com código QR', 'Sincronização calendário', 'Geração de documentos', 'FraudAI Shield']
+        features: ['Setup com código QR', 'Sincronização calendário', 'Geração de documentos', 'Proteção antifraude']
       }
     },
     integrations: {
@@ -1183,11 +1183,11 @@ const translations = {
         cta: 'Adicionar ao site'
       },
       fraudAI: {
-        name: 'FraudAI',
+        name: 'Proteção antifraude',
         tagline: 'Proteção anti-fraudes',
         price: 'GRÁTIS',
         period: 'para sempre',
-        features: ['8 módulos de detecção', 'Bloqueia phishing', 'Alerta em tempo real', 'Zero falsos positivos'],
+        features: ['Detecção de golpes', 'Bloqueia phishing', 'Alerta em tempo real', 'Zero falsos positivos'],
         cta: 'Ativar Grátis'
       },
       geoGateway: {
@@ -1254,7 +1254,7 @@ const translations = {
     }
   },
   fr: {
-    nav: { home: 'Accueil', features: 'Fonctionnalités', howItWorks: 'Comment ça marche', pricing: 'Tarifs', faq: 'FAQ', products: 'Produits', whatsappSecretary: 'Secrétaire AI WhatsApp', whatsappDesc: 'Secrétaire AI complet', qrFirst: 'QR-First (Sans Site)', qrFirstDesc: 'Pas de site ? Pas de problème.', fraudai: 'FraudAI', fraudaiDesc: 'Protection AI anti-arnaques', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agent AI de ventes pour sites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Routage géographique intelligent', login: 'Connexion', getStarted: 'Commencer Gratuit' },
+    nav: { home: 'Accueil', features: 'Fonctionnalités', howItWorks: 'Comment ça marche', pricing: 'Tarifs', faq: 'FAQ', products: 'Produits', whatsappSecretary: 'Secrétaire AI WhatsApp', whatsappDesc: 'Secrétaire AI complet', qrFirst: 'QR-First (Sans Site)', qrFirstDesc: 'Pas de site ? Pas de problème.', fraudai: 'Protection anti-fraude', fraudaiDesc: 'Protection AI anti-arnaques', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agent AI de ventes pour sites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Routage géographique intelligent', login: 'Connexion', getStarted: 'Commencer Gratuit' },
     hero: {
       tagline: "L'employé digital qui vend pour vous",
       title1: 'Transformez les Conversations en',
@@ -1315,7 +1315,7 @@ const translations = {
       feature3Title: 'Génère des Documents',
       feature3Desc: 'Devis, factures, confirmations en PDF. Envoyés directement dans WhatsApp.',
       feature4Title: 'Bloque les Arnaques',
-      feature4Desc: 'FraudAI Shield avec 8 modules de détection. Détecte le phishing avant que vous le voyiez.',
+      feature4Desc: 'Protection anti-fraude intégrée. Détecte le phishing avant que vous le voyiez.',
       feature5Title: 'Extrait des Tâches',
       feature5Desc: '"Appelle Jean demain" devient une tâche. Résumé quotidien de tout.',
       feature6Title: 'Connaît Votre Entreprise',
@@ -1335,7 +1335,7 @@ const translations = {
       whatsapp: {
         title: 'Secrétaire WhatsApp',
         desc: 'Répond aux clients sur WhatsApp. Prend des rendez-vous, génère des documents, bloque les arnaques.',
-        features: ['Setup avec code QR', 'Synchronisation calendrier', 'Génération de documents', 'FraudAI Shield']
+        features: ['Setup avec code QR', 'Synchronisation calendrier', 'Génération de documents', 'Protection anti-fraude']
       }
     },
     integrations: {
@@ -1476,11 +1476,11 @@ const translations = {
         cta: 'Ajouter au site'
       },
       fraudAI: {
-        name: 'FraudAI',
+        name: 'Protection anti-fraude',
         tagline: 'Protection anti-arnaques',
         price: 'GRATUIT',
         period: 'pour toujours',
-        features: ['8 modules de détection', 'Bloque le phishing', 'Alerte en temps réel', 'Zéro faux positifs'],
+        features: ['Détection des arnaques', 'Bloque le phishing', 'Alerte en temps réel', 'Zéro faux positifs'],
         cta: 'Activer Gratuit'
       },
       geoGateway: {
@@ -1577,10 +1577,6 @@ function LanguageProvider({ children }) {
       {children}
     </LanguageContext.Provider>
   )
-}
-
-export function useLanguage() {
-  return useContext(LanguageContext)
 }
 
 // Icons
@@ -1685,8 +1681,8 @@ function Header() {
                   <Link to="/infrastructura" className="flex items-center gap-3 px-4 py-3 hover:bg-[#0A1628] transition-colors" onClick={() => setProductsOpen(false)}>
                     <span className="text-lg">🧠</span>
                     <div>
-                      <div className="text-sm font-medium text-white">Infrastructură Neurală</div>
-                      <div className="text-xs text-gray-400">SENTINEL, NAP, Universal Brain</div>
+                      <div className="text-sm font-medium text-white">Infrastructură</div>
+                      <div className="text-xs text-gray-400">Vizibilitate AI monitorizată, date verificate</div>
                     </div>
                   </Link>
                 </div>
@@ -2604,7 +2600,6 @@ function Footer() {
 
 // Promotional Popup - appears after 3 seconds
 function PromotionalPopup() {
-  const { t } = useLanguage()
   const [show, setShow] = useState(false)
   const [dismissed, setDismissed] = useState(false)
 
@@ -2857,26 +2852,6 @@ function FloatingWidgetIndicator() {
     </div>
   )
 }
-
-// Home Page FAQ data for structured data
-const homepageFAQ = [
-  {
-    question: 'Is CatyAI really free?',
-    answer: 'Yes. QR-First starts at just €10/month. FraudAI Shield is FREE forever.'
-  },
-  {
-    question: 'What does CatyAI do?',
-    answer: 'CatyAI is an AI sales agent that responds to customers 24/7 on WhatsApp and websites, books appointments, and blocks scams.'
-  },
-  {
-    question: 'How fast can I get started?',
-    answer: 'Live in 2 minutes. Scan QR, connect WhatsApp, start selling.'
-  },
-  {
-    question: 'Does CatyAI work in Romanian?',
-    answer: 'Fluently. Also English, Spanish, Portuguese, French, Arabic with auto-detection.'
-  }
-];
 
 // SECTION 2: Realitatea - Your Website Is Dead
 function Realitatea() {

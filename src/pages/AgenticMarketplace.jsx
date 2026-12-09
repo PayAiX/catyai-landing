@@ -18,7 +18,7 @@ const T = {
     tiers: [
       { tag: 'Layer 01', h: 'Catalog engineering', p: 'Ingest, deduplication, golden records, AI enrichment of titles and descriptions, identifiers (EAN/GTIN), GMC-compliant feed.' },
       { tag: 'Layer 02', h: 'CSS distribution', p: 'Presence in the CatyAI marketplace, free listings on Google and — through our CSS account — Shopping campaigns with ~20% more bidding power at the same budget. Campaigns managed per merchant, ROI reporting.' },
-      { tag: 'Layer 03', h: 'AI visibility (GEO)', p: 'Findable by ChatGPT, Claude, Perplexity: semantic indexing in vector engines, llms.txt, complete structured data, monthly AI visibility report on your catalog.' },
+      { tag: 'Layer 03', h: 'AI visibility (GEO)', p: 'Findable by ChatGPT, Claude, Perplexity: catalog optimised for AI search, llms.txt, complete structured data, monthly AI visibility report on your catalog.' },
     ],
     notusTitle: 'What we are NOT',
     notusHeaders: ['', 'Labeling tools', 'CatyAI'],
@@ -48,9 +48,9 @@ const T = {
     ],
     howTitle: 'How it works, step by step',
     steps: [
-      { n: '01', h: 'Signed catalog', p: 'The merchant\'s catalog is indexed semantically and signed cryptographically (Ed25519), together with verified identity data (NAP). The agent doesn\'t receive free text it must believe, but data whose authenticity it can verify mathematically.' },
+      { n: '01', h: 'Signed catalog', p: 'The merchant\'s catalog is indexed semantically and signed cryptographically, together with verified identity data (NAP). The agent doesn\'t receive free text it must believe, but data whose authenticity it can verify mathematically.' },
       { n: '02', h: 'Discovery', p: 'When an agent searches for a product, it queries the semantic catalog directly, in a machine-designed format — not via page scraping. The response is structured, complete and instant.' },
-      { n: '03', h: 'Deterministic validation', p: 'Before an offer is recommended, it passes through a deterministic chain: the signature is verified, the real existence of the offer and the price correctness are checked. Never an unsafe or invented offer.', tag: 'APO → CEE → TSO' },
+      { n: '03', h: 'Deterministic validation', p: 'Before an offer is recommended, it passes through a deterministic chain: the signature is verified, the real existence of the offer and the price correctness are checked. Never an unsafe or invented offer.' },
       { n: '04', h: 'Redirect via shop.catyai.io', p: 'The link the agent recommends lives on the CatyAI domain — shop.catyai.io/{store}/{product} — which makes a 302 redirect to the real product page on the merchant\'s site, carrying a reference parameter. The customer buys and pays at the merchant, as usual.' },
       { n: '05', h: 'Attribution', p: 'The completed order is correctly attributed to the discovery that generated it, through the ref=caty_… parameter carried from the shop.catyai.io redirect. The merchant sees exactly which sales came through the agentic channel.' },
     ],
@@ -58,8 +58,8 @@ const T = {
     trustSub: 'In a world where agents recommend automatically, trust cannot be a marketing promise — it must be verifiable. CatyAI builds it from three pieces.',
     trustCards: [
       { tag: 'NAP verified', h: 'Identity', p: 'The merchant\'s name, address and contact are verified and tied to the catalog. The agent knows who it\'s talking to.' },
-      { tag: 'Ed25519 signature', h: 'Integrity', p: 'Every data set is cryptographically signed. Any unauthorized modification invalidates the signature — data cannot be falsified in transit.' },
-      { tag: 'Validated offer · TSO', h: 'Correctness', p: 'An offer reaches the agent only after deterministic validation. Never an unsafe price or a presumed availability.' },
+      { tag: 'Signed data', h: 'Integrity', p: 'Every data set is cryptographically signed. Any unauthorized modification invalidates the signature — data cannot be falsified in transit.' },
+      { tag: 'Validated offer', h: 'Correctness', p: 'An offer reaches the agent only after deterministic validation. Never an unsafe price or a presumed availability.' },
     ],
     tableTitle: 'Classic SEO vs. CatyAI',
     tableHeaders: ['Capability', 'Classic SEO', 'CatyAI'],
@@ -109,7 +109,7 @@ const T = {
     ctaCta: 'contact@catyai.io',
     ctaAlt: '+40 756 730 193',
     svgLabels: ['SIGNED CATALOG', 'DISCOVERY', 'VALIDATION', 'shop.catyai.io · 302', 'MERCHANT · MoR'],
-    svgSubs: ['NAP · Ed25519 · semantic index', 'direct query, machine format', 'APO → CEE → TSO', 'sig · offer · price', 'redirect to merchant + ?ref'],
+    svgSubs: ['NAP · signed · AI-ready', 'direct query, machine format', 'existence · price · safety', 'sig · offer · price', 'redirect to merchant + ?ref'],
   },
   ro: {
     meta: { title: 'Commerce Distribution — catalog, CSS și vizibilitate AI | CatyAI', desc: 'Inginerie de catalog, distribuție prin Comparison Shopping Service (CSS) și vizibilitate AI-GEO: produsele tale găsite pe Google și citate de ChatGPT, Claude, Perplexity. Setup unic + abonament lunar, grilă transparentă.' },
@@ -124,7 +124,7 @@ const T = {
     tiers: [
       { tag: 'Etajul 01', h: 'Ingineria catalogului', p: 'Ingest, deduplicare, golden records, îmbogățire AI a titlurilor și descrierilor, identificatori (EAN/GTIN), feed conform GMC.' },
       { tag: 'Etajul 02', h: 'Distribuția CSS', p: 'Prezență în marketplace-ul CatyAI, free listings pe Google și — prin contul nostru CSS — campanii Shopping cu ~20% mai multă putere de licitație la același buget. Campanii administrate per comerciant, raportare ROI.' },
-      { tag: 'Etajul 03', h: 'Vizibilitate AI (GEO)', p: 'Găsibil de ChatGPT, Claude, Perplexity: indexare semantică în motoare vectoriale, llms.txt, date structurate complete, raport lunar de vizibilitate AI pe catalogul tău.' },
+      { tag: 'Etajul 03', h: 'Vizibilitate AI (GEO)', p: 'Găsibil de ChatGPT, Claude, Perplexity: catalog optimizat pentru căutarea AI, llms.txt, date structurate complete, raport lunar de vizibilitate AI pe catalogul tău.' },
     ],
     notusTitle: 'Ce NU suntem',
     notusHeaders: ['', 'Tools de labeling', 'CatyAI'],
@@ -154,9 +154,9 @@ const T = {
     ],
     howTitle: 'Cum funcționează, pas cu pas',
     steps: [
-      { n: '01', h: 'Catalog semnat', p: 'Catalogul comerciantului e indexat semantic și semnat criptografic (Ed25519), împreună cu datele de identitate verificate (NAP). Agentul nu primește text liber pe care trebuie să-l creadă, ci date a căror autenticitate o poate verifica matematic.' },
+      { n: '01', h: 'Catalog semnat', p: 'Catalogul comerciantului e indexat semantic și semnat criptografic, împreună cu datele de identitate verificate (NAP). Agentul nu primește text liber pe care trebuie să-l creadă, ci date a căror autenticitate o poate verifica matematic.' },
       { n: '02', h: 'Descoperire', p: 'Când un agent caută un produs, interoghează catalogul semantic direct, în format conceput pentru mașini — nu prin scraping de pagini. Răspunsul e structurat, complet și instant.' },
-      { n: '03', h: 'Validare deterministă', p: 'Înainte ca o ofertă să fie recomandată, trece printr-un lanț determinist: se verifică semnătura, existența reală a ofertei și corectitudinea prețului. Niciodată o ofertă nesigură sau inventată.', tag: 'APO → CEE → TSO' },
+      { n: '03', h: 'Validare deterministă', p: 'Înainte ca o ofertă să fie recomandată, trece printr-un lanț determinist: se verifică semnătura, existența reală a ofertei și corectitudinea prețului. Niciodată o ofertă nesigură sau inventată.' },
       { n: '04', h: 'Redirect prin shop.catyai.io', p: 'Linkul pe care agentul îl recomandă trăiește pe domeniul CatyAI — shop.catyai.io/{magazin}/{produs} — care face un redirect 302 către pagina reală a produsului de pe site-ul comerciantului, purtând cu el un parametru de referință. Clientul cumpără și plătește la comerciant, ca de obicei.' },
       { n: '05', h: 'Atribuire', p: 'Comanda finalizată e atribuită corect descoperirii care a generat-o, prin parametrul ref=caty_… purtat de la redirectul shop.catyai.io. Comerciantul vede exact ce vânzări au venit prin canalul agentic.' },
     ],
@@ -164,8 +164,8 @@ const T = {
     trustSub: 'Într-o lume în care agenții recomandă automat, încrederea nu poate fi o promisiune de marketing — trebuie să fie verificabilă. CatyAI o construiește din trei piese.',
     trustCards: [
       { tag: 'NAP verificat', h: 'Identitate', p: 'Numele, adresa și contactul comerciantului sunt verificate și legate de catalog. Agentul știe cu cine vorbește.' },
-      { tag: 'Semnătură Ed25519', h: 'Integritate', p: 'Fiecare set de date e semnat criptografic. Orice modificare neautorizată invalidează semnătura — datele nu pot fi falsificate pe drum.' },
-      { tag: 'Ofertă validată · TSO', h: 'Corectitudine', p: 'O ofertă ajunge la agent doar după ce a fost validată determinist. Niciodată un preț nesigur sau o disponibilitate presupusă.' },
+      { tag: 'Date semnate', h: 'Integritate', p: 'Fiecare set de date e semnat criptografic. Orice modificare neautorizată invalidează semnătura — datele nu pot fi falsificate pe drum.' },
+      { tag: 'Ofertă validată', h: 'Corectitudine', p: 'O ofertă ajunge la agent doar după ce a fost validată determinist. Niciodată un preț nesigur sau o disponibilitate presupusă.' },
     ],
     tableTitle: 'SEO clasic vs. CatyAI',
     tableHeaders: ['Capabilitate', 'SEO clasic', 'CatyAI'],
@@ -215,7 +215,7 @@ const T = {
     ctaCta: 'contact@catyai.io',
     ctaAlt: '+40 756 730 193',
     svgLabels: ['CATALOG SEMNAT', 'DESCOPERIRE', 'VALIDARE', 'shop.catyai.io · 302', 'COMERCIANT · MoR'],
-    svgSubs: ['NAP · Ed25519 · indexat semantic', 'interogare directă, format mașină', 'APO → CEE → TSO', 'semnătură · ofertă · preț', 'redirect → comerciant + ?ref'],
+    svgSubs: ['NAP · semnat · pregătit pentru AI', 'interogare directă, format mașină', 'existență · preț · siguranță', 'semnătură · ofertă · preț', 'redirect → comerciant + ?ref'],
   },
   es: {
     meta: { title: 'Commerce Distribution — catálogo, CSS y visibilidad IA | CatyAI', desc: 'Ingeniería de catálogo, distribución a través de Comparison Shopping Service (CSS) y visibilidad IA-GEO: tus productos encontrados en Google y citados por ChatGPT, Claude, Perplexity. Setup único + suscripción mensual.' },
@@ -230,7 +230,7 @@ const T = {
     tiers: [
       { tag: 'Nivel 01', h: 'Ingeniería del catálogo', p: 'Ingesta, deduplicación, golden records, enriquecimiento IA de títulos y descripciones, identificadores (EAN/GTIN), feed conforme a GMC.' },
       { tag: 'Nivel 02', h: 'Distribución CSS', p: 'Presencia en el marketplace de CatyAI, free listings en Google y — a través de nuestra cuenta CSS — campañas Shopping con ~20% más potencia de puja con el mismo presupuesto. Campañas gestionadas por comerciante, reporte de ROI.' },
-      { tag: 'Nivel 03', h: 'Visibilidad IA (GEO)', p: 'Localizable por ChatGPT, Claude, Perplexity: indexación semántica en motores vectoriales, llms.txt, datos estructurados completos, informe mensual de visibilidad IA de tu catálogo.' },
+      { tag: 'Nivel 03', h: 'Visibilidad IA (GEO)', p: 'Localizable por ChatGPT, Claude, Perplexity: catálogo optimizado para la búsqueda IA, llms.txt, datos estructurados completos, informe mensual de visibilidad IA de tu catálogo.' },
     ],
     notusTitle: 'Lo que NO somos',
     notusHeaders: ['', 'Herramientas de labeling', 'CatyAI'],
@@ -260,9 +260,9 @@ const T = {
     ],
     howTitle: 'Cómo funciona, paso a paso',
     steps: [
-      { n: '01', h: 'Catálogo firmado', p: 'El catálogo del comerciante se indexa semánticamente y se firma criptográficamente (Ed25519), junto con los datos de identidad verificados (NAP). El agente recibe datos cuya autenticidad puede verificar matemáticamente.' },
+      { n: '01', h: 'Catálogo firmado', p: 'El catálogo del comerciante se indexa semánticamente y se firma criptográficamente, junto con los datos de identidad verificados (NAP). El agente recibe datos cuya autenticidad puede verificar matemáticamente.' },
       { n: '02', h: 'Descubrimiento', p: 'Cuando un agente busca un producto, consulta el catálogo semántico directamente, en un formato diseñado para máquinas — no mediante scraping. La respuesta es estructurada, completa e instantánea.' },
-      { n: '03', h: 'Validación determinista', p: 'Antes de que se recomiende una oferta, pasa por una cadena determinista: firma, existencia real y corrección del precio. El resultado es una oferta validada — nunca insegura o inventada.', tag: 'APO → CEE → TSO' },
+      { n: '03', h: 'Validación determinista', p: 'Antes de que se recomiende una oferta, pasa por una cadena determinista: firma, existencia real y corrección del precio. El resultado es una oferta validada — nunca insegura o inventada.' },
       { n: '04', h: 'Redirección via shop.catyai.io', p: 'El enlace vive en shop.catyai.io/{tienda}/{producto} — que hace una redirección 302 a la página real del producto en el sitio del comerciante, llevando un parámetro de referencia.' },
       { n: '05', h: 'Atribución', p: 'El pedido completado se atribuye correctamente al descubrimiento que lo generó, mediante el parámetro ref=caty_… El comerciante ve exactamente qué ventas vinieron por el canal agéntico.' },
     ],
@@ -270,8 +270,8 @@ const T = {
     trustSub: 'En un mundo donde los agentes recomiendan automáticamente, la confianza debe ser verificable. CatyAI la construye desde tres piezas.',
     trustCards: [
       { tag: 'NAP verificado', h: 'Identidad', p: 'El nombre, dirección y contacto del comerciante son verificados y vinculados al catálogo. El agente sabe con quién habla.' },
-      { tag: 'Firma Ed25519', h: 'Integridad', p: 'Cada conjunto de datos está firmado criptográficamente. Cualquier modificación no autorizada invalida la firma.' },
-      { tag: 'Oferta validada · TSO', h: 'Corrección', p: 'Una oferta llega al agente solo después de la validación determinista. Nunca un precio inseguro o una disponibilidad presupuesta.' },
+      { tag: 'Datos firmados', h: 'Integridad', p: 'Cada conjunto de datos está firmado criptográficamente. Cualquier modificación no autorizada invalida la firma.' },
+      { tag: 'Oferta validada', h: 'Corrección', p: 'Una oferta llega al agente solo después de la validación determinista. Nunca un precio inseguro o una disponibilidad presupuesta.' },
     ],
     tableTitle: 'SEO clásico vs. CatyAI',
     tableHeaders: ['Capacidad', 'SEO clásico', 'CatyAI'],
@@ -321,7 +321,7 @@ const T = {
     ctaCta: 'contact@catyai.io',
     ctaAlt: '+40 756 730 193',
     svgLabels: ['CATÁLOGO FIRMADO', 'DESCUBRIMIENTO', 'VALIDACIÓN', 'shop.catyai.io · 302', 'COMERCIANTE · MoR'],
-    svgSubs: ['NAP · Ed25519 · índice semántico', 'consulta directa, formato máquina', 'APO → CEE → TSO', 'sig · oferta · precio', 'redirección → comerciante + ?ref'],
+    svgSubs: ['NAP · firmado · listo para IA', 'consulta directa, formato máquina', 'existencia · precio · seguridad', 'sig · oferta · precio', 'redirección → comerciante + ?ref'],
   },
   pt: {
     meta: { title: 'Commerce Distribution — catálogo, CSS e visibilidade IA | CatyAI', desc: 'Engenharia de catálogo, distribuição via Comparison Shopping Service (CSS) e visibilidade IA-GEO: seus produtos encontrados no Google e citados por ChatGPT, Claude, Perplexity. Setup único + assinatura mensal.' },
@@ -336,7 +336,7 @@ const T = {
     tiers: [
       { tag: 'Camada 01', h: 'Engenharia do catálogo', p: 'Ingestão, deduplicação, golden records, enriquecimento por IA de títulos e descrições, identificadores (EAN/GTIN), feed conforme GMC.' },
       { tag: 'Camada 02', h: 'Distribuição CSS', p: 'Presença no marketplace CatyAI, free listings no Google e — através da nossa conta CSS — campanhas Shopping com ~20% mais poder de lance com o mesmo orçamento. Campanhas geridas por comerciante, relatório de ROI.' },
-      { tag: 'Camada 03', h: 'Visibilidade IA (GEO)', p: 'Encontrável por ChatGPT, Claude, Perplexity: indexação semântica em motores vetoriais, llms.txt, dados estruturados completos, relatório mensal de visibilidade IA do seu catálogo.' },
+      { tag: 'Camada 03', h: 'Visibilidade IA (GEO)', p: 'Encontrável por ChatGPT, Claude, Perplexity: catálogo otimizado para a busca IA, llms.txt, dados estruturados completos, relatório mensal de visibilidade IA do seu catálogo.' },
     ],
     notusTitle: 'O que NÃO somos',
     notusHeaders: ['', 'Ferramentas de labeling', 'CatyAI'],
@@ -366,9 +366,9 @@ const T = {
     ],
     howTitle: 'Como funciona, passo a passo',
     steps: [
-      { n: '01', h: 'Catálogo assinado', p: 'O catálogo do comerciante é indexado semanticamente e assinado criptograficamente (Ed25519), com os dados de identidade verificados (NAP). O agente recebe dados cuja autenticidade pode verificar matematicamente.' },
+      { n: '01', h: 'Catálogo assinado', p: 'O catálogo do comerciante é indexado semanticamente e assinado criptograficamente, com os dados de identidade verificados (NAP). O agente recebe dados cuja autenticidade pode verificar matematicamente.' },
       { n: '02', h: 'Descoberta', p: 'Quando um agente busca um produto, consulta o catálogo semântico diretamente, em formato projetado para máquinas — não por scraping. A resposta é estruturada, completa e instantânea.' },
-      { n: '03', h: 'Validação determinística', p: 'Antes de uma oferta ser recomendada, passa por uma cadeia determinística: assinatura, existência real e correção do preço. Resultado: oferta validada — nunca insegura ou inventada.', tag: 'APO → CEE → TSO' },
+      { n: '03', h: 'Validação determinística', p: 'Antes de uma oferta ser recomendada, passa por uma cadeia determinística: assinatura, existência real e correção do preço. Resultado: oferta validada — nunca insegura ou inventada.' },
       { n: '04', h: 'Redirecionamento via shop.catyai.io', p: 'O link vive em shop.catyai.io/{loja}/{produto} — que faz um redirecionamento 302 para a página real do produto no site do comerciante, carregando um parâmetro de referência.' },
       { n: '05', h: 'Atribuição', p: 'O pedido concluído é corretamente atribuído à descoberta que o gerou, pelo parâmetro ref=caty_… O comerciante vê exatamente quais vendas vieram pelo canal agêntico.' },
     ],
@@ -376,8 +376,8 @@ const T = {
     trustSub: 'Num mundo onde os agentes recomendam automaticamente, a confiança deve ser verificável. O CatyAI a constrói a partir de três peças.',
     trustCards: [
       { tag: 'NAP verificado', h: 'Identidade', p: 'O nome, endereço e contato do comerciante são verificados e vinculados ao catálogo. O agente sabe com quem está falando.' },
-      { tag: 'Assinatura Ed25519', h: 'Integridade', p: 'Cada conjunto de dados é assinado criptograficamente. Qualquer modificação não autorizada invalida a assinatura.' },
-      { tag: 'Oferta validada · TSO', h: 'Correção', p: 'Uma oferta chega ao agente apenas após validação determinística. Nunca um preço inseguro ou disponibilidade presumida.' },
+      { tag: 'Dados assinados', h: 'Integridade', p: 'Cada conjunto de dados é assinado criptograficamente. Qualquer modificação não autorizada invalida a assinatura.' },
+      { tag: 'Oferta validada', h: 'Correção', p: 'Uma oferta chega ao agente apenas após validação determinística. Nunca um preço inseguro ou disponibilidade presumida.' },
     ],
     tableTitle: 'SEO clássico vs. CatyAI',
     tableHeaders: ['Capacidade', 'SEO clássico', 'CatyAI'],
@@ -427,7 +427,7 @@ const T = {
     ctaCta: 'contact@catyai.io',
     ctaAlt: '+40 756 730 193',
     svgLabels: ['CATÁLOGO ASSINADO', 'DESCOBERTA', 'VALIDAÇÃO', 'shop.catyai.io · 302', 'COMERCIANTE · MoR'],
-    svgSubs: ['NAP · Ed25519 · índice semântico', 'consulta direta, formato máquina', 'APO → CEE → TSO', 'sig · oferta · preço', 'redirecionamento → comerciante + ?ref'],
+    svgSubs: ['NAP · assinado · pronto para IA', 'consulta direta, formato máquina', 'existência · preço · segurança', 'sig · oferta · preço', 'redirecionamento → comerciante + ?ref'],
   },
   fr: {
     meta: { title: 'Commerce Distribution — catalogue, CSS et visibilité IA | CatyAI', desc: 'Ingénierie de catalogue, distribution via Comparison Shopping Service (CSS) et visibilité IA-GEO : vos produits trouvés sur Google et cités par ChatGPT, Claude, Perplexity. Setup unique + abonnement mensuel.' },
@@ -442,7 +442,7 @@ const T = {
     tiers: [
       { tag: 'Étage 01', h: 'Ingénierie du catalogue', p: 'Ingestion, déduplication, golden records, enrichissement IA des titres et descriptions, identifiants (EAN/GTIN), flux conforme GMC.' },
       { tag: 'Étage 02', h: 'Distribution CSS', p: 'Présence dans le marketplace CatyAI, free listings sur Google et — via notre compte CSS — campagnes Shopping avec ~20% de puissance d\'enchère en plus à budget égal. Campagnes gérées par commerçant, reporting ROI.' },
-      { tag: 'Étage 03', h: 'Visibilité IA (GEO)', p: 'Trouvable par ChatGPT, Claude, Perplexity : indexation sémantique dans des moteurs vectoriels, llms.txt, données structurées complètes, rapport mensuel de visibilité IA de votre catalogue.' },
+      { tag: 'Étage 03', h: 'Visibilité IA (GEO)', p: 'Trouvable par ChatGPT, Claude, Perplexity : catalogue optimisé pour la recherche IA, llms.txt, données structurées complètes, rapport mensuel de visibilité IA de votre catalogue.' },
     ],
     notusTitle: 'Ce que nous ne sommes PAS',
     notusHeaders: ['', 'Outils de labeling', 'CatyAI'],
@@ -472,9 +472,9 @@ const T = {
     ],
     howTitle: 'Comment ça marche, étape par étape',
     steps: [
-      { n: '01', h: 'Catalogue signé', p: 'Le catalogue du commerçant est indexé sémantiquement et signé cryptographiquement (Ed25519), avec les données d\'identité vérifiées (NAP). L\'agent reçoit des données dont il peut vérifier mathématiquement l\'authenticité.' },
+      { n: '01', h: 'Catalogue signé', p: 'Le catalogue du commerçant est indexé sémantiquement et signé cryptographiquement, avec les données d\'identité vérifiées (NAP). L\'agent reçoit des données dont il peut vérifier mathématiquement l\'authenticité.' },
       { n: '02', h: 'Découverte', p: 'Quand un agent cherche un produit, il interroge le catalogue sémantique directement, dans un format conçu pour les machines. La réponse est structurée, complète et instantanée.' },
-      { n: '03', h: 'Validation déterministe', p: 'Avant qu\'une offre soit recommandée, elle passe par une chaîne déterministe : signature, existence réelle et exactitude du prix. Résultat : une offre validée — jamais non sûre ou inventée.', tag: 'APO → CEE → TSO' },
+      { n: '03', h: 'Validation déterministe', p: 'Avant qu\'une offre soit recommandée, elle passe par une chaîne déterministe : signature, existence réelle et exactitude du prix. Résultat : une offre validée — jamais non sûre ou inventée.' },
       { n: '04', h: 'Redirection via shop.catyai.io', p: 'Le lien vit sur shop.catyai.io/{boutique}/{produit} — qui fait une redirection 302 vers la page réelle du produit chez le commerçant, portant un paramètre de référence.' },
       { n: '05', h: 'Attribution', p: 'La commande complétée est correctement attribuée à la découverte qui l\'a générée, via le paramètre ref=caty_… Le commerçant voit exactement quelles ventes sont venues par le canal agentique.' },
     ],
@@ -482,8 +482,8 @@ const T = {
     trustSub: 'Dans un monde où les agents recommandent automatiquement, la confiance doit être vérifiable. CatyAI la construit à partir de trois pièces.',
     trustCards: [
       { tag: 'NAP vérifié', h: 'Identité', p: 'Le nom, l\'adresse et le contact du commerçant sont vérifiés et liés au catalogue. L\'agent sait à qui il parle.' },
-      { tag: 'Signature Ed25519', h: 'Intégrité', p: 'Chaque ensemble de données est signé cryptographiquement. Toute modification non autorisée invalide la signature.' },
-      { tag: 'Offre validée · TSO', h: 'Exactitude', p: 'Une offre n\'atteint l\'agent qu\'après une validation déterministe. Jamais un prix non sûr ou une disponibilité présumée.' },
+      { tag: 'Données signées', h: 'Intégrité', p: 'Chaque ensemble de données est signé cryptographiquement. Toute modification non autorisée invalide la signature.' },
+      { tag: 'Offre validée', h: 'Exactitude', p: 'Une offre n\'atteint l\'agent qu\'après une validation déterministe. Jamais un prix non sûr ou une disponibilité présumée.' },
     ],
     tableTitle: 'SEO classique vs. CatyAI',
     tableHeaders: ['Capacité', 'SEO classique', 'CatyAI'],
@@ -533,7 +533,7 @@ const T = {
     ctaCta: 'contact@catyai.io',
     ctaAlt: '+40 756 730 193',
     svgLabels: ['CATALOGUE SIGNÉ', 'DÉCOUVERTE', 'VALIDATION', 'shop.catyai.io · 302', 'COMMERÇANT · MoR'],
-    svgSubs: ['NAP · Ed25519 · index sémantique', 'requête directe, format machine', 'APO → CEE → TSO', 'sig · offre · prix', 'redirection → commerçant + ?ref'],
+    svgSubs: ['NAP · signé · prêt pour IA', 'requête directe, format machine', 'existence · prix · sécurité', 'sig · offre · prix', 'redirection → commerçant + ?ref'],
   },
 }
 
@@ -559,14 +559,12 @@ function Rule() {
 }
 
 export default function AgenticMarketplace() {
-  const [lang, setLang] = useState('en')
+  const [lang, setLang] = useState(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved && T[saved] ? saved : 'en'
+  })
   const [scrolled, setScrolled] = useState(false)
   const [openFaq, setOpenFaq] = useState(0)
-
-  useEffect(() => {
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved && T[saved]) setLang(saved)
-  }, [])
 
   useEffect(() => { localStorage.setItem('catyai_lang', lang) }, [lang])
 

@@ -116,9 +116,7 @@ export default function AurexPromo() {
           {/* CTA to Guardian */}
           <div className="mt-6">
             <a
-              href="https://guardian.ahauros.io"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-purple-500/20"
             >
               Acceseaza AUREX Guardian

@@ -53,7 +53,7 @@ export default function TechEcosystem() {
     <section aria-labelledby="tech-eco" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-[1440px] px-5 md:px-8">
         <div className="mx-auto max-w-[860px] text-center">
-          <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">Technology &amp; Partner Ecosystem</p>
+          <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">Technology Ecosystem</p>
           <h2 id="tech-eco" className="cc-display text-[36px] md:text-[52px] font-extrabold tracking-[-0.025em] leading-[1.05] !text-[#0B1930]">Tehnologie proprie. Ecosistem global.</h2>
           <p className="mt-5 text-[17px] md:text-[19px] leading-relaxed text-[#475569]">Tehnologia CatyAI, conectată la platformele pe care se vinde și la modelele AI pe care le folosește.</p>
         </div>
@@ -70,7 +70,7 @@ export default function TechEcosystem() {
         <div className="mt-14">
           {ECOSYSTEM.map((g, i) => <Band key={g.id} group={g} index={i} />)}
         </div>
-        <p className="border-t border-[#E2E8F0] pt-6 text-[13px] text-[#64748B]">Mărcile și logo-urile aparțin proprietarilor lor. Utilizarea unei platforme sau a unui model AI nu înseamnă parteneriat; parteneriatele sunt doar cele din grupul 01.</p>
+        <p className="border-t border-[#E2E8F0] pt-6 text-[13px] text-[#64748B]">Mărcile și logo-urile aparțin proprietarilor lor. Utilizarea unei platforme sau a unui model AI nu înseamnă parteneriat oficial.</p>
       </div>
     </section>
   );

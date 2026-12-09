@@ -1,29 +1,8 @@
-/**
- * Badge-urile de partener — O SINGURĂ sursă pentru catyai.io (PAS 2).
- * Perechea de pe shop folosește texte identice și aceleași reguli.
- *
- * Reguli (brief PAS 2):
- * - Texte EXACTE. Schimbarea statutului OpenAI = UN edit aici.
- * - FĂRĂ logo-uri (până la kit-ul oficial — cerere trimisă la Google).
- * - FĂRĂ „powered by / recommended by / certified by".
- * - Poziție: LÂNGĂ ofertă/CTA, nu în footer.
- * - Statut real azi: Google CSS aprobat 7 aug 2026 · Anthropic = membru ·
- *   OpenAI = step 3/4 în review → „onboarding in progress", NU „partner".
- */
-
-export function partnerBadges(locale = 'en') {
-  return [
-    locale === 'ro'
-      ? 'Comparison Shopping Service aprobat de Google'
-      : 'Google-approved Comparison Shopping Service',
-    'Anthropic Claude Partner Network member',
-    'OpenAI Partner Network — onboarding in progress',
-  ]
-}
+import { partnerBadges } from './partnerBadgeLabels'
 
 export default function PartnerBadges({ locale = 'en', className = '' }) {
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`} aria-label="Partner programs">
+    <ul className={`flex flex-wrap gap-2 ${className}`} aria-label="Programs and technologies">
       {partnerBadges(locale).map((b) => (
         <li
           key={b}

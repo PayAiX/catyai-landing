@@ -1,4 +1,4 @@
-import { BadgeCheck } from 'lucide-react';
+import { BadgeCheck, Cpu } from 'lucide-react';
 import { HERO_STRIP } from './brandEcosystem';
 
 // Trust Bar imediat după HERO (mandat SIGNATURE HERO REDESIGN, 9.12.2026), pe alb.
@@ -32,7 +32,7 @@ export default function TrustBar() {
           {partners.items.map((item) => (
             <li key={item.name} className="flex flex-col rounded-2xl ring-1 ring-[#E2E8F0] bg-white p-6 transition-colors hover:ring-[#0B1930]/30">
               <span className="self-start inline-flex items-center gap-1.5 rounded-full bg-[#F5F7FA] px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#475569]">
-                <BadgeCheck className="w-3.5 h-3.5 text-[#047857]" aria-hidden="true" />{item.badge}
+                {item.certified ? <BadgeCheck className="w-3.5 h-3.5 text-[#047857]" aria-hidden="true" /> : <Cpu className="w-3.5 h-3.5 text-[#64748B]" aria-hidden="true" />}{item.badge}
               </span>
               <span className="mt-5 grid place-items-center h-[92px] rounded-xl bg-[#F5F7FA] px-6"><Logo item={item} /></span>
               <p className="mt-5 text-[15px] leading-relaxed text-[#475569]">{item.text}</p>
@@ -46,7 +46,7 @@ export default function TrustBar() {
             {platforms.items.map((item) => <li key={item.name} className="flex items-center"><Logo item={item} /></li>)}
           </ul>
         </div>
-        <p className="mt-6 text-[12px] text-[#94A3B8]">Mărcile și logo-urile aparțin proprietarilor lor. Platformele din lista 02 sunt utilizate de CatyAI; utilizarea lor nu implică un parteneriat.</p>
+        <p className="mt-6 text-[12px] text-[#94A3B8]">Mărcile și logo-urile aparțin proprietarilor lor. Tehnologiile și platformele menționate sunt utilizate de CatyAI; utilizarea lor nu implică un parteneriat oficial.</p>
       </div>
     </section>
   );

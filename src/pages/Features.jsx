@@ -5,13 +5,13 @@ const coreFeatures = [
   {
     icon: '🌐',
     title: 'GEO Gateway',
-    desc: 'Fă-ți afacerea vizibilă pentru motoarele AI: ChatGPT, Perplexity, Gemini. NAP Protocol, SENTINEL monitoring, llms.txt dinamic.',
+    desc: 'Fă-ți afacerea vizibilă pentru motoarele AI: ChatGPT, Perplexity, Gemini. Date de business verificate, monitorizare continuă a vizibilității în AI, llms.txt dinamic.',
     link: '/geo-gateway',
   },
   {
     icon: '🛡️',
-    title: 'FraudAI Shield',
-    desc: 'Detectează și blochează automat mesajele spam, abuzive sau manipulative înainte să ajungă la AI-ul tău. 4 categorii de reguli.',
+    title: 'Protecție anti-fraudă',
+    desc: 'Detectează și blochează automat mesajele spam, abuzive sau manipulative înainte să ajungă la AI-ul tău.',
     link: '/infrastructura',
   },
   {
@@ -41,27 +41,27 @@ const coreFeatures = [
 ]
 
 const sagAgents = [
-  { name: 'Salutation Agent', desc: 'Gestionează saluturile și tonul conversației' },
-  { name: 'Qualification Agent', desc: 'Califică lead-urile după criterii definite' },
-  { name: 'FAQ Agent', desc: 'Răspunsuri instant la întrebările frecvente' },
-  { name: 'Escalation Agent', desc: 'Escaladează conversații complexe la oameni' },
-  { name: 'Appointment Agent', desc: 'Programare întâlniri prin conversație naturală' },
-  { name: 'Objection Agent', desc: 'Gestionează obiecțiile de vânzare' },
-  { name: 'Follow-up Agent', desc: 'Urmăriri automate post-conversație' },
-  { name: 'Cart Recovery Agent', desc: 'Recuperare coș abandonat personalizat' },
-  { name: 'Order Status Agent', desc: 'Status comenzi în timp real' },
-  { name: 'Feedback Agent', desc: 'Colectare feedback structurat' },
+  { name: 'Primire caldă', desc: 'Saluturi potrivite și un ton constant al conversației' },
+  { name: 'Calificare lead-uri', desc: 'Afli rapid cine e gata să cumpere' },
+  { name: 'Întrebări frecvente', desc: 'Răspunsuri instant la întrebările frecvente' },
+  { name: 'Predare către om', desc: 'Conversațiile complexe ajung la echipa ta' },
+  { name: 'Programări', desc: 'Programare întâlniri prin conversație naturală' },
+  { name: 'Obiecții de vânzare', desc: 'Răspunsuri clare la obiecțiile clienților' },
+  { name: 'Follow-up', desc: 'Urmăriri automate după conversație' },
+  { name: 'Coș abandonat', desc: 'Recuperare personalizată a coșului abandonat' },
+  { name: 'Status comenzi', desc: 'Status comenzi în timp real' },
+  { name: 'Feedback', desc: 'Colectare feedback de la clienți' },
 ]
 
 const geoLayers = [
   {
     icon: '📍',
-    title: 'NAP Protocol',
+    title: 'Date de contact consistente',
     desc: 'Name-Address-Phone consistent pe toate platformele AI. Datele tale de contact sunt citite corect de orice motor AI.',
   },
   {
     icon: '🔭',
-    title: 'SENTINEL Monitoring',
+    title: 'Monitorizare vizibilitate AI',
     desc: 'Monitorizare continuă a modului în care ești menționat de ChatGPT, Perplexity și Gemini. Alerte automate la deviații.',
   },
   {
@@ -72,7 +72,7 @@ const geoLayers = [
   {
     icon: '🗂️',
     title: 'Knowledge Indexing',
-    desc: 'Indexare automată a conținutului tău, cu căutare semantică. Răspunsuri bazate pe informațiile tale, nu pe date generice.',
+    desc: 'Indexare automată a conținutului tău. Răspunsuri bazate pe informațiile tale, nu pe date generice.',
   },
   {
     icon: '🌍',
@@ -94,16 +94,16 @@ const jsonLd = {
   operatingSystem: 'Web',
   featureList: [
     'GEO Gateway — AI Search Visibility',
-    'FraudAI Shield — 4 rule categories',
+    'Anti-fraud protection',
     'WhatsApp AI Integration',
     'Lead Capture Forms',
     'Cart Recovery System',
-    'Knowledge Base RAG',
-    '10 specialized conversation agents',
-    'NAP Protocol',
-    'SENTINEL Monitoring',
+    'Knowledge Base',
+    'Automated handling of key conversation moments',
+    'Consistent business contact data',
+    'Continuous AI visibility monitoring',
     'llms.txt Dynamic Generation',
-    'Knowledge Indexing (semantic search)',
+    'Knowledge Indexing',
     'GEO Manifest v1.0',
     'Dynamic Rendering for AI engines',
   ],
@@ -113,13 +113,13 @@ export default function FeaturesPage() {
   return (
     <div className="bg-[#010A1F] text-white min-h-screen">
       <Helmet>
-        <title>CatyAI Features — 10 Agenți AI, GEO Gateway, FraudAI Shield | 14 Limbi</title>
+        <title>CatyAI Features — GEO Gateway, protecție anti-fraudă, WhatsApp AI | 14 Limbi</title>
         <meta
           name="description"
-          content="10 agenți specializați, GEO Gateway 6 layere, FraudAI Shield, WhatsApp Zero Meta, QR-First. Fără cod. De la €0/lună."
+          content="GEO Gateway, protecție anti-fraudă, WhatsApp AI, QR-First. Fără cod. De la €0/lună."
         />
-        <meta property="og:title" content="CatyAI Features — 10 Agenți AI, GEO Gateway, FraudAI Shield | 14 Limbi" />
-        <meta property="og:description" content="10 agenți specializați, GEO Gateway 6 layere, FraudAI Shield, WhatsApp Zero Meta, QR-First. Fără cod. De la €0/lună." />
+        <meta property="og:title" content="CatyAI Features — GEO Gateway, protecție anti-fraudă, WhatsApp AI | 14 Limbi" />
+        <meta property="og:description" content="GEO Gateway, protecție anti-fraudă, WhatsApp AI, QR-First. Fără cod. De la €0/lună." />
         <meta property="og:image" content="https://catyai.io/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -143,7 +143,7 @@ export default function FeaturesPage() {
             <span className="text-[#C48D32]">decât să răspundă</span>
           </h1>
           <p className="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">
-            CatyAI combină conversații AI avansate cu vizibilitate în motoarele de căutare AI, protecție anti-fraud și agenți specializați — totul dintr-o singură platformă.
+            CatyAI combină conversații AI avansate cu vizibilitate în motoarele de căutare AI, protecție anti-fraudă și automatizarea momentelor-cheie din conversație — totul dintr-o singură platformă.
           </p>
         </div>
       </section>
@@ -173,16 +173,16 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      {/* Specialized Agents */}
+      {/* Key conversation moments */}
       <section className="py-20 px-4 bg-[#050D20]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-medium mb-4">
-              AGENȚI SPECIALIZAȚI
+              AUTOMATIZĂRI
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">10 Agenți Specializați</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">Momente-cheie gestionate automat</h2>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Agenți specializați care preiau automat momentele-cheie ale conversației, fără costuri suplimentare.
+              CatyAI preia automat momentele-cheie ale conversației, fără costuri suplimentare.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">

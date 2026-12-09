@@ -243,7 +243,7 @@ const formatCurrency = (value) => {
 }
 
 // Demo Chat Component
-function DemoChat({ demo, businessName, t }) {
+function DemoChat({ demo, businessName }) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const conversations = demo?.conversations || []
 
@@ -362,7 +362,7 @@ function LanguageSelector({ lang, setLang }) {
 // Main Site Analyzer Component
 export default function SiteAnalyzer() {
   const [url, setUrl] = useState('')
-  const [lang, setLang] = useState('en')
+  const [lang] = useState('en')
   const [loading, setLoading] = useState(false)
   const [currentStep, setCurrentStep] = useState(0)
   const [error, setError] = useState(null)

@@ -12,7 +12,7 @@ const PHASES = [
   'fetch HTML brut (no JS)...',
   'detectare React/SPA shells...',
   'analiză structured data...',
-  'verificare NAP protocol...',
+  'verificare date de business...',
   'calculare GEO score...',
 ]
 
@@ -148,8 +148,8 @@ export default function GeoAuditWidget() {
 
             <div style={{ background: 'rgba(196,141,50,0.06)', border: '1px solid rgba(196,141,50,0.2)', borderRadius: '12px', padding: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
               <div>
-                <div style={{ fontSize: '13px', fontWeight: 600, color: '#D4A84B', marginBottom: '3px' }}>Rezolvă cu CatyAI NAP Protocol</div>
-                <div style={{ fontSize: '12px', color: '#8892A4' }}>Knowledge Base indexat · Ed25519 · 0% halucinare</div>
+                <div style={{ fontSize: '13px', fontWeight: 600, color: '#D4A84B', marginBottom: '3px' }}>Rezolvă cu CatyAI: date de business verificate</div>
+                <div style={{ fontSize: '12px', color: '#8892A4' }}>Knowledge Base indexat · date semnate · 0% halucinare</div>
               </div>
               <a href="https://app.catyai.io/register" style={{ padding: '9px 18px', fontSize: '13px', whiteSpace: 'nowrap', background: '#C48D32', color: '#010A1F', fontWeight: 700, borderRadius: '8px', textDecoration: 'none' }}>
                 Start Free →

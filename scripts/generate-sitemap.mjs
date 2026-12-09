@@ -23,6 +23,16 @@ const routes = JSON.parse(
 
 const SITE = 'https://catyai.io';
 const today = new Date().toISOString().split('T')[0];
+const outPath = path.join(__dirname, '../public/sitemap.xml');
+
+// lastmod nu se rescrie pentru paginile nemodificate: (1) `lastmod` explicit din prerenderRoutes.json,
+// (2) altfel valoarea existentă în sitemap-ul curent, (3) altfel data de azi (pagină nouă).
+const previous = new Map();
+if (fs.existsSync(outPath)) {
+  const xml = fs.readFileSync(outPath, 'utf-8');
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g)) previous.set(m[1], m[2]);
+}
+const lastmodFor = (route) => route.lastmod || previous.get(`${SITE}${route.path}`) || today;
 
 function priorityFor(routePath) {
   if (routePath === '/') return { priority: '1.0', changefreq: 'weekly' };
@@ -51,7 +61,7 @@ const urls = routes.map((route) => {
   const { priority, changefreq } = priorityFor(route.path);
   return `  <url>
     <loc>${SITE}${route.path}</loc>
-${alternatesFor(route.path)}    <lastmod>${today}</lastmod>
+${alternatesFor(route.path)}    <lastmod>${lastmodFor(route)}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
@@ -63,6 +73,5 @@ ${urls.join('\n')}
 </urlset>
 `;
 
-const outPath = path.join(__dirname, '../public/sitemap.xml');
 fs.writeFileSync(outPath, sitemap, 'utf-8');
-console.log(`✓ public/sitemap.xml generated (${routes.length} URLs, lastmod ${today})`);
+console.log(`✓ public/sitemap.xml generated (${routes.length} URLs; lastmod păstrat pentru paginile nemodificate)`);

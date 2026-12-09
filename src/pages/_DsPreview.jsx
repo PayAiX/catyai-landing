@@ -52,13 +52,13 @@ export default function DsPreview() {
           hero: {
             badge: 'Widget Chat',
             title: 'Widget Chat AI pentru orice site',
-            subtitle: 'Bot inteligent care răspunde clienților 24/7. 8 agenți specializați.',
+            subtitle: 'Bot inteligent care răspunde clienților 24/7.',
             primaryCta: { label: 'Începe gratuit', href: 'https://app.catyai.io/signup' },
             secondaryCta: { label: 'Vezi demo', href: '#' },
           },
           features: [
             { icon: SVG.msg, title: 'Sales Agent', body: 'Convertește vizitatori în clienți.', bullets: ['Lead qualification', 'Pricing inteligent', 'Hand-off uman'] },
-            { icon: SVG.shield, title: 'FraudAI Shield', body: 'Protejează utilizatorii de phishing.', bullets: ['Detecție URL malicios', 'Blocare auto', 'Alerte real-time'] },
+            { icon: SVG.shield, title: 'Protecție anti-fraudă', body: 'Protejează utilizatorii de phishing.', bullets: ['Detecție URL malicios', 'Blocare auto', 'Alerte real-time'] },
             { icon: SVG.msg2, title: 'Multi-language', body: '14 limbi auto-detect.', bullets: ['RO/EN/ES/FR', 'Auto-translate', 'Persistent per session'] },
           ],
           useCases: [
@@ -84,27 +84,27 @@ export default function DsPreview() {
         data={{
           hero: {
             badge: 'GEO Gateway v3.6',
-            title: 'Infrastructura neurală pentru AI internet',
-            subtitle: 'Patru layere care fac site-ul tău canonical truth pentru ChatGPT, Claude, Perplexity.',
+            title: 'Infrastructura pentru internetul AI',
+            subtitle: 'Site-ul tău, sursa de încredere pentru ChatGPT, Claude, Perplexity.',
             primaryCta: { label: 'Talk to sales', href: 'mailto:enterprise@catyai.io' },
             secondaryCta: { label: 'Documentație', href: 'https://docs.catyai.io' },
           },
           layers: [
             {
               index: 0,
-              tag: 'Layer 01 NAP',
+              tag: 'Layer 01 Data',
               tagIcon: <SVG.net className="w-3 h-3" />,
-              title: 'Native AI Protocol',
-              body: 'Site-ul devine Neural Node — vectori semantici, schema markup, manifeste machine-readable.',
-              code: <><span className="com"># /geo/v1/llms.txt</span>{'\n'}<span className="key">protocol</span>: <span className="str">"NAP/1.0"</span></>,
+              title: 'Date de business verificate',
+              body: 'Informațiile despre afacerea ta, ușor de citit și de citat de asistenții AI.',
+              code: <><span className="com"># llms.txt</span>{'\n'}<span className="key">verified</span>: <span className="str">true</span></>,
             },
             {
               index: 1,
               tag: 'Layer 02 Trust',
               tagIcon: <SVG.badge className="w-3 h-3" />,
-              title: 'Ed25519 Truth Cert',
-              body: 'Signature criptografic pe fiecare payload.',
-              code: <><span className="key">X-NAP-Signature</span>: <span className="str">ed25519:...</span></>,
+              title: 'Date de încredere',
+              body: 'Informațiile tale sunt legate de domeniul tău verificat.',
+              code: <><span className="key">verified_domain</span>: <span className="str">true</span></>,
             },
           ],
           cta: {

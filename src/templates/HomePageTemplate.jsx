@@ -263,9 +263,9 @@ const DEFAULT_T = {
     tag: 'Produse',
     h2: 'Trei produse, o singură platformă AI',
     items: [
-      { icon: '💬', tag: 'Widget Chat', name: 'AI Sales Agent', desc: 'Bot AI integrat în site cu 8 agenți specializați. Sales + Support + Scheduler în una.', href: '/widget', cta: 'Află mai mult' },
+      { icon: '💬', tag: 'Widget Chat', name: 'AI Sales Agent', desc: 'Bot AI integrat în site. Vânzări, suport și programări într-un singur loc.', href: '/widget', cta: 'Află mai mult' },
       { icon: '📱', tag: 'WhatsApp AI', name: 'Secretar WhatsApp', desc: 'AI nativ pe WhatsApp. Zero BSP cost. Răspuns < 3 secunde, programări + facturi auto.', href: '/whatsapp', cta: 'Află mai mult' },
-      { icon: '🛡️', tag: 'FraudAI Shield', name: 'Protecție Anti-Fraudă', desc: '8 module anti-fraudă. Singura platformă completă din RO. Anti-phishing real-time.', href: '/fraud', cta: 'Află mai mult' },
+      { icon: '🛡️', tag: 'Protecție anti-fraudă', name: 'Protecție Anti-Fraudă', desc: 'Protecție anti-fraudă completă. Anti-phishing în timp real.', href: '/fraud', cta: 'Află mai mult' },
     ],
   },
   howItWorks: {
@@ -279,10 +279,10 @@ const DEFAULT_T = {
       },
       {
         tag: 'Layer 02 · Fix',
-        title: 'Implementăm protocolul NAP',
-        body: 'Native AI Protocol transformă site-ul tău în sursă de adevăr canonică pentru LLM-uri.',
-        bullets: ['llms.txt manifest', 'Ed25519 signatures', 'Semantic vectors'],
-        snippet: '# /geo/v1/llms.txt\nprotocol: "NAP/1.0"\ntrust_score: 98',
+        title: 'Publicăm date de business verificate',
+        body: 'Site-ul tău devine sursa de încredere din care asistenții AI preiau informațiile despre afacerea ta.',
+        bullets: ['llms.txt manifest', 'Date verificate', 'Conținut pregătit pentru AI'],
+        snippet: '# llms.txt\nverified: true\nup_to_date: true',
       },
       {
         tag: 'Layer 03 · Monitor',

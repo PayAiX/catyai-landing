@@ -42,7 +42,7 @@ const T = {
     notTitle: 'What we do not claim',
     notText: 'We do not run your Meta campaigns and we do not label products based on your ad performance. We fix the data. Campaign structure, bidding and creative remain yours — they simply stop being sabotaged by a dirty catalog.',
     crossTitle: 'One pipeline, every channel',
-    crossText: 'The enrichment, validation and golden-record layers behind this page are the same ones producing Google-ready feeds — over ' + MIL_DOT + ' million products processed, measured against versioned validation rules.',
+    crossText: 'The data-quality service behind this page is the same one producing Google-ready feeds — over ' + MIL_DOT + ' million products processed, measured against versioned validation rules.',
     crossCta: 'Google Shopping Feed Optimisation →',
     ctaTitle: 'Book a partnership call',
     ctaSub: 'Write to us at contact@catyai.io or call +40 756 730 193 — we\'ll discuss your catalog and the right package.',
@@ -81,7 +81,7 @@ const T = {
     notTitle: 'Ce NU pretindem',
     notText: 'Nu îți rulăm campaniile Meta și nu etichetăm produse pe baza performanței tale din ads. Noi reparăm datele. Structura de campanie, biddingul și creația rămân ale tale — doar că nu mai sunt sabotate de un catalog murdar.',
     crossTitle: 'Un pipeline, toate canalele',
-    crossText: 'Straturile de enrichment, validare și golden records din spatele acestei pagini sunt aceleași care produc feed-uri gata de Google — peste ' + MIL_COMMA + ' milioane de produse procesate, măsurate contra regulilor de validare versionate.',
+    crossText: 'Serviciul de calitate a datelor din spatele acestei pagini este același care produce feed-uri gata de Google — peste ' + MIL_COMMA + ' milioane de produse procesate, măsurate contra regulilor de validare versionate.',
     crossCta: 'Optimizarea feed-ului Google Shopping →',
     ctaTitle: 'Programează o discuție de parteneriat',
     ctaSub: 'Scrie-ne la contact@catyai.io sau sună la +40 756 730 193 — discutăm catalogul tău și pachetul potrivit.',
@@ -120,7 +120,7 @@ const T = {
     notTitle: 'Lo que NO afirmamos',
     notText: 'No gestionamos tus campañas de Meta ni etiquetamos productos según tu rendimiento publicitario. Nosotros reparamos los datos. La estructura de campaña, las pujas y la creatividad siguen siendo tuyas — simplemente dejan de ser saboteadas por un catálogo sucio.',
     crossTitle: 'Un pipeline, todos los canales',
-    crossText: 'Las capas de enriquecimiento, validación y golden records detrás de esta página son las mismas que producen feeds listos para Google — más de ' + MIL_COMMA + ' millones de productos procesados, medidos según reglas de validación versionadas.',
+    crossText: 'El servicio de calidad de datos detrás de esta página es el mismo que produce feeds listos para Google — más de ' + MIL_COMMA + ' millones de productos procesados, medidos según reglas de validación versionadas.',
     crossCta: 'Optimización del feed de Google Shopping →',
     ctaTitle: 'Programa una llamada de colaboración',
     ctaSub: 'Escríbenos a contact@catyai.io o llama al +40 756 730 193 — hablamos de tu catálogo y del paquete adecuado.',
@@ -159,7 +159,7 @@ const T = {
     notTitle: 'O que NÃO afirmamos',
     notText: 'Não gerimos as suas campanhas Meta nem rotulamos produtos com base no seu desempenho publicitário. Nós corrigimos os dados. A estrutura de campanha, os lances e a criatividade continuam seus — simplesmente deixam de ser sabotados por um catálogo sujo.',
     crossTitle: 'Um pipeline, todos os canais',
-    crossText: 'As camadas de enriquecimento, validação e golden records por trás desta página são as mesmas que produzem feeds prontos para Google — mais de ' + MIL_COMMA + ' milhões de produtos processados, medidos face a regras de validação versionadas.',
+    crossText: 'O serviço de qualidade de dados por trás desta página é o mesmo que produz feeds prontos para Google — mais de ' + MIL_COMMA + ' milhões de produtos processados, medidos face a regras de validação versionadas.',
     crossCta: 'Otimização do feed do Google Shopping →',
     ctaTitle: 'Agende uma conversa de parceria',
     ctaSub: 'Escreva-nos para contact@catyai.io ou ligue +40 756 730 193 — falamos do seu catálogo e do pacote certo.',
@@ -198,7 +198,7 @@ const T = {
     notTitle: 'Ce que nous ne prétendons PAS',
     notText: 'Nous ne gérons pas vos campagnes Meta et nous n\'étiquetons pas les produits selon vos performances publicitaires. Nous réparons les données. La structure de campagne, les enchères et la création restent vôtres — elles cessent simplement d\'être sabotées par un catalogue sale.',
     crossTitle: 'Un pipeline, tous les canaux',
-    crossText: 'Les couches d\'enrichissement, de validation et de golden records derrière cette page sont les mêmes qui produisent des flux prêts pour Google — plus de ' + MIL_COMMA + ' millions de produits traités, mesurés selon des règles de validation versionnées.',
+    crossText: 'Le service de qualité de données derrière cette page est le même qui produit des flux prêts pour Google — plus de ' + MIL_COMMA + ' millions de produits traités, mesurés selon des règles de validation versionnées.',
     crossCta: 'Optimisation du flux Google Shopping →',
     ctaTitle: 'Planifiez un échange partenariat',
     ctaSub: 'Écrivez-nous à contact@catyai.io ou appelez le +40 756 730 193 — nous parlons de votre catalogue et de l\'offre adaptée.',
@@ -271,14 +271,12 @@ function ChannelDiagram({ t }) {
 
 // `locale` vine din rută: /ro/facebook-instagram-feed → 'ro' (fixat de URL).
 export default function FacebookInstagramFeed({ locale }) {
-  const [lang, setLang] = useState(locale || 'en')
+  const [lang, setLang] = useState(() => {
+    if (locale) return locale
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved && T[saved] ? saved : 'en'
+  })
   const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    if (locale) return
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved && T[saved]) setLang(saved)
-  }, [locale])
 
   useEffect(() => { if (!locale) localStorage.setItem('catyai_lang', lang) }, [lang, locale])
 

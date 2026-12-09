@@ -21,16 +21,16 @@ const T = {
     heroBody: 'ChatGPT, Gemini, Perplexity, and Claude are answering your customers\' questions right now — without mentioning you. GEO Gateway changes that.',
     heroCta: 'Get GEO Ready',
     heroCtaAlt: 'How It Works',
-    metrics: ['9 AI Crawlers', 'Ed25519 Signature', '300ms Response', '0% Hallucination'],
+    metrics: ['9 AI Crawlers', 'Verified Data', '300ms Response', '0% Hallucination'],
     layersTitle: 'GEO Gateway Layers',
     layersSubtitle: 'A complete 6-layer system for AI-to-AI communication',
     layers: [
-      { n:'01', icon:'📄', title:'llms.txt Index', tag:'Foundation Layer', tagline:'Your AI truth document.', body:'A machine-readable index at your domain root. GPTBot, Googlebot AI, and ClaudeBot read this first to understand your business — before processing any other page.', pill:'RFC 9309 · llms.txt v1.2 · JWKS Anchor' },
+      { n:'01', icon:'📄', title:'llms.txt Index', tag:'Foundation Layer', tagline:'Your AI truth document.', body:'A machine-readable index at your domain root. GPTBot, Googlebot AI, and ClaudeBot read this first to understand your business — before processing any other page.', pill:'RFC 9309 · llms.txt v1.2' },
       { n:'02', icon:'🤖', title:'AI Crawler Detection', tag:'Intelligence Layer', tagline:'Know who is reading you.', body:'Identifies 9 known AI crawlers by user-agent: GPTBot, GoogleBot AI, ClaudeBot, PerplexityBot, Applebot, YouBot, BingBot AI, Cohere AI, and Meta AI. Each gets a tailored response.', pill:'9 Crawlers · User-Agent Matrix · Adaptive Response' },
       { n:'03', icon:'💬', title:'/answer Portal', tag:'Communication Layer', tagline:'AI reads AI.', body:'An AI-to-AI API endpoint — one of the first in the industry. When an AI engine queries your business, /answer responds with JSON-LD: hours, pricing, services, FAQs, and contacts.', pill:'JSON-LD · Schema.org · M2M Protocol' },
       { n:'04', icon:'🏗️', title:'Dynamic Schema.org Injection', tag:'Structure Layer', tagline:'Semantic context, automatically.', body:'Generates and injects Schema.org structured data into every page: LocalBusiness, FAQPage, Product, Service, and Review schemas. AI engines get the context they need to represent you accurately.', pill:'LocalBusiness · FAQPage · Product · Service · Review' },
       { n:'05', icon:'📡', title:'AI Visibility Monitor', tag:'Observability Layer', tagline:'See who crawls you.', body:'Tracks when AI crawlers visit your domain and what they index. Lightweight JS beacons fire on crawler visits, feeding data to your dashboard. See which AI engines have crawled your site.', pill:'Real-Time Beacons · Dashboard · Crawler Logs' },
-      { n:'06', icon:'🛡️', title:'SENTINEL + FraudAI Shield', tag:'Defense Layer', tagline:'Predictive protection.', body:'SENTINEL monitors AI citation patterns and predicts visibility gaps before they affect recommendations. FraudAI Shield prevents content injection attacks that could compromise what AI models learn about you.', pill:'EU AI Act · Art. 9 · JWKS Revocation · Sentinel v3' },
+      { n:'06', icon:'🛡️', title:'AI Visibility Monitoring + Anti-Fraud Protection', tag:'Defense Layer', tagline:'Proactive protection.', body:'Continuous AI visibility monitoring spots gaps before they affect recommendations. Anti-fraud protection helps keep what AI models learn about you accurate and untampered.', pill:'Continuous monitoring · Content protection' },
     ],
     crawlersTitle: '9 AI Crawlers Supported',
     crawlersSubtitle: 'GEO Gateway speaks the language of every major AI engine',
@@ -52,7 +52,7 @@ const T = {
       { q:'Do I need GEO if I already do SEO?', a:'Yes. SEO optimizes for search rankings. GEO optimizes for AI engine citations. As AI answer engines replace traditional search, not being GEO-optimized means being invisible in the answers AI provides to your customers.' },
       { q:'How does the /answer portal work?', a:'GEO Gateway adds a /answer endpoint to your domain. When an AI crawler queries it, the endpoint returns structured JSON-LD data — hours, services, pricing, FAQs — optimized for AI ingestion.' },
       { q:'Which AI engines does GEO Gateway support?', a:'Currently 9: GPTBot (OpenAI), GoogleBot AI (Gemini), ClaudeBot (Anthropic), PerplexityBot, Applebot, YouBot, BingBot AI, Cohere AI, and Meta AI. New crawlers are added as they emerge.' },
-      { q:'Is GEO Gateway included in my CatyAI plan?', a:'GEO Gateway is available across all paid CatyAI plans. The llms.txt index, /answer portal, and AI crawler detection are included. Advanced monitoring and SENTINEL predictive features require Growth and above.' },
+      { q:'Is GEO Gateway included in my CatyAI plan?', a:'GEO Gateway is available across all paid CatyAI plans. The llms.txt index, /answer portal, and AI crawler detection are included. Advanced and continuous AI visibility monitoring require Growth and above.' },
     ],
     auditTitle: 'Test Your GEO Score',
     auditSub: 'Free · No account · 5 audits/day',
@@ -69,16 +69,16 @@ const T = {
     heroBody: 'ChatGPT, Gemini, Perplexity și Claude răspund acum la întrebările clienților tăi — fără să te menționeze. GEO Gateway schimbă asta.',
     heroCta: 'Devino GEO Ready',
     heroCtaAlt: 'Cum Funcționează',
-    metrics: ['9 Crawlere AI', 'Semnătură Ed25519', 'Răspuns 300ms', '0% Halucinare'],
+    metrics: ['9 Crawlere AI', 'Date verificate', 'Răspuns 300ms', '0% Halucinare'],
     layersTitle: 'Straturile GEO Gateway',
     layersSubtitle: 'Un sistem complet cu 6 straturi pentru comunicarea AI-la-AI',
     layers: [
-      { n:'01', icon:'📄', title:'Index llms.txt', tag:'Stratul Fundament', tagline:'Documentul tău de adevăr AI.', body:'Un fișier index citibil de mașini la rădăcina domeniului. GPTBot, Googlebot AI și ClaudeBot citesc mai întâi acest fișier pentru a înțelege afacerea ta — înainte de orice altă pagină.', pill:'RFC 9309 · llms.txt v1.2 · Ancoră JWKS' },
+      { n:'01', icon:'📄', title:'Index llms.txt', tag:'Stratul Fundament', tagline:'Documentul tău de adevăr AI.', body:'Un fișier index citibil de mașini la rădăcina domeniului. GPTBot, Googlebot AI și ClaudeBot citesc mai întâi acest fișier pentru a înțelege afacerea ta — înainte de orice altă pagină.', pill:'RFC 9309 · llms.txt v1.2' },
       { n:'02', icon:'🤖', title:'Detectare Crawlere AI', tag:'Stratul Inteligență', tagline:'Știi cine te citește.', body:'Identifică 9 crawlere AI cunoscute după user-agent: GPTBot, GoogleBot AI, ClaudeBot, PerplexityBot, Applebot, YouBot, BingBot AI, Cohere AI și Meta AI. Fiecare primește un răspuns adaptat.', pill:'9 Crawlere · Matrice User-Agent · Răspuns Adaptiv' },
       { n:'03', icon:'💬', title:'Portal /answer', tag:'Stratul Comunicare', tagline:'AI citește AI.', body:'Un endpoint API AI-la-AI — unul dintre primele din industrie. Când un motor AI interoghează afacerea ta, /answer răspunde cu JSON-LD: ore, prețuri, servicii, FAQ-uri și contacte.', pill:'JSON-LD · Schema.org · Protocol M2M' },
       { n:'04', icon:'🏗️', title:'Injectare Dinamică Schema.org', tag:'Stratul Structură', tagline:'Context semantic, automat.', body:'Generează și injectează automat date structurate Schema.org în fiecare pagină: scheme LocalBusiness, FAQPage, Product, Service și Review. Motoarele AI obțin contextul pentru a te reprezenta corect.', pill:'LocalBusiness · FAQPage · Product · Service · Review' },
       { n:'05', icon:'📡', title:'Monitor Vizibilitate AI', tag:'Stratul Observabilitate', tagline:'Vezi cine te crawlează.', body:'Urmărește când crawlerele AI vizitează domeniul tău și ce indexează. Beaconuri JS ușoare se declanșează la vizite, alimentând date în dashboard. Vezi ce motoare AI ți-au crawlat site-ul.', pill:'Beacoane Real-Time · Dashboard · Jurnale Crawler' },
-      { n:'06', icon:'🛡️', title:'SENTINEL + FraudAI Shield', tag:'Stratul Apărare', tagline:'Protecție predictivă.', body:'SENTINEL monitorizează tiparele de citare AI și prezice lacunele de vizibilitate înainte să afecteze recomandările. FraudAI Shield previne atacurile de injectare care ar putea compromite ce înțeleg modelele AI despre tine.', pill:'EU AI Act · Art. 9 · Revocare JWKS · Sentinel v3' },
+      { n:'06', icon:'🛡️', title:'Monitorizare vizibilitate AI + protecție anti-fraudă', tag:'Stratul Apărare', tagline:'Protecție proactivă.', body:'Monitorizarea continuă a vizibilității în AI identifică lacunele înainte să afecteze recomandările. Protecția anti-fraudă ajută ca ceea ce înțeleg modelele AI despre tine să rămână corect și nealterat.', pill:'Monitorizare continuă · Protecția conținutului' },
     ],
     crawlersTitle: '9 Crawlere AI Suportate',
     crawlersSubtitle: 'GEO Gateway vorbește limbajul fiecărui motor AI major',
@@ -100,7 +100,7 @@ const T = {
       { q:'Am nevoie de GEO dacă deja fac SEO?', a:'Da. SEO optimizează pentru ranking în motoarele de căutare. GEO optimizează pentru citările motoarelor AI. Pe măsură ce AI înlocuiește căutarea tradițională, fără GEO ești invizibil în răspunsurile AI.' },
       { q:'Cum funcționează portalul /answer?', a:'GEO Gateway adaugă un endpoint /answer domeniului tău. Când un crawler AI îl interoghează, returnează date JSON-LD structurate — ore, servicii, prețuri, FAQ-uri — optimizate pentru ingestia AI.' },
       { q:'Ce motoare AI suportă GEO Gateway?', a:'Momentan 9: GPTBot (OpenAI), GoogleBot AI (Gemini), ClaudeBot (Anthropic), PerplexityBot, Applebot, YouBot, BingBot AI, Cohere AI și Meta AI. Crawlere noi sunt adăugate pe măsură ce apar.' },
-      { q:'GEO Gateway este inclus în planul meu CatyAI?', a:'GEO Gateway este disponibil în toate planurile plătite CatyAI. Indexul llms.txt, portalul /answer și detectarea crawlerelor sunt incluse. Monitorizarea avansată și SENTINEL sunt disponibile din planul Growth.' },
+      { q:'GEO Gateway este inclus în planul meu CatyAI?', a:'GEO Gateway este disponibil în toate planurile plătite CatyAI. Indexul llms.txt, portalul /answer și detectarea crawlerelor sunt incluse. Monitorizarea avansată și monitorizarea continuă a vizibilității în AI sunt disponibile din planul Growth.' },
     ],
     auditTitle: 'Testează-ți scorul GEO',
     auditSub: 'Gratuit · Fără cont · 5 audit-uri / zi',
@@ -117,16 +117,16 @@ const T = {
     heroBody: "ChatGPT, Gemini, Perplexity et Claude répondent aux questions de vos clients en ce moment — sans vous mentionner. GEO Gateway change cela.",
     heroCta: 'Devenez GEO Ready',
     heroCtaAlt: 'Comment ça marche',
-    metrics: ['9 Crawlers IA', 'Signature Ed25519', 'Réponse 300ms', '0% Hallucination'],
+    metrics: ['9 Crawlers IA', 'Données vérifiées', 'Réponse 300ms', '0% Hallucination'],
     layersTitle: 'Couches GEO Gateway',
     layersSubtitle: 'Un système complet à 6 couches pour la communication IA-à-IA',
     layers: [
-      { n:'01', icon:'📄', title:'Index llms.txt', tag:'Couche Fondation', tagline:'Votre document de vérité IA.', body:"Un fichier index lisible par machine à la racine de votre domaine. GPTBot, Googlebot AI et ClaudeBot lisent ce fichier en premier pour comprendre votre activité avant toute autre page.", pill:'RFC 9309 · llms.txt v1.2 · Ancre JWKS' },
+      { n:'01', icon:'📄', title:'Index llms.txt', tag:'Couche Fondation', tagline:'Votre document de vérité IA.', body:"Un fichier index lisible par machine à la racine de votre domaine. GPTBot, Googlebot AI et ClaudeBot lisent ce fichier en premier pour comprendre votre activité avant toute autre page.", pill:'RFC 9309 · llms.txt v1.2' },
       { n:'02', icon:'🤖', title:'Détection Crawlers IA', tag:'Couche Intelligence', tagline:'Sachez qui vous lit.', body:"Identifie 9 crawlers IA connus par user-agent : GPTBot, GoogleBot AI, ClaudeBot, PerplexityBot, Applebot, YouBot, BingBot AI, Cohere AI et Meta AI. Chacun reçoit une réponse adaptée.", pill:'9 Crawlers · Matrice User-Agent · Réponse Adaptative' },
       { n:'03', icon:'💬', title:'Portail /answer', tag:'Couche Communication', tagline:"L'IA lit l'IA.", body:"Un endpoint API IA-à-IA — l'un des premiers du secteur. Quand un moteur IA interroge votre entreprise, /answer répond avec du JSON-LD : horaires, tarifs, services, FAQ et contacts.", pill:'JSON-LD · Schema.org · Protocole M2M' },
       { n:'04', icon:'🏗️', title:'Injection Schema.org Dynamique', tag:'Couche Structure', tagline:'Contexte sémantique, automatiquement.', body:"Génère et injecte des données structurées Schema.org dans chaque page : LocalBusiness, FAQPage, Product, Service et Review. Les moteurs IA obtiennent le contexte pour vous représenter avec précision.", pill:'LocalBusiness · FAQPage · Product · Service · Review' },
       { n:'05', icon:'📡', title:'Moniteur Visibilité IA', tag:'Couche Observabilité', tagline:'Voyez qui vous crawle.', body:"Suit quand les crawlers IA visitent votre domaine et ce qu'ils indexent. Des balises JS légères se déclenchent lors des visites, alimentant votre tableau de bord. Voyez quels moteurs IA ont crawlé votre site.", pill:'Balises Temps Réel · Dashboard · Journaux Crawler' },
-      { n:'06', icon:'🛡️', title:'SENTINEL + FraudAI Shield', tag:'Couche Défense', tagline:'Protection prédictive.', body:"SENTINEL surveille les modèles de citation IA et prédit les lacunes avant qu'elles affectent les recommandations. FraudAI Shield prévient les attaques d'injection qui pourraient compromettre ce que les modèles IA apprennent sur vous.", pill:"EU AI Act · Art. 9 · Révocation JWKS · Sentinel v3" },
+      { n:'06', icon:'🛡️', title:'Surveillance de la visibilité IA + protection anti-fraude', tag:'Couche Défense', tagline:'Protection proactive.', body:"La surveillance continue de la visibilité IA repère les lacunes avant qu'elles affectent les recommandations. La protection anti-fraude aide à garder exact et intact ce que les modèles IA apprennent sur vous.", pill:"Surveillance continue · Protection du contenu" },
     ],
     crawlersTitle: '9 Crawlers IA Supportés',
     crawlersSubtitle: 'GEO Gateway parle le langage de chaque moteur IA majeur',
@@ -148,7 +148,7 @@ const T = {
       { q:"Ai-je besoin du GEO si je fais déjà du SEO ?", a:"Oui. Le SEO optimise pour le classement dans les moteurs de recherche. Le GEO optimise pour les citations des moteurs IA. Sans GEO, vous êtes invisible dans les réponses IA à vos clients potentiels." },
       { q:"Comment fonctionne le portail /answer ?", a:"GEO Gateway ajoute un endpoint /answer à votre domaine. Quand un crawler IA l'interroge, il retourne des données JSON-LD structurées — horaires, services, tarifs, FAQ — optimisées pour l'ingestion IA." },
       { q:"Quels moteurs IA GEO Gateway supporte-t-il ?", a:"Actuellement 9 : GPTBot (OpenAI), GoogleBot AI (Gemini), ClaudeBot (Anthropic), PerplexityBot, Applebot, YouBot, BingBot AI, Cohere AI et Meta AI. De nouveaux crawlers sont ajoutés au fil des émergences." },
-      { q:"GEO Gateway est-il inclus dans mon plan CatyAI ?", a:"GEO Gateway est disponible dans tous les plans CatyAI payants. L'index llms.txt, le portail /answer et la détection des crawlers sont inclus. Le monitoring avancé et SENTINEL nécessitent le plan Growth ou supérieur." },
+      { q:"GEO Gateway est-il inclus dans mon plan CatyAI ?", a:"GEO Gateway est disponible dans tous les plans CatyAI payants. L'index llms.txt, le portail /answer et la détection des crawlers sont inclus. Le monitoring avancé et la surveillance continue de la visibilité IA nécessitent le plan Growth ou supérieur." },
     ],
     auditTitle: 'Testez votre score GEO',
     auditSub: 'Gratuit · Sans compte · 5 audits/jour',
@@ -165,16 +165,16 @@ const T = {
     heroBody: 'ChatGPT, Gemini, Perplexity und Claude beantworten gerade die Fragen Ihrer Kunden — ohne Sie zu erwähnen. GEO Gateway ändert das.',
     heroCta: 'GEO Ready werden',
     heroCtaAlt: 'Wie es funktioniert',
-    metrics: ['9 KI-Crawler', 'Ed25519-Signatur', '300ms Antwort', '0% Halluzination'],
+    metrics: ['9 KI-Crawler', 'Verifizierte Daten', '300ms Antwort', '0% Halluzination'],
     layersTitle: 'GEO Gateway Schichten',
     layersSubtitle: 'Ein vollständiges 6-Schichten-System für KI-zu-KI-Kommunikation',
     layers: [
-      { n:'01', icon:'📄', title:'llms.txt Index', tag:'Fundament-Schicht', tagline:'Ihr KI-Wahrheitsdokument.', body:'Eine maschinenlesbare Indexdatei im Domain-Root. GPTBot, Googlebot AI und ClaudeBot lesen diese Datei zuerst, um Ihr Unternehmen zu verstehen — bevor sie eine andere Seite verarbeiten.', pill:'RFC 9309 · llms.txt v1.2 · JWKS-Anker' },
+      { n:'01', icon:'📄', title:'llms.txt Index', tag:'Fundament-Schicht', tagline:'Ihr KI-Wahrheitsdokument.', body:'Eine maschinenlesbare Indexdatei im Domain-Root. GPTBot, Googlebot AI und ClaudeBot lesen diese Datei zuerst, um Ihr Unternehmen zu verstehen — bevor sie eine andere Seite verarbeiten.', pill:'RFC 9309 · llms.txt v1.2' },
       { n:'02', icon:'🤖', title:'KI-Crawler-Erkennung', tag:'Intelligenz-Schicht', tagline:'Wissen, wer Sie liest.', body:'Identifiziert 9 bekannte KI-Crawler per User-Agent: GPTBot, GoogleBot AI, ClaudeBot, PerplexityBot, Applebot, YouBot, BingBot AI, Cohere AI und Meta AI. Jeder erhält eine maßgeschneiderte Antwort.', pill:'9 Crawler · User-Agent-Matrix · Adaptive Antwort' },
       { n:'03', icon:'💬', title:'/answer Portal', tag:'Kommunikations-Schicht', tagline:'KI liest KI.', body:'Ein KI-zu-KI-API-Endpunkt — einer der ersten der Branche. Wenn eine KI-Engine Ihr Unternehmen abfragt, antwortet /answer mit JSON-LD: Öffnungszeiten, Preise, Services, FAQs und Kontakte.', pill:'JSON-LD · Schema.org · M2M-Protokoll' },
       { n:'04', icon:'🏗️', title:'Dynamische Schema.org-Injektion', tag:'Struktur-Schicht', tagline:'Semantischer Kontext, automatisch.', body:'Generiert und injiziert Schema.org-Strukturdaten in jede Seite: LocalBusiness, FAQPage, Product, Service und Review. KI-Engines erhalten den Kontext, um Sie präzise darzustellen.', pill:'LocalBusiness · FAQPage · Product · Service · Review' },
       { n:'05', icon:'📡', title:'KI-Sichtbarkeitsmonitor', tag:'Observabilitäts-Schicht', tagline:'Sehen, wer Sie crawlt.', body:'Verfolgt, wann KI-Crawler Ihre Domain besuchen und was sie indexieren. Leichte JS-Beacons feuern bei Crawler-Besuchen und speisen Daten in Ihr Dashboard. Sehen Sie, welche KI-Engines Ihre Site gecrawlt haben.', pill:'Echtzeit-Beacons · Dashboard · Crawler-Logs' },
-      { n:'06', icon:'🛡️', title:'SENTINEL + FraudAI Shield', tag:'Verteidigungs-Schicht', tagline:'Prädiktiver Schutz.', body:'SENTINEL überwacht KI-Zitationsmuster und sagt Sichtbarkeitslücken voraus, bevor sie Empfehlungen beeinflussen. FraudAI Shield verhindert Content-Injection-Angriffe, die beeinflussen könnten, was KI-Modelle über Sie lernen.', pill:'EU KI-Gesetz · Art. 9 · JWKS-Widerruf · Sentinel v3' },
+      { n:'06', icon:'🛡️', title:'KI-Sichtbarkeits-Monitoring + Betrugsschutz', tag:'Verteidigungs-Schicht', tagline:'Proaktiver Schutz.', body:'Kontinuierliches KI-Sichtbarkeits-Monitoring erkennt Lücken, bevor sie Empfehlungen beeinflussen. Der Betrugsschutz hilft, dass korrekt und unverfälscht bleibt, was KI-Modelle über Sie lernen.', pill:'Kontinuierliches Monitoring · Inhaltsschutz' },
     ],
     crawlersTitle: '9 KI-Crawler unterstützt',
     crawlersSubtitle: 'GEO Gateway spricht die Sprache jeder wichtigen KI-Engine',
@@ -196,7 +196,7 @@ const T = {
       { q:'Brauche ich GEO, wenn ich bereits SEO betreibe?', a:'Ja. SEO optimiert für Suchrankings. GEO optimiert für KI-Engine-Zitierungen. Da KI-Engines die traditionelle Suche ersetzen, bedeutet kein GEO: in KI-Antworten unsichtbar sein.' },
       { q:'Wie funktioniert das /answer Portal?', a:'GEO Gateway fügt Ihrer Domain einen /answer-Endpunkt hinzu. Wenn ein KI-Crawler ihn abfragt, gibt er strukturierte JSON-LD-Daten zurück — Öffnungszeiten, Services, Preise, FAQs — optimiert für KI-Ingestion.' },
       { q:'Welche KI-Engines unterstützt GEO Gateway?', a:'Derzeit 9: GPTBot (OpenAI), GoogleBot AI (Gemini), ClaudeBot (Anthropic), PerplexityBot, Applebot, YouBot, BingBot AI, Cohere AI und Meta AI. Neue Crawler werden laufend hinzugefügt.' },
-      { q:'Ist GEO Gateway in meinem CatyAI-Plan enthalten?', a:'GEO Gateway ist in allen bezahlten CatyAI-Plänen verfügbar. Der llms.txt-Index, das /answer-Portal und die Crawler-Erkennung sind enthalten. Erweitertes Monitoring und SENTINEL erfordern den Growth-Plan oder höher.' },
+      { q:'Ist GEO Gateway in meinem CatyAI-Plan enthalten?', a:'GEO Gateway ist in allen bezahlten CatyAI-Plänen verfügbar. Der llms.txt-Index, das /answer-Portal und die Crawler-Erkennung sind enthalten. Erweitertes Monitoring und kontinuierliches KI-Sichtbarkeits-Monitoring erfordern den Growth-Plan oder höher.' },
     ],
     auditTitle: 'Testen Sie Ihren GEO-Score',
     auditSub: 'Kostenlos · Kein Konto · 5 Audits/Tag',
@@ -213,16 +213,16 @@ const T = {
     heroBody: 'ChatGPT, Gemini, Perplexity y Claude están respondiendo las preguntas de tus clientes ahora mismo — sin mencionarte. GEO Gateway cambia eso.',
     heroCta: 'Hazte GEO Ready',
     heroCtaAlt: 'Cómo funciona',
-    metrics: ['9 Rastreadores IA', 'Firma Ed25519', 'Respuesta 300ms', '0% Alucinación'],
+    metrics: ['9 Rastreadores IA', 'Datos verificados', 'Respuesta 300ms', '0% Alucinación'],
     layersTitle: 'Capas GEO Gateway',
     layersSubtitle: 'Un sistema completo de 6 capas para la comunicación IA-a-IA',
     layers: [
-      { n:'01', icon:'📄', title:'Índice llms.txt', tag:'Capa Fundación', tagline:'Tu documento de verdad IA.', body:'Un archivo índice legible por máquinas en la raíz del dominio. GPTBot, Googlebot AI y ClaudeBot leen este archivo primero para entender tu negocio — antes de procesar cualquier otra página.', pill:'RFC 9309 · llms.txt v1.2 · Ancla JWKS' },
+      { n:'01', icon:'📄', title:'Índice llms.txt', tag:'Capa Fundación', tagline:'Tu documento de verdad IA.', body:'Un archivo índice legible por máquinas en la raíz del dominio. GPTBot, Googlebot AI y ClaudeBot leen este archivo primero para entender tu negocio — antes de procesar cualquier otra página.', pill:'RFC 9309 · llms.txt v1.2' },
       { n:'02', icon:'🤖', title:'Detección de Rastreadores IA', tag:'Capa Inteligencia', tagline:'Sabe quién te lee.', body:'Identifica 9 rastreadores IA conocidos por user-agent: GPTBot, GoogleBot AI, ClaudeBot, PerplexityBot, Applebot, YouBot, BingBot AI, Cohere AI y Meta AI. Cada uno recibe una respuesta adaptada.', pill:'9 Rastreadores · Matriz User-Agent · Respuesta Adaptativa' },
       { n:'03', icon:'💬', title:'Portal /answer', tag:'Capa Comunicación', tagline:'La IA lee a la IA.', body:'Un endpoint API IA-a-IA — uno de los primeros de la industria. Cuando un motor IA consulta tu negocio, /answer responde con JSON-LD: horarios, precios, servicios, FAQs y contactos.', pill:'JSON-LD · Schema.org · Protocolo M2M' },
       { n:'04', icon:'🏗️', title:'Inyección Dinámica Schema.org', tag:'Capa Estructura', tagline:'Contexto semántico, automáticamente.', body:'Genera e inyecta datos estructurados Schema.org en cada página: LocalBusiness, FAQPage, Product, Service y Review. Los motores IA obtienen el contexto para representarte con precisión.', pill:'LocalBusiness · FAQPage · Product · Service · Review' },
       { n:'05', icon:'📡', title:'Monitor de Visibilidad IA', tag:'Capa Observabilidad', tagline:'Ve quién te rastrea.', body:'Rastrea cuándo los crawlers IA visitan tu dominio y qué indexan. Balizas JS ligeras se activan en visitas de crawlers, alimentando tu dashboard. Ve qué motores IA han rastreado tu sitio.', pill:'Balizas Tiempo Real · Dashboard · Registros Crawler' },
-      { n:'06', icon:'🛡️', title:'SENTINEL + FraudAI Shield', tag:'Capa Defensa', tagline:'Protección predictiva.', body:'SENTINEL monitorea patrones de citas IA y predice brechas de visibilidad antes de que afecten recomendaciones. FraudAI Shield previene ataques de inyección de contenido que podrían comprometer lo que los modelos IA aprenden sobre ti.', pill:'EU AI Act · Art. 9 · Revocación JWKS · Sentinel v3' },
+      { n:'06', icon:'🛡️', title:'Monitoreo de visibilidad IA + protección antifraude', tag:'Capa Defensa', tagline:'Protección proactiva.', body:'El monitoreo continuo de visibilidad IA detecta brechas antes de que afecten recomendaciones. La protección antifraude ayuda a que lo que los modelos IA aprenden sobre ti siga siendo exacto e inalterado.', pill:'Monitoreo continuo · Protección de contenido' },
     ],
     crawlersTitle: '9 Rastreadores IA Soportados',
     crawlersSubtitle: 'GEO Gateway habla el idioma de cada motor IA principal',
@@ -244,7 +244,7 @@ const T = {
       { q:'¿Necesito GEO si ya hago SEO?', a:'Sí. El SEO optimiza para rankings en buscadores. El GEO optimiza para citas en motores IA. A medida que la IA reemplaza la búsqueda tradicional, sin GEO eres invisible en las respuestas IA a tus clientes potenciales.' },
       { q:'¿Cómo funciona el portal /answer?', a:'GEO Gateway añade un endpoint /answer a tu dominio. Cuando un crawler IA lo consulta, devuelve datos JSON-LD estructurados — horarios, servicios, precios, FAQs — optimizados para ingesta IA.' },
       { q:'¿Qué motores IA soporta GEO Gateway?', a:'Actualmente 9: GPTBot (OpenAI), GoogleBot AI (Gemini), ClaudeBot (Anthropic), PerplexityBot, Applebot, YouBot, BingBot AI, Cohere AI y Meta AI. Se añaden nuevos rastreadores según emergen.' },
-      { q:'¿GEO Gateway está incluido en mi plan CatyAI?', a:'GEO Gateway está disponible en todos los planes CatyAI de pago. El índice llms.txt, el portal /answer y la detección de crawlers están incluidos. El monitoring avanzado y SENTINEL requieren el plan Growth o superior.' },
+      { q:'¿GEO Gateway está incluido en mi plan CatyAI?', a:'GEO Gateway está disponible en todos los planes CatyAI de pago. El índice llms.txt, el portal /answer y la detección de crawlers están incluidos. El monitoring avanzado y el monitoreo continuo de visibilidad IA requieren el plan Growth o superior.' },
     ],
     auditTitle: 'Prueba tu puntuación GEO',
     auditSub: 'Gratis · Sin cuenta · 5 auditorías/día',
@@ -275,8 +275,6 @@ export default function GeoGateway({ locale }) {
 
   useEffect(() => {
     if (locale) return undefined
-    const stored = localStorage.getItem('caty-lang')
-    if (stored && T[stored]) setLang(stored)
     const id = setInterval(() => {
       const l = localStorage.getItem('caty-lang')
       if (l && T[l] && l !== lang) setLang(l)
@@ -583,7 +581,7 @@ export default function GeoGateway({ locale }) {
         .geo-slab-5 .geo-slab-bar:nth-child(2) { width: 44px; background: rgba(200,161,101,0.78); animation-duration: 2.3s; animation-delay: 0.26s; }
         .geo-slab-5 .geo-slab-bar:nth-child(3) { width: 38px; background: rgba(200,161,101,0.83); animation-duration: 2.3s; animation-delay: 0.52s; }
 
-        /* Slab 6 — L06 SENTINEL — pure gold output */
+        /* Slab 6 — L06 MONITOR — pure gold output */
         .geo-slab-6 {
           bottom: 422px; width: 220px;
           background: rgba(14,28,62,0.72);
@@ -693,9 +691,9 @@ export default function GeoGateway({ locale }) {
                 <div className="geo-stream-particle" style={{ animationDuration: '2.8s', animationDelay: '1.87s', height: '5px' }} />
               </div>
 
-              {/* Slab 6 — L06 SENTINEL (top, pure gold) */}
+              {/* Slab 6 — L06 MONITOR (top, pure gold) */}
               <div className="geo-slab geo-slab-6">
-                <span className="geo-slab-label">L06 · SENTINEL</span>
+                <span className="geo-slab-label">L06 · MONITOR</span>
                 <div className="geo-slab-bars">
                   <div className="geo-slab-bar" />
                   <div className="geo-slab-bar" />

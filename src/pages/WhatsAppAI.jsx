@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import Footer from '../components/Footer'
-import { useLanguage } from '../App'
+import { useLanguage } from '../lib/languageContext'
 
 const translations = {
   en: {
@@ -15,7 +15,7 @@ const translations = {
     trustBadge1: '500 conversations/month FREE',
     trustBadge2: 'No credit card required',
     trustBadge3: 'Setup in 2 minutes',
-    trustCenterLink: 'WhatsApp Native Connect — No message fees',
+    trustCenterLink: 'WhatsApp conversations handled automatically',
     trustCenterCta: 'Technical Specs',
 
     problemTitle: 'Your Customers Message You.',
@@ -30,7 +30,7 @@ const translations = {
     howTitle: 'How It Works',
     howSubtitle: 'Live in 2 minutes. No app to install. No technical skills needed.',
     howSteps: [
-      { title: 'Scan QR Code', desc: 'Just like WhatsApp Web. Uses your existing business number.', icon: '📱' },
+      { title: 'Scan QR Code', desc: 'Uses your existing business number.', icon: '📱' },
       { title: 'Tell Caty About Your Business', desc: 'Services, prices, hours, team. Voice or text, takes 5 minutes.', icon: '💬' },
       { title: 'Caty Takes Over', desc: 'Responds 24/7. Books appointments. Sends quotes. You relax.', icon: '🚀' }
     ],
@@ -58,9 +58,9 @@ const translations = {
       },
       {
         icon: '🛡️',
-        title: 'Blocks Scams with FraudAI',
+        title: 'Blocks Scams Automatically',
         desc: '8 detection modules: phishing links, fake urgency, impersonation, suspicious requests. Protects you before you even see the dangerous message.',
-        highlight: 'FraudAI Shield'
+        highlight: 'Anti-fraud protection'
       },
       {
         icon: '📋',
@@ -100,7 +100,7 @@ const translations = {
       'Unlimited WhatsApp messages',
       'Google Calendar sync',
       'Document generation (PDF)',
-      'FraudAI Shield protection',
+      'Anti-fraud protection',
       'Multi-language support',
       'Task extraction & reminders'
     ],
@@ -108,7 +108,7 @@ const translations = {
 
     faqTitle: 'Questions?',
     faqs: [
-      { q: 'Do I need a new WhatsApp number?', a: 'No. Caty connects to your existing business number via QR code, just like WhatsApp Web.' },
+      { q: 'Do I need a new WhatsApp number?', a: 'No. Caty connects to your existing business number via QR code.' },
       { q: 'Will customers know it\'s AI?', a: 'Only if you want them to. Caty responds as your business, with your name and style.' },
       { q: 'What if Caty can\'t answer?', a: 'It forwards the conversation to you with full context. You take over seamlessly anytime.' },
       { q: 'Can I use it on multiple devices?', a: 'Yes. Caty works alongside your phone. You can see and respond to any conversation.' },
@@ -137,7 +137,7 @@ const translations = {
     trustBadge1: '500 conversații/lună GRATUIT',
     trustBadge2: 'Fără card bancar',
     trustBadge3: 'Setup în 2 minute',
-    trustCenterLink: 'WhatsApp Native Connect — Fără taxe pe mesaj',
+    trustCenterLink: 'Conversații WhatsApp gestionate automat',
     trustCenterCta: 'Specificații Tehnice',
 
     problemTitle: 'Clienții îți scriu pe WhatsApp.',
@@ -152,7 +152,7 @@ const translations = {
     howTitle: 'Cum Funcționează',
     howSubtitle: 'Live în 2 minute. Fără aplicație de instalat. Fără cunoștințe tehnice.',
     howSteps: [
-      { title: 'Scanezi Codul QR', desc: 'Exact ca la WhatsApp Web. Folosești numărul tău de business.', icon: '📱' },
+      { title: 'Scanezi Codul QR', desc: 'Folosești numărul tău de business.', icon: '📱' },
       { title: 'Spui Caty Despre Afacerea Ta', desc: 'Servicii, prețuri, program, echipă. Vocal sau text, durează 5 minute.', icon: '💬' },
       { title: 'Caty Preia Controlul', desc: 'Răspunde 24/7. Programează întâlniri. Trimite oferte. Tu te relaxezi.', icon: '🚀' }
     ],
@@ -180,9 +180,9 @@ const translations = {
       },
       {
         icon: '🛡️',
-        title: 'Blochează Escrocherii cu FraudAI',
+        title: 'Blochează Escrocheriile Automat',
         desc: '8 module de detecție: link-uri phishing, urgențe false, impersonare, cereri suspecte. Te protejează înainte să vezi mesajul periculos.',
-        highlight: 'FraudAI Shield'
+        highlight: 'Protecție anti-fraudă'
       },
       {
         icon: '📋',
@@ -222,7 +222,7 @@ const translations = {
       'Mesaje WhatsApp nelimitate',
       'Sincronizare Google Calendar',
       'Generare documente (PDF)',
-      'Protecție FraudAI Shield',
+      'Protecție anti-fraudă',
       'Suport multi-limbă',
       'Extragere sarcini & remindere'
     ],
@@ -230,7 +230,7 @@ const translations = {
 
     faqTitle: 'Întrebări?',
     faqs: [
-      { q: 'Am nevoie de un număr nou de WhatsApp?', a: 'Nu. Caty se conectează la numărul tău existent prin cod QR, exact ca WhatsApp Web.' },
+      { q: 'Am nevoie de un număr nou de WhatsApp?', a: 'Nu. Caty se conectează la numărul tău existent prin cod QR.' },
       { q: 'Vor ști clienții că e AI?', a: 'Doar dacă vrei tu. Caty răspunde ca afacerea ta, cu numele și stilul tău.' },
       { q: 'Ce se întâmplă dacă Caty nu poate răspunde?', a: 'Îți redirecționează conversația cu tot contextul. Preiei tu oricând, fără întrerupere.' },
       { q: 'Pot să-l folosesc pe mai multe dispozitive?', a: 'Da. Caty funcționează în paralel cu telefonul tău. Poți vedea și răspunde la orice conversație.' },
@@ -259,7 +259,7 @@ const translations = {
     trustBadge1: '500 conversaciones/mes GRATIS',
     trustBadge2: 'Sin tarjeta de crédito',
     trustBadge3: 'Configuración en 2 minutos',
-    trustCenterLink: 'WhatsApp Native Connect — Sin tarifas por mensaje',
+    trustCenterLink: 'Conversaciones de WhatsApp gestionadas automáticamente',
     trustCenterCta: 'Especificaciones Técnicas',
 
     problemTitle: 'Tus Clientes Te Escriben.',
@@ -274,7 +274,7 @@ const translations = {
     howTitle: 'Cómo Funciona',
     howSubtitle: 'Activo en 2 minutos. Sin app que instalar. Sin conocimientos técnicos.',
     howSteps: [
-      { title: 'Escanea el Código QR', desc: 'Igual que WhatsApp Web. Usa tu número de negocio existente.', icon: '📱' },
+      { title: 'Escanea el Código QR', desc: 'Usa tu número de negocio existente.', icon: '📱' },
       { title: 'Cuéntale a Caty Sobre Tu Negocio', desc: 'Servicios, precios, horarios, equipo. Por voz o texto, toma 5 minutos.', icon: '💬' },
       { title: 'Caty Toma el Control', desc: 'Responde 24/7. Agenda citas. Envía presupuestos. Tú descansas.', icon: '🚀' }
     ],
@@ -302,9 +302,9 @@ const translations = {
       },
       {
         icon: '🛡️',
-        title: 'Bloquea Estafas con FraudAI',
+        title: 'Bloquea Estafas Automáticamente',
         desc: '8 módulos de detección: enlaces de phishing, urgencias falsas, suplantación, solicitudes sospechosas. Te protege antes de que veas el mensaje peligroso.',
-        highlight: 'FraudAI Shield'
+        highlight: 'Protección antifraude'
       },
       {
         icon: '📋',
@@ -344,7 +344,7 @@ const translations = {
       'Mensajes WhatsApp ilimitados',
       'Sincronización Google Calendar',
       'Generación de documentos (PDF)',
-      'Protección FraudAI Shield',
+      'Protección antifraude',
       'Soporte multiidioma',
       'Extracción de tareas y recordatorios'
     ],
@@ -352,7 +352,7 @@ const translations = {
 
     faqTitle: '¿Preguntas?',
     faqs: [
-      { q: '¿Necesito un número nuevo de WhatsApp?', a: 'No. Caty se conecta a tu número existente mediante código QR, igual que WhatsApp Web.' },
+      { q: '¿Necesito un número nuevo de WhatsApp?', a: 'No. Caty se conecta a tu número existente mediante código QR.' },
       { q: '¿Sabrán los clientes que es IA?', a: 'Solo si tú quieres. Caty responde como tu negocio, con tu nombre y estilo.' },
       { q: '¿Qué pasa si Caty no puede responder?', a: 'Te reenvía la conversación con todo el contexto. Tú tomas el control en cualquier momento.' },
       { q: '¿Puedo usarlo en múltiples dispositivos?', a: 'Sí. Caty funciona junto con tu teléfono. Puedes ver y responder cualquier conversación.' },
@@ -381,7 +381,7 @@ const translations = {
     trustBadge1: '500 conversas/mês GRÁTIS',
     trustBadge2: 'Sem cartão de crédito',
     trustBadge3: 'Configuração em 2 minutos',
-    trustCenterLink: 'WhatsApp Native Connect — Sem taxas por mensagem',
+    trustCenterLink: 'Conversas de WhatsApp geridas automaticamente',
     trustCenterCta: 'Especificações Técnicas',
 
     problemTitle: 'Seus Clientes Te Enviam Mensagem.',
@@ -396,7 +396,7 @@ const translations = {
     howTitle: 'Como Funciona',
     howSubtitle: 'Ativo em 2 minutos. Sem app para instalar. Sem conhecimentos técnicos.',
     howSteps: [
-      { title: 'Escaneie o Código QR', desc: 'Igual ao WhatsApp Web. Use seu número de negócio existente.', icon: '📱' },
+      { title: 'Escaneie o Código QR', desc: 'Use seu número de negócio existente.', icon: '📱' },
       { title: 'Conte à Caty Sobre Seu Negócio', desc: 'Serviços, preços, horários, equipe. Por voz ou texto, leva 5 minutos.', icon: '💬' },
       { title: 'Caty Assume o Controle', desc: 'Responde 24/7. Agenda compromissos. Envia orçamentos. Você relaxa.', icon: '🚀' }
     ],
@@ -424,9 +424,9 @@ const translations = {
       },
       {
         icon: '🛡️',
-        title: 'Bloqueia Golpes com FraudAI',
+        title: 'Bloqueia Golpes Automaticamente',
         desc: '8 módulos de detecção: links de phishing, urgências falsas, personificação, solicitações suspeitas. Protege você antes de ver a mensagem perigosa.',
-        highlight: 'FraudAI Shield'
+        highlight: 'Proteção antifraude'
       },
       {
         icon: '📋',
@@ -466,7 +466,7 @@ const translations = {
       'Mensagens WhatsApp ilimitadas',
       'Sincronização Google Calendar',
       'Geração de documentos (PDF)',
-      'Proteção FraudAI Shield',
+      'Proteção antifraude',
       'Suporte multilíngue',
       'Extração de tarefas e lembretes'
     ],
@@ -474,7 +474,7 @@ const translations = {
 
     faqTitle: 'Perguntas?',
     faqs: [
-      { q: 'Preciso de um número novo de WhatsApp?', a: 'Não. Caty se conecta ao seu número existente via código QR, igual ao WhatsApp Web.' },
+      { q: 'Preciso de um número novo de WhatsApp?', a: 'Não. Caty se conecta ao seu número existente via código QR.' },
       { q: 'Os clientes vão saber que é IA?', a: 'Só se você quiser. Caty responde como seu negócio, com seu nome e estilo.' },
       { q: 'O que acontece se Caty não puder responder?', a: 'Encaminha a conversa para você com todo o contexto. Você assume a qualquer momento.' },
       { q: 'Posso usar em múltiplos dispositivos?', a: 'Sim. Caty funciona junto com seu celular. Você pode ver e responder qualquer conversa.' },
@@ -503,7 +503,7 @@ const translations = {
     trustBadge1: '500 conversations/mois GRATUITES',
     trustBadge2: 'Sans carte bancaire',
     trustBadge3: 'Configuration en 2 minutes',
-    trustCenterLink: 'WhatsApp Native Connect — Sans frais de message',
+    trustCenterLink: 'Conversations WhatsApp gérées automatiquement',
     trustCenterCta: 'Spécifications Techniques',
 
     problemTitle: 'Vos Clients Vous Écrivent.',
@@ -518,7 +518,7 @@ const translations = {
     howTitle: 'Comment Ça Marche',
     howSubtitle: 'Actif en 2 minutes. Pas d\'app à installer. Pas de compétences techniques nécessaires.',
     howSteps: [
-      { title: 'Scannez le Code QR', desc: 'Comme WhatsApp Web. Utilisez votre numéro professionnel existant.', icon: '📱' },
+      { title: 'Scannez le Code QR', desc: 'Utilisez votre numéro professionnel existant.', icon: '📱' },
       { title: 'Parlez de Votre Entreprise à Caty', desc: 'Services, prix, horaires, équipe. Par voix ou texte, prend 5 minutes.', icon: '💬' },
       { title: 'Caty Prend le Relais', desc: 'Répond 24/7. Prend des rendez-vous. Envoie des devis. Vous vous détendez.', icon: '🚀' }
     ],
@@ -546,9 +546,9 @@ const translations = {
       },
       {
         icon: '🛡️',
-        title: 'Bloque les Arnaques avec FraudAI',
+        title: 'Bloque les Arnaques Automatiquement',
         desc: '8 modules de détection : liens de phishing, fausses urgences, usurpation d\'identité, demandes suspectes. Vous protège avant que vous voyiez le message dangereux.',
-        highlight: 'FraudAI Shield'
+        highlight: 'Protection anti-fraude'
       },
       {
         icon: '📋',
@@ -588,7 +588,7 @@ const translations = {
       'Messages WhatsApp illimités',
       'Synchronisation Google Calendar',
       'Génération de documents (PDF)',
-      'Protection FraudAI Shield',
+      'Protection anti-fraude',
       'Support multilingue',
       'Extraction de tâches et rappels'
     ],
@@ -596,7 +596,7 @@ const translations = {
 
     faqTitle: 'Questions ?',
     faqs: [
-      { q: 'Ai-je besoin d\'un nouveau numéro WhatsApp ?', a: 'Non. Caty se connecte à votre numéro existant via code QR, comme WhatsApp Web.' },
+      { q: 'Ai-je besoin d\'un nouveau numéro WhatsApp ?', a: 'Non. Caty se connecte à votre numéro existant via code QR.' },
       { q: 'Les clients sauront-ils que c\'est une IA ?', a: 'Seulement si vous le souhaitez. Caty répond comme votre entreprise, avec votre nom et votre style.' },
       { q: 'Que se passe-t-il si Caty ne peut pas répondre ?', a: 'Elle vous transfère la conversation avec tout le contexte. Vous reprenez la main à tout moment.' },
       { q: 'Puis-je l\'utiliser sur plusieurs appareils ?', a: 'Oui. Caty fonctionne en parallèle avec votre téléphone. Vous pouvez voir et répondre à n\'importe quelle conversation.' },
@@ -646,9 +646,9 @@ export default function WhatsAppAI() {
         url="https://catyai.io/whatsapp"
         service={{
           name: 'CatyAI WhatsApp Secretary',
-          description: 'AI secretary that works on your existing WhatsApp number. Responds to customers 24/7, books appointments via Google Calendar, generates PDF documents, and blocks scams with FraudAI Shield.',
+          description: 'AI secretary that works on your existing WhatsApp number. Responds to customers 24/7, books appointments via Google Calendar, generates PDF documents, and blocks scams automatically.',
           price: '49',
-          features: ['24/7 AI responses', 'Google Calendar sync', 'PDF document generation', 'FraudAI Shield protection', 'Multi-language support', 'Admin takeover']
+          features: ['24/7 AI responses', 'Google Calendar sync', 'PDF document generation', 'Anti-fraud protection', 'Multi-language support', 'Admin takeover']
         }}
       />
 

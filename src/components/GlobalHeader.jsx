@@ -25,7 +25,7 @@ const NAV_ITEMS = [
     label: 'Solutions',
     items: [
       { label: 'Healthcare', desc: 'GDPR-compliant AI for clinics', href: '/healthcare', icon: 'heart-pulse' },
-      { label: 'Enterprise', desc: 'SOC2-ready deployments', href: '/enterprise', icon: 'building-2' },
+      { label: 'Enterprise', desc: 'Enterprise-grade deployments', href: '/enterprise', icon: 'building-2' },
       { label: 'E-commerce', desc: 'AI-powered storefront', href: '/ecommerce', icon: 'shopping-bag' },
     ],
   },

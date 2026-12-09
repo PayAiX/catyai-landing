@@ -267,7 +267,7 @@ const doc = {
           ul: [
             '**Criptare:** TLS 1.3 pentru datele în tranzit, AES-256 pentru datele stocate',
             '**Controlul accesului:** acces bazat pe roluri, autentificare multifactor, jurnalizarea acțiunilor (audit logging)',
-            '**Conformitate:** infrastructură conformă cu GDPR și SOC 2 Type II',
+            '**Conformitate:** prelucrare conformă GDPR; practici de securitate aliniate standardelor din industrie',
             '**Infrastructură:** găzduire în cloud de nivel enterprise, cu redundanță',
           ],
         },
@@ -383,7 +383,7 @@ export const REVIEW_NOTES = [
   'Responsabilul cu protecția datelor (DPO): sursa dă doar adresa dpo@payai-x.com, fără nume; de verificat dacă există un DPO desemnat și notificat la ANSPDCP sau dacă formularea trebuie schimbată în „persoană de contact pentru protecția datelor”.',
   'Secțiunea GDPR nu numește autoritatea de supraveghere; pentru un operator din România, autoritatea competentă ar fi ANSPDCP – nu am adăugat-o, de decis juridic.',
   'Temeiurile juridice ale prelucrării (art. 6 GDPR) nu apar în sursă și nu au fost adăugate; de verificat dacă politica trebuie completată.',
-  'Afirmațiile de conformitate („infrastructură conformă GDPR și SOC 2 Type II”, TLS 1.3, AES-256, MFA) păstrate ca în sursă; de verificat că sunt reale și demonstrabile.',
+  'Afirmațiile de conformitate („prelucrare conformă GDPR; practici de securitate aliniate standardelor din industrie” (mențiunea de certificare eliminată), TLS 1.3, AES-256, MFA) păstrate ca în sursă; de verificat că sunt reale și demonstrabile.',
   'Perioadele de păstrare (cont + 30 zile, conversații 90 zile, analitice 24 luni, facturare 7 ani, suport 3 ani, loguri 90 zile) păstrate ca în sursă; „7 ani (cerință legală)” provine din contextul anterior – în România, termenul pentru documentele financiar-contabile trebuie verificat (Legea contabilității nr. 82/1991).',
   'Secțiunea COPPA și pragurile de vârstă (13 ani / 16 ani în SEE) păstrate ca în sursă; în România vârsta consimțământului digital este 16 ani (Legea nr. 190/2018), de verificat formularea.',
   'Secțiunea CCPA/CPRA (California) păstrată ca în sursă; de verificat dacă mai este relevantă pentru publicul țintă.',

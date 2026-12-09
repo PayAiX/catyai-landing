@@ -57,7 +57,7 @@ const CLEAN_LINES = [
   { k: 'price', v: '4,299.00 RON' },
   { k: 'brand', v: 'Lenovo' },
   { k: 'availability', v: 'in_stock · verified' },
-  { k: 'signature', v: 'Ed25519 · verifiable' },
+  { k: 'signature', v: 'cryptographic · verifiable' },
 ]
 
 const PLATFORMS = ['Shopify', 'WooCommerce', 'PrestaShop', 'Magento', 'OpenCart', 'Gomag', 'MerchantPro']
@@ -95,7 +95,7 @@ const T = {
       { n: '01', h: 'Semantic enrichment', p: 'Clean titles with correct diacritics, structured attributes, normalised brands. ' + M_DOT + '+ products processed.' },
       { n: '02', h: 'Validation before publication', p: 'A versioned rules engine gates every product; failures are rejected, never silently published; re-eligibility is deterministic.' },
       { n: '03', h: 'Freshness discipline', p: 'Availability and price are re-verified at every feed generation; products that fail freshness checks are withheld, not published stale.' },
-      { n: '04', h: 'Cryptographic provenance', p: 'Ed25519 signatures with a public JWKS: any party can independently verify that a price or availability claim came from merchant-authorised data at a point in time. Trust Gateway, live in production on real merchant traffic.' },
+      { n: '04', h: 'Cryptographic provenance', p: 'Cryptographic signatures: any party can independently verify that a price or availability claim came from merchant-authorised data at a point in time. Trust Gateway, live in production on real merchant traffic.' },
       { n: '05', h: 'One catalog, every channel', p: 'The same validated source of truth produces Google Shopping feeds, Meta catalogs and AI-commerce feeds.' },
     ],
     fan: {
@@ -105,7 +105,7 @@ const T = {
       sourceSub: 'CSV · XML · API · Shopify · Woo',
       pipe: 'CATYAI PIPELINE',
       pipeSub1: 'enrichment · validation',
-      pipeSub2: 'golden records · Ed25519',
+      pipeSub2: 'validated · signed',
       outs: ['Google Shopping via CSS', 'Meta catalog', 'ChatGPT product feeds', 'MCP/UCP agents'],
       caption: 'One validated catalog. Four destinations. No duplicated work.',
     },
@@ -168,7 +168,7 @@ const T = {
       { n: '01', h: 'Îmbogățire semantică', p: 'Titluri curate cu diacritice corecte, atribute structurate, branduri normalizate. ' + M_COMMA + '+ produse procesate.' },
       { n: '02', h: 'Validare înainte de publicare', p: 'Un motor de reguli versionat verifică fiecare produs; cele care pică sunt respinse, niciodată publicate pe tăcute; re-eligibilitatea e deterministică.' },
       { n: '03', h: 'Disciplina prospețimii', p: 'Disponibilitatea și prețul sunt re-verificate la fiecare generare a feed-ului; produsele care pică verificările de prospețime sunt reținute, nu publicate învechite.' },
-      { n: '04', h: 'Proveniență criptografică', p: 'Semnături Ed25519 cu JWKS public: orice parte poate verifica independent că o afirmație despre preț sau disponibilitate provine din date autorizate de comerciant, la un moment anume. Trust Gateway, live în producție pe trafic real de comerciant.' },
+      { n: '04', h: 'Proveniență criptografică', p: 'Semnături criptografice: orice parte poate verifica independent că o afirmație despre preț sau disponibilitate provine din date autorizate de comerciant, la un moment anume. Trust Gateway, live în producție pe trafic real de comerciant.' },
       { n: '05', h: 'Un catalog, toate canalele', p: 'Aceeași sursă de adevăr validată produce feed-uri Google Shopping, cataloage Meta și feed-uri pentru comerțul AI.' },
     ],
     fan: {
@@ -178,7 +178,7 @@ const T = {
       sourceSub: 'CSV · XML · API · Shopify · Woo',
       pipe: 'PIPELINE CATYAI',
       pipeSub1: 'îmbogățire · validare',
-      pipeSub2: 'golden records · Ed25519',
+      pipeSub2: 'validated · signed',
       outs: ['Google Shopping prin CSS', 'Catalog Meta', 'Feed-uri de produse ChatGPT', 'Agenți MCP/UCP'],
       caption: 'Un catalog validat. Patru destinații. Fără muncă duplicată.',
     },
@@ -282,16 +282,15 @@ function FanOutDiagram({ t }) {
 function AuditForm({ t }) {
   const [status, setStatus] = useState('idle') // idle | sending | done | error
   const [error, setError] = useState('')
-  const [utm, setUtm] = useState({})
-
-  useEffect(() => {
+  const [utm] = useState(() => {
+    if (typeof window === 'undefined') return {}
     const q = new URLSearchParams(window.location.search)
     const captured = {}
     for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) {
       if (q.get(k)) captured[k] = q.get(k)
     }
-    setUtm(captured)
-  }, [])
+    return captured
+  })
 
   async function onSubmit(e) {
     e.preventDefault()

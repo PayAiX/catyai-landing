@@ -28,7 +28,7 @@ const T = {
     processSub: 'From application to first sale in under 2 weeks.',
     steps: [
       { n: '01', t: 'Apply Online', d: 'Submit your agency profile and primary market. Decision in 48 hours.' },
-      { n: '02', t: 'Complete Training', d: '4-hour online certification covering NAP Protocol, GEO methodology, and sales objections.' },
+      { n: '02', t: 'Complete Training', d: '4-hour online certification covering verified business data, GEO methodology, and sales objections.' },
       { n: '03', t: 'Receive Credentials', d: 'Partner dashboard, sales materials, and your first demo account. Start selling.' },
     ],
     statsTitle: 'Built for Scale',
@@ -41,7 +41,6 @@ const T = {
     ctaTitle: 'The network is growing.',
     ctaSub: 'Applications reviewed on a rolling basis. First-come certified basis in each market.',
     ctaBtn: 'Apply Now',
-    ctaSecondary: 'Download Partner Brief →',
   },
   ro: {
     badge: 'Rețea de Agenții',
@@ -66,7 +65,7 @@ const T = {
     processSub: 'De la aplicație la prima vânzare în mai puțin de 2 săptămâni.',
     steps: [
       { n: '01', t: 'Aplică Online', d: 'Trimite profilul agenției și piața principală. Decizie în 48 de ore.' },
-      { n: '02', t: 'Finalizează Trainingul', d: 'Certificare online de 4 ore acoperind NAP Protocol, metodologia GEO și obiecțiile de vânzare.' },
+      { n: '02', t: 'Finalizează Trainingul', d: 'Certificare online de 4 ore acoperind datele de business verificate, metodologia GEO și obiecțiile de vânzare.' },
       { n: '03', t: 'Primește Credențialele', d: 'Dashboard partener, materiale de vânzări și primul tău cont demo. Începe să vinzi.' },
     ],
     statsTitle: 'Construit pentru Scalare',
@@ -79,7 +78,6 @@ const T = {
     ctaTitle: 'Rețeaua se extinde.',
     ctaSub: 'Aplicațiile sunt revizuite continuu. Certificare în ordinea sosirii pentru fiecare piață.',
     ctaBtn: 'Aplică Acum',
-    ctaSecondary: 'Descarcă Brief-ul Partenerilor →',
   },
   fr: {
     badge: "Réseau d'Agences",
@@ -104,7 +102,7 @@ const T = {
     processSub: 'De la candidature à la première vente en moins de 2 semaines.',
     steps: [
       { n: '01', t: 'Postuler en Ligne', d: 'Soumettez le profil de votre agence et votre marché principal. Décision sous 48 heures.' },
-      { n: '02', t: 'Compléter la Formation', d: 'Certification en ligne de 4 heures couvrant le NAP Protocol, la méthodologie GEO et les objections commerciales.' },
+      { n: '02', t: 'Compléter la Formation', d: 'Certification en ligne de 4 heures couvrant les données d\'entreprise vérifiées, la méthodologie GEO et les objections commerciales.' },
       { n: '03', t: 'Recevoir les Identifiants', d: 'Tableau de bord partenaire, matériaux de vente et votre premier compte démo. Commencez à vendre.' },
     ],
     statsTitle: "Conçu pour l'Échelle",
@@ -117,7 +115,6 @@ const T = {
     ctaTitle: "Le réseau s'étend.",
     ctaSub: 'Candidatures examinées en continu. Certification au premier arrivé sur chaque marché.',
     ctaBtn: 'Postuler Maintenant',
-    ctaSecondary: 'Télécharger le Brief Partenaire →',
   },
   de: {
     badge: 'Agentur-Netzwerk',
@@ -142,7 +139,7 @@ const T = {
     processSub: 'Von der Bewerbung bis zum ersten Verkauf in unter 2 Wochen.',
     steps: [
       { n: '01', t: 'Online bewerben', d: 'Reiche dein Agenturprofil und deinen Primärmarkt ein. Entscheidung in 48 Stunden.' },
-      { n: '02', t: 'Training absolvieren', d: '4-stündige Online-Zertifizierung zu NAP Protocol, GEO-Methodik und Vertriebseinwänden.' },
+      { n: '02', t: 'Training absolvieren', d: '4-stündige Online-Zertifizierung zu verifizierten Unternehmensdaten, GEO-Methodik und Vertriebseinwänden.' },
       { n: '03', t: 'Zugangsdaten erhalten', d: 'Partner-Dashboard, Vertriebsmaterialien und dein erster Demo-Account. Starte mit dem Verkauf.' },
     ],
     statsTitle: 'Für Skalierung gebaut',
@@ -155,7 +152,6 @@ const T = {
     ctaTitle: 'Das Netzwerk wächst.',
     ctaSub: 'Bewerbungen werden laufend geprüft. Zertifizierung nach Eingang in jedem Markt.',
     ctaBtn: 'Jetzt bewerben',
-    ctaSecondary: 'Partner-Brief herunterladen →',
   },
   es: {
     badge: 'Red de Agencias',
@@ -180,7 +176,7 @@ const T = {
     processSub: 'De la solicitud a la primera venta en menos de 2 semanas.',
     steps: [
       { n: '01', t: 'Solicitar en Línea', d: 'Envía el perfil de tu agencia y mercado principal. Decisión en 48 horas.' },
-      { n: '02', t: 'Completar la Formación', d: 'Certificación online de 4 horas cubriendo NAP Protocol, metodología GEO y objeciones de ventas.' },
+      { n: '02', t: 'Completar la Formación', d: 'Certificación online de 4 horas cubriendo datos empresariales verificados, metodología GEO y objeciones de ventas.' },
       { n: '03', t: 'Recibir Credenciales', d: 'Panel de partner, materiales de venta y tu primera cuenta demo. Empieza a vender.' },
     ],
     statsTitle: 'Construido para Escalar',
@@ -193,18 +189,15 @@ const T = {
     ctaTitle: 'La red está creciendo.',
     ctaSub: 'Solicitudes revisadas de forma continua. Certificación por orden de llegada en cada mercado.',
     ctaBtn: 'Solicitar Ahora',
-    ctaSecondary: 'Descargar Brief de Partners →',
   },
 }
 
 export default function AgencyNetworkPage() {
-  const [lang, setLang] = useState('en')
+  const [lang, setLang] = useState(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved ? saved : 'en'
+  })
   const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const s = localStorage.getItem('catyai_lang')
-    if (s) setLang(s)
-  }, [])
 
   useEffect(() => {
     localStorage.setItem('catyai_lang', lang)
@@ -789,7 +782,6 @@ export default function AgencyNetworkPage() {
               <p className="an-cta-sub">{t.ctaSub}</p>
               <div className="an-cta-row-final">
                 <a href="mailto:partners@catyai.io" className="an-btn an-btn-primary">{t.ctaBtn}</a>
-                <a href="/partner-brief.pdf" className="an-cta-secondary">{t.ctaSecondary}</a>
               </div>
             </div>
           </div>

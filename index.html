@@ -63,7 +63,6 @@
       "sameAs": ["https://www.linkedin.com/in/adrian-vitan-lopes-35525a13/", "https://substack.com/@adrianvitan", "https://medium.com/@adrianvitan", "https://www.payai-x.com/founder"],
       "worksFor": [
         {"@type": "Organization", "name": "PayAi-X", "url": "https://www.payai-x.com"},
-        {"@type": "Organization", "name": "Ahauros", "url": "https://ahauros.io"},
         {"@type": "Organization", "name": "CatyAI", "url": "https://catyai.io"}
       ],
       "knowsAbout": ["AI Systems", "WhatsApp AI", "AI Secretary", "Business Automation", "Fraud Detection"]
@@ -80,7 +79,7 @@
       "applicationCategory": "BusinessApplication",
       "applicationSubCategory": "AI Chatbot",
       "operatingSystem": "Web, WhatsApp",
-      "description": "CatyAI face catalogul tău citibil de ChatGPT, Perplexity și Gemini, blochează prețurile reale criptografic și transformă fiecare citare AI într-o tranzacție măsurabilă. Lanț complet: Web Widget, FraudAI Shield, GEO Gateway, Trust Gateway → Agentic Marketplace.",
+      "description": "CatyAI face catalogul tău citibil de ChatGPT, Perplexity și Gemini, păstrează prețurile reale verificabile și transformă fiecare citare AI într-o tranzacție măsurabilă. Include GEO Gateway, Trust Gateway și CatyAI Shop.",
       "url": "https://catyai.io",
       "inLanguage": ["ro", "en", "es", "pt", "fr", "ar"],
       "areaServed": [
@@ -89,17 +88,12 @@
         {"@type": "AdministrativeArea", "name": "Europe"}
       ],
       "featureList": [
-        "Arhitectură Multi-Agent: 8 agenți AI specializați",
-        "Sales Agent: Conversii automate și calificare lead-uri",
-        "Support Agent: Răspunsuri 24/7 în limba română",
-        "Scheduler Agent: Programări automate Google Calendar",
-        "DocGen Agent: Generare PDF (oferte, facturi, contracte)",
-        "FraudAI Shield: 8 module anti-fraudă (phishing, impersonare, urgență falsă)",
-        "Lead Scoring Agent: Calificare automată și prioritizare",
-        "Knowledge Agent: Auto-Crawl și RAG pentru răspunsuri precise",
-        "Analytics Agent: Insights și rapoarte în timp real",
-        "Protecție completă anti-phishing și anti-fraudă",
-        "Integrare nativă WhatsApp + Website"
+        "Catalog de produse corect în Google Shopping, pe marketplace-uri și în asistenții AI",
+        "Distribuție în Google Shopping prin programul CSS",
+        "Vizibilitate în ChatGPT, Perplexity și Gemini",
+        "Asistent conversațional pentru website și WhatsApp, 24/7, în limba română",
+        "Protecție anti-fraudă și anti-phishing",
+        "Rapoarte comerciale: profit, produse și publicitate"
       ],
       "author": {"@type": "Organization", "name": "PayAi-X", "url": "https://payai-x.com"}
     }
@@ -253,14 +247,24 @@
 
     <!-- Banner cookie-uri. În afara #root, ca React să nu-l atingă. Afișarea o decide DOAR scriptul de mai jos,
          la fiecare încărcare — HTML-ul prerandat (Puppeteer, fără cookie) nu poate lăsa bannerul blocat vizibil. -->
-    <div id="caty-consent-banner" role="dialog" aria-live="polite" aria-label="Cookie-uri" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#010A1F;color:#fff;padding:16px;font:14px/1.5 Inter,system-ui,sans-serif;border-top:1px solid #C8A165;box-shadow:0 -4px 16px rgba(0,0,0,.35)">
-      <div style="max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between">
-        <span>Folosim cookie-uri pentru statistici (Google Analytics) și pentru măsurarea reclamelor (Google Ads, Meta). Poți accepta sau refuza. <a href="/gdpr" style="color:#C8A165;text-decoration:underline">Detalii</a></span>
-        <span style="display:flex;gap:8px;flex-shrink:0">
-          <button type="button" id="caty-consent-reject" style="padding:10px 18px;background:transparent;color:#fff;border:1px solid #fff;border-radius:6px;cursor:pointer;font:inherit">Refuz</button>
-          <button type="button" id="caty-consent-accept" style="padding:10px 18px;background:#C8A165;color:#010A1F;border:none;border-radius:6px;cursor:pointer;font:inherit;font-weight:600">Accept</button>
-        </span>
+    <style>
+      #caty-consent-banner { position: fixed; z-index: 9999; left: 12px; right: 12px; bottom: 12px; max-width: 420px; background: #071222; color: #fff; padding: 18px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px -20px rgba(0,0,0,.6); font: 14px/1.5 Inter, system-ui, sans-serif; }
+      #caty-consent-banner p { margin: 0 0 14px; color: rgba(255,255,255,.82); }
+      #caty-consent-banner a { color: #FFB26B; text-decoration: underline; text-underline-offset: 3px; }
+      #caty-consent-banner .cb-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      #caty-consent-banner button { min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 700; }
+      #caty-consent-reject { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.7); }
+      #caty-consent-accept { background: #FF7900; color: #071222; border: 1.5px solid #FF7900; }
+      #caty-consent-banner button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+      @media (min-width: 640px) { #caty-consent-banner { left: 24px; right: auto; bottom: 24px; } }
+    </style>
+    <div id="caty-consent-banner" role="region" aria-label="Preferințe cookie-uri" style="display:none">
+      <p>Folosim cookie-uri pentru statistici (Google Analytics) și pentru măsurarea reclamelor (Google Ads, Meta), doar cu acordul tău. <a href="/gdpr">Detalii</a></p>
+      <div class="cb-actions">
+        <button type="button" id="caty-consent-reject">Refuz</button>
+        <button type="button" id="caty-consent-accept">Accept</button>
       </div>
+    </div>
     </div>
     <script>
       (function () {

@@ -23,10 +23,10 @@ const INDUSTRIES = [
     id: 'enterprise',
     label: 'Enterprise SaaS',
     icon: '🏢',
-    headline: 'SOC2-ready AI infrastructure at scale',
+    headline: 'Enterprise-grade AI infrastructure at scale',
     body: 'Deploy CatyAI across your entire product suite with enterprise-grade controls: SSO, audit logs, role-based access, and dedicated infrastructure. Your AI visibility strategy operates under your compliance framework — not around it.',
     highlights: [
-      'SOC 2 Type II certified infrastructure',
+      'Security practices aligned with industry standards',
       'SSO via Okta, Azure AD, or Google Workspace',
       'Full audit trail for every data operation',
       'Dedicated VPC deployment option',
@@ -53,7 +53,7 @@ const CASE_STUDIES = [
   {
     metric: '+34%',
     desc: 'LLM Visibility',
-    detail: 'Healthcare clinic chain gained 34% more AI-referred patient inquiries in 90 days after deploying NAP Protocol.',
+    detail: 'Healthcare clinic chain gained 34% more AI-referred patient inquiries in 90 days after publishing verified business data.',
     tag: 'Healthcare',
   },
   {
@@ -71,13 +71,11 @@ const CASE_STUDIES = [
 ]
 
 export default function SolutionsPage() {
-  const [lang, setLang] = useState('en')
+  const [lang, setLang] = useState(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved ? saved : 'en'
+  })
   const [activeTab, setActiveTab] = useState('healthcare')
-
-  useEffect(() => {
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved) setLang(saved)
-  }, [])
 
   useEffect(() => {
     localStorage.setItem('catyai_lang', lang)
@@ -89,7 +87,7 @@ export default function SolutionsPage() {
     <>
       <SEO
         title="Solutions — Built for Your Industry | CatyAI"
-        description="AI infrastructure tailored for Healthcare, Enterprise SaaS, and E-commerce. GDPR-compliant, SOC2-ready, and built for scale."
+        description="AI infrastructure tailored for Healthcare, Enterprise SaaS, and E-commerce. GDPR-compliant and built for scale."
         canonical="https://catyai.io/solutions"
       />
       <style>{`

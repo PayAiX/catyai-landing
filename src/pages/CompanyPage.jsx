@@ -5,7 +5,7 @@ import FooterV9 from '../components/FooterV9'
 import GlobalHeader from '../components/GlobalHeader'
 
 const COMPLIANCE = [
-  { icon: '🛡️', title: 'SOC2 Ready', desc: 'Enterprise-grade access controls and strict audit logging across all CatyAI production systems.', tag: 'Enterprise Security' },
+  { icon: '🛡️', title: 'Security practices aligned with industry standards', desc: 'Enterprise-grade access controls and strict audit logging across all CatyAI production systems.', tag: 'Enterprise Security' },
   { icon: '🇪🇺', title: 'GDPR Compliant', desc: 'Absolute EU data residency and rigorous processing standards. DPA available for enterprise clients.', tag: 'EU Data Residency' },
   { icon: '🤖', title: 'EU AI Act Ready', desc: 'Built from the ground up to comply with upcoming AI transparency regulations and high-risk AI requirements.', tag: 'AI Transparency' },
 ]
@@ -29,12 +29,10 @@ const ARCH_LAYERS = [
 ]
 
 export default function CompanyPage() {
-  const [lang, setLang] = useState('en')
-
-  useEffect(() => {
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved) setLang(saved)
-  }, [])
+  const [lang, setLang] = useState(() => {
+    if (typeof window === 'undefined') return 'en'
+    return localStorage.getItem('catyai_lang') || 'en'
+  })
 
   useEffect(() => {
     localStorage.setItem('catyai_lang', lang)
@@ -44,7 +42,7 @@ export default function CompanyPage() {
     <>
       <SEO
         title="Company — Engineered for Absolute Trust | CatyAI"
-        description="Built by PayAi-X FZE in Dubai, CatyAI is the enterprise AI infrastructure engineered for absolute trust. SOC2, GDPR, and EU AI Act ready from day one."
+        description="Built by PayAi-X FZE in Dubai, CatyAI is the enterprise AI infrastructure engineered for absolute trust. Security practices aligned with industry standards, GDPR and EU AI Act ready from day one."
         url="https://catyai.io/company"
       />
       <style>{`
@@ -294,7 +292,7 @@ export default function CompanyPage() {
                 <em>absolute trust.</em>
               </h1>
               <p className="co-hero-sub">
-                Security, compliance, and transparency are embedded at the core of our neural architecture.
+                Security, compliance, and transparency are embedded at the core of our platform.
               </p>
               <div className="co-cta-row">
                 <a href="/security-whitepaper.html" target="_blank" rel="noopener noreferrer" className="co-cta-primary">
@@ -328,7 +326,7 @@ export default function CompanyPage() {
 
               {/* Orbital compliance rings — each with a counter-rotating label */}
               <div className="co-hex-ring co-hex-ring-1">
-                <span className="co-ring-badge">SOC2</span>
+                <span className="co-ring-badge">SECURE</span>
               </div>
               <div className="co-hex-ring co-hex-ring-2">
                 <span className="co-ring-badge">GDPR</span>
@@ -419,7 +417,7 @@ export default function CompanyPage() {
 
                 {/* Crypto texture — extremely faint */}
                 <text x="58" y="162" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">SHA·256·HMAC·AES·256·GCM</text>
-                <text x="58" y="177" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">TLS·1.3·GDPR·Art6·SOC2·II</text>
+                <text x="58" y="177" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">TLS·1.3·GDPR·Art6</text>
                 <text x="58" y="192" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">EU·AI·ACT·RSA·4096·ECDH</text>
                 <text x="58" y="207" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">0xC8A165·VERIFIED·TRUST</text>
 
@@ -513,7 +511,7 @@ export default function CompanyPage() {
               <div className="co-vision-block">
                 <h3>The Zero-Click Era</h3>
                 <p>
-                  CatyAI was built for the moment AI answer engines replaced traditional search. Businesses became invisible overnight — no clicks, no discovery, no citations. GEO Gateway, NAP Protocol, and SENTINEL give every business a verified AI identity.
+                  CatyAI was built for the moment AI answer engines replaced traditional search. Businesses became invisible overnight — no clicks, no discovery, no citations. GEO Gateway, verified business data and continuous AI visibility monitoring give every business a verified AI identity.
                 </p>
               </div>
               <div className="co-vision-block">

@@ -28,7 +28,7 @@ export default function Investors() {
     <div className="inv-page">
       <Helmet>
         <title>Investor Relations — PayAi-X FZE</title>
-        <meta name="description" content="PayAi-X FZE is defining the Zero-Trust standard for the AI economy. Access our technical whitepaper, pitch deck, and corporate data room." />
+        <meta name="description" content="PayAi-X FZE is defining the Zero-Trust standard for the AI economy. Investor materials are available on request." />
       </Helmet>
       <style dangerouslySetInnerHTML={{ __html: investorsCss }} />
 
@@ -47,7 +47,7 @@ export default function Investors() {
             Investor Relations
           </h1>
           <p className="text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Defining the Zero-Trust Standard for the AI Economy. We build the cryptographic infrastructure that makes AI legally defensible for global enterprises.
+            Defining the Zero-Trust Standard for the AI Economy. We help businesses make sure AI answers about them are accurate, verifiable and safe to act on.
           </p>
         </div>
       </section>
@@ -63,29 +63,29 @@ export default function Investors() {
             With the launch of AI programmatic advertising platforms (such as ChatGPT Ads Manager), Large Language Models (LLMs) have transitioned from simple information retrieval to direct commercial mediation. This shift opened a trillion-dollar market but simultaneously created a massive legal exposure.
           </p>
           <p className="text-slate-400 leading-relaxed">
-            AI platforms and merchants are now exposed to massive legal risks due to commercial hallucinations (invented prices, unauthorized policies). Our thesis is simple: the future of generative commerce cannot rely on "probabilities". <strong>It requires cryptographic certainty.</strong>
+            AI platforms and merchants are now exposed to massive legal risks due to commercial hallucinations (invented prices, unauthorized policies). Our thesis is simple: the future of generative commerce cannot rely on "probabilities". <strong>It requires verified, trustworthy data.</strong>
           </p>
         </div>
 
         {/* Technology Moat */}
         <div className="inv-card mb-8">
           <div className="inv-section-tag">02 / The Moat</div>
-          <h2 className="text-2xl font-bold text-white mb-4">Neural Assurance Protocol (NAP)</h2>
+          <h2 className="text-2xl font-bold text-white mb-4">Verified Business Data</h2>
           <p className="text-slate-400 leading-relaxed mb-6">
-            PayAi-X FZE is not an "AI wrapper." We are a neural data security infrastructure company. We developed CatyAI v3.0, a proprietary system ensuring compliance by design:
+            PayAi-X FZE is not an "AI wrapper." We build trust infrastructure for AI commerce. CatyAI is a proprietary platform designed around three outcomes:
           </p>
           <ul className="space-y-3 text-slate-300">
             <li className="flex items-start gap-3">
               <span className="text-[#C8A165]">✦</span>
-              <span><strong>Ed25519 Cryptography:</strong> Digital signing of every commercial assertion.</span>
+              <span><strong>Verified facts:</strong> Prices, policies and offers that AI engines can rely on.</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="text-[#C8A165]">✦</span>
-              <span><strong>Deterministic Retrieval:</strong> Overriding the stochastic nature of LLMs.</span>
+              <span><strong>Consistent answers:</strong> Fewer invented details in what AI says about a business.</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="text-[#C8A165]">✦</span>
-              <span><strong>Compliance By Design:</strong> Native alignment with the EU AI Act (Art. 50), FTC directives, and GDPR.</span>
+              <span><strong>Privacy by design:</strong> Built with GDPR and AI transparency requirements in mind.</span>
             </li>
           </ul>
         </div>
@@ -104,7 +104,7 @@ export default function Investors() {
             </div>
             <div className="border-l-2 border-[rgba(200,161,101,0.3)] pl-4">
               <h4 className="text-white font-semibold mb-1">R&D Operations</h4>
-              <p className="text-sm text-slate-500">Bucharest, Romania (Center of excellence in neural engineering and cryptography).</p>
+              <p className="text-sm text-slate-500">Bucharest, Romania (Product and engineering team).</p>
             </div>
           </div>
         </div>
@@ -115,32 +115,8 @@ export default function Investors() {
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-white mb-4">Access the Data Room</h2>
           <p className="text-slate-400 mb-10">
-            PayAi-X FZE maintains a secure Data Room for institutional investors, Venture Capital funds, and strategic partners. Review our public briefings below or request full access.
+            PayAi-X FZE maintains a secure Data Room for institutional investors, Venture Capital funds, and strategic partners. Access is granted on request.
           </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-            {/* Tech Whitepaper PDF Button */}
-            <a
-              href="https://vawohwlmicgalwpuainm.supabase.co/storage/v1/object/public/ENTERPRISE%20BRIEFING/Zero-Trust-Infrastructure-for-Programmatic-AI-Commerce.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pr-kit-secondary"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-              Technical Whitepaper
-            </a>
-
-            {/* Investor Pitch PDF Button */}
-            <a
-              href="https://vawohwlmicgalwpuainm.supabase.co/storage/v1/object/public/ENTERPRISE%20BRIEFING/PayAi-X-Investor-Pitch.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pr-kit-secondary"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" /></svg>
-              Investor Pitch Deck
-            </a>
-          </div>
 
           {/* Email Request Button */}
           <a

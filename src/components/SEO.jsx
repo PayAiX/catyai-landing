@@ -2,10 +2,10 @@ import { Helmet } from 'react-helmet-async';
 
 const defaultMeta = {
   title: 'Stop AI From Lying About Your Business | CatyAI',
-  description: 'CatyAI gives your business cryptographic infrastructure so AI assistants like ChatGPT, Perplexity, and Gemini cite verified facts — not hallucinations. GEO Gateway, NAP Protocol, SENTINEL monitoring.',
+  description: 'CatyAI gives your business cryptographic infrastructure so AI assistants like ChatGPT, Perplexity, and Gemini cite verified facts — not hallucinations. GEO Gateway, verified business data, continuous AI visibility monitoring.',
   image: 'https://catyai.io/og-image.png',
   url: 'https://catyai.io',
-  keywords: 'AI visibility, GEO optimization, stop AI hallucinations, AI citations, NAP Protocol, llms.txt, ChatGPT business listing, Perplexity AI visibility, AI search optimization, CatyAI, FraudAI Shield, SENTINEL monitoring, AI factual accuracy',
+  keywords: 'AI visibility, GEO optimization, stop AI hallucinations, AI citations, verified business data, llms.txt, ChatGPT business listing, Perplexity AI visibility, AI search optimization, CatyAI, anti-fraud protection, AI visibility monitoring, AI factual accuracy',
 };
 
 export default function SEO({
@@ -116,7 +116,7 @@ export default function SEO({
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: service.name,
-        itemListElement: service.features.map((f, i) => ({
+        itemListElement: service.features.map((f) => ({
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',

@@ -31,45 +31,45 @@ function FeatureSection({ title, badge, badgeColor = 'blue', items }) {
 }
 
 const sentinelFeatures = [
-  { icon: '🧠', title: 'Neural Brain V2', desc: 'Multi-stage reasoning pipeline with context fusion, intent classification, and adaptive response generation.' },
-  { icon: '🔍', title: 'Bodies RAG', desc: '10 specialized retrieval bodies covering products, pricing, policies, FAQs, and real-time business data.' },
-  { icon: '📊', title: 'Maturity Scoring', desc: 'Automatically scores lead digital maturity on a 1-5 scale and adapts conversation depth accordingly.' },
+  { icon: '🧠', title: 'Context-aware answers', desc: 'Understands what each visitor is asking and replies with relevant, on-brand answers.' },
+  { icon: '🔍', title: 'Answers from your business data', desc: 'Replies are grounded in your own products, pricing, policies and FAQs — kept up to date automatically.' },
+  { icon: '📊', title: 'Lead qualification', desc: 'Recognises how ready each lead is and adapts the depth of the conversation accordingly.' },
   { icon: '🎯', title: 'Intent Detection', desc: 'Identifies purchase intent, price inquiries, and objections in real time — triggers the right action instantly.' },
   { icon: '🌐', title: 'Multilingual', desc: 'Native support for 30+ languages with automatic detection and seamless mid-conversation switching.' },
-  { icon: '⚡', title: 'Sub-second latency', desc: 'Average response time under 800 ms globally via edge inference and persistent context caching.' },
+  { icon: '⚡', title: 'Fast responses', desc: 'Replies arrive in about a second, wherever your customers are.' },
 ]
 
 const napFeatures = [
-  { icon: '📋', title: 'DocGen Engine', desc: 'Generates offers, contracts, technical specs, and meeting summaries on demand — in the user\'s language.' },
-  { icon: '🤝', title: '6 SAG Agents', desc: 'Specialist agents for secretary, logistics, legal, finance, HR, and support — zero LLM calls, fully deterministic.' },
+  { icon: '📋', title: 'Document generation', desc: 'Generates offers, contracts, technical specs, and meeting summaries on demand — in the user\'s language.' },
+  { icon: '🤝', title: 'Business task automation', desc: 'Handles routine secretary, logistics and support tasks for you, with a clear record of every action.' },
   { icon: '📅', title: 'Calendar Integration', desc: 'Books meetings directly in Google Calendar or Outlook from within the chat, with conflict detection.' },
   { icon: '📧', title: 'Email Automation', desc: 'Sends follow-up emails, proposal PDFs, and onboarding sequences triggered by conversation outcomes.' },
   { icon: '🔗', title: 'CRM Sync', desc: 'Pushes qualified leads and conversation summaries to HubSpot, Salesforce, and custom CRMs via webhook.' },
-  { icon: '📦', title: 'Order Notifications', desc: 'Universal webhook for WooCommerce, Shopify, and custom platforms — proactive order updates on WhatsApp.' },
+  { icon: '📦', title: 'Order Notifications', desc: 'Connects to WooCommerce, Shopify, and custom platforms — proactive order updates on WhatsApp.' },
 ]
 
 const geoFeatures = [
   { icon: '📄', title: 'Dynamic llms.txt', desc: 'Machine-readable business manifest served to AI crawlers — updated in real time as your catalog changes.' },
-  { icon: '🤖', title: 'AI Crawler Detection', desc: 'Identifies GPTBot, ClaudeBot, PerplexityBot and 6 more at the edge. Serves schema-rich pre-rendered HTML.' },
-  { icon: '💬', title: '/answer Portal', desc: 'Structured plain-prose answers to your top 50 FAQs — the format AI engines prefer for answer synthesis.' },
-  { icon: '📡', title: 'Active Beacon', desc: 'Notifies IndexNow and AI search APIs on every content change. Appear in AI answers within minutes.' },
-  { icon: '🌐', title: 'GEO Distribution', desc: 'Publishes to knowledge graphs and citation directories AI engines use as retrieval ground truth.' },
-  { icon: '🛡️', title: 'SENTINEL Predictive', desc: 'Monitors AI engine outputs for hallucinations and competitor mentions. Auto-corrects with targeted payloads.' },
+  { icon: '🤖', title: 'AI-crawler ready', desc: 'Your site is presented to AI assistants in a format they can read and cite reliably.' },
+  { icon: '💬', title: 'Answer pages', desc: 'Clear answers to your most-asked questions — the format AI engines prefer to quote.' },
+  { icon: '📡', title: 'Fast updates', desc: 'Content changes are announced to search and AI engines, so new information shows up sooner.' },
+  { icon: '🌐', title: 'GEO Distribution', desc: 'Helps your business appear in the sources AI engines rely on when they answer.' },
+  { icon: '🛡️', title: 'AI visibility monitoring', desc: 'Continuous AI visibility monitoring flags inaccurate answers and competitor mentions so you can act fast.' },
 ]
 
 export default function Infrastructure() {
   return (
     <>
       <Helmet>
-        <title>CatyAI Infrastructură — GEO SENTINEL, NAP Protocol, FraudAI | Standard AI 2026</title>
+        <title>CatyAI Infrastructură — vizibilitate în AI, date verificate, protecție anti-fraudă</title>
         <meta
           name="description"
-          content="SENTINEL monitorizează vizibilitatea în ChatGPT și Claude la 6 ore. NAP semnează datele Ed25519. GEO generează llms.txt dinamic. Infrastructură neurală activă."
+          content="Monitorizare continuă a vizibilității în AI (ChatGPT, Claude), date de business verificate și llms.txt dinamic. Afacerea ta, prezentată corect de asistenții AI."
         />
-        <meta property="og:title" content="CatyAI Infrastructură — GEO SENTINEL, NAP Protocol, FraudAI | Standard AI 2026" />
+        <meta property="og:title" content="CatyAI Infrastructură — vizibilitate în AI, date verificate, protecție anti-fraudă" />
         <meta
           property="og:description"
-          content="SENTINEL monitorizează vizibilitatea în ChatGPT și Claude la 6 ore. NAP semnează datele Ed25519. GEO generează llms.txt dinamic. Infrastructură neurală activă."
+          content="Monitorizare continuă a vizibilității în AI (ChatGPT, Claude), date de business verificate și llms.txt dinamic. Afacerea ta, prezentată corect de asistenții AI."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://catyai.io/infrastructura" />
@@ -86,7 +86,7 @@ export default function Infrastructure() {
           {/* PAGE HEADER */}
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A1628] border border-gold/30 text-gold text-xs font-semibold tracking-widest uppercase mb-6">
-              Neural Infrastructure
+              Infrastructure
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
               Active AI Technology Standard
@@ -100,7 +100,7 @@ export default function Infrastructure() {
               <div className="relative rounded-2xl overflow-hidden border border-[#1a2744]/50 shadow-2xl shadow-gold/10">
                 <img
                   src="/images/infrastructure-hero.png"
-                  alt="CatyAI Neural Infrastructure — Active AI Technology Standard NAP Protocol"
+                  alt="CatyAI Infrastructure — Active AI Technology Standard"
                   className="w-full h-auto"
                   loading="eager"
                   width="1200"
@@ -110,19 +110,19 @@ export default function Infrastructure() {
             </div>
           </div>
 
-          {/* SENTINEL */}
+          {/* CORE AI */}
           <FeatureSection
-            badge="SENTINEL · Core AI"
+            badge="Core AI"
             badgeColor="blue"
-            title="Neural Brain & Intelligence Layer"
+            title="Smart conversations"
             items={sentinelFeatures}
           />
 
-          {/* NAP PROTOCOL */}
+          {/* AUTOMATION */}
           <FeatureSection
-            badge="NAP Protocol · Automation"
+            badge="Automation"
             badgeColor="purple"
-            title="Secretary Agents & Action Layer"
+            title="Tasks handled for you"
             items={napFeatures}
           />
 
@@ -134,49 +134,47 @@ export default function Infrastructure() {
             items={geoFeatures}
           />
 
-          {/* FRAUDAI + SAG */}
+          {/* PROTECTION + AUTOMATION */}
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             <div className="bg-[#0A1628] border border-red-500/20 rounded-2xl p-8">
               <div className="flex items-center gap-3 mb-4">
                 <span className="px-3 py-1 rounded-full border text-xs font-semibold uppercase tracking-wider bg-red-500/10 border-red-500/20 text-red-400">
-                  FraudAI Shield
+                  Anti-fraud protection
                 </span>
               </div>
               <h2 className="text-xl font-bold text-white mb-3">Real-time fraud prevention</h2>
               <p className="text-gray-400 text-sm leading-relaxed mb-4">
-                Four rule categories — behavioral anomaly, velocity, pattern, and session integrity —
-                evaluated on every message without adding latency. Blocks spam, abuse, and scraping
-                before they reach your AI.
+                Every message is checked without slowing down the conversation. Spam, abuse and
+                scraping are blocked before they reach your AI.
               </p>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li className="flex items-center gap-2"><span className="text-red-400">✓</span> Behavioral anomaly detection</li>
-                <li className="flex items-center gap-2"><span className="text-red-400">✓</span> Message velocity limits</li>
-                <li className="flex items-center gap-2"><span className="text-red-400">✓</span> Session integrity checks</li>
-                <li className="flex items-center gap-2"><span className="text-red-400">✓</span> Pattern-based bot blocking</li>
+                <li className="flex items-center gap-2"><span className="text-red-400">✓</span> Spam and abuse blocked</li>
+                <li className="flex items-center gap-2"><span className="text-red-400">✓</span> Bots and scrapers kept out</li>
+                <li className="flex items-center gap-2"><span className="text-red-400">✓</span> Real conversations stay fast</li>
               </ul>
             </div>
 
             <div className="bg-[#0A1628] border border-purple-500/20 rounded-2xl p-8">
               <div className="flex items-center gap-3 mb-4">
                 <span className="px-3 py-1 rounded-full border text-xs font-semibold uppercase tracking-wider bg-purple-500/10 border-purple-500/20 text-purple-400">
-                  SAG Agents
+                  Reliable automation
                 </span>
               </div>
-              <h2 className="text-xl font-bold text-white mb-3">6 deterministic specialist agents</h2>
+              <h2 className="text-xl font-bold text-white mb-3">Predictable, reliable task handling</h2>
               <p className="text-gray-400 text-sm leading-relaxed mb-4">
-                Secretary, logistics, legal, finance, HR, and support — each agent handles its domain
-                with zero LLM calls. Fully deterministic, auditable, and compliant by design.
+                Routine business tasks are handled consistently, with a clear record of what was
+                done and when.
               </p>
               <ul className="space-y-2 text-sm text-gray-400">
-                <li className="flex items-center gap-2"><span className="text-purple-400">✓</span> Zero hallucination risk (rule-based)</li>
-                <li className="flex items-center gap-2"><span className="text-purple-400">✓</span> Diacritic-aware Romanian NLP</li>
-                <li className="flex items-center gap-2"><span className="text-purple-400">✓</span> Full audit trail per action</li>
+                <li className="flex items-center gap-2"><span className="text-purple-400">✓</span> Consistent results every time</li>
+                <li className="flex items-center gap-2"><span className="text-purple-400">✓</span> Native Romanian, with diacritics</li>
+                <li className="flex items-center gap-2"><span className="text-purple-400">✓</span> Clear record of every action</li>
                 <li className="flex items-center gap-2"><span className="text-purple-400">✓</span> Extensible with custom domains</li>
               </ul>
             </div>
           </div>
 
-          {/* UNIVERSAL BRAIN */}
+          {/* ONE EXPERIENCE */}
           <div className="bg-gradient-to-br from-[#0A1628] to-[#010A1F] border border-gold/20 rounded-2xl p-8 md:p-12 mb-16 text-center">
             <div className="text-5xl mb-4">🧠</div>
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">

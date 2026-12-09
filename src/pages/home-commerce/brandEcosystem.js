@@ -4,8 +4,8 @@
 // `logo: null` = nu avem încă fișierul oficial; se afișează numele, fără logo improvizat.
 //
 // Grupul „Tehnologii AI utilizate” a fost scos la cererea ownerului (9.12.2026).
-// Statut: parteneriatele Anthropic și OpenAI și certificarea Google CSS Partner sunt confirmate de owner
-// (9.12.2026). Google Partner NU apare (neconfirmat). Integrările urmează statutul din ci-os/channels.js (Shopify și WooCommerce active, owner 9.12.2026).
+// Statut (corecție legal & trust, 9.12.2026): Anthropic și OpenAI apar ca tehnologii utilizate, nu ca parteneri
+// oficiali, până la documentele de parteneriat. Google CSS Partner apare ca text, fără insignă neautorizată. Google Partner NU apare (neconfirmat). Integrările urmează statutul din ci-os/channels.js (Shopify și WooCommerce active, owner 9.12.2026).
 // Gemini, SmartBill, FGO, AWS și Cloudflare au fișiere în bibliotecă, dar nu sunt afișate: Gemini nu apare
 // în rutarea LLM a platformei, iar SmartBill/FGO nu sunt integrări confirmate în cod.
 
@@ -17,12 +17,10 @@ const B = '/images/brands';
 export const ECOSYSTEM = [
   {
     id: 'certified',
-    title: 'Parteneriate și certificări oficiale',
-    note: 'Statut confirmat de owner',
+    title: 'Program Google',
+    note: 'Distribuție în Google Shopping prin programul Comparison Shopping Service',
     items: [
       { name: 'Google CSS Partner', logo: null, status: 'Certificare Google' },
-      { name: 'Anthropic', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, hPx: 20, status: 'Partener' },
-      { name: 'OpenAI', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, hPx: 52, status: 'Partener' },
     ],
   },
   {
@@ -63,11 +61,11 @@ export const ECOSYSTEM = [
 // B = platforme și tehnologii folosite efectiv (fără statut de partener).
 export const HERO_STRIP = {
   partners: {
-    title: 'Parteneriate și certificări',
+    title: 'Program Google și tehnologii AI utilizate',
     items: [
-      { name: 'Google CSS Partner', badge: 'Google CSS Partner', logo: `${B}/advertising/google-shopping.svg`, w: 225, h: 37, size: 'h-7', text: 'Partener Comparison Shopping Service: produsele clienților ajung în Google Shopping prin CatyAI.' },
-      { name: 'Anthropic', badge: 'Anthropic · Partener', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, size: 'h-[18px]', text: 'Modelele Claude susțin analizele și asistenții comerciali ai platformei.' },
-      { name: 'OpenAI', badge: 'OpenAI · Partener', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, size: 'h-14', text: 'Modelele OpenAI completează rutarea AI a platformei CatyAI.' },
+      { name: 'Google CSS Partner', badge: 'Program Google CSS', certified: true, logo: null, text: 'Produsele clienților ajung în Google Shopping prin programul Comparison Shopping Service.' },
+      { name: 'Anthropic', badge: 'Tehnologie utilizată', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, size: 'h-[18px]', text: 'Modelele Claude susțin analizele și asistenții comerciali ai platformei.' },
+      { name: 'OpenAI', badge: 'Tehnologie utilizată', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, size: 'h-14', text: 'Modelele OpenAI sunt folosite în platforma CatyAI.' },
     ],
   },
   platforms: {

@@ -76,8 +76,8 @@ export const translations = {
       },
       {
         icon: '🛡️',
-        name: 'FraudAI Shield',
-        desc: '8 detection modules protect against phishing, scams, and malicious messages. Your conversations stay safe.',
+        name: 'Anti-fraud protection',
+        desc: 'Protection against phishing, scams, and malicious messages. Your conversations stay safe.',
         features: ['Phishing detection', 'Scam blocking', 'Malware scanning', 'Data protection']
       },
       {
@@ -139,7 +139,7 @@ export const translations = {
       {
         icon: '🔐',
         title: 'Built-in Fraud Protection',
-        desc: 'FraudAI Shield protects your business from phishing and scam attempts. Competitors charge extra for this — we include it free.'
+        desc: 'Anti-fraud protection keeps your business safe from phishing and scam attempts. Competitors charge extra for this — we include it free.'
       },
       {
         icon: '🌐',
@@ -174,7 +174,7 @@ export const translations = {
       'Knowledge base with 12 domains',
       'Product catalog support',
       'FAQ management',
-      'FraudAI Shield protection',
+      'Anti-fraud protection',
       'Phishing link detection',
       'Scam message blocking',
       'Real-time analytics dashboard',
@@ -377,8 +377,8 @@ export const translations = {
       },
       {
         icon: '🛡️',
-        name: 'FraudAI Shield',
-        desc: '8 module de detecție protejează împotriva phishing, escrocherii și mesaje malițioase. Conversațiile tale rămân în siguranță.',
+        name: 'Protecție anti-fraudă',
+        desc: 'Protecție împotriva phishing, escrocherii și mesaje malițioase. Conversațiile tale rămân în siguranță.',
         features: ['Detecție phishing', 'Blocare escrocherii', 'Scanare malware', 'Protecție date']
       },
       {
@@ -440,7 +440,7 @@ export const translations = {
       {
         icon: '🔐',
         title: 'Protecție Anti-Fraudă Inclusă',
-        desc: 'FraudAI Shield îți protejează afacerea de phishing și tentative de escrocherie. Competitorii taxează extra pentru asta — noi o includem gratuit.'
+        desc: 'Protecția anti-fraudă îți apără afacerea de phishing și tentative de escrocherie. Competitorii taxează extra pentru asta — noi o includem gratuit.'
       },
       {
         icon: '🌐',
@@ -475,7 +475,7 @@ export const translations = {
       'Knowledge base cu 12 domenii',
       'Suport catalog produse',
       'Management FAQ',
-      'Protecție FraudAI Shield',
+      'Protecție anti-fraudă',
       'Detecție link-uri phishing',
       'Blocare mesaje escrocherie',
       'Dashboard analytics timp real',
@@ -678,8 +678,8 @@ export const translations = {
       },
       {
         icon: '🛡️',
-        name: 'FraudAI Shield',
-        desc: '8 módulos de detección protegen contra phishing, estafas y mensajes maliciosos.',
+        name: 'Protección antifraude',
+        desc: 'Protección contra phishing, estafas y mensajes maliciosos.',
         features: ['Detección phishing', 'Bloqueo estafas', 'Escaneo malware', 'Protección datos']
       },
       {
@@ -741,7 +741,7 @@ export const translations = {
       {
         icon: '🔐',
         title: 'Protección Anti-Fraude Incluida',
-        desc: 'FraudAI Shield protege tu negocio de phishing y estafas. Los competidores cobran extra — nosotros lo incluimos gratis.'
+        desc: 'La protección antifraude protege tu negocio de phishing y estafas. Los competidores cobran extra — nosotros lo incluimos gratis.'
       },
       {
         icon: '🌐',
@@ -776,7 +776,7 @@ export const translations = {
       'Base de conocimiento con 12 dominios',
       'Soporte de catálogo de productos',
       'Gestión de FAQ',
-      'Protección FraudAI Shield',
+      'Protección antifraude',
       'Detección de links phishing',
       'Bloqueo de mensajes de estafa',
       'Dashboard analytics en tiempo real',
@@ -979,8 +979,8 @@ export const translations = {
       },
       {
         icon: '🛡️',
-        name: 'FraudAI Shield',
-        desc: '8 módulos de detecção protegem contra phishing, golpes e mensagens maliciosas.',
+        name: 'Proteção anti-fraude',
+        desc: 'Proteção contra phishing, golpes e mensagens maliciosas.',
         features: ['Detecção de phishing', 'Bloqueio de golpes', 'Varredura de malware', 'Proteção de dados']
       },
       {
@@ -1027,7 +1027,7 @@ export const translations = {
       { icon: '🎓', title: 'Treinamento Profundo', desc: 'Diferente de chatbots genéricos, Caty é treinado especificamente no SEU negócio.' },
       { icon: '💰', title: 'Vende, Não Só Conversa', desc: 'A maioria das ferramentas só responde perguntas. Caty qualifica leads e fecha vendas.' },
       { icon: '📄', title: 'Documentos no Chat', desc: 'Gere e envie orçamentos e faturas instantaneamente — direto na conversa.' },
-      { icon: '🔐', title: 'Proteção Anti-Fraude', desc: 'FraudAI Shield protege seu negócio de phishing e golpes. Incluído gratuitamente.' },
+      { icon: '🔐', title: 'Proteção Anti-Fraude', desc: 'A proteção anti-fraude protege seu negócio de phishing e golpes. Incluído gratuitamente.' },
       { icon: '🌐', title: 'WhatsApp + Web Unificado', desc: 'Mesma IA, mesma base de conhecimento no site e WhatsApp. Um painel, visão completa.' },
       { icon: '💸', title: 'Sem Taxas por Mensagem', desc: 'Conversas ilimitadas por um preço fixo. Concorrentes cobram por resolução.' }
     ],
@@ -1053,7 +1053,7 @@ export const translations = {
       'Base de conhecimento com 12 domínios',
       'Suporte a catálogo de produtos',
       'Gestão de FAQ',
-      'Proteção FraudAI Shield',
+      'Proteção anti-fraude',
       'Detecção de links de phishing',
       'Bloqueio de mensagens de golpe',
       'Painel de analytics em tempo real',
@@ -1256,8 +1256,8 @@ export const translations = {
       },
       {
         icon: '🛡️',
-        name: 'FraudAI Shield',
-        desc: '8 modules de détection protègent contre le phishing, les arnaques et messages malveillants.',
+        name: 'Protection anti-fraude',
+        desc: 'Protection contre le phishing, les arnaques et messages malveillants.',
         features: ['Détection phishing', 'Blocage arnaques', 'Scan malware', 'Protection données']
       },
       {
@@ -1304,7 +1304,7 @@ export const translations = {
       { icon: '🎓', title: 'Formation Approfondie', desc: 'Contrairement aux chatbots génériques, Caty est formé spécifiquement sur VOTRE entreprise.' },
       { icon: '💰', title: 'Vend, Ne Discute Pas Seulement', desc: 'La plupart des outils répondent juste aux questions. Caty qualifie et conclut des ventes.' },
       { icon: '📄', title: 'Documents dans le Chat', desc: 'Générez et envoyez devis et factures instantanément — directement dans la conversation.' },
-      { icon: '🔐', title: 'Protection Anti-Fraude', desc: 'FraudAI Shield protège votre entreprise du phishing et des arnaques. Inclus gratuitement.' },
+      { icon: '🔐', title: 'Protection Anti-Fraude', desc: 'La protection anti-fraude protège votre entreprise du phishing et des arnaques. Inclus gratuitement.' },
       { icon: '🌐', title: 'WhatsApp + Web Unifiés', desc: 'Même IA, même base de connaissances sur site et WhatsApp. Un tableau de bord, vue complète.' },
       { icon: '💸', title: 'Pas de Frais par Message', desc: 'Conversations illimitées pour un prix fixe. Les concurrents facturent par résolution.' }
     ],
@@ -1330,7 +1330,7 @@ export const translations = {
       'Base connaissances 12 domaines',
       'Support catalogue produits',
       'Gestion FAQ',
-      'Protection FraudAI Shield',
+      'Protection anti-fraude',
       'Détection liens phishing',
       'Blocage messages arnaque',
       'Tableau analytics temps réel',

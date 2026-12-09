@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { useLanguage } from '../App'
+import { useLanguage } from '../lib/languageContext'
 
 // Inline SVG Icons
 const StarIcon = ({ filled }) => (

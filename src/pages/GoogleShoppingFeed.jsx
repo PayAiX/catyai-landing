@@ -334,14 +334,12 @@ function FeedPanel({ t }) {
 // `locale` vine din rută: /ro/google-shopping-feed → 'ro' (limba e fixată de URL,
 // nu de localStorage); /google-shopping-feed → undefined (comportamentul vechi).
 export default function GoogleShoppingFeed({ locale }) {
-  const [lang, setLang] = useState(locale || 'en')
+  const [lang, setLang] = useState(() => {
+    if (locale) return locale
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved && T[saved] ? saved : 'en'
+  })
   const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    if (locale) return
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved && T[saved]) setLang(saved)
-  }, [locale])
 
   useEffect(() => { if (!locale) localStorage.setItem('catyai_lang', lang) }, [lang, locale])
 

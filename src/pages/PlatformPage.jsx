@@ -5,13 +5,11 @@ import FooterV9 from '../components/FooterV9'
 import GlobalHeader from '../components/GlobalHeader'
 
 export default function PlatformPage() {
-  const [lang, setLang] = useState('en')
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved) setLang(saved)
-  }, [])
+  const [lang, setLang] = useState(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved ? saved : 'en'
+  })
+  const [, setScrolled] = useState(false)
 
   useEffect(() => {
     localStorage.setItem('catyai_lang', lang)
@@ -26,8 +24,8 @@ export default function PlatformPage() {
   return (
     <>
       <SEO
-        title="Platform — The GEO Architecture | CatyAI"
-        description="CatyAI's three-layer infrastructure: NAP Protocol for verified business data, AI-native geographic routing, and real-time fraud detection. Built for enterprise scale."
+        title="Platform — Visible, Verified, Protected in AI | CatyAI"
+        description="CatyAI keeps your business data verified and current in AI answers, makes you visible in AI search, and protects you from fraud in real time. Built for enterprise scale."
         canonical="https://catyai.io/platform"
       />
       <style>{`
@@ -269,7 +267,7 @@ export default function PlatformPage() {
           margin-top: 0.1rem;
         }
 
-        /* FraudAI Section */
+        /* Anti-fraud Section */
         .plat-fraud-grid {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -326,11 +324,11 @@ export default function PlatformPage() {
           <span>⬡</span> Infrastructure Layer
         </div>
         <h1 className="plat-hero-title">
-          The GEO Architecture
+          Visible. Verified. Protected.
           <span>Built for AI-First Business</span>
         </h1>
         <p className="plat-hero-sub">
-          Three interconnected layers — NAP Protocol, GEO Gateway, and FraudAI Shield — form the infrastructure that makes your business verifiable, visible, and protected across every AI engine.
+          Verified business data, GEO Gateway and anti-fraud protection work together to make your business verifiable, visible, and protected across every AI engine.
         </p>
         <div className="plat-cta-row">
           <a href="https://app.catyai.io/register" className="plat-cta-primary">Start Building</a>
@@ -338,38 +336,38 @@ export default function PlatformPage() {
         </div>
       </section>
 
-      {/* NAP Protocol */}
+      {/* Verified business data */}
       <section className="plat-section-alt">
         <div className="plat-container">
-          <div className="plat-section-label">NAP Protocol v2.0</div>
-          <h2 className="plat-section-title">Data Structuring. Signing. <em>Continuous Sync.</em></h2>
+          <div className="plat-section-label">Verified business data</div>
+          <h2 className="plat-section-title">Accurate. Trusted. <em>Always current.</em></h2>
           <p className="plat-section-desc">
-            NAP Protocol transforms raw business data into cryptographically signed, AI-readable truth — consumed by every major LLM crawler in real time.
+            Your business details are kept accurate, trustworthy and easy for AI assistants to read — so ChatGPT, Perplexity and others describe you correctly.
           </p>
           <div className="plat-nap-grid">
             <div className="plat-nap-card">
               <div className="plat-nap-icon">🗂️</div>
-              <div className="plat-nap-title">Data Structuring</div>
+              <div className="plat-nap-title">One clean profile</div>
               <p className="plat-nap-desc">
-                NAP (Name, Address, Phone) data is parsed from your existing CRM, website, and third-party sources into a canonical JSON-LD schema. Every field normalized, every conflict resolved automatically.
+                Your name, address, phone and services are gathered from the places you already use into one clean, consistent business profile.
               </p>
-              <span className="plat-nap-tag">JSON-LD / Schema.org</span>
+              <span className="plat-nap-tag">Consistent everywhere</span>
             </div>
             <div className="plat-nap-card">
               <div className="plat-nap-icon">🔐</div>
-              <div className="plat-nap-title">Cryptographic Signing</div>
+              <div className="plat-nap-title">Verified ownership</div>
               <p className="plat-nap-desc">
-                Each NAP record is signed with an Ed25519 key anchored to your verified domain. LLMs and AI engines that support verifiable credentials can independently confirm data authenticity without calling our API.
+                Your profile is tied to your verified domain, so AI engines can trust that the information really comes from you.
               </p>
-              <span className="plat-nap-tag">Ed25519 · Verifiable Credentials</span>
+              <span className="plat-nap-tag">Trusted by AI engines</span>
             </div>
             <div className="plat-nap-card">
               <div className="plat-nap-icon">🔄</div>
               <div className="plat-nap-title">Continuous Sync</div>
               <p className="plat-nap-desc">
-                Changes to your hours, locations, or services propagate to 9 AI crawler endpoints within minutes — not weeks. No manual submissions. No stale data in ChatGPT or Perplexity answers.
+                Changes to your hours, locations, or services reach AI assistants quickly — not weeks later. No manual submissions. No stale data in ChatGPT or Perplexity answers.
               </p>
-              <span className="plat-nap-tag">Real-time · 9 AI Crawlers</span>
+              <span className="plat-nap-tag">Always current</span>
             </div>
           </div>
         </div>
@@ -389,54 +387,40 @@ export default function PlatformPage() {
                 <li>REST & webhook integrations — connect any stack in under 10 minutes</li>
                 <li>Native connectors for Shopify, HubSpot, Salesforce, and Google Business</li>
                 <li>Zapier & Make automations for no-code workflows</li>
-                <li>GraphQL endpoint for custom enterprise data pipelines</li>
+                <li>Custom enterprise integrations on request</li>
                 <li>SLA-backed uptime with 99.9% API availability guarantee</li>
               </ul>
             </div>
             <div className="plat-code-block">
-              <pre>{`<span class="c">// POST /v1/nap/sync</span>
+              <pre>{`<span class="c">// What AI assistants see about your business</span>
 {
-  <span class="k">"business_id"</span>: <span class="s">"biz_4x8f..."</span>,
-  <span class="k">"nap"</span>: {
-    <span class="k">"name"</span>:    <span class="s">"Acme Clinic SRL"</span>,
-    <span class="k">"address"</span>: <span class="s">"Str. Victoriei 12"</span>,
-    <span class="k">"phone"</span>:   <span class="s">"+40 21 300 0000"</span>
-  },
-  <span class="k">"hours"</span>: { <span class="k">"mon-fri"</span>: <span class="s">"08:00-20:00"</span> },
-  <span class="k">"push_to"</span>: [
-    <span class="s">"gptbot"</span>, <span class="s">"claudebot"</span>,
-    <span class="s">"perplexitybot"</span>, <span class="s">"gemini"</span>
-  ]
-}
-
-<span class="c">// Response</span>
-{
-  <span class="k">"status"</span>: <span class="s">"synced"</span>,
-  <span class="k">"crawlers_notified"</span>: <span class="n">9</span>,
-  <span class="k">"signature"</span>: <span class="s">"ed25519:a3f9..."</span>,
-  <span class="k">"propagation_eta_ms"</span>: <span class="n">340</span>
+  <span class="k">"name"</span>:     <span class="s">"Acme Clinic SRL"</span>,
+  <span class="k">"address"</span>:  <span class="s">"Str. Victoriei 12"</span>,
+  <span class="k">"phone"</span>:    <span class="s">"+40 21 300 0000"</span>,
+  <span class="k">"hours"</span>:    { <span class="k">"mon-fri"</span>: <span class="s">"08:00-20:00"</span> },
+  <span class="k">"verified"</span>: <span class="n">true</span>,
+  <span class="k">"up_to_date"</span>: <span class="n">true</span>
 }`}</pre>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FraudAI Shield */}
+      {/* Anti-fraud protection */}
       <section className="plat-section-alt">
         <div className="plat-container" style={{ textAlign: 'center' }}>
-          <div className="plat-section-label">FraudAI Shield</div>
+          <div className="plat-section-label">Anti-fraud protection</div>
           <h2 className="plat-section-title" style={{ margin: '0 auto 1rem' }}>
             Anti-Phishing. Anti-Impersonation. <em>Always On.</em>
           </h2>
           <p className="plat-section-desc" style={{ margin: '0 auto 0' }}>
-            AI-generated phishing attacks are doubling every quarter. FraudAI Shield monitors brand impersonation, fake business listings, and AI-synthesized fraud in real time.
+            AI-generated phishing attacks are doubling every quarter. Anti-fraud protection watches for brand impersonation, fake business listings, and AI-synthesized fraud in real time.
           </p>
           <div className="plat-fraud-grid">
             {[
               { num: '99.3%', label: 'Fraud detection accuracy' },
               { num: '<120ms', label: 'Average threat response time' },
-              { num: '14+', label: 'Phishing vector categories monitored' },
-              { num: '24/7', label: 'Always-on threat intelligence' },
+                            { num: '24/7', label: 'Always-on threat intelligence' },
             ].map((s) => (
               <div key={s.label} className="plat-fraud-stat">
                 <div className="num">{s.num}</div>
@@ -446,7 +430,7 @@ export default function PlatformPage() {
           </div>
           <div style={{ marginTop: '2.5rem' }}>
             <Link to="/fraud-shield" className="plat-cta-secondary" style={{ display: 'inline-block' }}>
-              Explore FraudAI Shield →
+              Explore anti-fraud protection →
             </Link>
           </div>
         </div>
@@ -456,7 +440,7 @@ export default function PlatformPage() {
       <section className="plat-cta-section">
         <div className="plat-section-label">Get Started</div>
         <h2 className="plat-cta-title">Explore the Documentation</h2>
-        <p className="plat-cta-sub">Full API reference, integration guides, and architecture diagrams.</p>
+        <p className="plat-cta-sub">Full API reference and integration guides.</p>
         <div className="plat-cta-row">
           <a href="https://docs.catyai.io" target="_blank" rel="noopener noreferrer" className="plat-cta-primary">
             Open Documentation

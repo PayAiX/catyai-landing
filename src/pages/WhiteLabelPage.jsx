@@ -198,9 +198,11 @@ const T = {
 }
 
 export default function WhiteLabelPage() {
-  const [lang, setLang] = useState('en')
+  const [lang, setLang] = useState(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved && T[saved] ? saved : 'en'
+  })
   const [scrolled, setScrolled] = useState(false)
-  useEffect(() => { const s = localStorage.getItem('catyai_lang'); if (s && T[s]) setLang(s) }, [])
   useEffect(() => { localStorage.setItem('catyai_lang', lang) }, [lang])
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)

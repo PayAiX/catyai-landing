@@ -72,7 +72,7 @@ const globalArticles = [
     subtitle: 'Global Syndication',
     logo: 'EIN',
     color: '#f59e0b',
-    subject: 'Lansarea oficială CatyAI v3.0 pe piețele internaționale, detaliind infrastructura de date verificabilă criptografic și protocolul EdDSA.',
+    subject: 'Lansarea oficială CatyAI v3.0 pe piețele internaționale, cu date comerciale verificabile pentru răspunsurile AI.',
     href: 'https://www.einnews.com/pr_news/800982685/payai-x-fze-launches-catyai-v3-0-with-cryptographically-verifiable-ai-data-infrastructure',
     cta: 'Citește pe EIN News',
   },
@@ -81,7 +81,7 @@ const globalArticles = [
     subtitle: 'Technical Release',
     logo: 'CP',
     color: '#6366f1',
-    subject: 'Lansarea FraudAI Shield – prima platformă AI Sales din România cu protecție anti-fraudă integrată în timp real, care protejează utilizatorii de phishing și atacuri de impersonare.',
+    subject: 'Lansarea protecției anti-fraudă CatyAI – prima platformă AI Sales din România cu protecție anti-fraudă integrată în timp real, care protejează utilizatorii de phishing și atacuri de impersonare.',
     href: 'https://www.comunicatedepresa.ro/payai-x-fze/payai-x-fze-lanseaza-catyai-prima-platforma-ai-sales-din-romania-cu-protectie-anti-frauda-integrata',
     cta: 'Citește comunicatul tehnic',
   },
@@ -89,7 +89,6 @@ const globalArticles = [
 
 const resources = [
   { icon: '📊', label: 'Crunchbase Profile', desc: 'Official company profile & metrics', href: 'https://www.crunchbase.com/organization/catyai' },
-  { icon: '📄', label: 'Technical Whitepaper', desc: 'NAP & Deterministic Trust in AI', href: 'mailto:press@catyai.io?subject=Whitepaper%20Request' },
   { icon: '🖼️', label: 'Logo Pack', desc: 'SVG + PNG, light/dark, all sizes', href: '#kit' },
   { icon: '📐', label: 'Brand Guidelines', desc: 'Colors, typography, usage rules', href: '#kit' },
   { icon: '📸', label: 'Screenshots', desc: 'Dashboard, product, mobile — 4K', href: '#kit' },
@@ -140,7 +139,7 @@ export default function Press() {
               The AI Trust Crisis: Cum răspundem lansării reclamelor în ChatGPT
             </h2>
             <p className="text-slate-400 text-sm md:text-base leading-relaxed">
-              Odată cu lansarea de către OpenAI a platformei <strong className="text-white">ChatGPT Ads Manager</strong>, modelele de limbaj mari (LLM) au făcut tranziția către medierea comercială. Această evoluție expune brandurile la riscuri legale majore din cauza <em>„Halucinațiilor Comerciale"</em>. CatyAI, prin platforma sa v3.0 și protocolul <strong className="text-white">NAP (Neural Assurance Protocol)</strong>, a devenit infrastructura Zero-Trust esențială care leagă matematic token-urile generate de AI de adevărul criptografic al brandului, eliminând răspunderea legală a comercianților.
+              Odată cu lansarea de către OpenAI a platformei <strong className="text-white">ChatGPT Ads Manager</strong>, modelele de limbaj mari (LLM) au făcut tranziția către medierea comercială. Această evoluție expune brandurile la riscuri legale majore din cauza <em>„Halucinațiilor Comerciale"</em>. CatyAI, prin platforma sa v3.0 și <strong className="text-white">datele de business verificate</strong>, ajută brandurile să se asigure că AI-ul comunică doar informații autorizate de ele, reducând riscul răspunsurilor comerciale greșite.
             </p>
           </div>
 

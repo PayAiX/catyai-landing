@@ -522,8 +522,6 @@ export default function EcommercePage() {
   const [openFaq, setOpenFaq] = useState(null)
 
   useEffect(() => {
-    const stored = localStorage.getItem('caty-lang')
-    if (stored && T[stored]) setLang(stored)
     const id = setInterval(() => {
       const l = localStorage.getItem('caty-lang')
       if (l && T[l] && l !== lang) setLang(l)
