@@ -9,8 +9,7 @@ import { pageUrl, alternatesFor } from '../lib/localeUrls'
 
 const SLUG = 'google-shopping-feed'
 
-// Cifrele din sursa unică (src/lib/catalogStats.js, actualizată la build din
-// /api/public/catalog-stats — aceeași interogare ca aff-llms.txt). Nu hardcoda.
+// Cifrele vin din sursa unică de statistici a catalogului. Nu hardcoda.
 const N_MERCHANTS = String(MERCHANT_COUNT)
 const M_DOT = productsShortM('en')      // ex. „3.4M" — locale cu punct zecimal
 const M_COMMA = productsShortM('ro')    // ex. „3,4M" — locale cu virgulă
@@ -19,7 +18,7 @@ const MIL_COMMA = M_COMMA.slice(0, -1)
 
 const T = {
   en: {
-    meta: { title: 'Google Shopping Feed Optimisation — data-quality pipeline | CatyAI', desc: 'Most merchant feeds are structurally broken: placeholder prices, wrong identifiers, stale availability. CatyAI fixes the data itself — AI enrichment, versioned validation, golden records — before it reaches Google Shopping.' },
+    meta: { title: 'Google Shopping Feed Optimisation — data-quality pipeline | CatyAI', desc: 'Most merchant feeds are structurally broken: placeholder prices, wrong identifiers, stale availability. CatyAI fixes the data itself — AI-enriched, validated, deduplicated product data — before it reaches Google Shopping.' },
     badge: 'Google Shopping Feed',
     heroTitle: 'Google Shopping Feed Optimisation',
     heroSub: 'Google ranks and matches products based entirely on feed data. A dirty feed does not just underperform — it produces policy violations, disapprovals and wasted ad spend. CatyAI fixes the data itself, at scale, before it reaches Google.',
@@ -41,19 +40,19 @@ const T = {
     ],
     problemOutro: 'Google Shopping ranks and matches products based entirely on feed data. A dirty feed does not just underperform — it produces policy violations, disapprovals, and wasted ad spend.',
     pipeTitle: 'What CatyAI actually does',
-    pipeSub: 'CatyAI is a data-quality pipeline for product feeds. Not a labeling tool on top of campaign metrics — a system that fixes the data itself, at scale, before it reaches Google.',
+    pipeSub: 'CatyAI is a data-quality service for product feeds. Not a labeling tool on top of campaign metrics — it fixes the data itself, at scale, before it reaches Google.',
     steps: [
-      { n: '01', h: 'AI enrichment at scale', p: 'We process raw merchant feeds through an AI enrichment pipeline that rewrites and completes product data: clean titles with correct regional characters, structured attributes, accurate categorization, normalized brands. Over ' + MIL_DOT + ' million products processed to date, with a measured acceptance rate of ~95% against our validation rules.' },
-      { n: '02', h: 'Validation, not trust', p: 'Every enriched product passes through a versioned rules engine. Products that fail — hallucinated attributes, invalid structure, regional mismatches — are rejected or flagged, never silently published. Rules are versioned, so re-eligibility is deterministic: when a rule changes, affected products are automatically re-evaluated.' },
-      { n: '03', h: 'Golden records and deduplication', p: 'Products from multiple merchants are matched into single golden records. This is what makes real price comparison possible — and it requires the cleaning steps above, because matching on dirty identifiers produces garbage.' },
-      { n: '04', h: 'Feed hygiene at ingest', p: 'Placeholder prices, missing images, out-of-stock listings and non-creditable offers are filtered at ingestion, not patched later. A product that cannot be honestly listed does not enter the feed.' },
-      { n: '05', h: 'Continuous measurement', p: 'Enrichment quality is not assumed — it is measured on sampled cohorts with automated abort thresholds. If a processing batch degrades below the quality gate, the system stops itself before it burns budget on bad output.' },
+      { n: '01', h: 'Cleaner product data at scale', p: 'Your raw merchant feed comes back with clean titles in correct regional characters, complete attributes, accurate categories and normalized brands. Over ' + MIL_DOT + ' million products processed to date, with a measured acceptance rate of ~95%.' },
+      { n: '02', h: 'Validation, not trust', p: 'Every product is checked before it goes live. Products with invented attributes, invalid structure or regional mismatches are held back, never silently published — and are re-checked automatically when requirements change.' },
+      { n: '03', h: 'One product, one listing', p: 'The same product sold by several merchants is recognized as a single product. This is what makes real price comparison possible — and it only works on clean data.' },
+      { n: '04', h: 'Only honest listings', p: 'Placeholder prices, missing images, out-of-stock listings and non-creditable offers never make it into the feed. A product that cannot be honestly listed does not enter the feed.' },
+      { n: '05', h: 'Continuous measurement', p: 'Data quality is not assumed — it is measured continuously. If quality drops, processing stops before your budget is spent on bad output.' },
     ],
     whyTitle: 'Why this matters for Google Shopping',
     whyCards: [
       { h: 'Relevance', p: 'Complete, accurate attributes are how Google matches your products to queries.' },
       { h: 'Policy compliance', p: 'Misrepresentation and data-quality disapprovals almost always trace back to feed defects — placeholders, stale availability, wrong identifiers.' },
-      { h: 'Comparison readiness', p: 'Clean golden records are the prerequisite for any real price-comparison experience.' },
+      { h: 'Comparison readiness', p: 'Clean, deduplicated product data is the prerequisite for any real price-comparison experience.' },
     ],
     whoTitle: 'Who builds this',
     whoText: ['CatyAI is operated by the team behind PayAI-x, operating a Google-approved Comparison Shopping Service serving a network of ', N_MERCHANTS + ' merchants', '. The pipeline was built to solve our own feed-quality problems first — the tooling is the byproduct of operating a CSS, not the other way around.'],
@@ -66,10 +65,10 @@ const T = {
     ctaAlt: '+40 756 730 193',
     panelRaw: 'RAW MERCHANT FEED',
     panelClean: 'ENRICHED + VALIDATED',
-    panelGate: 'validation gate · versioned rules',
+    panelGate: 'checked before publishing',
   },
   ro: {
-    meta: { title: 'Optimizarea feed-ului Google Shopping — pipeline de calitate a datelor | CatyAI', desc: 'Majoritatea feed-urilor de comerciant sunt structural defecte: prețuri placeholder, identificatori greșiți, disponibilitate învechită. CatyAI repară datele în sine — enrichment AI, validare versionată, golden records — înainte să ajungă la Google Shopping.' },
+    meta: { title: 'Optimizarea feed-ului Google Shopping — pipeline de calitate a datelor | CatyAI', desc: 'Majoritatea feed-urilor de comerciant sunt structural defecte: prețuri placeholder, identificatori greșiți, disponibilitate învechită. CatyAI repară datele în sine — date de produs îmbogățite AI, validate și deduplicate — înainte să ajungă la Google Shopping.' },
     badge: 'Feed Google Shopping',
     heroTitle: 'Optimizarea feed-ului Google Shopping',
     heroSub: 'Google clasează și potrivește produsele exclusiv pe baza datelor din feed. Un feed murdar nu doar subperformează — produce încălcări de politici, respingeri și buget de ads irosit. CatyAI repară datele în sine, la scară, înainte să ajungă la Google.',
@@ -91,19 +90,19 @@ const T = {
     ],
     problemOutro: 'Google Shopping clasează și potrivește produsele exclusiv pe baza datelor din feed. Un feed murdar nu doar subperformează — produce încălcări de politici, respingeri și buget de ads irosit.',
     pipeTitle: 'Ce face CatyAI de fapt',
-    pipeSub: 'CatyAI este un pipeline de calitate a datelor pentru feed-uri de produse. Nu un tool de etichetare peste metricile de campanie — un sistem care repară datele în sine, la scară, înainte să ajungă la Google.',
+    pipeSub: 'CatyAI este un serviciu de calitate a datelor pentru feed-uri de produse. Nu un tool de etichetare peste metricile de campanie — repară datele în sine, la scară, înainte să ajungă la Google.',
     steps: [
-      { n: '01', h: 'Enrichment AI la scară', p: 'Procesăm feed-uri brute de comerciant printr-un pipeline de enrichment AI care rescrie și completează datele de produs: titluri curate cu caractere regionale corecte, atribute structurate, categorisire precisă, branduri normalizate. Peste ' + MIL_COMMA + ' milioane de produse procesate până acum, cu o rată de acceptare măsurată de ~95% față de regulile noastre de validare.' },
-      { n: '02', h: 'Validare, nu încredere', p: 'Fiecare produs enrichat trece printr-un motor de reguli versionat. Produsele care pică — atribute halucinate, structură invalidă, nepotriviri regionale — sunt respinse sau marcate, niciodată publicate pe furiș. Regulile sunt versionate, deci re-eligibilitatea e deterministică: când o regulă se schimbă, produsele afectate sunt re-evaluate automat.' },
-      { n: '03', h: 'Golden records și deduplicare', p: 'Produsele de la mai mulți comercianți sunt grupate în golden records unice. Asta face posibilă comparația reală de prețuri — și necesită pașii de curățare de mai sus, pentru că matchingul pe identificatori murdari produce gunoi.' },
-      { n: '04', h: 'Igiena feed-ului la ingest', p: 'Prețurile placeholder, imaginile lipsă, listările fără stoc și ofertele necreditabile sunt filtrate la ingest, nu peticite mai târziu. Un produs care nu poate fi listat onest nu intră în feed.' },
-      { n: '05', h: 'Măsurare continuă', p: 'Calitatea enrichment-ului nu e presupusă — e măsurată pe cohorte eșantionate cu praguri automate de abort. Dacă un batch de procesare degradează sub pragul de calitate, sistemul se oprește singur înainte să ardă buget pe output defect.' },
+      { n: '01', h: 'Date de produs curate, la scară', p: 'Feed-ul tău brut de comerciant se întoarce cu titluri curate, cu caractere regionale corecte, atribute complete, categorii precise și branduri normalizate. Peste ' + MIL_COMMA + ' milioane de produse procesate până acum, cu o rată de acceptare măsurată de ~95%.' },
+      { n: '02', h: 'Validare, nu încredere', p: 'Fiecare produs este verificat înainte să ajungă live. Produsele cu atribute inventate, structură invalidă sau nepotriviri regionale sunt oprite, niciodată publicate pe furiș — și sunt reverificate automat când cerințele se schimbă.' },
+      { n: '03', h: 'Un produs, o singură listare', p: 'Același produs vândut de mai mulți comercianți este recunoscut ca un singur produs. Asta face posibilă comparația reală de prețuri — și funcționează doar pe date curate.' },
+      { n: '04', h: 'Doar listări oneste', p: 'Prețurile placeholder, imaginile lipsă, listările fără stoc și ofertele necreditabile nu ajung niciodată în feed. Un produs care nu poate fi listat onest nu intră în feed.' },
+      { n: '05', h: 'Măsurare continuă', p: 'Calitatea datelor nu e presupusă — e măsurată continuu. Dacă scade calitatea, procesarea se oprește înainte ca bugetul tău să fie cheltuit pe output defect.' },
     ],
     whyTitle: 'De ce contează pentru Google Shopping',
     whyCards: [
       { h: 'Relevanță', p: 'Atribute complete și precise sunt modul în care Google potrivește produsele tale cu interogările.' },
       { h: 'Conformitate cu politicile', p: 'Respingerile pentru misrepresentation și calitatea datelor se trag aproape întotdeauna din defecte de feed — placeholder-e, disponibilitate învechită, identificatori greșiți.' },
-      { h: 'Pregătire pentru comparație', p: 'Golden records curate sunt prerechizitul oricărei experiențe reale de comparație de prețuri.' },
+      { h: 'Pregătire pentru comparație', p: 'Datele de produs curate și deduplicate sunt prerechizitul oricărei experiențe reale de comparație de prețuri.' },
     ],
     whoTitle: 'Cine construiește asta',
     whoText: ['CatyAI este operat de echipa din spatele PayAI-x, care operează un serviciu de comparare prețuri (CSS) aprobat de Google, deservind o rețea de ', N_MERCHANTS + ' de comercianți', '. Pipeline-ul a fost construit mai întâi pentru a ne rezolva propriile probleme de calitate a feed-ului — toolingul este un produs secundar al operării unui CSS, nu invers.'],
@@ -116,10 +115,10 @@ const T = {
     ctaAlt: '+40 756 730 193',
     panelRaw: 'FEED BRUT DE COMERCIANT',
     panelClean: 'ENRICHAT + VALIDAT',
-    panelGate: 'poartă de validare · reguli versionate',
+    panelGate: 'verificat înainte de publicare',
   },
   es: {
-    meta: { title: 'Optimización del feed de Google Shopping — pipeline de calidad de datos | CatyAI', desc: 'La mayoría de los feeds de comerciantes están estructuralmente rotos: precios placeholder, identificadores incorrectos, disponibilidad desactualizada. CatyAI repara los datos en sí — enriquecimiento IA, validación versionada, golden records — antes de que lleguen a Google Shopping.' },
+    meta: { title: 'Optimización del feed de Google Shopping — pipeline de calidad de datos | CatyAI', desc: 'La mayoría de los feeds de comerciantes están estructuralmente rotos: precios placeholder, identificadores incorrectos, disponibilidad desactualizada. CatyAI repara los datos en sí — datos de producto enriquecidos con IA, validados y deduplicados — antes de que lleguen a Google Shopping.' },
     badge: 'Feed de Google Shopping',
     heroTitle: 'Optimización del feed de Google Shopping',
     heroSub: 'Google clasifica y empareja productos basándose exclusivamente en los datos del feed. Un feed sucio no solo rinde peor — produce violaciones de políticas, rechazos y presupuesto publicitario desperdiciado. CatyAI repara los datos en sí, a escala, antes de que lleguen a Google.',
@@ -141,19 +140,19 @@ const T = {
     ],
     problemOutro: 'Google Shopping clasifica y empareja productos basándose exclusivamente en los datos del feed. Un feed sucio no solo rinde peor — produce violaciones de políticas, rechazos y presupuesto publicitario desperdiciado.',
     pipeTitle: 'Lo que CatyAI hace realmente',
-    pipeSub: 'CatyAI es un pipeline de calidad de datos para feeds de productos. No una herramienta de etiquetado sobre métricas de campaña — un sistema que repara los datos en sí, a escala, antes de que lleguen a Google.',
+    pipeSub: 'CatyAI es un servicio de calidad de datos para feeds de productos. No una herramienta de etiquetado sobre métricas de campaña — repara los datos en sí, a escala, antes de que lleguen a Google.',
     steps: [
-      { n: '01', h: 'Enriquecimiento con IA a escala', p: 'Procesamos feeds brutos de comerciantes a través de un pipeline de enriquecimiento con IA que reescribe y completa los datos del producto: títulos limpios con caracteres regionales correctos, atributos estructurados, categorización precisa, marcas normalizadas. Más de ' + MIL_COMMA + ' millones de productos procesados hasta la fecha, con una tasa de aceptación medida de ~95% según nuestras reglas de validación.' },
-      { n: '02', h: 'Validación, no confianza', p: 'Cada producto enriquecido pasa por un motor de reglas versionado. Los productos que fallan — atributos alucinados, estructura inválida, discrepancias regionales — son rechazados o marcados, nunca publicados silenciosamente. Las reglas están versionadas, por lo que la re-elegibilidad es determinista: cuando una regla cambia, los productos afectados se reevalúan automáticamente.' },
-      { n: '03', h: 'Golden records y deduplicación', p: 'Los productos de múltiples comerciantes se agrupan en golden records únicos. Esto hace posible la comparación real de precios — y requiere los pasos de limpieza anteriores, porque el matching sobre identificadores sucios produce basura.' },
-      { n: '04', h: 'Higiene del feed en la ingesta', p: 'Los precios placeholder, las imágenes ausentes, los listados sin stock y las ofertas no acreditables se filtran en la ingesta, no se parchean después. Un producto que no puede listarse honestamente no entra en el feed.' },
-      { n: '05', h: 'Medición continua', p: 'La calidad del enriquecimiento no se asume — se mide en cohortes muestreadas con umbrales automáticos de aborto. Si un lote de procesamiento se degrada por debajo del umbral de calidad, el sistema se detiene solo antes de quemar presupuesto en output defectuoso.' },
+      { n: '01', h: 'Datos de producto limpios a escala', p: 'Tu feed bruto de comerciante vuelve con títulos limpios con caracteres regionales correctos, atributos completos, categorías precisas y marcas normalizadas. Más de ' + MIL_COMMA + ' millones de productos procesados hasta la fecha, con una tasa de aceptación medida de ~95%.' },
+      { n: '02', h: 'Validación, no confianza', p: 'Cada producto se verifica antes de publicarse. Los productos con atributos inventados, estructura inválida o discrepancias regionales se retienen, nunca se publican silenciosamente — y se vuelven a verificar automáticamente cuando cambian los requisitos.' },
+      { n: '03', h: 'Un producto, un listado', p: 'El mismo producto vendido por varios comerciantes se reconoce como un único producto. Esto hace posible la comparación real de precios — y solo funciona con datos limpios.' },
+      { n: '04', h: 'Solo listados honestos', p: 'Los precios placeholder, las imágenes ausentes, los listados sin stock y las ofertas no acreditables nunca llegan al feed. Un producto que no puede listarse honestamente no entra en el feed.' },
+      { n: '05', h: 'Medición continua', p: 'La calidad de los datos no se asume — se mide de forma continua. Si la calidad baja, el procesamiento se detiene antes de gastar tu presupuesto en output defectuoso.' },
     ],
     whyTitle: 'Por qué importa para Google Shopping',
     whyCards: [
       { h: 'Relevancia', p: 'Los atributos completos y precisos son la forma en que Google empareja tus productos con las consultas.' },
       { h: 'Cumplimiento de políticas', p: 'Los rechazos por misrepresentation y calidad de datos casi siempre se remontan a defectos del feed — placeholders, disponibilidad desactualizada, identificadores incorrectos.' },
-      { h: 'Preparación para la comparación', p: 'Los golden records limpios son el prerrequisito de cualquier experiencia real de comparación de precios.' },
+      { h: 'Preparación para la comparación', p: 'Los datos de producto limpios y deduplicados son el prerrequisito de cualquier experiencia real de comparación de precios.' },
     ],
     whoTitle: 'Quién construye esto',
     whoText: ['CatyAI es operado por el equipo detrás de PayAI-x, que opera un servicio de comparación de precios (CSS) aprobado por Google, sirviendo a una red de ', N_MERCHANTS + ' comerciantes', '. El pipeline se construyó primero para resolver nuestros propios problemas de calidad de feed — la herramienta es un subproducto de operar un CSS, no al revés.'],
@@ -166,10 +165,10 @@ const T = {
     ctaAlt: '+40 756 730 193',
     panelRaw: 'FEED BRUTO DEL COMERCIANTE',
     panelClean: 'ENRIQUECIDO + VALIDADO',
-    panelGate: 'control de validación · reglas versionadas',
+    panelGate: 'verificado antes de publicar',
   },
   pt: {
-    meta: { title: 'Otimização do feed do Google Shopping — pipeline de qualidade de dados | CatyAI', desc: 'A maioria dos feeds de comerciantes está estruturalmente quebrada: preços placeholder, identificadores errados, disponibilidade desatualizada. A CatyAI corrige os próprios dados — enriquecimento IA, validação versionada, golden records — antes de chegarem ao Google Shopping.' },
+    meta: { title: 'Otimização do feed do Google Shopping — pipeline de qualidade de dados | CatyAI', desc: 'A maioria dos feeds de comerciantes está estruturalmente quebrada: preços placeholder, identificadores errados, disponibilidade desatualizada. A CatyAI corrige os próprios dados — dados de produto enriquecidos com IA, validados e deduplicados — antes de chegarem ao Google Shopping.' },
     badge: 'Feed do Google Shopping',
     heroTitle: 'Otimização do feed do Google Shopping',
     heroSub: 'O Google classifica e corresponde produtos com base exclusiva nos dados do feed. Um feed sujo não apenas tem desempenho inferior — produz violações de políticas, reprovações e orçamento de anúncios desperdiçado. A CatyAI corrige os próprios dados, em escala, antes de chegarem ao Google.',
@@ -191,19 +190,19 @@ const T = {
     ],
     problemOutro: 'O Google Shopping classifica e corresponde produtos com base exclusiva nos dados do feed. Um feed sujo não apenas tem desempenho inferior — produz violações de políticas, reprovações e orçamento de anúncios desperdiçado.',
     pipeTitle: 'O que a CatyAI faz realmente',
-    pipeSub: 'A CatyAI é um pipeline de qualidade de dados para feeds de produtos. Não uma ferramenta de rotulagem sobre métricas de campanha — um sistema que corrige os próprios dados, em escala, antes de chegarem ao Google.',
+    pipeSub: 'A CatyAI é um serviço de qualidade de dados para feeds de produtos. Não uma ferramenta de rotulagem sobre métricas de campanha — corrige os próprios dados, em escala, antes de chegarem ao Google.',
     steps: [
-      { n: '01', h: 'Enriquecimento com IA em escala', p: 'Processamos feeds brutos de comerciantes através de um pipeline de enriquecimento com IA que reescreve e completa os dados do produto: títulos limpos com caracteres regionais corretos, atributos estruturados, categorização precisa, marcas normalizadas. Mais de ' + MIL_COMMA + ' milhões de produtos processados até à data, com uma taxa de aceitação medida de ~95% face às nossas regras de validação.' },
-      { n: '02', h: 'Validação, não confiança', p: 'Cada produto enriquecido passa por um motor de regras versionado. Produtos que falham — atributos alucinados, estrutura inválida, discrepâncias regionais — são rejeitados ou sinalizados, nunca publicados silenciosamente. As regras são versionadas, pelo que a reelegibilidade é determinística: quando uma regra muda, os produtos afetados são automaticamente reavaliados.' },
-      { n: '03', h: 'Golden records e deduplicação', p: 'Produtos de múltiplos comerciantes são agrupados em golden records únicos. Isto torna possível a comparação real de preços — e requer os passos de limpeza acima, porque o matching sobre identificadores sujos produz lixo.' },
-      { n: '04', h: 'Higiene do feed na ingestão', p: 'Preços placeholder, imagens em falta, listagens sem stock e ofertas não creditáveis são filtrados na ingestão, não corrigidos depois. Um produto que não pode ser listado honestamente não entra no feed.' },
-      { n: '05', h: 'Medição contínua', p: 'A qualidade do enriquecimento não é presumida — é medida em coortes amostradas com limiares automáticos de aborto. Se um lote de processamento degradar abaixo do limiar de qualidade, o sistema para-se a si próprio antes de queimar orçamento em output defeituoso.' },
+      { n: '01', h: 'Dados de produto limpos em escala', p: 'O teu feed bruto de comerciante volta com títulos limpos com caracteres regionais corretos, atributos completos, categorias precisas e marcas normalizadas. Mais de ' + MIL_COMMA + ' milhões de produtos processados até hoje, com uma taxa de aceitação medida de ~95%.' },
+      { n: '02', h: 'Validação, não confiança', p: 'Cada produto é verificado antes de ser publicado. Produtos com atributos inventados, estrutura inválida ou discrepâncias regionais são retidos, nunca publicados silenciosamente — e são reverificados automaticamente quando os requisitos mudam.' },
+      { n: '03', h: 'Um produto, uma listagem', p: 'O mesmo produto vendido por vários comerciantes é reconhecido como um único produto. Isto torna possível a comparação real de preços — e só funciona com dados limpos.' },
+      { n: '04', h: 'Apenas listagens honestas', p: 'Preços placeholder, imagens em falta, listagens sem stock e ofertas não creditáveis nunca chegam ao feed. Um produto que não pode ser listado honestamente não entra no feed.' },
+      { n: '05', h: 'Medição contínua', p: 'A qualidade dos dados não é presumida — é medida continuamente. Se a qualidade baixar, o processamento para antes de o teu orçamento ser gasto em output defeituoso.' },
     ],
     whyTitle: 'Por que importa para o Google Shopping',
     whyCards: [
       { h: 'Relevância', p: 'Atributos completos e precisos são a forma como o Google corresponde os seus produtos às consultas.' },
       { h: 'Conformidade com políticas', p: 'As reprovações por misrepresentation e qualidade de dados quase sempre remontam a defeitos do feed — placeholders, disponibilidade desatualizada, identificadores errados.' },
-      { h: 'Prontidão para comparação', p: 'Golden records limpos são o pré-requisito de qualquer experiência real de comparação de preços.' },
+      { h: 'Prontidão para comparação', p: 'Dados de produto limpos e deduplicados são o pré-requisito de qualquer experiência real de comparação de preços.' },
     ],
     whoTitle: 'Quem constrói isto',
     whoText: ['A CatyAI é operada pela equipa por trás da PayAI-x, que opera um serviço de comparação de preços (CSS) aprovado pela Google, servindo uma rede de ', N_MERCHANTS + ' comerciantes', '. O pipeline foi construído primeiro para resolver os nossos próprios problemas de qualidade de feed — a ferramenta é um subproduto de operar um CSS, não o contrário.'],
@@ -216,10 +215,10 @@ const T = {
     ctaAlt: '+40 756 730 193',
     panelRaw: 'FEED BRUTO DO COMERCIANTE',
     panelClean: 'ENRIQUECIDO + VALIDADO',
-    panelGate: 'porta de validação · regras versionadas',
+    panelGate: 'verificado antes de publicar',
   },
   fr: {
-    meta: { title: 'Optimisation du flux Google Shopping — pipeline de qualité de données | CatyAI', desc: 'La plupart des flux marchands sont structurellement cassés : prix placeholder, identifiants erronés, disponibilité obsolète. CatyAI répare les données elles-mêmes — enrichissement IA, validation versionnée, golden records — avant qu\'elles n\'atteignent Google Shopping.' },
+    meta: { title: 'Optimisation du flux Google Shopping — pipeline de qualité de données | CatyAI', desc: 'La plupart des flux marchands sont structurellement cassés : prix placeholder, identifiants erronés, disponibilité obsolète. CatyAI répare les données elles-mêmes — données produit enrichies par IA, validées et dédupliquées — avant qu\'elles n\'atteignent Google Shopping.' },
     badge: 'Flux Google Shopping',
     heroTitle: 'Optimisation du flux Google Shopping',
     heroSub: 'Google classe et associe les produits exclusivement sur la base des données du flux. Un flux sale ne sous-performe pas seulement — il produit des violations de règles, des refus et du budget publicitaire gaspillé. CatyAI répare les données elles-mêmes, à grande échelle, avant qu\'elles n\'atteignent Google.',
@@ -241,19 +240,19 @@ const T = {
     ],
     problemOutro: 'Google Shopping classe et associe les produits exclusivement sur la base des données du flux. Un flux sale ne sous-performe pas seulement — il produit des violations de règles, des refus et du budget publicitaire gaspillé.',
     pipeTitle: 'Ce que CatyAI fait réellement',
-    pipeSub: 'CatyAI est un pipeline de qualité de données pour flux produits. Pas un outil d\'étiquetage par-dessus des métriques de campagne — un système qui répare les données elles-mêmes, à grande échelle, avant qu\'elles n\'atteignent Google.',
+    pipeSub: 'CatyAI est un service de qualité de données pour flux produits. Pas un outil d\'étiquetage par-dessus des métriques de campagne — il répare les données elles-mêmes, à grande échelle, avant qu\'elles n\'atteignent Google.',
     steps: [
-      { n: '01', h: 'Enrichissement IA à grande échelle', p: 'Nous traitons les flux bruts des marchands via un pipeline d\'enrichissement IA qui réécrit et complète les données produit : titres propres avec caractères régionaux corrects, attributs structurés, catégorisation précise, marques normalisées. Plus de ' + MIL_COMMA + ' millions de produits traités à ce jour, avec un taux d\'acceptation mesuré de ~95 % selon nos règles de validation.' },
-      { n: '02', h: 'Validation, pas confiance', p: 'Chaque produit enrichi passe par un moteur de règles versionné. Les produits qui échouent — attributs hallucinés, structure invalide, incohérences régionales — sont rejetés ou signalés, jamais publiés silencieusement. Les règles sont versionnées, donc la rééligibilité est déterministe : quand une règle change, les produits affectés sont automatiquement réévalués.' },
-      { n: '03', h: 'Golden records et déduplication', p: 'Les produits de plusieurs marchands sont regroupés en golden records uniques. C\'est ce qui rend possible la comparaison réelle des prix — et cela exige les étapes de nettoyage ci-dessus, car le matching sur des identifiants sales produit des déchets.' },
-      { n: '04', h: 'Hygiène du flux à l\'ingestion', p: 'Les prix placeholder, les images manquantes, les annonces sans stock et les offres non créditables sont filtrés à l\'ingestion, pas corrigés plus tard. Un produit qui ne peut pas être listé honnêtement n\'entre pas dans le flux.' },
-      { n: '05', h: 'Mesure continue', p: 'La qualité de l\'enrichissement n\'est pas supposée — elle est mesurée sur des cohortes échantillonnées avec des seuils d\'abandon automatiques. Si un lot de traitement se dégrade sous le seuil de qualité, le système s\'arrête de lui-même avant de brûler du budget sur un output défectueux.' },
+      { n: '01', h: 'Des données produit propres, à grande échelle', p: 'Votre flux marchand brut revient avec des titres propres aux caractères régionaux corrects, des attributs complets, des catégories précises et des marques normalisées. Plus de ' + MIL_COMMA + ' millions de produits traités à ce jour, avec un taux d\'acceptation mesuré de ~95 %.' },
+      { n: '02', h: 'Validation, pas confiance', p: 'Chaque produit est vérifié avant sa mise en ligne. Les produits aux attributs inventés, à la structure invalide ou aux incohérences régionales sont retenus, jamais publiés en silence — et revérifiés automatiquement quand les exigences changent.' },
+      { n: '03', h: 'Un produit, une annonce', p: 'Le même produit vendu par plusieurs marchands est reconnu comme un seul produit. C\'est ce qui rend possible la comparaison réelle des prix — et cela ne fonctionne que sur des données propres.' },
+      { n: '04', h: 'Uniquement des annonces honnêtes', p: 'Les prix placeholder, les images manquantes, les annonces sans stock et les offres non créditables n\'entrent jamais dans le flux. Un produit qui ne peut pas être listé honnêtement n\'entre pas dans le flux.' },
+      { n: '05', h: 'Mesure continue', p: 'La qualité des données n\'est pas supposée — elle est mesurée en continu. Si la qualité baisse, le traitement s\'arrête avant que votre budget ne soit dépensé sur un résultat défectueux.' },
     ],
     whyTitle: 'Pourquoi c\'est important pour Google Shopping',
     whyCards: [
       { h: 'Pertinence', p: 'Des attributs complets et précis sont la manière dont Google associe vos produits aux requêtes.' },
       { h: 'Conformité aux règles', p: 'Les refus pour misrepresentation et qualité des données remontent presque toujours à des défauts du flux — placeholders, disponibilité obsolète, identifiants erronés.' },
-      { h: 'Préparation à la comparaison', p: 'Des golden records propres sont le prérequis de toute expérience réelle de comparaison de prix.' },
+      { h: 'Préparation à la comparaison', p: 'Des données produit propres et dédupliquées sont le prérequis de toute expérience réelle de comparaison de prix.' },
     ],
     whoTitle: 'Qui construit cela',
     whoText: ['CatyAI est opéré par l\'équipe derrière PayAI-x, qui exploite un service de comparaison de prix (CSS) approuvé par Google, au service d\'un réseau de ', N_MERCHANTS + ' marchands', '. Le pipeline a d\'abord été construit pour résoudre nos propres problèmes de qualité de flux — l\'outil est un sous-produit de l\'exploitation d\'un CSS, pas l\'inverse.'],
@@ -264,17 +263,17 @@ const T = {
     ctaSub: 'Écrivez-nous à contact@catyai.io ou appelez le +40 756 730 193 — nous parlons de votre catalogue et de l\'offre adaptée.',
     ctaCta: 'contact@catyai.io',
     ctaAlt: '+40 756 730 193',
-    panelRaw: 'FLUX MARCHAND BRUT',
+    panelRaw: 'Flux marchand brut',
     panelClean: 'ENRICHI + VALIDÉ',
-    panelGate: 'contrôle de validation · règles versionnées',
+    panelGate: 'vérifié avant publication',
   },
 }
 
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', name: 'CatyAI', url: 'https://catyai.io', description: 'Data-quality pipeline for product feeds: AI enrichment, versioned validation, golden records and feed hygiene for Google Shopping.', parentOrganization: { '@type': 'Organization', name: 'PayAi-X FZE' } },
-    { '@type': 'Service', name: 'Google Shopping Feed Optimisation', serviceType: 'Product feed data-quality pipeline', provider: { '@type': 'Organization', name: 'CatyAI' }, areaServed: 'EU', description: 'AI enrichment at scale, versioned validation rules, golden records and deduplication, feed hygiene at ingest and continuous quality measurement — over ' + MIL_DOT + ' million products processed with a ~95% measured acceptance rate, operated by the team behind the PayAI-x CSS, a Google-approved Comparison Shopping Service serving a network of ' + N_MERCHANTS + ' merchants.' },
+    { '@type': 'Organization', name: 'CatyAI', url: 'https://catyai.io', description: 'Data-quality service for product feeds: AI-enriched, validated, deduplicated product data for Google Shopping.', parentOrganization: { '@type': 'Organization', name: 'PAYAI-X S.R.L.' } },
+    { '@type': 'Service', name: 'Google Shopping Feed Optimisation', serviceType: 'Product feed data-quality service', provider: { '@type': 'Organization', name: 'CatyAI' }, areaServed: 'EU', description: 'Cleaner, validated and deduplicated product data, honest listings only and continuously measured quality — over ' + MIL_DOT + ' million products processed with a ~95% measured acceptance rate, operated by the team behind the PayAI-x CSS, a Google-approved Comparison Shopping Service serving a network of ' + N_MERCHANTS + ' merchants.' },
   ],
 }
 
@@ -335,14 +334,12 @@ function FeedPanel({ t }) {
 // `locale` vine din rută: /ro/google-shopping-feed → 'ro' (limba e fixată de URL,
 // nu de localStorage); /google-shopping-feed → undefined (comportamentul vechi).
 export default function GoogleShoppingFeed({ locale }) {
-  const [lang, setLang] = useState(locale || 'en')
+  const [lang, setLang] = useState(() => {
+    if (locale) return locale
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved && T[saved] ? saved : 'en'
+  })
   const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    if (locale) return
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved && T[saved]) setLang(saved)
-  }, [locale])
 
   useEffect(() => { if (!locale) localStorage.setItem('catyai_lang', lang) }, [lang, locale])
 

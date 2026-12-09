@@ -12,13 +12,13 @@ const translations = {
     feature2desc: 'Google Calendar sync. Real-time availability. WhatsApp confirmations & reminders.',
     feature3: 'Generates documents',
     feature3desc: 'Quotes, invoices, booking confirmations as PDF. Sent directly in WhatsApp.',
-    feature4: 'Blocks scams with FraudAI',
+    feature4: 'Blocks scams with anti-fraud protection',
     feature4desc: '8 detection modules: phishing, fake urgency, impersonation. Protects before you see.',
     cta: 'Try Demo on WhatsApp',
     ctaSecondary: 'Book Demo Call',
     trust: '500 conversations/month FREE. No credit card.',
     demoNumber: 'Send "demo" to +40 750 195 048',
-    testimonial: '"Caty handles 80% of my customer inquiries. I just review bookings in the morning."',
+    testimonial: '"Caty handles most of my customer inquiries. I just review bookings in the morning."',
     testimonialAuthor: '— Dr. Ion, Dental Clinic'
   },
   ro: {
@@ -32,13 +32,13 @@ const translations = {
     feature2desc: 'Sincronizare Google Calendar. Disponibilitate în timp real. Confirmări și remindere pe WhatsApp.',
     feature3: 'Generează documente',
     feature3desc: 'Oferte, facturi, confirmări rezervări ca PDF. Trimise direct în WhatsApp.',
-    feature4: 'Blochează escrocherii cu FraudAI',
+    feature4: 'Blochează escrocheriile cu protecție anti-fraudă',
     feature4desc: '8 module de detecție: phishing, urgențe false, impersonare. Te protejează înainte să vezi.',
     cta: 'Încearcă Demo pe WhatsApp',
     ctaSecondary: 'Programează Demo',
     trust: '500 conversații/lună GRATUIT. Fără card bancar.',
     demoNumber: 'Trimite "demo" la +40 750 195 048',
-    testimonial: '"Caty gestionează 80% din solicitările clienților mei. Doar verific programările dimineața."',
+    testimonial: '"Caty gestionează majoritatea solicitărilor clienților mei. Doar verific programările dimineața."',
     testimonialAuthor: '— Dr. Ion, Clinică Dentară'
   },
   es: {
@@ -52,13 +52,13 @@ const translations = {
     feature2desc: 'Sincronización con Google Calendar. Disponibilidad en tiempo real. Confirmaciones y recordatorios por WhatsApp.',
     feature3: 'Genera documentos',
     feature3desc: 'Presupuestos, facturas, confirmaciones de reserva como PDF. Enviados directamente en WhatsApp.',
-    feature4: 'Bloquea estafas con FraudAI',
+    feature4: 'Bloquea estafas con protección antifraude',
     feature4desc: '8 módulos de detección: phishing, urgencia falsa, suplantación. Te protege antes de que lo veas.',
     cta: 'Prueba Demo en WhatsApp',
     ctaSecondary: 'Reservar Demo',
     trust: '500 conversaciones/mes GRATIS. Sin tarjeta de crédito.',
     demoNumber: 'Envía "demo" al +40 750 195 048',
-    testimonial: '"Caty gestiona el 80% de las consultas de mis clientes. Solo reviso las citas por la mañana."',
+    testimonial: '"Caty gestiona la mayoría de las consultas de mis clientes. Solo reviso las citas por la mañana."',
     testimonialAuthor: '— Dr. Ion, Clínica Dental'
   },
   pt: {
@@ -72,13 +72,13 @@ const translations = {
     feature2desc: 'Sincronização com Google Calendar. Disponibilidade em tempo real. Confirmações e lembretes no WhatsApp.',
     feature3: 'Gera documentos',
     feature3desc: 'Orçamentos, faturas, confirmações de reserva como PDF. Enviados diretamente no WhatsApp.',
-    feature4: 'Bloqueia golpes com FraudAI',
+    feature4: 'Bloqueia golpes com proteção antifraude',
     feature4desc: '8 módulos de detecção: phishing, urgência falsa, impersonação. Protege antes de você ver.',
     cta: 'Experimente Demo no WhatsApp',
     ctaSecondary: 'Agendar Demo',
     trust: '500 conversas/mês GRÁTIS. Sem cartão de crédito.',
     demoNumber: 'Envie "demo" para +40 750 195 048',
-    testimonial: '"Caty gerencia 80% das consultas dos meus clientes. Só verifico os agendamentos de manhã."',
+    testimonial: '"Caty gerencia a maioria das consultas dos meus clientes. Só verifico os agendamentos de manhã."',
     testimonialAuthor: '— Dr. Ion, Clínica Odontológica'
   },
   fr: {
@@ -92,13 +92,13 @@ const translations = {
     feature2desc: 'Synchronisation Google Calendar. Disponibilité en temps réel. Confirmations et rappels sur WhatsApp.',
     feature3: 'Génère des documents',
     feature3desc: 'Devis, factures, confirmations de réservation en PDF. Envoyés directement dans WhatsApp.',
-    feature4: 'Bloque les arnaques avec FraudAI',
+    feature4: 'Bloque les arnaques avec la protection anti-fraude',
     feature4desc: '8 modules de détection: phishing, fausse urgence, usurpation. Vous protège avant de voir.',
     cta: 'Essayez la Démo sur WhatsApp',
     ctaSecondary: 'Réserver une Démo',
     trust: '500 conversations/mois GRATUIT. Sans carte bancaire.',
     demoNumber: 'Envoyez "demo" au +40 750 195 048',
-    testimonial: '"Caty gère 80% des demandes de mes clients. Je vérifie juste les rendez-vous le matin."',
+    testimonial: '"Caty gère la plupart des demandes de mes clients. Je vérifie juste les rendez-vous le matin."',
     testimonialAuthor: '— Dr. Ion, Cabinet Dentaire'
   }
 }

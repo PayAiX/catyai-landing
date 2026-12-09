@@ -9,29 +9,28 @@ const INDUSTRIES = [
     id: 'healthcare',
     label: 'Healthcare',
     icon: '🏥',
-    headline: 'GDPR-compliant AI for clinics & hospitals',
-    body: 'CatyAI structures your clinic\'s NAP data, services, and availability into verified AI-readable records. Patients asking ChatGPT or Perplexity for specialists in your area get directed to you — with accurate hours, verified credentials, and GDPR-compliant data handling throughout.',
+    headline: 'AI for clinics & hospitals',
+    body: 'CatyAI structures your clinic\'s NAP data, services, and availability into verified AI-readable records. Patients asking ChatGPT or Perplexity for specialists in your area get directed to you — with accurate hours and verified credentials.',
     highlights: [
-      'GDPR Article 9 compliant data handling',
       'Verified practitioner credentials in AI answers',
       'Appointment availability synced to LLM crawlers',
       'Multi-location clinic NAP management',
     ],
-    metric: { num: '+34%', label: 'LLM visibility uplift for healthcare clients' },
+    metric: { num: 'Visible', label: 'Accurate clinic data in AI answers' },
   },
   {
     id: 'enterprise',
     label: 'Enterprise SaaS',
     icon: '🏢',
-    headline: 'SOC2-ready AI infrastructure at scale',
+    headline: 'Enterprise-grade AI infrastructure at scale',
     body: 'Deploy CatyAI across your entire product suite with enterprise-grade controls: SSO, audit logs, role-based access, and dedicated infrastructure. Your AI visibility strategy operates under your compliance framework — not around it.',
     highlights: [
-      'SOC 2 Type II certified infrastructure',
+      'Security practices aligned with industry standards',
       'SSO via Okta, Azure AD, or Google Workspace',
       'Full audit trail for every data operation',
       'Dedicated VPC deployment option',
     ],
-    metric: { num: '-60%', label: 'L1 support cost reduction via AI deflection' },
+    metric: { num: 'Fewer', label: 'Repetitive tier-1 questions for your team' },
   },
   {
     id: 'ecommerce',
@@ -45,39 +44,37 @@ const INDUSTRIES = [
       'Abandoned cart recovery via WhatsApp AI',
       'Multi-marketplace NAP consistency',
     ],
-    metric: { num: '100%', label: 'Verified data accuracy across all AI engines' },
+    metric: { num: 'Verified', label: 'Product data that AI engines can rely on' },
   },
 ]
 
 const CASE_STUDIES = [
   {
-    metric: '+34%',
+    metric: 'Visibility',
     desc: 'LLM Visibility',
-    detail: 'Healthcare clinic chain gained 34% more AI-referred patient inquiries in 90 days after deploying NAP Protocol.',
+    detail: 'Clinics publish verified business data so AI assistants can point patients to accurate hours, services and locations.',
     tag: 'Healthcare',
   },
   {
-    metric: '-60%',
-    desc: 'L1 Support Costs',
-    detail: 'Enterprise SaaS company reduced tier-1 support volume by 60% using CatyAI\'s AI deflection layer.',
+    metric: 'Support',
+    desc: 'L1 Support Load',
+    detail: 'SaaS teams let CatyAI answer common tier-1 questions so their support staff can focus on complex cases.',
     tag: 'Enterprise',
   },
   {
-    metric: '100%',
-    desc: 'Verified Data Accuracy',
-    detail: 'E-commerce retailer achieved zero NAP inconsistencies across 9 AI crawlers after 30 days of continuous sync.',
+    metric: 'Consistency',
+    desc: 'Verified Data',
+    detail: 'Retailers keep store name, address, phone and product data consistent across AI crawlers through continuous sync.',
     tag: 'E-commerce',
   },
 ]
 
 export default function SolutionsPage() {
-  const [lang, setLang] = useState('en')
+  const [lang, setLang] = useState(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved ? saved : 'en'
+  })
   const [activeTab, setActiveTab] = useState('healthcare')
-
-  useEffect(() => {
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved) setLang(saved)
-  }, [])
 
   useEffect(() => {
     localStorage.setItem('catyai_lang', lang)
@@ -89,7 +86,7 @@ export default function SolutionsPage() {
     <>
       <SEO
         title="Solutions — Built for Your Industry | CatyAI"
-        description="AI infrastructure tailored for Healthcare, Enterprise SaaS, and E-commerce. GDPR-compliant, SOC2-ready, and built for scale."
+        description="AI infrastructure tailored for Healthcare, Enterprise SaaS, and E-commerce, built for scale."
         canonical="https://catyai.io/solutions"
       />
       <style>{`
@@ -440,12 +437,12 @@ export default function SolutionsPage() {
       {/* Case Studies */}
       <section className="sol-section">
         <div className="sol-container" style={{ textAlign: 'center' }}>
-          <div className="sol-label">Proven Results</div>
+          <div className="sol-label">Use Cases</div>
           <h2 className="sol-title" style={{ margin: '0 auto 0.5rem' }}>
-            Real numbers from<br /><em>real deployments.</em>
+            What teams use<br /><em>CatyAI for.</em>
           </h2>
           <p className="sol-desc" style={{ margin: '0 auto 0' }}>
-            Every metric below comes from a live CatyAI deployment measured over a minimum 90-day window.
+            Typical ways businesses in each industry put CatyAI to work.
           </p>
           <div className="sol-case-grid">
             {CASE_STUDIES.map((c) => (

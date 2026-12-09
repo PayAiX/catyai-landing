@@ -5,18 +5,18 @@ import FooterV9 from '../components/FooterV9'
 import GlobalHeader from '../components/GlobalHeader'
 
 const COMPLIANCE = [
-  { icon: '🛡️', title: 'SOC2 Ready', desc: 'Enterprise-grade access controls and strict audit logging across all CatyAI production systems.', tag: 'Enterprise Security' },
-  { icon: '🇪🇺', title: 'GDPR Compliant', desc: 'Absolute EU data residency and rigorous processing standards. DPA available for enterprise clients.', tag: 'EU Data Residency' },
-  { icon: '🤖', title: 'EU AI Act Ready', desc: 'Built from the ground up to comply with upcoming AI transparency regulations and high-risk AI requirements.', tag: 'AI Transparency' },
+  { icon: '🛡️', title: 'Security practices aligned with industry standards', desc: 'Enterprise-grade access controls and strict audit logging across all CatyAI production systems.', tag: 'Enterprise Security' },
+  { icon: '🇪🇺', title: 'Data Protection', desc: 'We process data with respect for your rights. Details in our privacy policy; DPA available for enterprise clients.', tag: 'Privacy' },
+  { icon: '🤖', title: 'AI Transparency', desc: 'Built with transparency of AI-generated answers in mind.', tag: 'AI Transparency' },
 ]
 
 const DATA_ISOLATION = [
-  { label: 'Private Qdrant vector cluster per tenant', icon: '🗄️' },
-  { label: 'Zero cross-tenant data access', icon: '🚫' },
+  { label: 'Private, isolated data environment per tenant', icon: '🗄️' },
+  { label: 'Tenant data kept separate', icon: '🚫' },
   { label: 'Data never used to train public LLMs', icon: '🔒' },
   { label: 'Encryption at rest (AES-256) and in transit (TLS 1.3)', icon: '🔐' },
-  { label: 'Audit logs retained 90 days, exportable on request', icon: '📋' },
-  { label: 'Right to erasure processed within 72 hours', icon: '✅' },
+  { label: 'Audit logs exportable on request', icon: '📋' },
+  { label: 'Right to erasure on request', icon: '✅' },
 ]
 
 const ARCH_LAYERS = [
@@ -24,17 +24,15 @@ const ARCH_LAYERS = [
   { label: 'WAF / DDoS Protection', bg: 'rgba(200,161,101,0.05)' },
   { label: 'Auth Layer (JWT + RBAC)', bg: 'rgba(16,185,129,0.05)' },
   { label: 'API Gateway (rate-limited)', bg: 'rgba(99,102,241,0.07)' },
-  { label: 'Qdrant Vector Cluster (per tenant)', bg: 'rgba(200,161,101,0.05)' },
+  { label: 'Isolated Data Environment (per tenant)', bg: 'rgba(200,161,101,0.05)' },
   { label: 'Encrypted Object Storage (AES-256)', bg: 'rgba(16,185,129,0.05)' },
 ]
 
 export default function CompanyPage() {
-  const [lang, setLang] = useState('en')
-
-  useEffect(() => {
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved) setLang(saved)
-  }, [])
+  const [lang, setLang] = useState(() => {
+    if (typeof window === 'undefined') return 'en'
+    return localStorage.getItem('catyai_lang') || 'en'
+  })
 
   useEffect(() => {
     localStorage.setItem('catyai_lang', lang)
@@ -44,7 +42,7 @@ export default function CompanyPage() {
     <>
       <SEO
         title="Company — Engineered for Absolute Trust | CatyAI"
-        description="Built by PayAi-X FZE in Dubai, CatyAI is the enterprise AI infrastructure engineered for absolute trust. SOC2, GDPR, and EU AI Act ready from day one."
+        description="Operated by PAYAI-X S.R.L. (Romania), CatyAI is the enterprise AI infrastructure engineered for absolute trust. Security practices aligned with industry standards and privacy by design."
         url="https://catyai.io/company"
       />
       <style>{`
@@ -288,16 +286,16 @@ export default function CompanyPage() {
 
             {/* Left: copy */}
             <div className="co-hero-text">
-              <div className="co-badge"><span>⬡</span> PayAi-X FZE · Dubai, UAE</div>
+              <div className="co-badge"><span>⬡</span> PAYAI-X S.R.L. · Bucharest, Romania</div>
               <h1 className="co-hero-title">
                 Engineered for
                 <em>absolute trust.</em>
               </h1>
               <p className="co-hero-sub">
-                Security, compliance, and transparency are embedded at the core of our neural architecture.
+                Security, compliance, and transparency are embedded at the core of our platform.
               </p>
               <div className="co-cta-row">
-                <a href="https://vawohwlmicgalwpuainm.supabase.co/storage/v1/object/public/ENTERPRISE%20BRIEFING/Whitepaper.pdf" target="_blank" rel="noopener noreferrer" className="co-cta-primary">
+                <a href="/security-whitepaper.html" target="_blank" rel="noopener noreferrer" className="co-cta-primary">
                   Read our Whitepaper
                 </a>
                 <Link to="/trust-center" className="co-cta-secondary">Trust Center →</Link>
@@ -328,13 +326,13 @@ export default function CompanyPage() {
 
               {/* Orbital compliance rings — each with a counter-rotating label */}
               <div className="co-hex-ring co-hex-ring-1">
-                <span className="co-ring-badge">SOC2</span>
+                <span className="co-ring-badge">SECURE</span>
               </div>
               <div className="co-hex-ring co-hex-ring-2">
-                <span className="co-ring-badge">GDPR</span>
+                <span className="co-ring-badge">PRIVACY</span>
               </div>
               <div className="co-hex-ring co-hex-ring-3">
-                <span className="co-ring-badge">EU AI Act</span>
+                <span className="co-ring-badge">TRANSPARENT</span>
               </div>
 
               {/* 3D Hexagonal Prism
@@ -419,7 +417,7 @@ export default function CompanyPage() {
 
                 {/* Crypto texture — extremely faint */}
                 <text x="58" y="162" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">SHA·256·HMAC·AES·256·GCM</text>
-                <text x="58" y="177" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">TLS·1.3·GDPR·Art6·SOC2·II</text>
+                <text x="58" y="177" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">TLS·1.3·PRIVACY</text>
                 <text x="58" y="192" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">EU·AI·ACT·RSA·4096·ECDH</text>
                 <text x="58" y="207" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">0xC8A165·VERIFIED·TRUST</text>
 
@@ -475,10 +473,10 @@ export default function CompanyPage() {
           <div className="co-container">
             <div className="co-isolation-grid">
               <div>
-                <div className="co-label">Data Architecture</div>
+                <div className="co-label">Data Protection</div>
                 <h2 className="co-title">Absolute Data<br /><em>Isolation.</em></h2>
                 <p className="co-desc">
-                  Each customer's knowledge base is stored in a private Qdrant vector cluster — fully isolated from all other tenants. Your data is never used to train public language models or shared with any third party.
+                  Each customer's knowledge base is stored in a private, isolated environment — fully isolated from all other tenants. Your data is never used to train public language models or shared with any third party.
                 </p>
                 <ul className="co-isolation-list">
                   {DATA_ISOLATION.map((item) => (
@@ -490,7 +488,7 @@ export default function CompanyPage() {
                 </ul>
               </div>
               <div className="co-arch-visual">
-                <div className="co-arch-label-top">Infrastructure Stack</div>
+                <div className="co-arch-label-top">Security Layers</div>
                 {ARCH_LAYERS.map((l) => (
                   <div key={l.label} className="co-arch-layer" style={{ background: l.bg }}>
                     <div className="co-arch-layer-label">{l.label}</div>
@@ -502,24 +500,24 @@ export default function CompanyPage() {
           </div>
         </section>
 
-        {/* ── Backed by PayAi-X FZE ── */}
+        {/* ── Operated by PAYAI-X S.R.L. ── */}
         <section className="co-section-alt">
           <div className="co-container">
             <div className="co-label">Our Story</div>
             <h2 className="co-title" style={{ marginBottom: '2.5rem' }}>
-              Backed by<br /><em>PayAi-X FZE.</em>
+              Operated by<br /><em>PAYAI-X S.R.L.</em>
             </h2>
             <div className="co-vision-grid">
               <div className="co-vision-block">
                 <h3>The Zero-Click Era</h3>
                 <p>
-                  CatyAI was built for the moment AI answer engines replaced traditional search. Businesses became invisible overnight — no clicks, no discovery, no citations. GEO Gateway, NAP Protocol, and SENTINEL give every business a verified AI identity.
+                  CatyAI was built for the moment AI answer engines replaced traditional search. Businesses became invisible overnight — no clicks, no discovery, no citations. GEO Gateway, verified business data and continuous AI visibility monitoring give every business a verified AI identity.
                 </p>
               </div>
               <div className="co-vision-block">
-                <h3>PayAi-X FZE</h3>
+                <h3>PAYAI-X S.R.L.</h3>
                 <p>
-                  CatyAI is a product of PayAi-X FZE, registered in the Dubai Silicon Oasis Free Zone (UAE). Our contracts and enterprise agreements operate under UAE commercial law with full GDPR compliance for all EU data subjects.
+                  CatyAI is operated by PAYAI-X S.R.L., a company registered in Romania (CUI 48134813, Trade Register J2023008653407). Contractual terms are set out in our terms and conditions. Details on how we process EU personal data are in our privacy policy.
                 </p>
               </div>
             </div>
@@ -532,7 +530,7 @@ export default function CompanyPage() {
           <h2 className="co-cta-title">Read our Security Whitepaper</h2>
           <p className="co-cta-sub">Full technical documentation of our security architecture, compliance posture, and data handling practices.</p>
           <div className="co-cta-row" style={{ justifyContent: 'center' }}>
-            <a href="https://vawohwlmicgalwpuainm.supabase.co/storage/v1/object/public/ENTERPRISE%20BRIEFING/Whitepaper.pdf" target="_blank" rel="noopener noreferrer" className="co-cta-primary">
+            <a href="/security-whitepaper.html" target="_blank" rel="noopener noreferrer" className="co-cta-primary">
               Read our Whitepaper
             </a>
             <a href="mailto:contact@payai-x.com" className="co-cta-secondary">Contact Us</a>

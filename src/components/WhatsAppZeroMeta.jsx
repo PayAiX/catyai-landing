@@ -5,15 +5,14 @@ const translations = {
     badge: 'QR-FIRST · FĂRĂ SITE · DOAR €10/LUNĂ',
     title: 'WhatsApp AI',
     titleHighlight: 'Nu ai site? Nicio problemă.',
-    subtitle: '500.000 de afaceri din România funcționează fără website. Saloane, restaurante, meșteri, cabinete — toți pierd clienți când nu pot răspunde. CatyAI QR-First rezolvă asta: lipești un QR pe vitrină, clientul scanează, Caty răspunde instant pe WhatsApp. Setup 2 minute, €10/lună.',
+    subtitle: 'Multe afaceri din România funcționează fără website. Saloane, restaurante, meșteri, cabinete — toți pierd clienți când nu pot răspunde. CatyAI QR-First rezolvă asta: lipești un QR pe vitrină, clientul scanează, Caty răspunde instant pe WhatsApp. Setup 2 minute, €10/lună.',
     problemQuote: '„Eram la o clientă cu pensula în mână. Telefonul suna. Am văzut mesajul abia la 11 noaptea. Clienta se programase deja în altă parte."',
     othersTitle: 'Ceilal\u021bi',
     othersSubtitle: 'Cum func\u021bioneaz\u0103',
     othersDesc: 'WhatsApp AI "tradi\u021bional"',
     others: [
-      { icon: '\u2715', title: 'Cont Meta Business verificat', desc: '2-4 s\u0103pt\u0103m\u00e2ni de a\u0219teptare' },
-      { icon: '\u2715', title: 'WhatsApp Business API', desc: '$0.05 - $0.15 per mesaj trimis' },
-      { icon: '\u2715', title: 'Intermediar: Twilio, Whapi, 360dialog', desc: '$50 - $200/lun\u0103 subscription' },
+      { icon: '\u2715', title: 'Configurare complicat\u0103', desc: 'S\u0103pt\u0103m\u00e2ni p\u00e2n\u0103 la primul r\u0103spuns' },
+      { icon: '\u2715', title: 'Mai multe abonamente separate', desc: 'Costuri greu de estimat' },
       { icon: '\u2715', title: 'Developer care configureaz\u0103 totul', desc: 'Webhook-uri, template-uri, approval' },
       { icon: '\u2715', title: 'Num\u0103r nou de telefon dedicat', desc: 'Clien\u021bii nu-l recunosc' }
     ],
@@ -24,19 +23,19 @@ const translations = {
     catySubtitle: 'Cum func\u021bioneaz\u0103',
     catyDesc: 'WhatsApp AI cu CatyAI',
     caty: [
-      { icon: '\u2713', title: 'Scanezi QR code cu telefonul t\u0103u', desc: 'Ca la WhatsApp Web. At\u00e2t.' },
-      { icon: '\u2713', title: 'Zero cost per mesaj', desc: 'Nelimitat, inclus \u00een plan' },
-      { icon: '\u2713', title: 'Zero intermediari', desc: 'Conexiune direct\u0103 la WhatsApp' },
+      { icon: '\u2713', title: 'Pornire rapid\u0103', desc: 'Activezi serviciul \u00een c\u00e2teva minute.' },
+      { icon: '\u2713', title: 'Pre\u021b fix, transparent', desc: 'F\u0103r\u0103 surprize pe factur\u0103' },
+      { icon: '\u2713', title: 'Totul \u00eentr-o singur\u0103 platform\u0103', desc: 'AI, program\u0103ri \u0219i protec\u021bie anti-fraud\u0103' },
       { icon: '\u2713', title: 'Zero configurare tehnic\u0103', desc: 'Nu ai nevoie de developer' },
       { icon: '\u2713', title: 'Num\u0103rul T\u0102U existent', desc: 'Acelea\u0219i contacte, acelea\u0219i conversa\u021bii' }
     ],
-    catyCost: '\u20ac0',
-    catyCostLabel: 'cost extra WhatsApp',
+    catyCost: '\u20ac10',
+    catyCostLabel: '/lun\u0103, totul inclus',
     catyCostExtra: 'setup: 2 minute',
     stats: [
       { value: '2 min', label: 'Setup complet' },
-      { value: '\u20ac0', label: 'Cost WhatsApp extra' },
-      { value: '0', label: 'Intermediari necesari' },
+      { value: '\u20ac10', label: 'Pe lun\u0103, totul inclus' },
+      { value: '1', label: 'Platform\u0103 pentru tot' },
       { value: '24/7', label: 'AI r\u0103spunde non-stop' }
     ],
     featuresTitle: 'Ce face Caty pe WhatsApp-ul t\u0103u',
@@ -46,7 +45,7 @@ const translations = {
       { icon: '\ud83e\udde0', title: '\u0218tie totul despre afacerea ta', desc: 'Produse, pre\u021buri, program, servicii \u2014 Caty r\u0103spunde cu informa\u021bii reale, nu inventate.' },
       { icon: '\ud83d\udc64', title: 'Clasific\u0103 contactele', desc: 'Client, prospect, furnizor, personal, spam. Ton diferit per categorie.' },
       { icon: '\ud83d\udcc5', title: 'Programeaz\u0103 \u00eent\u00e2lniri', desc: 'Google Calendar sync. Verific\u0103 disponibilitate, trimite confirmare, reminder automat.' },
-      { icon: '\ud83d\udee1\ufe0f', title: 'FraudAI Shield inclus', desc: 'Blocheaz\u0103 link-uri de phishing, cereri de coduri OTP, \u0219i scam-uri \u2014 automat.' },
+      { icon: '\ud83d\udee1\ufe0f', title: 'Protec\u021bie anti-fraud\u0103 inclus\u0103', desc: 'Blocheaz\u0103 link-uri de phishing, cereri de coduri OTP, \u0219i scam-uri \u2014 automat.' },
       { icon: '\u270b', title: 'Preia controlul oric\u00e2nd', desc: 'Admin takeover: intri \u00een conversa\u021bie, Caty se opre\u0219te. 60 secunde timeout, apoi revine.' }
     ],
     chatDemo: {
@@ -75,15 +74,14 @@ const translations = {
     badge: 'QR-FIRST · NO WEBSITE · JUST €10/MONTH',
     title: 'WhatsApp AI',
     titleHighlight: 'No website? No problem.',
-    subtitle: '500,000 businesses operate without a website. Hair salons, restaurants, mechanics, clinics — all lose customers when they can\'t answer. CatyAI QR-First solves this: stick a QR on your window, customer scans it, Caty responds instantly on WhatsApp. 2-minute setup, €10/month.',
+    subtitle: 'Many businesses operate without a website. Hair salons, restaurants, mechanics, clinics — all lose customers when they can\'t answer. CatyAI QR-First solves this: stick a QR on your window, customer scans it, Caty responds instantly on WhatsApp. 2-minute setup, €10/month.',
     problemQuote: '"I was with a client, brush in hand. Phone rang. I saw the message at 11 PM. The client had already booked elsewhere."',
     othersTitle: 'Others',
     othersSubtitle: 'How it works',
     othersDesc: '"Traditional" WhatsApp AI',
     others: [
-      { icon: '\u2715', title: 'Verified Meta Business account', desc: '2-4 weeks of waiting' },
-      { icon: '\u2715', title: 'WhatsApp Business API', desc: '$0.05 - $0.15 per message sent' },
-      { icon: '\u2715', title: 'Middleman: Twilio, Whapi, 360dialog', desc: '$50 - $200/month subscription' },
+      { icon: '\u2715', title: 'Complicated setup', desc: 'Weeks until the first reply' },
+      { icon: '\u2715', title: 'Several separate subscriptions', desc: 'Costs that are hard to predict' },
       { icon: '\u2715', title: 'Developer to configure everything', desc: 'Webhooks, templates, approval' },
       { icon: '\u2715', title: 'New dedicated phone number', desc: 'Customers don\'t recognize it' }
     ],
@@ -94,19 +92,19 @@ const translations = {
     catySubtitle: 'How it works',
     catyDesc: 'WhatsApp AI with CatyAI',
     caty: [
-      { icon: '\u2713', title: 'Scan QR code with your phone', desc: 'Like WhatsApp Web. That\'s it.' },
-      { icon: '\u2713', title: 'Zero cost per message', desc: 'Unlimited, included in plan' },
-      { icon: '\u2713', title: 'Zero middlemen', desc: 'Direct connection to WhatsApp' },
+      { icon: '\u2713', title: 'Quick start', desc: 'Get going in a few minutes.' },
+      { icon: '\u2713', title: 'Fixed, transparent price', desc: 'No surprises on your invoice' },
+      { icon: '\u2713', title: 'Everything in one platform', desc: 'AI, bookings and anti-fraud protection' },
       { icon: '\u2713', title: 'Zero technical setup', desc: 'No developer needed' },
       { icon: '\u2713', title: 'YOUR existing number', desc: 'Same contacts, same conversations' }
     ],
-    catyCost: '\u20ac0',
-    catyCostLabel: 'extra WhatsApp cost',
+    catyCost: '\u20ac10',
+    catyCostLabel: '/month, all included',
     catyCostExtra: 'setup: 2 minutes',
     stats: [
       { value: '2 min', label: 'Complete setup' },
-      { value: '\u20ac0', label: 'Extra WhatsApp cost' },
-      { value: '0', label: 'Middlemen required' },
+      { value: '\u20ac10', label: 'Per month, all included' },
+      { value: '1', label: 'Platform for everything' },
       { value: '24/7', label: 'AI responds non-stop' }
     ],
     featuresTitle: 'What Caty does on your WhatsApp',
@@ -116,7 +114,7 @@ const translations = {
       { icon: '\ud83e\udde0', title: 'Knows your business', desc: 'Products, prices, hours, services \u2014 Caty responds with real info, not made up.' },
       { icon: '\ud83d\udc64', title: 'Classifies contacts', desc: 'Customer, prospect, supplier, personal, spam. Different tone per category.' },
       { icon: '\ud83d\udcc5', title: 'Schedules meetings', desc: 'Google Calendar sync. Checks availability, sends confirmation, auto reminder.' },
-      { icon: '\ud83d\udee1\ufe0f', title: 'FraudAI Shield included', desc: 'Blocks phishing links, OTP code requests, and scams \u2014 automatically.' },
+      { icon: '\ud83d\udee1\ufe0f', title: 'Anti-fraud protection included', desc: 'Blocks phishing links, OTP code requests, and scams \u2014 automatically.' },
       { icon: '\u270b', title: 'Take over anytime', desc: 'Admin takeover: enter the conversation, Caty stops. 60 second timeout, then resumes.' }
     ],
     chatDemo: {

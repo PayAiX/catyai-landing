@@ -11,11 +11,11 @@ const SLUG = 'trust-gateway'
 const META = {
   ro: {
     title: 'Trust Gateway — AI-ul nu poate inventa prețul tău | CatyAI',
-    desc: 'Fiecare răspuns comercial e semnat criptografic (Ed25519) și verificabil public prin JWKS. Dacă datele sunt modificate, sistemul blochează automat răspunsul.',
+    desc: 'Fiecare răspuns comercial e semnat criptografic și verificabil public. Dacă datele sunt modificate, sistemul blochează automat răspunsul.',
   },
   en: {
     title: 'Trust Gateway — AI cannot invent your price | CatyAI',
-    desc: 'Every commercial answer is cryptographically signed (Ed25519) and publicly verifiable via JWKS. If the data is tampered with, the system automatically blocks the answer.',
+    desc: 'Every commercial answer is cryptographically signed and publicly verifiable. If the data is tampered with, the system automatically blocks the answer.',
   },
 }
 
@@ -33,29 +33,29 @@ const translations = {
     problemLead: 'ChatGPT, Perplexity și Gemini inventă prețuri, reduceri și stocuri cu încredere deplină. Clientul crede răspunsul — și te ții tu de el. Trust Gateway face greșeala imposibilă matematic.',
     stat1N: '0', stat1L: 'răspunsuri nesemnate permise. AI-ul poate spune doar ce ai autorizat tu.',
     stat2N: '100%', stat2L: 'din răspunsuri verificabile public, de oricine, fără cont.',
-    stat3N: 'ms', stat3L: 'timpul de revocare a unei chei compromise (JWKS).',
+    stat3N: 'ms', stat3L: 'timpul de revocare a unei chei compromise.',
     // how
     howTag: 'Cum funcționează',
     howH2: 'Semnat de tine. Verificat de oricine.',
     how1T: 'Semnezi datele comerciale',
-    how1P: 'Prețuri, stoc, politici — toate poartă semnătura ta digitală Ed25519. Tu ești singura sursă de adevăr.',
+    how1P: 'Prețuri, stoc, politici — toate poartă semnătura ta digitală. Tu ești singura sursă de adevăr.',
     how2T: 'AI-ul citează doar ce e semnat',
     how2P: 'Orice răspuns comercial trebuie să poarte semnătura validă. Datele modificate sau inventate sunt blocate automat.',
     how3T: 'Oricine poate verifica',
-    how3P: 'Cheia publică e deschisă (JWKS). Un client, un auditor sau un regulator verifică gratuit, fără să ne creadă pe cuvânt.',
+    how3P: 'Cheia publică e deschisă. Un client, un auditor sau un regulator verifică gratuit, fără să ne creadă pe cuvânt.',
     // features
     featTag: 'Capabilități',
     featH2: 'Infrastructură Zero-Trust, fără jargon.',
-    f1T: 'Semnătură Ed25519', f1P: 'Standard criptografic modern. Fiecare răspuns comercial e legat criptografic de datele tale.',
-    f2T: 'JWKS public', f2P: 'Cheile publice expuse la /.well-known/jwks.json. Verificare independentă, fără autentificare.',
+    f1T: 'Semnătură digitală', f1P: 'Standard criptografic modern. Fiecare răspuns comercial e legat criptografic de datele tale.',
+    f2T: 'Verificare publică', f2P: 'Oricine poate verifica independent autenticitatea, fără autentificare.',
     f3T: 'Revocare în milisecunde', f3P: 'Cheie compromisă? O revoci instant, iar răspunsurile semnate cu ea devin invalide pe loc.',
     f4T: 'Blocare la manipulare', f4P: 'Prompt injection, date modificate, impersonare — sistemul refuză automat orice nu e semnat corect.',
-    f5T: 'EU AI Act ready', f5P: 'Trasabilitate și origine verificabilă a datelor — exact ce cer reglementările europene pentru AI comercial.',
+    f5T: 'Trasabilitate', f5P: 'Origine verificabilă a datelor pentru răspunsurile AI comerciale.',
     f6T: 'Audit trail complet', f6P: 'Fiecare citare, semnătură și verificare e înregistrată și auditabilă. Nu e nevoie să ne crezi — poți demonstra.',
     // terminal
     termTag: 'Dovada, nu promisiunea',
     termH2: 'Verifici singur, acum.',
-    termLead: 'Endpoint-ul JWKS e public și live. Orice dezvoltator, auditor sau client poate confirma independent că un răspuns e autentic.',
+    termLead: 'Verificarea e publică și live. Orice dezvoltator, auditor sau client poate confirma independent că un răspuns e autentic.',
     // chain
     chainTag: 'Unde se leagă în lanț',
     chainH2: 'Trust Gateway protejează fiecare verigă.',
@@ -63,15 +63,15 @@ const translations = {
     // faq
     faqTag: 'Întrebări frecvente',
     faq1Q: 'Ce înseamnă „semnat criptografic"?',
-    faq1A: 'Fiecare răspuns comercial (preț, stoc, politică) primește o semnătură digitală Ed25519 generată cu cheia ta privată. Oricine are cheia ta publică poate confirma matematic că răspunsul vine de la tine și nu a fost modificat.',
+    faq1A: 'Fiecare răspuns comercial (preț, stoc, politică) primește o semnătură digitală generată cu cheia ta privată. Oricine are cheia ta publică poate confirma matematic că răspunsul vine de la tine și nu a fost modificat.',
     faq2Q: 'De ce e mai bun decât „încredere în platformă"?',
     faq2A: 'Pentru că nu trebuie să ne crezi. Verificarea e independentă și gratuită — un terț poate confirma autenticitatea fără acces la sistemele noastre. E diferența dintre „ți-am promis" și „iate dovada matematică".',
     faq3Q: 'Ce se întâmplă dacă cineva modifică datele?',
     faq3A: 'Semnătura nu se mai potrivește, iar sistemul blochează automat răspunsul. AI-ul nu poate cita date nesemnate sau alterate — le refuză înainte să ajungă la client.',
     faq4Q: 'Am nevoie de cunoștințe tehnice?',
     faq4A: 'Nu. Semnarea și verificarea sunt automate, parte din infrastructura CatyAI. Tu îți administrezi catalogul ca de obicei — noi ne ocupăm de criptografie.',
-    faq5Q: 'Cum mă ajută cu EU AI Act?',
-    faq5A: 'Reglementarea europeană cere trasabilitate și transparență pentru sistemele AI comerciale. Trust Gateway oferă exact asta: origine verificabilă a datelor, audit trail și dovada că AI-ul nu halucinează.',
+    faq5Q: 'Cum ajută la transparența AI?',
+    faq5A: 'Trust Gateway oferă origine verificabilă a datelor și un istoric al răspunsurilor, ca să poți arăta de unde provine fiecare informație. Evaluarea conformității cu reglementările rămâne în responsabilitatea fiecărei companii.',
     // final cta
     finalH2: 'Vezi dovada, nu promisiunea.',
     finalSub: 'Verifică o semnătură live sau citește briefingul tehnic Zero-Trust.',
@@ -94,40 +94,40 @@ const translations = {
     problemLead: 'ChatGPT, Perplexity and Gemini invent prices, discounts and stock with full confidence. The customer believes the answer — and holds you to it. Trust Gateway makes the error mathematically impossible.',
     stat1N: '0', stat1L: 'unsigned answers allowed. AI can only state what you have authorized.',
     stat2N: '100%', stat2L: 'of answers publicly verifiable, by anyone, no account needed.',
-    stat3N: 'ms', stat3L: 'time to revoke a compromised key (JWKS).',
+    stat3N: 'ms', stat3L: 'time to revoke a compromised key.',
     howTag: 'How it works',
     howH2: 'Signed by you. Verified by anyone.',
     how1T: 'You sign the commercial data',
-    how1P: 'Prices, stock, policies — all carry your Ed25519 digital signature. You are the single source of truth.',
+    how1P: 'Prices, stock, policies — all carry your digital signature. You are the single source of truth.',
     how2T: 'AI cites only what is signed',
     how2P: 'Every commercial answer must carry a valid signature. Tampered or invented data is blocked automatically.',
     how3T: 'Anyone can verify',
-    how3P: 'The public key is open (JWKS). A customer, auditor or regulator verifies for free — no need to take our word for it.',
+    how3P: 'The public key is open. A customer, auditor or regulator verifies for free — no need to take our word for it.',
     featTag: 'Capabilities',
     featH2: 'Zero-Trust infrastructure, without the jargon.',
-    f1T: 'Ed25519 signature', f1P: 'Modern cryptographic standard. Every commercial answer is cryptographically bound to your data.',
-    f2T: 'Public JWKS', f2P: 'Public keys exposed at /.well-known/jwks.json. Independent verification, no authentication needed.',
+    f1T: 'Digital signature', f1P: 'Modern cryptographic standard. Every commercial answer is cryptographically bound to your data.',
+    f2T: 'Public verification', f2P: 'Anyone can independently verify authenticity, no authentication needed.',
     f3T: 'Millisecond revocation', f3P: 'Compromised key? Revoke it instantly and every answer signed with it becomes invalid on the spot.',
     f4T: 'Tamper blocking', f4P: 'Prompt injection, altered data, impersonation — the system automatically rejects anything not correctly signed.',
-    f5T: 'EU AI Act ready', f5P: 'Traceability and verifiable data provenance — exactly what European AI commerce regulation demands.',
+    f5T: 'Traceability', f5P: 'Verifiable data provenance for commercial AI answers.',
     f6T: 'Full audit trail', f6P: 'Every citation, signature and verification is logged and auditable. No need to trust us — you can prove it.',
     termTag: 'Proof, not promises',
     termH2: 'Verify it yourself, now.',
-    termLead: 'The JWKS endpoint is public and live. Any developer, auditor or customer can independently confirm an answer is authentic.',
+    termLead: 'Verification is public and live. Any developer, auditor or customer can independently confirm an answer is authentic.',
     chainTag: 'Where it fits in the chain',
     chainH2: 'Trust Gateway protects every link.',
     chainLead: 'The Widget answers with signed data, GEO Gateway publishes a signed catalog, the Marketplace attributes proven transactions. Trust is the cryptographic glue of the entire chain.',
     faqTag: 'Frequently asked questions',
     faq1Q: 'What does "cryptographically signed" mean?',
-    faq1A: 'Every commercial answer (price, stock, policy) gets an Ed25519 digital signature generated with your private key. Anyone holding your public key can mathematically confirm the answer comes from you and was not altered.',
+    faq1A: 'Every commercial answer (price, stock, policy) gets a digital signature generated with your private key. Anyone holding your public key can mathematically confirm the answer comes from you and was not altered.',
     faq2Q: 'Why is this better than "trusting the platform"?',
     faq2A: 'Because you do not have to trust us. Verification is independent and free — a third party can confirm authenticity without any access to our systems. It is the difference between "we promised" and "here is the mathematical proof".',
     faq3Q: 'What happens if someone tampers with the data?',
     faq3A: 'The signature no longer matches, and the system automatically blocks the answer. AI cannot cite unsigned or altered data — it rejects it before it ever reaches the customer.',
     faq4Q: 'Do I need technical skills?',
     faq4A: 'No. Signing and verification are automatic, built into the CatyAI infrastructure. You manage your catalog as usual — we handle the cryptography.',
-    faq5Q: 'How does this help with the EU AI Act?',
-    faq5A: 'European regulation requires traceability and transparency for commercial AI systems. Trust Gateway provides exactly that: verifiable data provenance, audit trail, and proof that AI does not hallucinate.',
+    faq5Q: 'How does this help with AI transparency?',
+    faq5A: 'Trust Gateway provides verifiable data provenance and a history of answers, so you can show where each piece of information comes from. Assessing regulatory compliance remains each company\'s responsibility.',
     finalH2: 'See the proof, not the promise.',
     finalSub: 'Verify a live signature or read the Zero-Trust technical briefing.',
     finalCta: 'Verify a live signature',
@@ -143,20 +143,18 @@ const jsonLd = {
   '@type': 'Service',
   name: 'CatyAI Trust Gateway',
   serviceType: 'Cryptographic verification infrastructure',
-  description: 'Every commercial answer is cryptographically signed (Ed25519) and publicly verifiable via JWKS. AI cannot invent a price.',
+  description: 'Every commercial answer is cryptographically signed and publicly verifiable. AI cannot invent a price.',
   provider: { '@type': 'Organization', name: 'CatyAI', url: 'https://catyai.io' },
 }
 
 // `locale` vine din rută: /ro/trust-gateway → 'ro'; /trust-gateway → EN (canonicalul
 // EN nu mai pornește în RO — versiunea RO are URL propriu, cu hreflang).
 export default function TrustGateway({ locale }) {
-  const [lang, setLang] = useState(locale || 'en')
-
-  useEffect(() => {
-    if (locale) return
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved && translations[saved]) setLang(saved)
-  }, [locale])
+  const [lang, setLang] = useState(() => {
+    if (locale) return locale
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved && translations[saved] ? saved : 'en'
+  })
 
   useEffect(() => {
     if (!locale) localStorage.setItem('catyai_lang', lang)
@@ -343,18 +341,11 @@ export default function TrustGateway({ locale }) {
                 <p className="tg-lead">{t.termLead}</p>
               </div>
               <div className="tg-term">
-<span className="cm"># GET /.well-known/jwks.json — public, no auth</span><br />
-{'{'}<br />
-&nbsp;&nbsp;<span className="k">"keys"</span>: [{'{'}<br />
-&nbsp;&nbsp;&nbsp;&nbsp;<span className="k">"kty"</span>: <span className="ok">"OKP"</span>, <span className="k">"crv"</span>: <span className="ok">"Ed25519"</span>,<br />
-&nbsp;&nbsp;&nbsp;&nbsp;<span className="k">"kid"</span>: <span className="ok">"catyai-akl-v2-2026"</span>,<br />
-&nbsp;&nbsp;&nbsp;&nbsp;<span className="k">"use"</span>: <span className="ok">"sig"</span><br />
-&nbsp;&nbsp;{'}'}]{'}'}<br /><br />
 <span className="cm"># Any commercial answer:</span><br />
 <span className="k">signature</span> ......... <span className="ok">valid ✓</span><br />
 <span className="k">record_exists</span> ..... <span className="ok">yes ✓</span><br />
 <span className="k">temporal_valid</span> .... <span className="ok">yes ✓</span><br />
-<span className="k">jurisdiction</span> ...... <span className="ok">EU · GDPR ✓</span>
+<span className="k">jurisdiction</span> ...... <span className="ok">EU</span>
               </div>
             </div>
           </div>

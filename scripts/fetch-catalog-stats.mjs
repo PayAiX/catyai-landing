@@ -33,6 +33,24 @@ async function fetchStats() {
   return { totalMerchants, totalProducts }
 }
 
+// Forma catalogului (categorii, produse pregătite pentru AI) din antetul public
+// shop.catyai.io/aff-llms.txt. FAIL-SOFT separat: dacă lipsește, câmpurile rămân
+// cele din JSON-ul comis (sau null, iar landing-ul ascunde cifra).
+const SHAPE_URL = process.env.CATALOG_SHAPE_URL || 'https://shop.catyai.io/aff-llms.txt'
+const toInt = (s) => Number(String(s).replace(/[.,\s]/g, ''))
+
+async function fetchShape() {
+  const res = await fetch(SHAPE_URL, { signal: AbortSignal.timeout(15000), headers: { Range: 'bytes=0-4095' } })
+  if (!res.ok && res.status !== 206) throw new Error(`HTTP ${res.status}`)
+  const head = (await res.text()).slice(0, 4096)
+  const cat = head.match(/active partner merchants in ([\d.,]+) categories/)
+  const enr = head.match(/active\+enriched products: ([\d.,]+) items/)
+  const totalCategories = cat ? toInt(cat[1]) : NaN
+  const aiReadyProducts = enr ? toInt(enr[1]) : NaN
+  if (!(totalCategories > 0) || !(aiReadyProducts > 0)) throw new Error('antet aff-llms.txt fără categorii/produse îmbogățite')
+  return { totalCategories, aiReadyProducts }
+}
+
 function updateLlmsTxt(merchants, products) {
   const full = new Intl.NumberFormat('en-US').format(products)
   const before = readFileSync(LLMS_TXT, 'utf8')
@@ -47,11 +65,22 @@ function updateLlmsTxt(merchants, products) {
   }
 }
 
+async function readShape(previous) {
+  try {
+    return await fetchShape()
+  } catch (err) {
+    console.warn(`[catalog-stats] WARNING: forma catalogului indisponibilă (${err.message}) — păstrez valorile comise`)
+    return { totalCategories: previous.totalCategories ?? null, aiReadyProducts: previous.aiReadyProducts ?? null }
+  }
+}
+
 try {
   const { totalMerchants, totalProducts } = await fetchStats()
+  const shape = await readShape(JSON.parse(readFileSync(STATS_JSON, 'utf8')))
   writeFileSync(STATS_JSON, JSON.stringify({
     totalMerchants,
     totalProducts,
+    ...shape,
     fetched_at: new Date().toISOString(),
     source: STATS_URL,
   }, null, 2) + '\n')

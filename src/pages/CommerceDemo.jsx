@@ -95,10 +95,24 @@ const translations = {
   }
 }
 
+// Sprite derivat din stare (fără state + effect).
+function spriteFor(state, walkFrame, direction) {
+  switch (state) {
+    case 'walking': return walkFrame === 1 ? AVATAR_ASSETS.walk1 : AVATAR_ASSETS.walk2
+    case 'talking': return AVATAR_ASSETS.talk
+    case 'waving': return AVATAR_ASSETS.wave
+    case 'happy': return AVATAR_ASSETS.happy
+    case 'thinking': return AVATAR_ASSETS.think
+    case 'sorry': return AVATAR_ASSETS.sorry
+    case 'pointing': return direction === 'left' ? AVATAR_ASSETS.pointLeft : AVATAR_ASSETS.pointRight
+    default: return AVATAR_ASSETS.idle
+  }
+}
+
 // Walking Avatar Component with movement
 function WalkingAvatar({ message, buttons, state, onButtonClick, position, direction, size = 160 }) {
-  const [sprite, setSprite] = useState(AVATAR_ASSETS.idle)
   const [walkFrame, setWalkFrame] = useState(1)
+  const sprite = spriteFor(state, walkFrame, direction)
 
   useEffect(() => {
     let interval
@@ -110,18 +124,6 @@ function WalkingAvatar({ message, buttons, state, onButtonClick, position, direc
     return () => clearInterval(interval)
   }, [state])
 
-  useEffect(() => {
-    switch(state) {
-      case 'walking': setSprite(walkFrame === 1 ? AVATAR_ASSETS.walk1 : AVATAR_ASSETS.walk2); break
-      case 'talking': setSprite(AVATAR_ASSETS.talk); break
-      case 'waving': setSprite(AVATAR_ASSETS.wave); break
-      case 'happy': setSprite(AVATAR_ASSETS.happy); break
-      case 'thinking': setSprite(AVATAR_ASSETS.think); break
-      case 'sorry': setSprite(AVATAR_ASSETS.sorry); break
-      case 'pointing': setSprite(direction === 'left' ? AVATAR_ASSETS.pointLeft : AVATAR_ASSETS.pointRight); break
-      default: setSprite(AVATAR_ASSETS.idle)
-    }
-  }, [state, walkFrame, direction])
 
   return (
     <div
@@ -292,9 +294,8 @@ export default function CommerceDemo() {
 
   // Avatar position state
   const [position, setPosition] = useState({ x: 100, y: 50 })
-  const [isWalking, setIsWalking] = useState(false)
+  const [, setIsWalking] = useState(false)
   const walkingRef = useRef(false)
-  const targetRef = useRef({ x: 100, y: 50 })
   const animationRef = useRef(null)
 
   // Product refs for walking to them
@@ -350,6 +351,20 @@ export default function CommerceDemo() {
   }, [position])
 
   // Follow mouse cursor continuously
+  const showMessage = (msg, btns = [], state = 'talking', duration = 0) => {
+    setMessage(msg)
+    setButtons(btns)
+    if (state) setAvatarState(state)
+
+    if (duration > 0) {
+      setTimeout(() => {
+        setMessage('')
+        setButtons([])
+        setAvatarState('idle')
+      }, duration)
+    }
+  }
+
   const lastMousePos = useRef({ x: 0, y: 0 })
   const followTimeout = useRef(null)
 
@@ -405,20 +420,6 @@ export default function CommerceDemo() {
       }
     }
   }, [message, t, position, walkTo])
-
-  const showMessage = (msg, btns = [], state = 'talking', duration = 0) => {
-    setMessage(msg)
-    setButtons(btns)
-    if (state) setAvatarState(state)
-
-    if (duration > 0) {
-      setTimeout(() => {
-        setMessage('')
-        setButtons([])
-        setAvatarState('idle')
-      }, duration)
-    }
-  }
 
   const handleButtonClick = (action) => {
     if (action === 'start_profiling') {

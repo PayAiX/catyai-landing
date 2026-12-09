@@ -19,7 +19,7 @@ const translations = {
     exampleSite: 'dental-clinic.ro',
     exampleLeads: '+47 leads/month',
     exampleRevenue: '+€8,400/year',
-    footer: 'Over 200 websites analyzed. Average ROI: 340%'
+    footer: 'Illustrative example. Actual results depend on your traffic and offer.'
   },
   ro: {
     badge: 'Gratuit în 30 Secunde',
@@ -38,7 +38,7 @@ const translations = {
     exampleSite: 'clinica-dentara.ro',
     exampleLeads: '+47 lead-uri/lună',
     exampleRevenue: '+€8,400/an',
-    footer: 'Peste 200 site-uri analizate. ROI mediu: 340%'
+    footer: 'Exemplu ilustrativ. Rezultatele reale depind de traficul și oferta ta.'
   },
   es: {
     badge: 'Gratis en 30 Segundos',
@@ -57,7 +57,7 @@ const translations = {
     exampleSite: 'clinica-dental.es',
     exampleLeads: '+47 leads/mes',
     exampleRevenue: '+€8,400/año',
-    footer: 'Más de 200 sitios analizados. ROI promedio: 340%'
+    footer: 'Ejemplo ilustrativo. Los resultados reales dependen de tu tráfico y tu oferta.'
   }
 }
 

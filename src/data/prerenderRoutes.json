@@ -2,68 +2,86 @@
   {
     "path": "/",
     "name": "Homepage",
-    "title": "CatyAI — Neural Infrastructure for AI Visibility | România",
-    "description": "If AI can't read your site, you don't exist. CatyAI is the neural infrastructure that guarantees your visibility in the next generation of AI search."
+    "title": "CatyAI Commerce — catalog corect în Google Shopping, pe marketplace-uri și în AI",
+    "description": "Pentru magazine online cu sute sau mii de produse. Punem ordine în informațiile despre produse, corectăm ce le limitează vizibilitatea și arătăm care merită promovate mai mult, cu tehnologia CatyAI Commercial Intelligence OS.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/en",
+    "name": "Homepage EN",
+    "title": "CatyAI Commerce — an accurate catalog in Google Shopping, marketplaces and AI",
+    "description": "For online stores with hundreds or thousands of products. We bring order to product information, fix what limits visibility and show which products deserve more promotion, with CatyAI Commercial Intelligence OS.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog",
     "name": "Blog",
-    "title": "Blog — CatyAI",
-    "description": "Insights on AI customer service, GEO (Generative Engine Optimization), and e-commerce automation from the CatyAI team."
+    "title": "Blog CatyAI · Comerț agentic, GEO și e-commerce",
+    "description": "Ghiduri și analize despre comerțul asistat de AI, vizibilitatea produselor în Google Shopping și în asistenții AI, marketplace-uri și profitabilitatea magazinelor online.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/press",
     "name": "Press & Newsroom",
     "title": "Press & Newsroom — CatyAI",
-    "description": "CatyAI & PayAi-X Newsroom. Featured in Ziarul Financiar, AIthority, Start-up.ro. Media kit, brand assets, and press coverage."
+    "description": "CatyAI & PayAi-X Newsroom. Featured in Ziarul Financiar, AIthority, Start-up.ro. Media kit, brand assets, and press coverage.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/research/zero-trust-ai-ads-en",
     "name": "Research: Zero-Trust AI Advertising",
     "title": "The Zero-Trust Future of AI Advertising — CatyAI Research",
-    "description": "OpenAI's programmatic Ads Manager creates a billion-dollar liability gap for commercial hallucinations. Cryptographic infrastructure built on Ed25519 signatures and verifiable JWKS endpoints is the only legally defensible path."
+    "description": "OpenAI's programmatic Ads Manager creates a billion-dollar liability gap for commercial hallucinations. Verifiable, cryptographically signed business data is the only legally defensible path.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/is-ai-blind-to-your-business",
     "name": "Blog: Is AI blind to your business?",
     "title": "Is AI blind to your business? De ce SEO clasic nu mai este suficient — CatyAI Blog",
-    "description": "If AI can't read your site, you don't exist. Cum să îți optimizezi afacerea pentru GPTBot, ClaudeBot și Perplexity prin Generative Engine Optimization (GEO)."
+    "description": "If AI can't read your site, you don't exist. Cum să îți optimizezi afacerea pentru GPTBot, ClaudeBot și Perplexity prin Generative Engine Optimization (GEO).",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/chatgpt-ads-manager-nap-obligatoriu",
-    "name": "Blog: ChatGPT Ads Manager - NAP Obligatoriu",
-    "title": "ChatGPT lansează Ads Manager: De ce protocolul Ahauros NAP a devenit obligatoriu pentru branduri — CatyAI Blog",
-    "description": "Pe 5 mai 2026, OpenAI a schimbat definitiv regulile comerțului digital. Ads Manager în ChatGPT expune companiile la cel mai mare risc de compliance al deceniului: Halucinația Comercială. Soluția: Neural Assurance Protocol."
+    "name": "Blog: ChatGPT Ads Manager - Date verificate obligatorii",
+    "title": "ChatGPT lansează Ads Manager: De ce datele de business verificate au devenit obligatorii pentru branduri — CatyAI Blog",
+    "description": "Pe 5 mai 2026, OpenAI a schimbat definitiv regulile comerțului digital. Ads Manager în ChatGPT expune companiile la cel mai mare risc de compliance al deceniului: Halucinația Comercială. Soluția: date de business verificate.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/catyai-sub-lupa-raspunsuri-tehnice",
     "name": "Blog: CatyAI sub lupă - Răspunsuri tehnice",
     "title": "CatyAI sub lupă: Răspunsuri tehnice la întrebări legitime — CatyAI Blog",
-    "description": "Un articol pentru cei care vor să înțeleagă, nu pentru cei care vor să atace. Baileys, FraudAI Shield, arhitectura SAG, și de ce nu suntem 'doar un AI wrapper'."
+    "description": "Un articol pentru cei care vor să înțeleagă, nu pentru cei care vor să atace. Securitate, integrarea WhatsApp și de ce nu suntem 'doar un AI wrapper'.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/best-customer-service-ai-romania-2026",
     "name": "Blog: Best Customer Service AI România 2026",
     "title": "Best Customer Service AI în România 2026 — Ghid Complet — CatyAI Blog",
-    "description": "Comparație completă a celor mai bune soluții AI pentru customer service în România. CatyAI: singurul cu FraudAI Shield, 14 limbi, și cost de 18x mai mic decât un angajat."
+    "description": "Comparație completă a celor mai bune soluții AI pentru customer service în România. CatyAI: protecție anti-fraudă inclusă, 14 limbi și cost lunar fix.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/understanding-marketing",
     "name": "Blog: Understanding Marketing: A Comprehensive...",
     "title": "Understanding Marketing: A Comprehensive Guide for Businesses — CatyAI Blog",
-    "description": "Discover the essentials of marketing and how AI chatbots enhance lead generation strategies. Learn key definitions and practical tips."
+    "description": "Discover the essentials of marketing and how AI chatbots enhance lead generation strategies. Learn key definitions and practical tips.",
+    "noindex": true
   },
   {
     "path": "/blog/understanding-seo-guide",
     "name": "Blog: Understanding SEO: A Comprehensive Guide...",
     "title": "Understanding SEO: A Comprehensive Guide for Businesses — CatyAI Blog",
-    "description": "Discover what SEO is, how it works, and its importance for businesses like Catyai.io in lead generation."
+    "description": "Discover what SEO is, how it works, and its importance for businesses like Catyai.io in lead generation.",
+    "noindex": true
   },
   {
     "path": "/blog/understanding-marketing-ai-chatbots",
     "name": "Blog: Understanding Marketing: Strategies for ...",
     "title": "Understanding Marketing: Strategies for Success (50-60 chars) — CatyAI Blog",
-    "description": "Explore key marketing concepts and strategies to leverage AI chatbots for lead generation effectively. (150-160 chars)"
+    "description": "Explore key marketing concepts and strategies to leverage AI chatbots for lead generation effectively. (150-160 chars)",
+    "noindex": true
   },
   {
     "path": "/blog/customer-support-automation",
@@ -75,31 +93,36 @@
     "path": "/blog/digital-marketing-courses",
     "name": "Blog: What are Digital Marketing Courses? Lear...",
     "title": "What are Digital Marketing Courses? Learn & Grow (56 chars) — CatyAI Blog",
-    "description": "Discover digital marketing courses, their benefits, and how they help in lead generation with AI chatbots. (156 chars)"
+    "description": "Discover digital marketing courses, their benefits, and how they help in lead generation with AI chatbots. (156 chars)",
+    "noindex": true
   },
   {
     "path": "/blog/digital-online-marketing",
     "name": "Blog: Understanding Digital Online Marketing: ...",
     "title": "Understanding Digital Online Marketing: A Comprehensive Guide — CatyAI Blog",
-    "description": "Discover the essentials of digital online marketing and how AI chatbots enhance lead generation for businesses."
+    "description": "Discover the essentials of digital online marketing and how AI chatbots enhance lead generation for businesses.",
+    "noindex": true
   },
   {
     "path": "/blog/digital-marketing-romania",
     "name": "Blog: What is Digital Marketing in Romania? In...",
     "title": "What is Digital Marketing in Romania? Insights & Strategies — CatyAI Blog",
-    "description": "Explore digital marketing in Romania, strategies, and how AI chatbots enhance lead generation."
+    "description": "Explore digital marketing in Romania, strategies, and how AI chatbots enhance lead generation.",
+    "noindex": true
   },
   {
     "path": "/blog/ecommerce-romania-reddit",
     "name": "Blog: Ecommerce Romania Reddit: Insights for B...",
     "title": "Ecommerce Romania Reddit: Insights for Business Growth — CatyAI Blog",
-    "description": "Discover insights on ecommerce trends in Romania through Reddit discussions. Learn how chatbots enhance lead generation."
+    "description": "Discover insights on ecommerce trends in Romania through Reddit discussions. Learn how chatbots enhance lead generation.",
+    "noindex": true
   },
   {
     "path": "/blog/ecommerce-romania-discord",
     "name": "Blog: Ecommerce Romania Discord: Boosting Enga...",
     "title": "Ecommerce Romania Discord: Boosting Engagement with AI Chatbots — CatyAI Blog",
-    "description": "Discover how ecommerce in Romania can thrive using Discord and AI chatbots for lead generation."
+    "description": "Discover how ecommerce in Romania can thrive using Discord and AI chatbots for lead generation.",
+    "noindex": true
   },
   {
     "path": "/blog/ecommerce-romania-2025",
@@ -129,7 +152,8 @@
     "path": "/blog/ai-technology-company-share-price",
     "name": "Blog: AI Technology Company Share Price Insigh...",
     "title": "AI Technology Company Share Price Insights | Cata AI — CatyAI Blog",
-    "description": "Discover valuable insights on AI technology company share prices. Get a quote today for tailored financial solutions!"
+    "description": "Discover valuable insights on AI technology company share prices. Get a quote today for tailored financial solutions!",
+    "noindex": true
   },
   {
     "path": "/blog/ai-economic-efficiency-system",
@@ -189,13 +213,15 @@
     "path": "/blog/understanding-marketing-dex-ai-customer-service",
     "name": "Blog: Understanding Marketing Dex: Elevate You...",
     "title": "Understanding Marketing Dex: Elevate Your AI Customer Service — CatyAI Blog",
-    "description": "Discover how Marketing Dex can transform your AI customer service strategy with effective techniques and tools."
+    "description": "Discover how Marketing Dex can transform your AI customer service strategy with effective techniques and tools.",
+    "noindex": true
   },
   {
     "path": "/blog/olfactory-marketing-ai-customer-service",
     "name": "Blog: Unlocking the Power of Olfactory Marketi...",
     "title": "Unlocking the Power of Olfactory Marketing in AI Customer Service — CatyAI Blog",
-    "description": "Discover how olfactory marketing can enhance AI customer service experiences and engage customers effectively."
+    "description": "Discover how olfactory marketing can enhance AI customer service experiences and engage customers effectively.",
+    "noindex": true
   },
   {
     "path": "/blog/marketing-automation-ai-customer-service",
@@ -213,7 +239,8 @@
     "path": "/blog/marketing-deck-ai-customer-service",
     "name": "Blog: Creating an Effective Marketing Deck for...",
     "title": "Creating an Effective Marketing Deck for AI Customer Service — CatyAI Blog",
-    "description": "Learn how to create a marketing deck that highlights AI customer service solutions effectively. Engage your audience with compelling content."
+    "description": "Learn how to create a marketing deck that highlights AI customer service solutions effectively. Engage your audience with compelling content.",
+    "noindex": true
   },
   {
     "path": "/blog/enhancing-customer-experience-with-ai-solutions",
@@ -231,19 +258,22 @@
     "path": "/blog/ce-este-marketingul-digital",
     "name": "Blog: Ce Este Marketingul Digital? O Ghid Comp...",
     "title": "Ce Este Marketingul Digital? O Ghid Complet pentru Începători — CatyAI Blog",
-    "description": "Descoperă ce este marketingul digital, strategiile, beneficiile și instrumentele esențiale pentru afacerea ta."
+    "description": "Descoperă ce este marketingul digital, strategiile, beneficiile și instrumentele esențiale pentru afacerea ta.",
+    "noindex": true
   },
   {
     "path": "/blog/digital-marketing-job-opportunities",
     "name": "Blog: Unlocking Opportunities in Digital Marke...",
     "title": "Unlocking Opportunities in Digital Marketing Jobs — CatyAI Blog",
-    "description": "Explore the digital marketing job landscape and learn essential skills, tips, and trends in AI customer service."
+    "description": "Explore the digital marketing job landscape and learn essential skills, tips, and trends in AI customer service.",
+    "noindex": true
   },
   {
     "path": "/blog/customer-support-airbnb-number",
     "name": "Blog: Customer Support Airbnb Number: Everythi...",
     "title": "Customer Support Airbnb Number: Everything You Need to Know — CatyAI Blog",
-    "description": "Learn about the Airbnb customer support number, how to reach them, and tips for effective communication."
+    "description": "Learn about the Airbnb customer support number, how to reach them, and tips for effective communication.",
+    "noindex": true
   },
   {
     "path": "/blog/customer-support-ai",
@@ -255,7 +285,8 @@
     "path": "/blog/customer-support-air-france",
     "name": "Blog: Enhancing Customer Support with Air Fran...",
     "title": "Enhancing Customer Support with Air France: A Comprehensive Guide — CatyAI Blog",
-    "description": "Discover how Air France elevates customer support with AI solutions and practical tips for seamless travel experiences."
+    "description": "Discover how Air France elevates customer support with AI solutions and practical tips for seamless travel experiences.",
+    "noindex": true
   },
   {
     "path": "/blog/understanding-ai-customer-support",
@@ -267,25 +298,29 @@
     "path": "/blog/customer-support-airasia",
     "name": "Blog: Customer Support with AirAsia: Enhancing...",
     "title": "Customer Support with AirAsia: Enhancing Travel Experience — CatyAI Blog",
-    "description": "Discover effective customer support strategies for AirAsia, focusing on AI solutions and tips for seamless travel experiences."
+    "description": "Discover effective customer support strategies for AirAsia, focusing on AI solutions and tips for seamless travel experiences.",
+    "noindex": true
   },
   {
     "path": "/blog/customer-support-air-canada",
     "name": "Blog: Essential Guide to Customer Support at A...",
     "title": "Essential Guide to Customer Support at Air Canada — CatyAI Blog",
-    "description": "Discover how to navigate Air Canada's customer support and enhance your travel experience with expert tips."
+    "description": "Discover how to navigate Air Canada's customer support and enhance your travel experience with expert tips.",
+    "noindex": true
   },
   {
     "path": "/blog/customer-support-air-india",
     "name": "Blog: Customer Support Air India: Enhancing Yo...",
     "title": "Customer Support Air India: Enhancing Your Experience — CatyAI Blog",
-    "description": "Discover how Air India's customer support enhances travel experiences with AI-driven solutions."
+    "description": "Discover how Air India's customer support enhances travel experiences with AI-driven solutions.",
+    "noindex": true
   },
   {
     "path": "/blog/customer-support-airbnb",
     "name": "Blog: Mastering Customer Support on Airbnb: Es...",
     "title": "Mastering Customer Support on Airbnb: Essential Insights — CatyAI Blog",
-    "description": "Explore effective customer support strategies for Airbnb hosts and guests, enhancing guest experiences and boosting satisfaction."
+    "description": "Explore effective customer support strategies for Airbnb hosts and guests, enhancing guest experiences and boosting satisfaction.",
+    "noindex": true
   },
   {
     "path": "/blog/automated-customer-service-ecommerce",
@@ -344,8 +379,9 @@
   {
     "path": "/about",
     "name": "About",
-    "title": "Despre CatyAI — Platforma AI pentru Vânzări | PayAi-X FZE",
-    "description": "CatyAI este platforma AI pentru vânzări și suport client, construită de PayAi-X FZE. WhatsApp, site web și QR code — unite într-un singur sistem."
+    "title": "Despre CatyAI — Platforma AI pentru Vânzări | PAYAI-X S.R.L.",
+    "description": "CatyAI este platforma AI pentru vânzări și suport client, operată de PAYAI-X S.R.L. WhatsApp, site web și QR code — unite într-un singur sistem.",
+    "hydrate": false
   },
   {
     "path": "/contact",
@@ -355,77 +391,65 @@
   },
   {
     "path": "/privacy",
-    "name": "Privacy"
+    "name": "Privacy",
+    "title": "Politica de confidențialitate · CatyAI",
+    "description": "Ce date personale colectează PAYAI-X S.R.L. prin catyai.io și serviciile CatyAI, în ce scopuri, cât timp le păstrează și ce drepturi ai.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/terms",
-    "name": "Terms"
+    "name": "Terms",
+    "title": "Termeni și condiții · CatyAI",
+    "description": "Termenii și condițiile de utilizare a site-ului catyai.io și a serviciilor CatyAI, furnizate de PAYAI-X S.R.L.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/gdpr",
-    "name": "GDPR"
+    "name": "GDPR",
+    "title": "Politica GDPR · CatyAI",
+    "description": "Cum prelucrează PAYAI-X S.R.L. datele personale conform Regulamentului (UE) 2016/679: temeiuri, categorii de date, drepturi și transferuri.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/licensing",
-    "name": "Licensing"
+    "name": "Licensing",
+    "title": "Licensing — CatyAI Legal Information",
+    "description": "CatyAI dual licensing: Community (AGPL-3.0) for research and personal use, Enterprise (Proprietary) for commercial SaaS, white-label, and OEM."
   },
   {
     "path": "/careers",
-    "name": "Careers"
+    "name": "Careers",
+    "title": "Careers — Join CatyAI | Build the AI Visibility Layer",
+    "description": "Join a remote-first team building the AI-to-AI communication infrastructure for the next decade. Open roles in engineering, product, and GTM."
   },
   {
     "path": "/compare",
     "name": "CatyAI vs Tidio vs Intercom",
     "title": "CatyAI vs Tidio vs Intercom — Comparație Chatboți AI 2026 | România",
-    "description": "Comparație completă: funcționalități, prețuri și integrări. De ce CatyAI este alternativa optimă pentru piața românească față de Tidio și Intercom."
-  },
-  {
-    "path": "/campanii",
-    "name": "Google Shopping Campaigns & Price Comparison",
-    "title": "Google Shopping Campaigns & Price Comparison — CatyAI",
-    "description": "CatyAI: Google Shopping campaigns through CSS with up to ~20% savings per click, price comparison with EAN/GTIN semantic engine and visibility in AI search."
-  },
-  {
-    "path": "/audit-gratuit",
-    "name": "Audit gratuit magazin online",
-    "title": "Audit gratuit al magazinului online — CatyAI",
-    "description": "Află de ce ChatGPT și Google nu îți recomandă produsele. Audit gratuit al catalogului: scor din 100, problemele concrete și ce se poate repara. Rezultatul în 24 de ore."
-  },
-  {
-    "path": "/pentru-vanzatori-marketplace",
-    "name": "Seller page for eMAG & Trendyol sellers without a website",
-    "title": "No website? Your own seller page, visible in Google and ChatGPT — CatyAI",
-    "description": "eMAG and Trendyol sellers without a website: your own seller page with your products, indexed by Google and readable by ChatGPT. Customers still buy from you, on the marketplace. Free catalog audit."
-  },
-  {
-    "path": "/ro/pentru-vanzatori-marketplace",
-    "name": "Pagina de vânzător pentru selleri eMAG și Trendyol fără site",
-    "title": "Nu ai site? Pagina ta de vânzător, vizibilă în Google și în ChatGPT — CatyAI",
-    "description": "Selleri eMAG și Trendyol fără site propriu: pagina ta de vânzător cu produsele tale, indexată în Google și citibilă de ChatGPT. Clientul cumpără tot de la tine, pe marketplace. Audit gratuit de catalog."
-  },
-  {
-    "path": "/ro/campanii",
-    "name": "Campanii Google Shopping & Comparator de Prețuri (RO)",
-    "title": "Campanii Google Shopping & Comparator de Prețuri — CatyAI",
-    "description": "CatyAI: campanii Google Shopping prin CSS cu până la ~20% economie pe clic, comparator de prețuri cu motor semantic EAN/GTIN și vizibilitate în căutările AI."
+    "description": "Comparație completă: funcționalități, prețuri și integrări. De ce CatyAI este alternativa optimă pentru piața românească față de Tidio și Intercom.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
   },
   {
     "path": "/blog/catyai-vs-chatbots-traditionale-8-agenti-ai",
-    "name": "Blog: CatyAI vs Chatbots Tradiționale - 8 Agenți AI",
-    "title": "CatyAI vs Chatbots Tradiționale: De Ce 8 Agenți AI Sunt Mai Buni Decât Unul — CatyAI Blog",
-    "description": "Comparație completă între arhitectura multi-agent CatyAI (8 agenți specializați + FraudAI Shield) și chatbot-urile tradiționale cu model unic. Află de ce viitorul AI Sales e multi-agent."
+    "name": "Blog: CatyAI vs Chatbots Tradiționale - Asistenți AI Specializați",
+    "title": "CatyAI vs Chatbots Tradiționale: De Ce Asistenții AI Specializați Vând Mai Bine — CatyAI Blog",
+    "description": "Comparație completă între asistenții AI specializați CatyAI, cu protecție anti-fraudă inclusă, și chatbot-urile tradiționale cu model unic. Află de ce asistenții specializați vând mai bine.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/fraudai-shield-protectie-anti-frauda-romania",
-    "name": "Blog: FraudAI Shield - Protecție Anti-Fraudă România",
-    "title": "FraudAI Shield: Singura Protecție Anti-Fraudă pentru AI Sales din România — CatyAI Blog",
-    "description": "Cum te protejează FraudAI Shield de phishing, scam-uri și fraude. 8 module de detecție: linkuri malițioase, urgență falsă, impersonare. Singurul AI cu protecție completă."
+    "name": "Blog: Protecție Anti-Fraudă România",
+    "title": "Protecție Anti-Fraudă pentru AI Sales în România — CatyAI Blog",
+    "description": "Cum te protejează CatyAI de phishing, scam-uri și fraude: linkuri malițioase, urgență falsă, impersonare. Conversații sigure pentru afacerea ta.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/cel-mai-bun-chatbot-magazin-online-2026",
     "name": "Blog: Cel Mai Bun Chatbot Magazin Online 2026",
     "title": "Cel Mai Bun Chatbot pentru Magazinul Tău Online în 2026 — CatyAI Blog",
-    "description": "Ghid complet pentru alegerea celui mai bun chatbot e-commerce în România. Comparație funcții, integrări Shopify/WooCommerce, și de ce arhitectura multi-agent face diferența."
+    "description": "Ghid complet pentru alegerea celui mai bun chatbot e-commerce în România. Comparație funcții, integrări Shopify/WooCommerce, și de ce asistenții AI specializați fac diferența.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/chatbot-gratuit-site",
@@ -437,13 +461,15 @@
     "path": "/blog/raspuns-automat-whatsapp-business",
     "name": "Blog: Răspuns automat WhatsApp non-stop",
     "title": "Răspuns Automat WhatsApp securizat cu AI | CatyAI — CatyAI Blog",
-    "description": "Configurează un răspuns automat pe WhatsApp Business protejat de FraudAI Shield. Automatizare completă și securitate AI avansată pentru afacerea ta."
+    "description": "Configurează un răspuns automat pe WhatsApp Business cu protecție anti-fraudă. Automatizare completă și securitate AI avansată pentru afacerea ta.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/alternativa-gratuita-tidio-intercom-respond-io",
     "name": "Blog: Alternativă gratuită Tidio, Intercom, respond.io",
     "title": "Alternativă gratuită la Tidio, Intercom și respond.io în România — CatyAI Blog",
-    "description": "Cauți o alternativă la Tidio sau Intercom care funcționează în România, în limba română, cu WhatsApp inclus? CatyAI e gratuit."
+    "description": "Cauți o alternativă la Tidio sau Intercom care funcționează în România, în limba română, cu WhatsApp inclus? CatyAI e gratuit.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/captare-lead-uri-site-automat",
@@ -455,7 +481,8 @@
     "path": "/blog/widget-chat-wordpress",
     "name": "Blog: Widget chat WordPress — instalare 2 min",
     "title": "Widget chat pentru site WordPress — instalare în 2 minute — CatyAI Blog",
-    "description": "Adaugă un widget de chat AI pe site-ul tău WordPress în 2 minute. Gratuit, în română, cu WhatsApp inclus. Ghid pas cu pas."
+    "description": "Adaugă un widget de chat AI pe site-ul tău WordPress în 2 minute. Gratuit, în română, cu WhatsApp inclus. Ghid pas cu pas.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/ce-este-chatbot-ai",
@@ -467,7 +494,8 @@
     "path": "/blog/whatsapp-business-vs-whatsapp-api",
     "name": "Blog: WhatsApp Business vs API",
     "title": "WhatsApp Business vs WhatsApp API — diferențe și costuri — CatyAI Blog",
-    "description": "Diferențe între WhatsApp Business, WhatsApp API și alternative gratuite. Comparație costuri și funcționalități pentru firme din România."
+    "description": "Diferențe între WhatsApp Business, WhatsApp API și alternative gratuite. Comparație costuri și funcționalități pentru firme din România.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/pierdere-clienti-noapte-weekend",
@@ -479,13 +507,15 @@
     "path": "/blog/asistent-virtual-whatsapp-2026",
     "name": "Blog: Asistent virtual WhatsApp 2026",
     "title": "Asistent virtual pe WhatsApp — ce poate face în 2026 — CatyAI Blog",
-    "description": "Ce poate face un asistent virtual pe WhatsApp în 2026. Funcții avansate: programări, documente, fraud detection. Instalare în 5 minute, gratuit."
+    "description": "Ce poate face un asistent virtual pe WhatsApp în 2026. Funcții avansate: programări, documente, fraud detection. Instalare în 5 minute, gratuit.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/cost-chatbot-romania",
     "name": "Blog: Cat costa un chatbot in Romania",
     "title": "Cât costă un chatbot în România — comparație completă — CatyAI Blog",
-    "description": "Cât costă un chatbot în România în 2026. Comparație completă: soluții gratuite vs plătite, costuri ascunse, calculație ROI pentru firme mici."
+    "description": "Cât costă un chatbot în România în 2026. Comparație completă: soluții gratuite vs plătite, costuri ascunse, calculație ROI pentru firme mici.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/chatbot-cabinet-stomatologic",
@@ -509,7 +539,7 @@
     "path": "/blog/asistent-ai-clinici-medicale",
     "name": "Blog: Asistent AI clinici medicale",
     "title": "Asistent AI pentru clinici medicale — programări automate — CatyAI Blog",
-    "description": "Asistent AI pentru clinici medicale: programări automate, triaj inițial, răspunsuri pacienți. Conform GDPR, integrare calendar. Gratuit."
+    "description": "Asistent AI pentru clinici medicale: programări automate, triaj inițial, răspunsuri pacienți. Integrare calendar. Gratuit."
   },
   {
     "path": "/blog/chatbot-restaurant",
@@ -521,103 +551,134 @@
     "path": "/blog/catyai-vs-tidio",
     "name": "Blog: CatyAI vs Tidio",
     "title": "CatyAI vs Tidio — care e mai bun pentru firme din România — CatyAI Blog",
-    "description": "Comparație CatyAI vs Tidio pentru firme din România. Prețuri, funcții, WhatsApp, suport. Care e mai bun pentru tine?"
+    "description": "Comparație CatyAI vs Tidio pentru firme din România. Prețuri, funcții, WhatsApp, suport. Care e mai bun pentru tine?",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/catyai-vs-intercom",
     "name": "Blog: CatyAI vs Intercom",
     "title": "CatyAI vs Intercom — comparație prețuri și funcționalități — CatyAI Blog",
-    "description": "Comparație CatyAI vs Intercom: prețuri, funcții, ROI. Care e alegerea corectă pentru firme din România? Analiză detaliată."
+    "description": "Comparație CatyAI vs Intercom: prețuri, funcții, ROI. Care e alegerea corectă pentru firme din România? Analiză detaliată.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/catyai-vs-respond-io",
     "name": "Blog: CatyAI vs respond.io",
     "title": "CatyAI vs respond.io — de ce plătești mai mult fără motiv — CatyAI Blog",
-    "description": "Comparație CatyAI vs respond.io: prețuri, WhatsApp, funcții. De ce plătești mai mult fără motiv? Analiză pentru firme românești."
+    "description": "Comparație CatyAI vs respond.io: prețuri, WhatsApp, funcții. De ce plătești mai mult fără motiv? Analiză pentru firme românești.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/top-chatboturi-romania-2026",
     "name": "Blog: Top 5 chatboturi Romania 2026",
     "title": "Top 5 chatboturi pentru site-uri românești în 2026 — CatyAI Blog",
-    "description": "Top 5 chatboturi pentru site-uri românești în 2026. Comparație prețuri, funcții, WhatsApp. Care e cel mai bun pentru tine?"
+    "description": "Top 5 chatboturi pentru site-uri românești în 2026. Comparație prețuri, funcții, WhatsApp. Care e cel mai bun pentru tine?",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/cum-alegi-chatbot-ai",
     "name": "Blog: Cum alegi un chatbot AI",
     "title": "Cum alegi un chatbot AI pentru firma ta — ghid complet — CatyAI Blog",
-    "description": "Ghid complet pentru alegerea unui chatbot AI. Ce criterii contează, cum testezi, cum eviți costurile ascunse. Pentru firme din România."
+    "description": "Ghid complet pentru alegerea unui chatbot AI. Ce criterii contează, cum testezi, cum eviți costurile ascunse. Pentru firme din România.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/pricing",
     "name": "Prețuri CatyAI",
-    "title": "Prețuri — Web Widget €49–€499/lună · Commerce Distribution de la 1.000 € setup | CatyAI",
-    "description": "Două produse, două modele: Web Widget (abonament SaaS, €49–€499/lună) și Commerce Distribution (parteneriat B2B: setup de la 1.000 € + abonament de la 250 €/lună + 3–5% din ad spend). 14 zile gratuit pe Widget, fără card."
+    "title": "Prețuri CatyAI Commerce · De la 550 €/lună · grila 14.10.2026",
+    "description": "Patru planuri după mărimea catalogului, setup o singură dată între 1.100 € și 6.500 €, comision de 5% din vânzările aduse. Prețuri fără TVA. Enterprise peste 50.000 de produse.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/en/pricing",
+    "name": "Pricing EN",
+    "title": "CatyAI Pricing | Commercial Intelligence OS plans",
+    "description": "Plans and commercial terms for CatyAI Commercial Intelligence OS.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/features",
     "name": "Features CatyAI — Toate capabilitățile",
-    "title": "CatyAI Features — 10 Agenți AI, GEO Gateway, FraudAI Shield | 14 Limbi",
-    "description": "SAG Pipeline cu 10 agenți specializați, GEO Gateway 6 layere, FraudAI Shield, WhatsApp Zero Meta, QR-First, Universal Brain. Fără cod. De la €0/lună."
+    "title": "CatyAI Features — Asistenți AI, GEO Gateway, Protecție Anti-Fraudă | 14 Limbi",
+    "description": "Asistenți AI specializați, GEO Gateway, protecție anti-fraudă, WhatsApp Business, QR-First. Fără cod. De la €0/lună.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
   },
   {
     "path": "/infrastructura",
     "name": "Infrastructură Neurală Activă — CatyAI",
-    "title": "CatyAI Infrastructură — GEO SENTINEL, NAP Protocol, FraudAI | Standard AI 2026",
-    "description": "SENTINEL monitorizează vizibilitatea în ChatGPT și Claude la 6 ore. NAP semnează datele Ed25519. GEO generează llms.txt dinamic. Infrastructură neurală activă."
+    "title": "CatyAI Infrastructură — Vizibilitate AI, Date Verificate, Protecție Anti-Fraudă | 2026",
+    "description": "Monitorizare continuă a vizibilității în ChatGPT și Claude. Date de business verificate. llms.txt dinamic generat de GEO Gateway.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
   },
   {
     "path": "/geo-gateway",
     "name": "GEO Gateway — AI Visibility in ChatGPT, Claude, Perplexity",
     "title": "CatyAI GEO Gateway — Vizibilitate AI în ChatGPT, Claude & Perplexity",
-    "description": "GEO Gateway face site-ul tău vizibil pentru motoarele de căutare AI. 6 layere: llms.txt dinamic, detecție crawlere, portal /answer, beacon activ, SENTINEL."
+    "description": "GEO Gateway face site-ul tău vizibil pentru motoarele de căutare AI. llms.txt dinamic, răspunsuri pregătite pentru AI și monitorizare continuă a vizibilității în AI.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/solutii/clinici-medicale",
     "name": "CatyAI pentru Clinici Medicale — Programări automate",
     "title": "CatyAI pentru Clinici Medicale — Programări Automate AI 24/7 | România",
-    "description": "Asistentul AI care preia programările și răspunde la întrebări despre servicii și asigurări — non-stop. Fără angajat dedicat la recepție."
+    "description": "Asistentul AI care preia programările și răspunde la întrebări despre servicii și asigurări — non-stop. Fără angajat dedicat la recepție.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
   },
   {
     "path": "/solutii/agentii-imobiliare",
     "name": "CatyAI pentru Agenții Imobiliare — Calificarea lead-urilor",
     "title": "CatyAI pentru Agenții Imobiliare — Califică Lead-uri cu AI | WhatsApp + Web",
-    "description": "Agentul AI care califică clienții, răspunde 24/7 la întrebări despre proprietăți și programează vizionări automat. Fără efort manual."
+    "description": "Agentul AI care califică clienții, răspunde 24/7 la întrebări despre proprietăți și programează vizionări automat. Fără efort manual.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
   },
   {
     "path": "/solutii/restaurante",
     "name": "CatyAI pentru Restaurante — Rezervări și comenzi automate",
     "title": "CatyAI pentru Restaurante — Rezervări și Meniu AI 24/7 | QR-First",
-    "description": "QR la masă → clienții scanează → CatyAI răspunde cu meniu, alergeni, disponibilitate și face rezervări automat. Fără recepționer."
+    "description": "QR la masă → clienții scanează → CatyAI răspunde cu meniu, alergeni, disponibilitate și face rezervări automat. Fără recepționer.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
   },
   {
     "path": "/solutii/ecommerce",
     "name": "CatyAI pentru eCommerce — Recuperare coș abandonat",
     "title": "CatyAI pentru Magazine Online — Crește Conversia cu AI | Shopify, WooCommerce",
-    "description": "Asistentul AI care răspunde la întrebări despre produse, stoc și livrare — și transformă vizitatorii în cumpărători. Compatible cu orice platformă."
+    "description": "Asistentul AI care răspunde la întrebări despre produse, stoc și livrare — și transformă vizitatorii în cumpărători. Compatible cu orice platformă.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
   },
   {
     "path": "/solutii/agentii-marketing",
     "name": "CatyAI pentru Agenții de Marketing — AI Sales Agent White Label",
     "title": "CatyAI pentru Agenții de Marketing — AI pentru Clienții Tăi în 24h",
-    "description": "Oferă clienților tăi un asistent AI funcțional în 24 de ore. Multi-widget, branding personalizat, Analytics exportabil. Model reseller disponibil."
+    "description": "Oferă clienților tăi un asistent AI funcțional în 24 de ore. Multi-widget, branding personalizat, Analytics exportabil. Model reseller disponibil.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
   },
   {
     "path": "/white-label",
     "name": "White-Label Program — CatyAI",
     "title": "CatyAI White-Label — Deploy AI sub Brandul Tău | Revenue Share 35%",
-    "description": "Lansează un produs AI complet sub brandul tău în 72h. Revenue share 35%, SLA garantat, onboarding dedicat. Program White-Label CatyAI."
+    "description": "Lansează un produs AI complet sub brandul tău în 72h. Revenue share 35%, SLA stabilit prin contract, onboarding dedicat. Program White-Label CatyAI.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/agency-network",
     "name": "Agency Network — CatyAI Reseller Tiers",
     "title": "CatyAI Agency Network — Program Reseller Silver/Gold/Platinum | Comision 30%",
-    "description": "Devino reseller certificat CatyAI. 3 niveluri: Silver 20%, Gold 25%, Platinum 30% comision. Certificare în 3 pași, suport dedicat."
+    "description": "Devino partener autorizat CatyAI. 3 niveluri: Silver 20%, Gold 25%, Platinum 30% comision. Program de pregătire în 3 pași, suport dedicat.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/technology-partners",
     "name": "Technology Partners — CatyAI API Ecosystem",
     "title": "CatyAI Technology Partners — Integrări API | CRM, WhatsApp, Automatizare",
-    "description": "Integrează CatyAI cu CRM-ul tău, platforme de comunicare și sisteme de automatizare. API REST + Webhooks. Ecosistem de parteneri tehnologici."
+    "description": "Integrează CatyAI cu CRM-ul tău, platforme de comunicare și sisteme de automatizare. API REST + Webhooks. Ecosistem de parteneri tehnologici.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/check",
@@ -626,111 +687,131 @@
   },
   {
     "path": "/investor-relations",
-    "name": "Investor Relations — PayAi-X FZE",
-    "title": "Investor Relations — PayAi-X FZE | Zero-Trust AI Infrastructure",
-    "description": "PayAi-X FZE is defining the Zero-Trust standard for the AI economy. Access our technical whitepaper, pitch deck, and corporate data room."
+    "name": "Investor Relations — PayAi-X",
+    "title": "Investor Relations — PayAi-X | Zero-Trust AI Infrastructure",
+    "description": "PayAi-X is defining the Zero-Trust standard for the AI economy. Contact our investor relations team for more information.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/protocol",
-    "name": "NAP V3 Protocol — Native AI Protocol by CatyAI",
-    "title": "NAP V3 Protocol — Native AI Protocol by CatyAI",
-    "description": "Open protocol for AI crawler discovery. NAP V3 + AKL v2 transforms your business data into cryptographically signed, AI-native endpoints indexed by GPT, Gemini, Claude, and Perplexity."
+    "name": "Verified Business Data — CatyAI",
+    "title": "Verified Business Data for AI Engines — CatyAI",
+    "description": "Make your verified business data discoverable and trustworthy for ChatGPT, Gemini, Claude, and Perplexity.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/nap",
-    "name": "NAP V3 Protocol — Native AI Protocol (alias)",
-    "title": "NAP V3 Protocol — Native AI Protocol by CatyAI",
-    "description": "Open protocol for AI crawler discovery. NAP V3 + AKL v2 transforms your business data into cryptographically signed, AI-native endpoints indexed by GPT, Gemini, Claude, and Perplexity."
+    "name": "Verified Business Data — CatyAI (alias)",
+    "title": "Verified Business Data for AI Engines — CatyAI",
+    "description": "Make your verified business data discoverable and trustworthy for ChatGPT, Gemini, Claude, and Perplexity.",
+    "lastmod": "2026-12-09",
+    "noindex": true
   },
   {
     "path": "/mcp",
     "name": "Model Context Protocol (MCP) Server — 45 Tools for Claude AI",
     "title": "Model Context Protocol (MCP) Server — 45 AI Commerce Tools for Claude | CatyAI",
-    "description": "CatyAI's Model Context Protocol (MCP) server extends Claude with 45 production-ready tools: Zero-Trust commerce, semantic enrichment, fraud detection, and market intelligence. Official Anthropic Partner."
+    "description": "CatyAI's Model Context Protocol (MCP) server extends Claude with 45 production-ready tools: Zero-Trust commerce, semantic enrichment, fraud detection, and market intelligence. Works with Claude Desktop and Claude Code.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/agentic-marketplace",
     "name": "Commerce Distribution",
     "title": "Commerce Distribution — catalog, CSS și vizibilitate AI | CatyAI",
-    "description": "Inginerie de catalog, distribuție prin Comparison Shopping Service (CSS) și vizibilitate AI-GEO: produsele tale găsite pe Google și citate de ChatGPT, Claude, Perplexity. Setup unic + abonament lunar, grilă transparentă."
+    "description": "Inginerie de catalog, distribuție prin Comparison Shopping Service (CSS) și vizibilitate AI-GEO: produsele tale găsite pe Google și citate de ChatGPT, Claude, Perplexity. Setup unic + abonament lunar, grilă transparentă.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/google-shopping-feed",
     "name": "Google Shopping Feed Optimisation",
     "title": "Google Shopping Feed Optimisation — data-quality pipeline | CatyAI",
-    "description": "Most merchant feeds are structurally broken: placeholder prices, wrong identifiers, stale availability. CatyAI fixes the data itself — AI enrichment, versioned validation, golden records — before it reaches Google Shopping."
+    "description": "Most merchant feeds are structurally broken: placeholder prices, wrong identifiers, stale availability. CatyAI fixes the data itself — AI enrichment, versioned validation, golden records — before it reaches Google Shopping.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/facebook-instagram-feed",
     "name": "Facebook & Instagram Shopping Feed Optimisation",
     "title": "Facebook & Instagram Shopping Feed Optimisation | CatyAI",
-    "description": "Meta catalogs fail for the same reason Google feeds do: placeholder prices, stale availability, missing attributes. CatyAI's channel-agnostic data-quality pipeline produces Meta-ready catalogs from one clean, validated source."
+    "description": "Meta catalogs fail for the same reason Google feeds do: placeholder prices, stale availability, missing attributes. CatyAI's channel-agnostic data-quality pipeline produces Meta-ready catalogs from one clean, validated source.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/chatgpt-feed",
     "name": "ChatGPT Product Feeds",
     "title": "ChatGPT Product Feeds — AI commerce catalog pipeline | CatyAI",
-    "description": "ChatGPT advertising opened across Europe in August 2026 with product-feed campaigns. Most merchant feeds are not ready. CatyAI validates, enriches and signs AI-commerce-ready catalogs."
+    "description": "ChatGPT advertising opened across Europe in August 2026 with product-feed campaigns. Most merchant feeds are not ready. CatyAI validates, enriches and signs AI-commerce-ready catalogs.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/company",
     "name": "Company",
     "title": "Company — Engineered for Absolute Trust | CatyAI",
-    "description": "Built by PayAi-X FZE in Dubai, CatyAI is the enterprise AI infrastructure engineered for absolute trust. SOC2, GDPR, and EU AI Act ready from day one."
+    "description": "Operated by PAYAI-X S.R.L. (Romania), CatyAI is the enterprise AI infrastructure built for trust, with security practices aligned with industry standards. Privacy details in our privacy policy.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/enterprise",
     "name": "Enterprise",
     "title": "Enterprise Deployments. Fortress-Grade AI. | CatyAI",
-    "description": "SOC2-ready GEO infrastructure for global enterprises. Secure your AI visibility with private vector clusters, Ed25519 signatures, and custom SLAs."
+    "description": "Enterprise GEO for global companies. Secure your AI visibility with dedicated infrastructure, verifiable data, and custom SLAs.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/ecommerce",
     "name": "E-commerce",
     "title": "E-commerce AI — The Zero-Click Storefront | CatyAI",
-    "description": "Transform your e-commerce into an AI-readable storefront. Sync inventory natively to ChatGPT and Gemini to capture buyers in the Zero-Click era."
+    "description": "Transform your e-commerce into an AI-readable storefront. Sync inventory natively to ChatGPT and Gemini to capture buyers in the Zero-Click era.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/healthcare",
     "name": "Healthcare",
-    "title": "Healthcare AI — GDPR-Compliant Neural Infrastructure | CatyAI",
-    "description": "Deploy GDPR-compliant Neural Infrastructure for healthcare. Automate patient scheduling with our Zero-Hallucination SLA and absolute data isolation."
+    "title": "Healthcare AI — Patient Scheduling Automation | CatyAI",
+    "description": "AI infrastructure for healthcare. Automate patient scheduling with answers grounded in your clinic's own data. Privacy details in our privacy policy.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/license-agpl",
     "name": "License",
     "title": "License | CatyAI",
-    "description": "CatyAI proprietary software license terms. PayAi-X FZE, Dubai, UAE. All rights reserved."
+    "description": "CatyAI proprietary software license terms. PayAi-X FZE, Dubai, UAE. All rights reserved.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
   },
   {
     "path": "/partners",
     "name": "Partners",
     "title": "Partner Program — White-Label & Reseller | CatyAI",
-    "description": "Own the GEO standard in your market. White-label CatyAI for your agency, resell AI infrastructure, or build native integrations through our Technology Partner program."
+    "description": "Own the GEO standard in your market. White-label CatyAI for your agency, resell AI infrastructure, or build native integrations through our Technology Partner program.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/platform",
     "name": "Platform",
-    "title": "Platform — The GEO Architecture | CatyAI",
-    "description": "CatyAI's three-layer infrastructure: NAP Protocol for verified business data, AI-native geographic routing, and real-time fraud detection. Built for enterprise scale."
+    "title": "Platform — GEO for Enterprise | CatyAI",
+    "description": "CatyAI's platform: verified business data, AI visibility across regions, and real-time fraud protection. Built for enterprise scale.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/solutions",
     "name": "Solutions",
     "title": "Solutions — Built for Your Industry | CatyAI",
-    "description": "AI infrastructure tailored for Healthcare, Enterprise SaaS, and E-commerce. GDPR-compliant, SOC2-ready, and built for scale."
+    "description": "AI infrastructure tailored for Healthcare, Enterprise SaaS, and E-commerce, with security practices aligned with industry standards, and built for scale.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/trust-center",
     "name": "Trust Center",
     "title": "Trust Center — Security & Compliance | CatyAI",
-    "description": "Enterprise-grade security is not an add-on. SOC2 Type II, GDPR, EU AI Act Article 52, ISO 27001 — CatyAI's complete security and compliance documentation."
+    "description": "Enterprise-grade security is not an add-on. GDPR, EU AI Act transparency and security practices aligned with industry standards — CatyAI's security and privacy information.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/api-reference",
     "name": "API Reference",
     "title": "API Reference — CatyAI Developer Documentation",
-    "description": "Full API reference for CatyAI. REST endpoints for conversations, knowledge base, GEO Gateway, FraudAI Shield, and analytics."
+    "description": "Full API reference for CatyAI. REST endpoints for conversations, knowledge base, GEO Gateway, fraud protection, and analytics.",
+    "lastmod": "2026-12-09"
   },
   {
     "path": "/blog/checklist-agentic-commerce-magazin-online",
@@ -758,20 +839,143 @@
   },
   {
     "path": "/trust-gateway",
-    "name": "Trust Gateway \u2014 AI nu poate inventa pre\u021bul t\u0103u",
-    "title": "Trust Gateway \u2014 AI nu poate inventa pre\u021bul t\u0103u | CatyAI",
-    "description": "Fiecare r\u0103spuns comercial e semnat criptografic (Ed25519) \u0219i verificabil public prin JWKS. Dac\u0103 datele sunt modificate, sistemul blocheaz\u0103 automat. Matematic\u0103, nu promisiune."
+    "name": "Trust Gateway — AI nu poate inventa prețul tău",
+    "title": "Trust Gateway — AI nu poate inventa prețul tău | CatyAI",
+    "description": "Fiecare răspuns comercial este verificabil public. Dacă datele sunt modificate, răspunsul nu mai ajunge la cumpărător. Dovadă, nu promisiune.",
+    "lastmod": "2026-12-09"
   },
-  {"path": "/ro/chatgpt-feed", "title": "Feed-uri de produse pentru ChatGPT \u2014 pipeline de catalog pentru comer\u021bul AI | CatyAI", "description": "Reclamele ChatGPT s-au deschis \u00een Europa \u00een august 2026, cu campanii din feed-uri de produse. Majoritatea feed-urilor de comerciant nu sunt preg\u0103tite. CatyAI valideaz\u0103, \u00eembog\u0103\u021be\u0219te \u0219i semneaz\u0103 cataloage gata pentru comer\u021bul AI."},
-  {"path": "/ro/google-shopping-feed", "title": "Optimizarea feed-ului Google Shopping \u2014 pipeline de calitate a datelor | CatyAI", "description": "Majoritatea feed-urilor de comerciant sunt structural defecte: pre\u021buri placeholder, identificatori gre\u0219i\u021bi, disponibilitate \u00eenvechit\u0103. CatyAI repar\u0103 datele \u00een sine \u2014 enrichment AI, validare versionat\u0103, golden records \u2014 \u00eenainte s\u0103 ajung\u0103 la Google Shopping."},
-  {"path": "/ro/facebook-instagram-feed", "title": "Optimizarea feed-ului Facebook & Instagram Shopping | CatyAI", "description": "Cataloagele Meta pic\u0103 din acela\u0219i motiv ca feed-urile Google: pre\u021buri placeholder, disponibilitate \u00eenvechit\u0103, atribute lips\u0103. Pipeline-ul CatyAI, agnostic la canal, produce cataloage gata de Meta din aceea\u0219i surs\u0103 curat\u0103 \u0219i validat\u0103."},
-  {"path": "/ro/mcp", "title": "Server Model Context Protocol (MCP) \u2014 45 unelte AI Commerce pentru Claude | CatyAI", "description": "Serverul MCP CatyAI extinde Claude Desktop \u0219i Claude Code cu 45 de unelte de produc\u021bie: detec\u021bie fraude, comer\u021b Zero-Trust, \u00eembog\u0103\u021bire semantic\u0103 \u0219i inteligen\u021b\u0103 de pia\u021b\u0103. Partener oficial Anthropic. De la \u20ac299/lun\u0103."},
-  {"path": "/ro/geo-gateway", "title": "GEO Gateway \u2014 Vizibilitate AI pentru Afacerea Ta | CatyAI", "description": "Instaleaz\u0103 GEO Gateway, sistemul pe 6 straturi. Nu mai fi invizibil pentru ChatGPT, Gemini \u0219i Claude. Transform\u0103-\u021bi afacerea \u00een comunicare structurat\u0103 AI-c\u0103tre-AI."},
-  {"path": "/ro/trust-gateway", "title": "Trust Gateway \u2014 AI-ul nu poate inventa pre\u021bul t\u0103u | CatyAI", "description": "Fiecare r\u0103spuns comercial e semnat criptografic (Ed25519) \u0219i verificabil public prin JWKS. Dac\u0103 datele sunt modificate, sistemul blocheaz\u0103 automat r\u0103spunsul."},
-  {"path": "/ro/compare", "title": "CatyAI vs Tidio vs Intercom \u2014 Compara\u021bie onest\u0103 | CatyAI", "description": "La competitori, pre\u021bul de pe site e doar \u00eenceputul: AI, automatiz\u0103ri \u0219i integr\u0103ri se pl\u0103tesc separat. La CatyAI totul e inclus, la un singur pre\u021b."},
-  {"path": "/ro/solutii/ecommerce", "title": "CatyAI pentru magazine online \u2014 Asistent AI care r\u0103spunde 24/7 | Shopify, WooCommerce, GoMag", "description": "CatyAI r\u0103spunde instant la \u00eentreb\u0103ri despre produse, stoc \u0219i livrare \u0219i urm\u0103re\u0219te automat co\u0219urile abandonate pe WhatsApp. Setup \u00een 5 minute."},
-  {"path": "/ro/solutii/clinici-medicale", "title": "CatyAI pentru clinici medicale \u2014 Program\u0103ri AI 24/7 | F\u0103r\u0103 recep\u021bioner dedicat", "description": "Pacien\u021bii primesc r\u0103spuns la orice or\u0103, iar recep\u021bia nu mai e cople\u0219it\u0103. Program\u0103ri, \u00eentreb\u0103ri despre servicii \u0219i asigur\u0103ri \u2014 automat, 24/7."},
-  {"path": "/ro/solutii/agentii-imobiliare", "title": "CatyAI pentru agen\u021bii imobiliare \u2014 Calificare automat\u0103 a leadurilor 24/7 | WhatsApp + Web", "description": "Calific\u0103 automat leadurile \u2014 buget, tip proprietate, zon\u0103 \u2014 \u0219i prime\u0219te doar prospec\u021bi preg\u0103ti\u021bi de vizionare."},
-  {"path": "/ro/solutii/restaurante", "title": "CatyAI pentru restaurante \u2014 Rezerv\u0103ri \u0219i meniu AI 24/7 | QR-First", "description": "Oaspe\u021bii scaneaz\u0103 QR-ul, primesc r\u0103spunsuri \u0219i rezerv\u0103 mas\u0103. F\u0103r\u0103 aplica\u021bie, f\u0103r\u0103 recep\u021bioner de noapte."},
-  {"path": "/ro/solutii/agentii-marketing", "title": "CatyAI pentru agen\u021bii de marketing \u2014 AI pentru clien\u021bii t\u0103i, live \u00een 24h", "description": "Agent AI de v\u00e2nz\u0103ri pentru clien\u021bii agen\u021biei \u2014 live \u00een 24 de ore. Branding personalizat, analitice exportabile, pre\u021buri de reseller."}
+  {
+    "path": "/ro/chatgpt-feed",
+    "title": "Feed-uri de produse pentru ChatGPT — pipeline de catalog pentru comerțul AI | CatyAI",
+    "description": "Reclamele ChatGPT s-au deschis în Europa în august 2026, cu campanii din feed-uri de produse. Majoritatea feed-urilor de comerciant nu sunt pregătite. CatyAI validează, îmbogățește și semnează cataloage gata pentru comerțul AI.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/ro/google-shopping-feed",
+    "title": "Optimizarea feed-ului Google Shopping — pipeline de calitate a datelor | CatyAI",
+    "description": "Majoritatea feed-urilor de comerciant sunt structural defecte: prețuri placeholder, identificatori greșiți, disponibilitate învechită. CatyAI repară datele în sine — enrichment AI, validare versionată, golden records — înainte să ajungă la Google Shopping.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/ro/facebook-instagram-feed",
+    "title": "Optimizarea feed-ului Facebook & Instagram Shopping | CatyAI",
+    "description": "Cataloagele Meta pică din același motiv ca feed-urile Google: prețuri placeholder, disponibilitate învechită, atribute lipsă. Pipeline-ul CatyAI, agnostic la canal, produce cataloage gata de Meta din aceeași sursă curată și validată.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/ro/mcp",
+    "title": "Server Model Context Protocol (MCP) — 45 unelte AI Commerce pentru Claude | CatyAI",
+    "description": "Serverul MCP CatyAI extinde Claude Desktop și Claude Code cu 45 de unelte de producție: detecție fraude, comerț Zero-Trust, îmbogățire semantică și inteligență de piață. De la €299/lună.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/ro/geo-gateway",
+    "title": "GEO Gateway — Vizibilitate AI pentru Afacerea Ta | CatyAI",
+    "description": "Instalează GEO Gateway, sistemul pe 6 straturi. Nu mai fi invizibil pentru ChatGPT, Gemini și Claude. Transformă-ți afacerea în comunicare structurată AI-către-AI.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/ro/trust-gateway",
+    "title": "Trust Gateway — AI-ul nu poate inventa prețul tău | CatyAI",
+    "description": "Fiecare răspuns comercial este verificabil public. Dacă datele sunt modificate, răspunsul nu mai ajunge la cumpărător.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/ro/compare",
+    "title": "CatyAI vs Tidio vs Intercom — Comparație onestă | CatyAI",
+    "description": "La competitori, prețul de pe site e doar începutul: AI, automatizări și integrări se plătesc separat. La CatyAI totul e inclus, la un singur preț.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
+  },
+  {
+    "path": "/ro/solutii/ecommerce",
+    "title": "CatyAI pentru magazine online — Asistent AI care răspunde 24/7 | Shopify, WooCommerce, GoMag",
+    "description": "CatyAI răspunde instant la întrebări despre produse, stoc și livrare și urmărește automat coșurile abandonate pe WhatsApp. Setup în 5 minute.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
+  },
+  {
+    "path": "/ro/solutii/clinici-medicale",
+    "title": "CatyAI pentru clinici medicale — Programări AI 24/7 | Fără recepționer dedicat",
+    "description": "Pacienții primesc răspuns la orice oră, iar recepția nu mai e copleșită. Programări, întrebări despre servicii și asigurări — automat, 24/7.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
+  },
+  {
+    "path": "/ro/solutii/agentii-imobiliare",
+    "title": "CatyAI pentru agenții imobiliare — Calificare automată a leadurilor 24/7 | WhatsApp + Web",
+    "description": "Califică automat leadurile — buget, tip proprietate, zonă — și primește doar prospecți pregătiți de vizionare.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
+  },
+  {
+    "path": "/ro/solutii/restaurante",
+    "title": "CatyAI pentru restaurante — Rezervări și meniu AI 24/7 | QR-First",
+    "description": "Oaspeții scanează QR-ul, primesc răspunsuri și rezervă masă. Fără aplicație, fără recepționer de noapte.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
+  },
+  {
+    "path": "/ro/solutii/agentii-marketing",
+    "title": "CatyAI pentru agenții de marketing — AI pentru clienții tăi, live în 24h",
+    "description": "Agent AI de vânzări pentru clienții agenției — live în 24 de ore. Branding personalizat, analitice exportabile, prețuri de reseller.",
+    "lastmod": "2026-12-09",
+    "hydrate": false
+  },
+  {
+    "path": "/commercial-intelligence-os",
+    "name": "Commercial Intelligence OS",
+    "title": "CatyAI Commercial Intelligence OS | Inteligență comercială AI",
+    "description": "Conectează produsele, intenția de cumpărare, publicitatea și profitul într-un sistem de inteligență comercială CatyAI.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/en/commercial-intelligence-os",
+    "name": "Commercial Intelligence OS EN",
+    "title": "CatyAI Commercial Intelligence OS | Commercial decisions based on profit",
+    "description": "One commercial view across catalog, traffic, prices and profit, so you know which products to promote, fix or stop.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/profit-intelligence",
+    "name": "Profit Intelligence",
+    "title": "CatyAI Profit Intelligence | AI pentru profit în e-commerce",
+    "description": "Analizează profitul comenzilor, costurile produselor și performanța publicității cu CatyAI Commercial Intelligence OS.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/en/profit-intelligence",
+    "name": "Profit Intelligence EN",
+    "title": "CatyAI Profit Intelligence | See what actually makes you money",
+    "description": "Understand which products, categories and campaigns bring real profit, not just revenue.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/catalog-intelligence",
+    "name": "Catalog Intelligence",
+    "title": "CatyAI Catalog Intelligence | Catalogul tău, avantaj comercial",
+    "description": "Produse mai bine înțelese, mai ușor de descoperit și pregătite pentru distribuție comercială în magazin, Google Shopping, marketplace-uri și asistenți AI.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/en/catalog-intelligence",
+    "name": "Catalog Intelligence EN",
+    "title": "CatyAI Catalog Intelligence | Turn your catalog into a commercial advantage",
+    "description": "Products that are better understood, easier to discover and ready for commercial distribution.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/traffic-intelligence",
+    "name": "Traffic Intelligence",
+    "title": "CatyAI Traffic Intelligence | Cererea există. Identifică oportunitățile care contează",
+    "description": "Mai puțin trafic inutil, mai multe oportunități comerciale relevante. CatyAI îți arată unde există cerere reală pentru produsele tale.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/en/traffic-intelligence",
+    "name": "Traffic Intelligence EN",
+    "title": "CatyAI Traffic Intelligence | The demand is there. Find the opportunities that matter",
+    "description": "Less wasted traffic, more relevant commercial opportunities. CatyAI shows you where there is real demand for your products.",
+    "lastmod": "2026-12-09"
+  }
 ]

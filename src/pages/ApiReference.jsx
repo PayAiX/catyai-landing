@@ -42,8 +42,8 @@ const ENDPOINTS = [
   {
     method: 'GET',
     path: '/v1/fraud/log',
-    desc: 'Retrieve the FraudAI quarantine log. Shows blocked messages with threat classification.',
-    tag: 'FraudAI',
+    desc: 'Retrieve the anti-fraud quarantine log. Shows blocked messages and why they were blocked.',
+    tag: 'Anti-fraud',
   },
   {
     method: 'POST',
@@ -66,7 +66,7 @@ export default function ApiReference() {
     <>
       <SEO
         title="API Reference — CatyAI Developer Documentation"
-        description="Full API reference for CatyAI. REST endpoints for conversations, knowledge base, GEO Gateway, FraudAI Shield, and analytics."
+        description="Full API reference for CatyAI. REST endpoints for conversations, knowledge base, GEO Gateway, anti-fraud protection, and analytics."
         canonical="https://catyai.io/api-reference"
       />
       <style>{`
@@ -217,7 +217,7 @@ export default function ApiReference() {
           <div className="api-badge">Developer Docs</div>
           <h1 className="api-hero-title">API <span>Reference</span></h1>
           <p className="api-hero-sub">
-            REST API for CatyAI's full infrastructure stack — conversations, knowledge base, GEO Gateway, FraudAI Shield, and analytics.
+            REST API for CatyAI's full infrastructure stack — conversations, knowledge base, GEO Gateway, anti-fraud protection, and analytics.
           </p>
           <div className="api-coming">Full interactive docs coming soon · v1.0</div>
         </section>

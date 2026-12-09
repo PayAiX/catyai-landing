@@ -6,42 +6,28 @@ import GlobalHeader from '../components/GlobalHeader'
 
 const COMPLIANCE = [
   {
-    badge: 'SOC2 Type II',
+    badge: 'Security',
     title: 'Security Operations',
-    desc: 'Annual third-party audit covering availability, confidentiality, and processing integrity. Full controls report available under NDA.',
-    status: 'Certified Architecture',
+    desc: 'Security practices aligned with industry standards, covering availability, confidentiality, and processing integrity.',
+    status: 'Built In',
     icon: '🛡',
   },
   {
-    badge: 'GDPR',
-    title: 'EU Data Residency',
-    desc: 'All EU client data processed and stored exclusively in Frankfurt, DE. DPA agreements available. Right to erasure enforced at infrastructure level.',
-    status: 'EU Residency Guaranteed',
+    badge: 'Privacy',
+    title: 'Data Protection',
+    desc: 'How we process personal data and how you can exercise your rights is described in our privacy policy (/privacy) and on our GDPR page (/gdpr). A DPA is available on request.',
+    status: 'Details in our privacy policy',
     icon: '🇪🇺',
-  },
-  {
-    badge: 'EU AI Act',
-    title: 'Article 52 Compliant',
-    desc: 'Transparency obligations met for all AI-generated outputs. Human oversight mechanisms active. Risk classification documented for each AI system.',
-    status: 'Article 52 Compliant',
-    icon: '⚖',
-  },
-  {
-    badge: 'ISO 27001',
-    title: 'Information Security',
-    desc: 'Information Security Management System aligned with ISO/IEC 27001:2022. Continuous risk assessment with quarterly penetration testing.',
-    status: 'Aligned & Audited',
-    icon: '🔒',
   },
 ]
 
 const ISOLATION = [
-  { icon: '⬡', title: 'Private Vector Clusters', desc: 'Dedicated Qdrant instance per Enterprise client — zero cross-tenant data access, guaranteed.' },
+  { icon: '⬡', title: 'Private Data Environments', desc: 'Dedicated, isolated environment per Enterprise client.' },
   { icon: '🔑', title: 'Customer-Managed Keys', desc: 'Bring your own KMS (AWS KMS, GCP CMEK, Azure Key Vault). We never hold your encryption keys.' },
   { icon: '🌐', title: 'VPC-Isolated Deployment', desc: 'Optional private network deployment with no public internet egress for data processing pipelines.' },
   { icon: '📋', title: 'Full Audit Trail', desc: 'Immutable, cryptographically signed logs of all data access, modifications, and AI sync events.' },
   { icon: '🚫', title: 'No LLM Training', desc: 'Your proprietary data is never used to train public or shared AI models. Zero-retention policy enforced.' },
-  { icon: '⚡', title: 'Sub-100ms Latency', desc: 'Private cluster topology eliminates shared-resource contention. P99 latency guaranteed under SLA.' },
+  { icon: '⚡', title: 'Dedicated Resources', desc: 'Private, dedicated resources avoid shared-resource contention. Performance targets are defined by contract.' },
 ]
 
 const STACK = [
@@ -49,38 +35,33 @@ const STACK = [
   { label: 'WAF + DDoS Protection', color: 'rgba(99,102,241,0.1)', border: 'rgba(99,102,241,0.25)' },
   { label: 'Zero-Trust Network (BeyondCorp)', color: 'rgba(200,161,101,0.08)', border: 'rgba(200,161,101,0.2)' },
   { label: 'AES-256 Encryption at Rest', color: 'rgba(99,102,241,0.07)', border: 'rgba(99,102,241,0.18)' },
-  { label: 'Ed25519 Payload Signing', color: 'rgba(200,161,101,0.06)', border: 'rgba(200,161,101,0.15)' },
-  { label: 'Private Qdrant Vector Store', color: 'rgba(99,102,241,0.05)', border: 'rgba(99,102,241,0.12)' },
+  { label: 'Signed Data Payloads', color: 'rgba(200,161,101,0.06)', border: 'rgba(200,161,101,0.15)' },
+  { label: 'Private Isolated Data Store', color: 'rgba(99,102,241,0.05)', border: 'rgba(99,102,241,0.12)' },
 ]
 
 const FAQS = [
   {
     q: 'Where is my data stored?',
-    a: 'EU clients: Frankfurt, Germany (AWS eu-central-1). US clients: Virginia, USA (AWS us-east-1). Data never leaves the designated region without explicit client authorization.',
+    a: 'Details on how and where data is processed, including the subprocessors we use, are in our privacy policy (/privacy) and on our GDPR page (/gdpr).',
   },
   {
     q: 'Is my business data used to train AI models?',
     a: 'Never. Your proprietary data — business information, pricing, services, customer interactions — is processed exclusively within your private infrastructure and is never shared with any third-party model training pipeline.',
   },
   {
-    q: 'How do I request a security review or penetration test report?',
-    a: 'Enterprise clients receive our latest pen test executive summary under NDA. Contact your account manager or email security@catyai.io to request access.',
+    q: 'How do I request a security review?',
+    a: 'Enterprise clients can request a technical security review. Contact your account manager or email security@catyai.io.',
   },
   {
     q: 'What happens to my data if I cancel?',
-    a: 'Upon account termination, all data is purged from active systems within 24 hours and from all backups within 30 days. A cryptographic deletion certificate is issued upon request.',
+    a: 'Upon account termination, data is deleted according to the retention periods described in our privacy policy (/privacy).',
   },
 ]
 
 export default function TrustCenter() {
-  const [lang, setLang] = useState('en')
+  const [lang, setLang] = useState(() => (typeof window !== 'undefined' && localStorage.getItem('catyai_lang')) || 'en')
   const [scrolled, setScrolled] = useState(false)
   const [openFaq, setOpenFaq] = useState(null)
-
-  useEffect(() => {
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved) setLang(saved)
-  }, [])
 
   useEffect(() => {
     localStorage.setItem('catyai_lang', lang)
@@ -95,8 +76,8 @@ export default function TrustCenter() {
   return (
     <>
       <SEO
-        title="Trust Center — Security & Compliance | CatyAI"
-        description="Enterprise-grade security is not an add-on. SOC2 Type II, GDPR, EU AI Act Article 52, ISO 27001 — CatyAI's complete security and compliance documentation."
+        title="Trust Center — Security & Privacy | CatyAI"
+        description="Enterprise-grade security is not an add-on. Security practices aligned with industry standards — CatyAI's security and data protection overview."
         canonical="https://catyai.io/trust-center"
       />
       <style>{`
@@ -479,7 +460,7 @@ export default function TrustCenter() {
         {/* Hero */}
         <section className="tc-hero">
           <div className="tc-hero-inner">
-            <div className="tc-badge">🔒 Security &amp; Compliance</div>
+            <div className="tc-badge">🔒 Security &amp; Privacy</div>
             <h1 className="tc-hero-title">
               Engineered for<br />
               <span>Absolute Trust.</span>
@@ -500,10 +481,10 @@ export default function TrustCenter() {
         {/* Compliance */}
         <section className="tc-section-alt">
           <div className="tc-container">
-            <div className="tc-section-label">Certifications</div>
-            <h2 className="tc-section-title">Compliance by Design</h2>
+            <div className="tc-section-label">Security</div>
+            <h2 className="tc-section-title">Security &amp; Privacy by Design</h2>
             <p className="tc-section-sub">
-              Every certification is backed by third-party audits and continuous monitoring — not self-assessment checklists.
+              Security and privacy are built into the platform from day one, with continuous monitoring.
             </p>
             <div className="tc-compliance-grid">
               {COMPLIANCE.map((c) => (
@@ -524,10 +505,10 @@ export default function TrustCenter() {
         {/* Data Isolation */}
         <section className="tc-section">
           <div className="tc-container">
-            <div className="tc-section-label">Data Architecture</div>
+            <div className="tc-section-label">Data Protection</div>
             <h2 className="tc-section-title">Absolute Data Isolation</h2>
             <p className="tc-section-sub">
-              Your proprietary business data is never shared, never pooled, and never used to train public LLMs. Zero leakage is an architectural guarantee — not a policy.
+              Your proprietary business data is never shared, never pooled, and never used to train public LLMs.
             </p>
             <div className="tc-isolation-grid">
               {ISOLATION.map((item) => (
@@ -594,7 +575,7 @@ export default function TrustCenter() {
           <div className="tc-section-label" style={{ marginBottom: '1.2rem' }}>Request Access</div>
           <h2 className="tc-cta-title">Security-first,<br />from day one.</h2>
           <p className="tc-cta-sub">
-            Request our full security whitepaper, SOC2 report, or schedule a technical security review with our infrastructure team.
+            Request our security overview or schedule a technical security review with our infrastructure team.
           </p>
           <div className="tc-cta-btns">
             <a href="mailto:security@catyai.io" className="tc-cta-primary">Request Security Whitepaper</a>

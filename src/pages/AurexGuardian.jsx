@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import Footer from '../components/Footer'
-import { useLanguage } from '../App'
+import { useLanguage } from '../lib/languageContext'
 
 const translations = {
   en: {
@@ -61,7 +61,6 @@ const translations = {
     integrationsHighlight: 'Everywhere',
     integrations: [
       { name: 'CatyAI', desc: 'Sales chatbot powered by AUREX intelligence' },
-      { name: 'Ahauros', desc: 'Marketing platform with AUREX analytics' },
       { name: 'Guardian Dashboard', desc: 'Direct access to all AUREX features' }
     ],
 
@@ -70,7 +69,7 @@ const translations = {
     ctaButton: 'Access AUREX Guardian',
 
     footer: {
-      copyright: '© 2024 PayAi-X FZE. All rights reserved.',
+      copyright: '© 2024 PAYAI-X S.R.L.. All rights reserved.',
       company: 'A PayAi-X Product'
     }
   },
@@ -130,7 +129,6 @@ const translations = {
     integrationsHighlight: 'Peste Tot',
     integrations: [
       { name: 'CatyAI', desc: 'Chatbot de vânzări alimentat de inteligența AUREX' },
-      { name: 'Ahauros', desc: 'Platformă marketing cu analize AUREX' },
       { name: 'Guardian Dashboard', desc: 'Acces direct la toate funcțiile AUREX' }
     ],
 
@@ -139,7 +137,7 @@ const translations = {
     ctaButton: 'Accesează AUREX Guardian',
 
     footer: {
-      copyright: '© 2024 PayAi-X FZE. Toate drepturile rezervate.',
+      copyright: '© 2024 PAYAI-X S.R.L.. Toate drepturile rezervate.',
       company: 'Un produs PayAi-X'
     }
   },
@@ -199,7 +197,6 @@ const translations = {
     integrationsHighlight: 'En Todas Partes',
     integrations: [
       { name: 'CatyAI', desc: 'Chatbot de ventas alimentado por inteligencia AUREX' },
-      { name: 'Ahauros', desc: 'Plataforma de marketing con análisis AUREX' },
       { name: 'Guardian Dashboard', desc: 'Acceso directo a todas las funciones AUREX' }
     ],
 
@@ -208,7 +205,7 @@ const translations = {
     ctaButton: 'Acceder a AUREX Guardian',
 
     footer: {
-      copyright: '© 2024 PayAi-X FZE. Todos los derechos reservados.',
+      copyright: '© 2024 PAYAI-X S.R.L.. Todos los derechos reservados.',
       company: 'Un producto PayAi-X'
     }
   }
@@ -216,7 +213,6 @@ const translations = {
 
 export default function AurexGuardian() {
   const [lang, setLang] = useState('en')
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { t: mainT } = useLanguage()
 
   useEffect(() => {
@@ -250,9 +246,7 @@ export default function AurexGuardian() {
           </Link>
           <div className="flex items-center gap-4">
             <a
-              href="https://guardian.ahauros.io"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact"
               className="px-4 py-2 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-semibold rounded-lg text-sm hover:opacity-90 transition-all"
             >
               {t.heroCta}
@@ -297,9 +291,7 @@ export default function AurexGuardian() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <a
-              href="https://guardian.ahauros.io"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contact"
               className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-bold text-lg rounded-2xl hover:opacity-90 transition-all shadow-lg shadow-purple-500/25"
             >
               {t.heroCta}
@@ -412,9 +404,7 @@ export default function AurexGuardian() {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{t.ctaTitle}</h2>
           <p className="text-gray-400 text-lg mb-8">{t.ctaSubtitle}</p>
           <a
-            href="https://guardian.ahauros.io"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/contact"
             className="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-bold text-xl rounded-2xl hover:opacity-90 transition-all shadow-lg shadow-purple-500/25"
           >
             {t.ctaButton}

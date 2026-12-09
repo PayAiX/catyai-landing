@@ -15,19 +15,19 @@ const translations = {
       { icon: '📱', title: 'Use Your Number', desc: 'Customers message YOUR existing WhatsApp number.' },
       { icon: '🌙', title: 'Never Miss a Lead', desc: 'Caty responds 24/7, even at 3 AM on weekends.' },
       { icon: '📅', title: 'Automatic Bookings', desc: 'Google Calendar sync. Confirmations via WhatsApp.' },
-      { icon: '🛡️', title: 'Scam Protection', desc: 'FraudAI blocks phishing before you see it.' }
+      { icon: '🛡️', title: 'Scam Protection', desc: 'Anti-fraud protection blocks phishing before you see it.' }
     ],
 
     // Steps
     step1: 'Scan QR code',
-    step1desc: 'Like WhatsApp Web. Use your existing business number.',
+    step1desc: 'Use your existing business number.',
     step2: 'Tell Caty about your business',
     step2desc: 'Services, prices, hours. Voice or text, takes 5 minutes.',
     step3: 'Start receiving customers',
     step3desc: 'Caty responds 24/7. Books appointments. Sends quotes.',
 
     cta: 'Connect WhatsApp Now →',
-    trust: 'No website. No technical skills. No monthly fees for 500 conversations.',
+    trust: 'No website. No technical skills. 500 conversations included.',
     perfect: 'Perfect for:',
     industries: ['Hairdressers', 'Mechanics', 'Plumbers', 'Dentists', 'Trainers', 'Freelancers'],
 
@@ -63,18 +63,18 @@ const translations = {
       { icon: '📱', title: 'Folosești Numărul Tău', desc: 'Clienții scriu pe NUMĂRUL TĂU de WhatsApp.' },
       { icon: '🌙', title: 'Nu Pierzi Niciun Lead', desc: 'Caty răspunde 24/7, chiar și la 3 dimineața.' },
       { icon: '📅', title: 'Programări Automate', desc: 'Sync cu Google Calendar. Confirmări pe WhatsApp.' },
-      { icon: '🛡️', title: 'Protecție Înșelăciuni', desc: 'FraudAI blochează phishing-ul înainte să-l vezi.' }
+      { icon: '🛡️', title: 'Protecție Înșelăciuni', desc: 'Protecția anti-fraudă blochează phishing-ul înainte să-l vezi.' }
     ],
 
     step1: 'Scanează codul QR',
-    step1desc: 'Ca la WhatsApp Web. Folosești numărul tău de business.',
+    step1desc: 'Folosești numărul tău de business.',
     step2: 'Spune-i lui Caty despre afacerea ta',
     step2desc: 'Servicii, prețuri, program. Vocal sau text, durează 5 minute.',
     step3: 'Începe să primești clienți',
     step3desc: 'Caty răspunde 24/7. Programează întâlniri. Trimite oferte.',
 
     cta: 'Conectează WhatsApp Acum →',
-    trust: 'Fără site. Fără cunoștințe tehnice. Fără taxe lunare pentru 500 conversații.',
+    trust: 'Fără site. Fără cunoștințe tehnice. 500 de conversații incluse.',
     perfect: 'Perfect pentru:',
     industries: ['Frizeri', 'Mecanici', 'Instalatori', 'Stomatologi', 'Antrenori', 'Freelanceri'],
 
@@ -109,18 +109,18 @@ const translations = {
       { icon: '📱', title: 'Usa Tu Número', desc: 'Los clientes escriben a TU número de WhatsApp.' },
       { icon: '🌙', title: 'No Pierdas Leads', desc: 'Caty responde 24/7, incluso a las 3 AM.' },
       { icon: '📅', title: 'Reservas Automáticas', desc: 'Sync con Google Calendar. Confirmaciones por WhatsApp.' },
-      { icon: '🛡️', title: 'Protección Estafas', desc: 'FraudAI bloquea phishing antes de que lo veas.' }
+      { icon: '🛡️', title: 'Protección Estafas', desc: 'La protección antifraude bloquea el phishing antes de que lo veas.' }
     ],
 
     step1: 'Escanea el código QR',
-    step1desc: 'Como WhatsApp Web. Usa tu número de negocio existente.',
+    step1desc: 'Usa tu número de negocio existente.',
     step2: 'Cuéntale a Caty sobre tu negocio',
     step2desc: 'Servicios, precios, horarios. Voz o texto, toma 5 minutos.',
     step3: 'Empieza a recibir clientes',
     step3desc: 'Caty responde 24/7. Agenda citas. Envía presupuestos.',
 
     cta: 'Conectar WhatsApp Ahora →',
-    trust: 'Sin web. Sin conocimientos técnicos. Sin cuotas mensuales para 500 conversaciones.',
+    trust: 'Sin web. Sin conocimientos técnicos. 500 conversaciones incluidas.',
     perfect: 'Perfecto para:',
     industries: ['Peluqueros', 'Mecánicos', 'Fontaneros', 'Dentistas', 'Entrenadores', 'Freelancers'],
 
@@ -155,18 +155,18 @@ const translations = {
       { icon: '📱', title: 'Use Seu Número', desc: 'Clientes mandam mensagem para SEU número.' },
       { icon: '🌙', title: 'Não Perca Leads', desc: 'Caty responde 24/7, mesmo às 3 da manhã.' },
       { icon: '📅', title: 'Agendamento Auto', desc: 'Sync com Google Calendar. Confirmações no WhatsApp.' },
-      { icon: '🛡️', title: 'Proteção Golpes', desc: 'FraudAI bloqueia phishing antes de você ver.' }
+      { icon: '🛡️', title: 'Proteção Golpes', desc: 'A proteção antifraude bloqueia phishing antes de você ver.' }
     ],
 
     step1: 'Escaneie o código QR',
-    step1desc: 'Como WhatsApp Web. Use seu número de negócio existente.',
+    step1desc: 'Use seu número de negócio existente.',
     step2: 'Conte ao Caty sobre seu negócio',
     step2desc: 'Serviços, preços, horários. Voz ou texto, leva 5 minutos.',
     step3: 'Comece a receber clientes',
     step3desc: 'Caty responde 24/7. Agenda compromissos. Envia orçamentos.',
 
     cta: 'Conectar WhatsApp Agora →',
-    trust: 'Sem site. Sem conhecimentos técnicos. Sem taxas mensais para 500 conversas.',
+    trust: 'Sem site. Sem conhecimentos técnicos. 500 conversas incluídas.',
     perfect: 'Perfeito para:',
     industries: ['Cabeleireiros', 'Mecânicos', 'Encanadores', 'Dentistas', 'Personal', 'Freelancers'],
 
@@ -201,18 +201,18 @@ const translations = {
       { icon: '📱', title: 'Utilisez Votre Numéro', desc: 'Les clients écrivent à VOTRE numéro WhatsApp.' },
       { icon: '🌙', title: 'Ne Perdez Plus de Leads', desc: 'Caty répond 24/7, même à 3h du matin.' },
       { icon: '📅', title: 'Réservations Auto', desc: 'Sync Google Calendar. Confirmations via WhatsApp.' },
-      { icon: '🛡️', title: 'Protection Arnaques', desc: 'FraudAI bloque le phishing avant que vous ne le voyiez.' }
+      { icon: '🛡️', title: 'Protection Arnaques', desc: 'La protection anti-fraude bloque le phishing avant que vous ne le voyiez.' }
     ],
 
     step1: 'Scannez le code QR',
-    step1desc: 'Comme WhatsApp Web. Utilisez votre numéro professionnel.',
+    step1desc: 'Utilisez votre numéro professionnel.',
     step2: 'Parlez de votre entreprise à Caty',
     step2desc: 'Services, prix, horaires. Vocal ou texte, 5 minutes.',
     step3: 'Commencez à recevoir des clients',
     step3desc: 'Caty répond 24/7. Prend les rendez-vous. Envoie des devis.',
 
     cta: 'Connecter WhatsApp Maintenant →',
-    trust: 'Sans site. Sans compétences techniques. Sans frais mensuels pour 500 conversations.',
+    trust: 'Sans site. Sans compétences techniques. 500 conversations incluses.',
     perfect: 'Parfait pour:',
     industries: ['Coiffeurs', 'Mécaniciens', 'Plombiers', 'Dentistes', 'Coachs', 'Freelances'],
 

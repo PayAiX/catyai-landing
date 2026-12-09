@@ -24,7 +24,7 @@ const translations = {
     liveTag: 'Dovada vie — nu promitem, arătăm',
     liveH2: 'Funcționează deja. În bani, nu în sliduri.',
     stat1N: P_RO + '+', stat1L: 'produse indexate în Agentic Marketplace', stat1T: 'LIVE pe shop.catyai.io',
-    stat2N: '21', stat2L: 'comercianți conectați prin feed-uri semnate', stat2T: 'Feed-uri Ed25519 · livrare <3s',
+    stat2N: '21', stat2L: 'comercianți conectați prin feed-uri semnate', stat2T: 'Feed-uri semnate · livrare <3s',
     stat3N: '5%', stat3L: 'comision doar la comandă livrată — nu plătești vizibilitate, plătești rezultat', stat3T: 'Facturare B2B automată',
     stat4N: '#80179', stat4L: 'comandă reală atribuită end-to-end: citare → click → comandă → comision', stat4T: 'IPB · lanț dovedit în producție',
     // how
@@ -86,7 +86,7 @@ const translations = {
     liveTag: 'Live proof — we don\'t promise, we show',
     liveH2: 'It already works. In money, not in slides.',
     stat1N: P_EN + '+', stat1L: 'products indexed in the Agentic Marketplace', stat1T: 'LIVE on shop.catyai.io',
-    stat2N: '21', stat2L: 'merchants connected via signed feeds', stat2T: 'Ed25519 feeds · <3s delivery',
+    stat2N: '21', stat2L: 'merchants connected via signed feeds', stat2T: 'Signed feeds · <3s delivery',
     stat3N: '5%', stat3L: 'commission on delivered orders only — you pay for results, not visibility', stat3T: 'Automated B2B invoicing',
     stat4N: '#80179', stat4L: 'real order attributed end-to-end: citation → click → order → commission', stat4T: 'IPB · chain proven in production',
     howTag: 'How it works',
@@ -144,12 +144,10 @@ const jsonLd = {
 }
 
 export default function Marketplace() {
-  const [lang, setLang] = useState('ro')
-
-  useEffect(() => {
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved && translations[saved]) setLang(saved)
-  }, [])
+  const [lang, setLang] = useState(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved && translations[saved] ? saved : 'ro'
+  })
 
   useEffect(() => {
     localStorage.setItem('catyai_lang', lang)

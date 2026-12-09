@@ -52,19 +52,19 @@ export default function DsPreview() {
           hero: {
             badge: 'Widget Chat',
             title: 'Widget Chat AI pentru orice site',
-            subtitle: 'Bot inteligent care răspunde clienților 24/7. 8 agenți specializați.',
+            subtitle: 'Bot inteligent care răspunde clienților 24/7.',
             primaryCta: { label: 'Începe gratuit', href: 'https://app.catyai.io/signup' },
             secondaryCta: { label: 'Vezi demo', href: '#' },
           },
           features: [
             { icon: SVG.msg, title: 'Sales Agent', body: 'Convertește vizitatori în clienți.', bullets: ['Lead qualification', 'Pricing inteligent', 'Hand-off uman'] },
-            { icon: SVG.shield, title: 'FraudAI Shield', body: 'Protejează utilizatorii de phishing.', bullets: ['Detecție URL malicios', 'Blocare auto', 'Alerte real-time'] },
+            { icon: SVG.shield, title: 'Protecție anti-fraudă', body: 'Protejează utilizatorii de phishing.', bullets: ['Detecție URL malicios', 'Blocare auto', 'Alerte real-time'] },
             { icon: SVG.msg2, title: 'Multi-language', body: '14 limbi auto-detect.', bullets: ['RO/EN/ES/FR', 'Auto-translate', 'Persistent per session'] },
           ],
           useCases: [
-            { kpi: '60%', title: 'Tickete reduse', body: 'AI răspunde la întrebările frecvente.' },
-            { kpi: '3x', title: 'Conversii', body: 'Vizitatori activați 24/7.' },
-            { kpi: '< 3s', title: 'Răspuns', body: 'Latență sub 3 secunde end-to-end.' },
+            { kpi: 'FAQ', title: 'Mai puține tichete', body: 'AI răspunde la întrebările frecvente.' },
+            { kpi: '24/7', title: 'Conversii', body: 'Vizitatori activați non-stop.' },
+            { kpi: 'Rapid', title: 'Răspuns', body: 'Răspunsuri în timp real.' },
           ],
           faqs: [
             { q: 'Cum integrez widget-ul?', a: 'Adaugi un singur script tag în head.' },
@@ -84,32 +84,32 @@ export default function DsPreview() {
         data={{
           hero: {
             badge: 'GEO Gateway v3.6',
-            title: 'Infrastructura neurală pentru AI internet',
-            subtitle: 'Patru layere care fac site-ul tău canonical truth pentru ChatGPT, Claude, Perplexity.',
+            title: 'Infrastructura pentru internetul AI',
+            subtitle: 'Site-ul tău, sursa de încredere pentru ChatGPT, Claude, Perplexity.',
             primaryCta: { label: 'Talk to sales', href: 'mailto:enterprise@catyai.io' },
             secondaryCta: { label: 'Documentație', href: 'https://docs.catyai.io' },
           },
           layers: [
             {
               index: 0,
-              tag: 'Layer 01 NAP',
+              tag: 'Layer 01 Data',
               tagIcon: <SVG.net className="w-3 h-3" />,
-              title: 'Native AI Protocol',
-              body: 'Site-ul devine Neural Node — vectori semantici, schema markup, manifeste machine-readable.',
-              code: <><span className="com"># /geo/v1/llms.txt</span>{'\n'}<span className="key">protocol</span>: <span className="str">"NAP/1.0"</span></>,
+              title: 'Date de business verificate',
+              body: 'Informațiile despre afacerea ta, ușor de citit și de citat de asistenții AI.',
+              code: <><span className="com"># llms.txt</span>{'\n'}<span className="key">verified</span>: <span className="str">true</span></>,
             },
             {
               index: 1,
               tag: 'Layer 02 Trust',
               tagIcon: <SVG.badge className="w-3 h-3" />,
-              title: 'Ed25519 Truth Cert',
-              body: 'Signature criptografic pe fiecare payload.',
-              code: <><span className="key">X-NAP-Signature</span>: <span className="str">ed25519:...</span></>,
+              title: 'Date de încredere',
+              body: 'Informațiile tale sunt legate de domeniul tău verificat.',
+              code: <><span className="key">verified_domain</span>: <span className="str">true</span></>,
             },
           ],
           cta: {
             title: 'Vrei demo Enterprise?',
-            body: 'White-label, SLA 99.95%, volume pricing.',
+            body: 'White-label, SLA stabilit prin contract, volume pricing.',
             button: { label: 'Contactează vânzări', href: 'mailto:enterprise@catyai.io' },
           },
         }}
@@ -149,9 +149,9 @@ export default function DsPreview() {
     view = (
       <LegalPageTemplate data={{ title: 'Privacy Policy', lastUpdated: '2026-04-15' }}>
         <h2>1. Date colectate</h2>
-        <p>CatyAI colectează doar datele necesare. Toate datele sunt criptate at-rest cu AWS KMS.</p>
+        <p>CatyAI colectează doar datele necesare. Datele sunt criptate at-rest.</p>
         <h2>2. Stocare</h2>
-        <p>Datele sunt stocate în AWS eu-west-1 (Irlanda).</p>
+        <p>Detalii despre stocarea datelor în politica de confidențialitate.</p>
       </LegalPageTemplate>
     );
   }

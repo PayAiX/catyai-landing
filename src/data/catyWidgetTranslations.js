@@ -76,8 +76,8 @@ export const translations = {
       },
       {
         icon: '🛡️',
-        name: 'FraudAI Shield',
-        desc: '8 detection modules protect against phishing, scams, and malicious messages. Your conversations stay safe.',
+        name: 'Anti-fraud protection',
+        desc: 'Protection against phishing, scams, and malicious messages. Your conversations stay safe.',
         features: ['Phishing detection', 'Scam blocking', 'Malware scanning', 'Data protection']
       },
       {
@@ -139,7 +139,7 @@ export const translations = {
       {
         icon: '🔐',
         title: 'Built-in Fraud Protection',
-        desc: 'FraudAI Shield protects your business from phishing and scam attempts. Competitors charge extra for this — we include it free.'
+        desc: 'Anti-fraud protection keeps your business safe from phishing and scam attempts. Competitors charge extra for this — we include it free.'
       },
       {
         icon: '🌐',
@@ -174,7 +174,7 @@ export const translations = {
       'Knowledge base with 12 domains',
       'Product catalog support',
       'FAQ management',
-      'FraudAI Shield protection',
+      'Anti-fraud protection',
       'Phishing link detection',
       'Scam message blocking',
       'Real-time analytics dashboard',
@@ -189,8 +189,6 @@ export const translations = {
       'Custom avatars and branding',
       'Trigger conditions (time on page, scroll)',
       'Mobile-responsive design',
-      'GDPR compliant',
-      'AWS servers (Ireland)',
       'End-to-end encryption',
       'CRM integrations',
       'Zapier connection',
@@ -224,8 +222,8 @@ export const translations = {
 
     testimonialsTitle: 'What Our Customers Say',
     testimonials: [
-      { quote: 'Caty Widget increased our conversions by 340%. It answers questions better than our previous live chat team.', author: 'Alexandru P.', role: 'E-commerce Owner' },
-      { quote: 'Setup took 2 minutes, literally. Now it handles 80% of our inquiries automatically.', author: 'Maria S.', role: 'Dental Clinic Manager' },
+      { quote: 'Caty Widget helped us convert more visitors. It answers questions better than our previous live chat team.', author: 'Alexandru P.', role: 'E-commerce Owner' },
+      { quote: 'Setup took 2 minutes, literally. Now it handles most routine inquiries automatically.', author: 'Maria S.', role: 'Dental Clinic Manager' },
       { quote: 'The document generation feature is a game-changer. Quotes sent in seconds, not hours.', author: 'Ionut M.', role: 'Real Estate Agent' }
     ],
 
@@ -238,7 +236,7 @@ export const translations = {
       { q: 'Is there a free trial?', a: 'Yes. 500 conversations/month free forever. No credit card required to start.' },
       { q: 'Can I customize the appearance?', a: 'Completely. Colors, avatar, position, greeting messages, trigger conditions — all customizable from the dashboard.' },
       { q: 'Does it integrate with my tools?', a: 'Yes. Google Calendar, Stripe, PayPal, CRMs, email marketing tools, and custom webhooks. Plus Zapier for 5,000+ apps.' },
-      { q: 'Is my data secure?', a: 'GDPR compliant. AWS Ireland servers. End-to-end encryption. You own your data.' }
+      { q: 'Is my data secure?', a: 'End-to-end encryption. You own your data. Details in our privacy policy (/privacy) and GDPR page (/gdpr).' }
     ],
 
     ctaTitle: 'Ready to Convert More Visitors?',
@@ -273,7 +271,7 @@ export const translations = {
         price: 'Custom',
         period: '',
         desc: 'For large teams',
-        features: ['Everything in Pro', 'Dedicated account manager', 'Custom integrations', 'SLA guarantee', 'On-premise option', 'Team training'],
+        features: ['Everything in Pro', 'Dedicated account manager', 'Custom integrations', 'SLA defined by contract', 'On-premise option', 'Team training'],
         cta: 'Contact Sales',
         popular: false
       }
@@ -298,7 +296,7 @@ export const translations = {
       docs: 'Documentation',
       careers: 'Careers',
       licensing: 'Licensing',
-      copyright: '© 2026 PayAi-X FZE. All rights reserved.'
+      copyright: '© 2026 PAYAI-X S.R.L.. All rights reserved.'
     }
   },
   ro: {
@@ -377,8 +375,8 @@ export const translations = {
       },
       {
         icon: '🛡️',
-        name: 'FraudAI Shield',
-        desc: '8 module de detecție protejează împotriva phishing, escrocherii și mesaje malițioase. Conversațiile tale rămân în siguranță.',
+        name: 'Protecție anti-fraudă',
+        desc: 'Protecție împotriva phishing, escrocherii și mesaje malițioase. Conversațiile tale rămân în siguranță.',
         features: ['Detecție phishing', 'Blocare escrocherii', 'Scanare malware', 'Protecție date']
       },
       {
@@ -440,7 +438,7 @@ export const translations = {
       {
         icon: '🔐',
         title: 'Protecție Anti-Fraudă Inclusă',
-        desc: 'FraudAI Shield îți protejează afacerea de phishing și tentative de escrocherie. Competitorii taxează extra pentru asta — noi o includem gratuit.'
+        desc: 'Protecția anti-fraudă îți apără afacerea de phishing și tentative de escrocherie. Competitorii taxează extra pentru asta — noi o includem gratuit.'
       },
       {
         icon: '🌐',
@@ -475,7 +473,7 @@ export const translations = {
       'Knowledge base cu 12 domenii',
       'Suport catalog produse',
       'Management FAQ',
-      'Protecție FraudAI Shield',
+      'Protecție anti-fraudă',
       'Detecție link-uri phishing',
       'Blocare mesaje escrocherie',
       'Dashboard analytics timp real',
@@ -490,8 +488,6 @@ export const translations = {
       'Avatar și branding custom',
       'Condiții trigger (timp pe pagină, scroll)',
       'Design responsive mobil',
-      'Conform GDPR',
-      'Servere AWS (Irlanda)',
       'Criptare end-to-end',
       'Integrări CRM',
       'Conexiune Zapier',
@@ -525,8 +521,8 @@ export const translations = {
 
     testimonialsTitle: 'Ce Spun Clienții Noștri',
     testimonials: [
-      { quote: 'Caty Widget ne-a crescut conversiile cu 340%. Răspunde la întrebări mai bine decât echipa noastră anterioară de live chat.', author: 'Alexandru P.', role: 'Proprietar E-commerce' },
-      { quote: 'Setup-ul a durat 2 minute, literal. Acum gestionează 80% din întrebări automat.', author: 'Maria S.', role: 'Manager Clinică Dentară' },
+      { quote: 'Caty Widget ne-a ajutat să convertim mai mulți vizitatori. Răspunde la întrebări mai bine decât echipa noastră anterioară de live chat.', author: 'Alexandru P.', role: 'Proprietar E-commerce' },
+      { quote: 'Setup-ul a durat 2 minute, literal. Acum gestionează automat majoritatea întrebărilor de rutină.', author: 'Maria S.', role: 'Manager Clinică Dentară' },
       { quote: 'Funcția de generare documente e revoluționară. Ofertele trimise în secunde, nu ore.', author: 'Ionuț M.', role: 'Agent Imobiliar' }
     ],
 
@@ -539,7 +535,7 @@ export const translations = {
       { q: 'Există trial gratuit?', a: 'Da. 500 conversații/lună gratuit pentru totdeauna. Nu ai nevoie de card bancar pentru a începe.' },
       { q: 'Pot personaliza aspectul?', a: 'Complet. Culori, avatar, poziție, mesaje de întâmpinare, condiții trigger — totul personalizabil din dashboard.' },
       { q: 'Se integrează cu tool-urile mele?', a: 'Da. Google Calendar, Stripe, PayPal, CRM-uri, tool-uri email marketing și webhook-uri custom. Plus Zapier pentru 5,000+ aplicații.' },
-      { q: 'Datele mele sunt în siguranță?', a: 'Conform GDPR. Servere AWS Irlanda. Criptare end-to-end. Datele tale rămân ale tale.' }
+      { q: 'Datele mele sunt în siguranță?', a: 'Criptare end-to-end. Datele tale rămân ale tale. Prelucrăm datele cu respectarea drepturilor tale; detalii în politica de confidențialitate (/privacy) și pe pagina GDPR (/gdpr).' }
     ],
 
     ctaTitle: 'Gata Să Convertești Mai Mulți Vizitatori?',
@@ -574,7 +570,7 @@ export const translations = {
         price: 'Personalizat',
         period: '',
         desc: 'Pentru echipe mari',
-        features: ['Tot din Pro', 'Manager de cont dedicat', 'Integrări custom', 'Garanție SLA', 'Opțiune on-premise', 'Training echipă'],
+        features: ['Tot din Pro', 'Manager de cont dedicat', 'Integrări custom', 'SLA stabilit prin contract', 'Opțiune on-premise', 'Training echipă'],
         cta: 'Contactează Vânzări',
         popular: false
       }
@@ -599,7 +595,7 @@ export const translations = {
       docs: 'Documentație',
       careers: 'Cariere',
       licensing: 'Licențiere',
-      copyright: '© 2026 PayAi-X FZE. Toate drepturile rezervate.'
+      copyright: '© 2026 PAYAI-X S.R.L.. Toate drepturile rezervate.'
     }
   },
   es: {
@@ -678,8 +674,8 @@ export const translations = {
       },
       {
         icon: '🛡️',
-        name: 'FraudAI Shield',
-        desc: '8 módulos de detección protegen contra phishing, estafas y mensajes maliciosos.',
+        name: 'Protección antifraude',
+        desc: 'Protección contra phishing, estafas y mensajes maliciosos.',
         features: ['Detección phishing', 'Bloqueo estafas', 'Escaneo malware', 'Protección datos']
       },
       {
@@ -741,7 +737,7 @@ export const translations = {
       {
         icon: '🔐',
         title: 'Protección Anti-Fraude Incluida',
-        desc: 'FraudAI Shield protege tu negocio de phishing y estafas. Los competidores cobran extra — nosotros lo incluimos gratis.'
+        desc: 'La protección antifraude protege tu negocio de phishing y estafas. Los competidores cobran extra — nosotros lo incluimos gratis.'
       },
       {
         icon: '🌐',
@@ -776,7 +772,7 @@ export const translations = {
       'Base de conocimiento con 12 dominios',
       'Soporte de catálogo de productos',
       'Gestión de FAQ',
-      'Protección FraudAI Shield',
+      'Protección antifraude',
       'Detección de links phishing',
       'Bloqueo de mensajes de estafa',
       'Dashboard analytics en tiempo real',
@@ -791,8 +787,6 @@ export const translations = {
       'Avatares y branding custom',
       'Condiciones de trigger',
       'Diseño responsive móvil',
-      'Cumple GDPR',
-      'Servidores AWS (Irlanda)',
       'Cifrado end-to-end',
       'Integraciones CRM',
       'Conexión Zapier',
@@ -826,8 +820,8 @@ export const translations = {
 
     testimonialsTitle: 'Lo Que Dicen Nuestros Clientes',
     testimonials: [
-      { quote: 'Caty Widget aumentó nuestras conversiones un 340%. Responde preguntas mejor que nuestro equipo anterior de chat en vivo.', author: 'Alejandro P.', role: 'Dueño E-commerce' },
-      { quote: 'El setup tomó 2 minutos, literalmente. Ahora maneja el 80% de nuestras consultas automáticamente.', author: 'María S.', role: 'Gerente Clínica Dental' },
+      { quote: 'Caty Widget nos ayudó a convertir más visitantes. Responde preguntas mejor que nuestro equipo anterior de chat en vivo.', author: 'Alejandro P.', role: 'Dueño E-commerce' },
+      { quote: 'El setup tomó 2 minutos, literalmente. Ahora gestiona automáticamente la mayoría de las consultas rutinarias.', author: 'María S.', role: 'Gerente Clínica Dental' },
       { quote: 'La función de generación de documentos es revolucionaria. Cotizaciones enviadas en segundos, no horas.', author: 'Juan M.', role: 'Agente Inmobiliario' }
     ],
 
@@ -840,7 +834,7 @@ export const translations = {
       { q: '¿Hay prueba gratuita?', a: 'Sí. 500 conversaciones/mes gratis para siempre. Sin tarjeta de crédito para empezar.' },
       { q: '¿Puedo personalizar la apariencia?', a: 'Completamente. Colores, avatar, posición, mensajes de saludo, condiciones de trigger — todo personalizable.' },
       { q: '¿Se integra con mis herramientas?', a: 'Sí. Google Calendar, Stripe, PayPal, CRMs, herramientas de email marketing y webhooks. Más Zapier para 5,000+ apps.' },
-      { q: '¿Mis datos están seguros?', a: 'Cumple GDPR. Servidores AWS Irlanda. Cifrado end-to-end. Tus datos son tuyos.' }
+      { q: '¿Mis datos están seguros?', a: 'Cifrado end-to-end. Tus datos son tuyos. Detalles en nuestra política de privacidad (/privacy) y en la página GDPR (/gdpr).' }
     ],
 
     ctaTitle: '¿Listo Para Convertir Más Visitantes?',
@@ -875,7 +869,7 @@ export const translations = {
         price: 'Personalizado',
         period: '',
         desc: 'Para equipos grandes',
-        features: ['Todo en Pro', 'Gestor de cuenta dedicado', 'Integraciones custom', 'Garantía SLA', 'Opción on-premise', 'Capacitación de equipo'],
+        features: ['Todo en Pro', 'Gestor de cuenta dedicado', 'Integraciones custom', 'SLA definido por contrato', 'Opción on-premise', 'Capacitación de equipo'],
         cta: 'Contactar Ventas',
         popular: false
       }
@@ -900,7 +894,7 @@ export const translations = {
       docs: 'Documentación',
       careers: 'Carreras',
       licensing: 'Licencias',
-      copyright: '© 2026 PayAi-X FZE. Todos los derechos reservados.'
+      copyright: '© 2026 PAYAI-X S.R.L.. Todos los derechos reservados.'
     }
   },
   pt: {
@@ -979,8 +973,8 @@ export const translations = {
       },
       {
         icon: '🛡️',
-        name: 'FraudAI Shield',
-        desc: '8 módulos de detecção protegem contra phishing, golpes e mensagens maliciosas.',
+        name: 'Proteção anti-fraude',
+        desc: 'Proteção contra phishing, golpes e mensagens maliciosas.',
         features: ['Detecção de phishing', 'Bloqueio de golpes', 'Varredura de malware', 'Proteção de dados']
       },
       {
@@ -1027,7 +1021,7 @@ export const translations = {
       { icon: '🎓', title: 'Treinamento Profundo', desc: 'Diferente de chatbots genéricos, Caty é treinado especificamente no SEU negócio.' },
       { icon: '💰', title: 'Vende, Não Só Conversa', desc: 'A maioria das ferramentas só responde perguntas. Caty qualifica leads e fecha vendas.' },
       { icon: '📄', title: 'Documentos no Chat', desc: 'Gere e envie orçamentos e faturas instantaneamente — direto na conversa.' },
-      { icon: '🔐', title: 'Proteção Anti-Fraude', desc: 'FraudAI Shield protege seu negócio de phishing e golpes. Incluído gratuitamente.' },
+      { icon: '🔐', title: 'Proteção Anti-Fraude', desc: 'A proteção anti-fraude protege seu negócio de phishing e golpes. Incluído gratuitamente.' },
       { icon: '🌐', title: 'WhatsApp + Web Unificado', desc: 'Mesma IA, mesma base de conhecimento no site e WhatsApp. Um painel, visão completa.' },
       { icon: '💸', title: 'Sem Taxas por Mensagem', desc: 'Conversas ilimitadas por um preço fixo. Concorrentes cobram por resolução.' }
     ],
@@ -1053,7 +1047,7 @@ export const translations = {
       'Base de conhecimento com 12 domínios',
       'Suporte a catálogo de produtos',
       'Gestão de FAQ',
-      'Proteção FraudAI Shield',
+      'Proteção anti-fraude',
       'Detecção de links de phishing',
       'Bloqueio de mensagens de golpe',
       'Painel de analytics em tempo real',
@@ -1068,8 +1062,6 @@ export const translations = {
       'Avatares e branding personalizados',
       'Condições de gatilho',
       'Design responsivo mobile',
-      'Conformidade GDPR',
-      'Servidores AWS (Irlanda)',
       'Criptografia ponta a ponta',
       'Integrações CRM',
       'Conexão Zapier',
@@ -1103,8 +1095,8 @@ export const translations = {
 
     testimonialsTitle: 'O Que Nossos Clientes Dizem',
     testimonials: [
-      { quote: 'Caty Widget aumentou nossas conversões em 340%. Responde perguntas melhor que nossa equipe anterior.', author: 'Alexandre P.', role: 'Dono de E-commerce' },
-      { quote: 'A instalação levou 2 minutos, literalmente. Agora lida com 80% das nossas consultas automaticamente.', author: 'Maria S.', role: 'Gerente de Clínica Dental' },
+      { quote: 'Caty Widget nos ajudou a converter mais visitantes. Responde perguntas melhor que nossa equipe anterior.', author: 'Alexandre P.', role: 'Dono de E-commerce' },
+      { quote: 'A instalação levou 2 minutos, literalmente. Agora responde automaticamente à maioria das consultas de rotina.', author: 'Maria S.', role: 'Gerente de Clínica Dental' },
       { quote: 'O recurso de geração de documentos é revolucionário. Orçamentos enviados em segundos, não horas.', author: 'João M.', role: 'Agente Imobiliário' }
     ],
 
@@ -1117,7 +1109,7 @@ export const translations = {
       { q: 'Há teste gratuito?', a: 'Sim. 500 conversas/mês grátis para sempre. Sem cartão de crédito para começar.' },
       { q: 'Posso personalizar a aparência?', a: 'Completamente. Cores, avatar, posição, mensagens de saudação — tudo personalizável no painel.' },
       { q: 'Integra com minhas ferramentas?', a: 'Sim. Google Calendar, Stripe, PayPal, CRMs, ferramentas de email marketing e webhooks. Mais Zapier para 5.000+ apps.' },
-      { q: 'Meus dados estão seguros?', a: 'Conformidade GDPR. Servidores AWS Irlanda. Criptografia ponta a ponta. Você é dono dos seus dados.' }
+      { q: 'Meus dados estão seguros?', a: 'Criptografia ponta a ponta. Você é dono dos seus dados. Detalhes na nossa política de privacidade (/privacy) e na página GDPR (/gdpr).' }
     ],
 
     ctaTitle: 'Pronto Para Converter Mais Visitantes?',
@@ -1152,7 +1144,7 @@ export const translations = {
         price: 'Personalizado',
         period: '',
         desc: 'Para grandes equipes',
-        features: ['Tudo no Pro', 'Gerente de conta dedicado', 'Integrações custom', 'Garantia SLA', 'Opção on-premise', 'Treinamento de equipe'],
+        features: ['Tudo no Pro', 'Gerente de conta dedicado', 'Integrações custom', 'SLA definido em contrato', 'Opção on-premise', 'Treinamento de equipe'],
         cta: 'Contatar Vendas',
         popular: false
       }
@@ -1177,7 +1169,7 @@ export const translations = {
       docs: 'Documentação',
       careers: 'Carreiras',
       licensing: 'Licenciamento',
-      copyright: '© 2026 PayAi-X FZE. Todos os direitos reservados.'
+      copyright: '© 2026 PAYAI-X S.R.L.. Todos os direitos reservados.'
     }
   },
   fr: {
@@ -1256,8 +1248,8 @@ export const translations = {
       },
       {
         icon: '🛡️',
-        name: 'FraudAI Shield',
-        desc: '8 modules de détection protègent contre le phishing, les arnaques et messages malveillants.',
+        name: 'Protection anti-fraude',
+        desc: 'Protection contre le phishing, les arnaques et messages malveillants.',
         features: ['Détection phishing', 'Blocage arnaques', 'Scan malware', 'Protection données']
       },
       {
@@ -1304,7 +1296,7 @@ export const translations = {
       { icon: '🎓', title: 'Formation Approfondie', desc: 'Contrairement aux chatbots génériques, Caty est formé spécifiquement sur VOTRE entreprise.' },
       { icon: '💰', title: 'Vend, Ne Discute Pas Seulement', desc: 'La plupart des outils répondent juste aux questions. Caty qualifie et conclut des ventes.' },
       { icon: '📄', title: 'Documents dans le Chat', desc: 'Générez et envoyez devis et factures instantanément — directement dans la conversation.' },
-      { icon: '🔐', title: 'Protection Anti-Fraude', desc: 'FraudAI Shield protège votre entreprise du phishing et des arnaques. Inclus gratuitement.' },
+      { icon: '🔐', title: 'Protection Anti-Fraude', desc: 'La protection anti-fraude protège votre entreprise du phishing et des arnaques. Inclus gratuitement.' },
       { icon: '🌐', title: 'WhatsApp + Web Unifiés', desc: 'Même IA, même base de connaissances sur site et WhatsApp. Un tableau de bord, vue complète.' },
       { icon: '💸', title: 'Pas de Frais par Message', desc: 'Conversations illimitées pour un prix fixe. Les concurrents facturent par résolution.' }
     ],
@@ -1330,7 +1322,7 @@ export const translations = {
       'Base connaissances 12 domaines',
       'Support catalogue produits',
       'Gestion FAQ',
-      'Protection FraudAI Shield',
+      'Protection anti-fraude',
       'Détection liens phishing',
       'Blocage messages arnaque',
       'Tableau analytics temps réel',
@@ -1345,8 +1337,6 @@ export const translations = {
       'Avatars et branding personnalisés',
       'Conditions déclenchement',
       'Design responsive mobile',
-      'Conformité GDPR',
-      'Serveurs AWS (Irlande)',
       'Chiffrement bout en bout',
       'Intégrations CRM',
       'Connexion Zapier',
@@ -1380,8 +1370,8 @@ export const translations = {
 
     testimonialsTitle: 'Ce Que Disent Nos Clients',
     testimonials: [
-      { quote: 'Caty Widget a augmenté nos conversions de 340%. Il répond mieux que notre ancienne équipe chat.', author: 'Alexandre P.', role: 'Propriétaire E-commerce' },
-      { quote: 'L\'installation a pris 2 minutes, littéralement. Maintenant il gère 80% de nos demandes automatiquement.', author: 'Marie S.', role: 'Directrice Clinique Dentaire' },
+      { quote: 'Caty Widget nous a aidés à convertir plus de visiteurs. Il répond mieux que notre ancienne équipe chat.', author: 'Alexandre P.', role: 'Propriétaire E-commerce' },
+      { quote: 'L\'installation a pris 2 minutes, littéralement. Maintenant il gère automatiquement la plupart des demandes courantes.', author: 'Marie S.', role: 'Directrice Clinique Dentaire' },
       { quote: 'La génération de documents est révolutionnaire. Devis envoyés en secondes, pas en heures.', author: 'Jean M.', role: 'Agent Immobilier' }
     ],
 
@@ -1394,7 +1384,7 @@ export const translations = {
       { q: 'Y a-t-il un essai gratuit?', a: 'Oui. 500 conversations/mois gratuites pour toujours. Pas de carte bancaire pour commencer.' },
       { q: 'Puis-je personnaliser l\'apparence?', a: 'Complètement. Couleurs, avatar, position, messages d\'accueil — tout personnalisable depuis le tableau de bord.' },
       { q: 'S\'intègre avec mes outils?', a: 'Oui. Google Calendar, Stripe, PayPal, CRMs, outils email marketing et webhooks. Plus Zapier pour 5,000+ apps.' },
-      { q: 'Mes données sont sécurisées?', a: 'Conformité GDPR. Serveurs AWS Irlande. Chiffrement bout en bout. Vous êtes propriétaire de vos données.' }
+      { q: 'Mes données sont sécurisées?', a: 'Chiffrement bout en bout. Vous êtes propriétaire de vos données. Détails dans notre politique de confidentialité (/privacy) et sur la page GDPR (/gdpr).' }
     ],
 
     ctaTitle: 'Prêt à Convertir Plus de Visiteurs?',
@@ -1429,7 +1419,7 @@ export const translations = {
         price: 'Sur mesure',
         period: '',
         desc: 'Pour les grandes équipes',
-        features: ['Tout dans Pro', 'Gestionnaire de compte dédié', 'Intégrations personnalisées', 'Garantie SLA', 'Option on-premise', 'Formation équipe'],
+        features: ['Tout dans Pro', 'Gestionnaire de compte dédié', 'Intégrations personnalisées', 'SLA défini par contrat', 'Option on-premise', 'Formation équipe'],
         cta: 'Contacter Ventes',
         popular: false
       }
@@ -1454,7 +1444,7 @@ export const translations = {
       docs: 'Documentation',
       careers: 'Carrières',
       licensing: 'Licences',
-      copyright: '© 2026 PayAi-X FZE. Tous droits réservés.'
+      copyright: '© 2026 PAYAI-X S.R.L.. Tous droits réservés.'
     }
   }
 }

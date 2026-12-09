@@ -5,38 +5,38 @@ import SEO from '../components/SEO'
 export default function ChatbotRomania() {
   const faqItems = [
     {
-      question: "Ce este arhitectura multi-agent și de ce e mai bună?",
-      answer: "CatyAI folosește 8 agenți AI specializați care lucrează împreună: Sales Agent (conversii), Support Agent (răspunsuri), Scheduler (programări), DocGen (documente), FraudAI Shield (protecție), Lead Scoring (calificare), Knowledge (RAG), Analytics (rapoarte). Spre deosebire de chatbot-urile tradiționale cu un singur model, arhitectura multi-agent oferă răspunsuri mai precise și securitate superioară."
+      question: "Ce poate face CatyAI pentru afacerea mea?",
+      answer: "CatyAI vinde, răspunde clienților, face programări, generează oferte și documente, califică prospecții, te protejează de fraude și îți arată rapoarte clare — totul 24/7, într-o singură platformă. Rezultatul: răspunsuri mai precise, conversii mai mari și securitate mai bună."
     },
     {
-      question: "Ce este FraudAI Shield și cum mă protejează?",
-      answer: "FraudAI Shield este sistemul nostru unic de protecție cu 8 module: detecție phishing, linkuri malițioase, urgență falsă, impersonare, cereri de date sensibile, pattern-uri suspecte, verificare domenii, și analiză comportamentală. Blochează mesajele frauduloase înainte să le vezi. Singura soluție AI Sales din România cu protecție completă integrată."
+      question: "Cum mă protejează CatyAI de fraude?",
+      answer: "Protecția anti-fraudă CatyAI blochează phishing-ul, linkurile periculoase, falsa urgență, impersonarea și cererile de date sensibile. Mesajele frauduloase sunt oprite înainte să le vezi."
     },
     {
       question: "Care este cea mai sigură soluție AI pentru business în România?",
-      answer: "CatyAI este singura platformă AI Sales din România cu FraudAI Shield integrat. Alte chatbot-uri se concentrează doar pe răspunsuri - CatyAI te protejează activ de phishing, scam-uri și fraude. Plus: GDPR compliant, servere în UE, criptare end-to-end."
+      answer: "CatyAI integrează protecția anti-fraudă direct în asistentul AI. Multe chatbot-uri se concentrează doar pe răspunsuri - CatyAI te ajută și să te protejezi de phishing, scam-uri și fraude. Prelucrăm datele cu respectarea drepturilor tale; detalii în politica de confidențialitate."
     },
     {
       question: "Cum diferă CatyAI de chatbot-urile tradiționale?",
-      answer: "Chatbot-urile tradiționale (Tidio, Intercom, Drift) folosesc un singur model AI pentru totul. CatyAI folosește 8 agenți specializați: fiecare agent e expert în domeniul lui. Rezultat: răspunsuri mai bune, conversii mai mari, și securitate imposibil de obținut cu un singur model."
+      answer: "Chatbot-urile tradiționale (Tidio, Intercom, Drift) se concentrează doar pe răspunsuri. CatyAI acoperă tot drumul clientului — vânzare, suport, programări, documente și protecție anti-fraudă. Rezultat: răspunsuri mai bune, conversii mai mari și securitate superioară."
     },
     {
       question: "Cât costă și există plan gratuit?",
-      answer: "Da, CatyAI oferă 100 sesiuni gratuite pe lună - suficient pentru a testa toți cei 8 agenți AI și FraudAI Shield. Planurile plătite pornesc de la 49€/lună (Starter) și includ toate funcțiile de securitate."
+      answer: "Da, CatyAI oferă 100 sesiuni gratuite pe lună - suficient pentru a testa toate funcțiile, inclusiv protecția anti-fraudă. Planurile plătite pornesc de la 49€/lună (Starter) și includ toate funcțiile de securitate."
     },
     {
       question: "Funcționează pe WhatsApp și în limba română?",
-      answer: "Da, CatyAI este singura platformă multi-agent cu integrare nativă WhatsApp. Toți cei 8 agenți AI sunt optimizați pentru limba română - înțeleg expresii locale, diacritice, și răspund natural. Suport și pentru engleză, spaniolă, portugheză, franceză, arabă."
+      answer: "Da, CatyAI funcționează nativ pe WhatsApp și este optimizat pentru limba română - înțeleg expresii locale, diacritice, și răspund natural. Suport și pentru engleză, spaniolă, portugheză, franceză, arabă."
     }
   ]
 
   const competitors = [
-    { name: "CatyAI", agents: "8", whatsapp: true, fraud: true, romanian: true, multiAgent: true },
-    { name: "Druid AI", agents: "1", whatsapp: false, fraud: false, romanian: true, multiAgent: false },
-    { name: "Tidio", agents: "1", whatsapp: false, fraud: false, romanian: "partial", multiAgent: false },
-    { name: "Intercom", agents: "1", whatsapp: false, fraud: false, romanian: "partial", multiAgent: false },
-    { name: "Drift", agents: "1", whatsapp: false, fraud: false, romanian: false, multiAgent: false },
-    { name: "Zendesk", agents: "1", whatsapp: "partial", fraud: false, romanian: "partial", multiAgent: false },
+    { name: "CatyAI", whatsapp: true, fraud: true, romanian: true },
+    { name: "Druid AI", whatsapp: false, fraud: false, romanian: true },
+    { name: "Tidio", whatsapp: false, fraud: false, romanian: "partial" },
+    { name: "Intercom", whatsapp: false, fraud: false, romanian: "partial" },
+    { name: "Drift", whatsapp: false, fraud: false, romanian: false },
+    { name: "Zendesk", whatsapp: "partial", fraud: false, romanian: "partial" },
   ]
 
   const useCases = [
@@ -73,8 +73,8 @@ export default function ChatbotRomania() {
   return (
     <>
       <SEO
-        title="Cea Mai Sigură Soluție AI Sales din România | 8 Agenți AI + FraudAI Shield"
-        description="CatyAI: singura platformă AI din România cu arhitectură multi-agent (8 agenți specializați) și FraudAI Shield anti-fraudă. Sales Agent, Support, Scheduler, DocGen, Fraud Detection, Lead Scoring. Protecție completă + conversii."
+        title="Cea Mai Sigură Soluție AI Sales din România | Vânzări 24/7 + Protecție Anti-Fraudă"
+        description="CatyAI: platforma AI din România care vinde, răspunde, face programări și te protejează de fraude — 24/7, în limba română. Protecție completă + conversii."
         url="https://catyai.io/chatbot-romania"
         lang="ro"
         faq={faqItems}
@@ -124,14 +124,14 @@ export default function ChatbotRomania() {
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center">
               <span className="inline-block px-4 py-2 bg-red-100 text-red-700 rounded-full text-sm font-medium mb-6">
-                Singura Platformă cu FraudAI Shield
+                Protecție Anti-Fraudă Integrată
               </span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
                 Cea Mai Sigură <span className="text-blue-600">Soluție AI Sales</span><br />din România
               </h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-                CatyAI este <strong>singura platformă cu arhitectură multi-agent</strong> (8 agenți AI specializați)
-                și <strong>FraudAI Shield</strong> integrat. Protecție completă anti-fraudă + conversii automate 24/7.
+                CatyAI <strong>vinde, răspunde și programează</strong> pentru tine,
+                cu <strong>protecție anti-fraudă</strong> integrată. Protecție completă anti-fraudă + conversii automate 24/7.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
@@ -148,7 +148,7 @@ export default function ChatbotRomania() {
                 </Link>
               </div>
               <p className="mt-6 text-sm text-gray-500">
-                Fără card de credit. Setup în 5 minute. GDPR compliant.
+                Fără card de credit. Setup în 5 minute.
               </p>
 
               {/* Social Proof Badges */}
@@ -202,14 +202,14 @@ export default function ChatbotRomania() {
           </div>
         </section>
 
-        {/* 8 Agents Section */}
+        {/* Capabilities Section */}
         <section className="py-20 bg-white">
           <div className="max-w-6xl mx-auto px-4">
             <h2 className="text-3xl font-bold text-center text-gray-900 mb-4">
-              8 Agenți AI Specializați - Arhitectură Unică
+              Tot ce face CatyAI pentru afacerea ta
             </h2>
             <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-              Spre deosebire de chatbot-urile tradiționale cu un singur model, CatyAI folosește 8 agenți AI care lucrează împreună
+              Spre deosebire de chatbot-urile tradiționale, CatyAI acoperă întregul drum al clientului
             </p>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -217,7 +217,7 @@ export default function ChatbotRomania() {
                 <div className="w-14 h-14 bg-blue-600 rounded-xl flex items-center justify-center text-white text-2xl mb-3 mx-auto">
                   💰
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-1">Sales Agent</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Vânzări automate</h3>
                 <p className="text-sm text-gray-600">Conversii și vânzări automate 24/7</p>
               </div>
 
@@ -225,7 +225,7 @@ export default function ChatbotRomania() {
                 <div className="w-14 h-14 bg-green-600 rounded-xl flex items-center justify-center text-white text-2xl mb-3 mx-auto">
                   💬
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-1">Support Agent</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Suport în română</h3>
                 <p className="text-sm text-gray-600">Răspunsuri în română, 24/7</p>
               </div>
 
@@ -233,7 +233,7 @@ export default function ChatbotRomania() {
                 <div className="w-14 h-14 bg-purple-600 rounded-xl flex items-center justify-center text-white text-2xl mb-3 mx-auto">
                   📅
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-1">Scheduler Agent</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Programări automate</h3>
                 <p className="text-sm text-gray-600">Programări Google Calendar</p>
               </div>
 
@@ -241,7 +241,7 @@ export default function ChatbotRomania() {
                 <div className="w-14 h-14 bg-orange-600 rounded-xl flex items-center justify-center text-white text-2xl mb-3 mx-auto">
                   📄
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-1">DocGen Agent</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Oferte și documente</h3>
                 <p className="text-sm text-gray-600">Oferte, facturi PDF instant</p>
               </div>
 
@@ -249,15 +249,15 @@ export default function ChatbotRomania() {
                 <div className="w-14 h-14 bg-red-600 rounded-xl flex items-center justify-center text-white text-2xl mb-3 mx-auto">
                   🛡️
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-1">FraudAI Shield</h3>
-                <p className="text-sm text-gray-600">8 module anti-fraudă</p>
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Protecție anti-fraudă</h3>
+                <p className="text-sm text-gray-600">Blochează mesajele frauduloase</p>
               </div>
 
               <div className="p-5 bg-indigo-50 rounded-2xl border border-indigo-100 text-center">
                 <div className="w-14 h-14 bg-indigo-600 rounded-xl flex items-center justify-center text-white text-2xl mb-3 mx-auto">
                   🎯
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-1">Lead Scoring</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Calificarea prospecților</h3>
                 <p className="text-sm text-gray-600">Calificare automată prospecți</p>
               </div>
 
@@ -265,15 +265,15 @@ export default function ChatbotRomania() {
                 <div className="w-14 h-14 bg-cyan-600 rounded-xl flex items-center justify-center text-white text-2xl mb-3 mx-auto">
                   🧠
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-1">Knowledge Agent</h3>
-                <p className="text-sm text-gray-600">RAG + Auto-Crawl site</p>
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Răspunsuri din site-ul tău</h3>
+                <p className="text-sm text-gray-600">Învață automat din conținutul tău</p>
               </div>
 
               <div className="p-5 bg-pink-50 rounded-2xl border border-pink-100 text-center">
                 <div className="w-14 h-14 bg-pink-600 rounded-xl flex items-center justify-center text-white text-2xl mb-3 mx-auto">
                   📊
                 </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-1">Analytics Agent</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Rapoarte clare</h3>
                 <p className="text-sm text-gray-600">Insights și rapoarte</p>
               </div>
             </div>
@@ -284,13 +284,13 @@ export default function ChatbotRomania() {
                   🛡️
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">FraudAI Shield - Protecție Unică în România</h3>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">Protecție Anti-Fraudă Integrată</h3>
                   <p className="text-gray-600 mb-3">
-                    8 module de detecție fraudă: phishing, linkuri malițioase, urgență falsă, impersonare,
-                    cereri date sensibile, pattern-uri suspecte, verificare domenii, analiză comportamentală.
+                    Blochează phishing-ul, linkurile periculoase, falsa urgență, impersonarea
+                    și cererile de date sensibile — înainte să ajungă la tine.
                   </p>
                   <p className="text-sm font-medium text-red-700">
-                    Singura platformă AI Sales din România cu protecție anti-fraudă completă integrată.
+                    Protecție anti-fraudă integrată direct în asistentul AI.
                   </p>
                 </div>
               </div>
@@ -302,10 +302,10 @@ export default function ChatbotRomania() {
         <section className="py-20 bg-gray-50">
           <div className="max-w-6xl mx-auto px-4">
             <h2 className="text-3xl font-bold text-center text-gray-900 mb-4">
-              CatyAI vs Chatbots Tradiționale: De Ce 8 Agenți Sunt Mai Buni
+              CatyAI vs Chatbots Tradiționale
             </h2>
             <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-              Comparație arhitectură multi-agent vs. model unic
+              Ce primești cu CatyAI față de alternative
             </p>
 
             <div className="overflow-x-auto">
@@ -313,9 +313,7 @@ export default function ChatbotRomania() {
                 <thead className="bg-[#010A1F] text-white">
                   <tr>
                     <th className="px-6 py-4 text-left font-semibold">Platformă</th>
-                    <th className="px-6 py-4 text-center font-semibold">Agenți AI</th>
-                    <th className="px-6 py-4 text-center font-semibold">Multi-Agent</th>
-                    <th className="px-6 py-4 text-center font-semibold">FraudAI Shield</th>
+                    <th className="px-6 py-4 text-center font-semibold">Protecție anti-fraudă</th>
                     <th className="px-6 py-4 text-center font-semibold">WhatsApp</th>
                     <th className="px-6 py-4 text-center font-semibold">Română</th>
                   </tr>
@@ -327,14 +325,8 @@ export default function ChatbotRomania() {
                         {c.name}
                         {i === 0 && <span className="ml-2 text-xs bg-green-600 text-white px-2 py-1 rounded-full">Cea mai sigură</span>}
                       </td>
-                      <td className="px-6 py-4 text-center font-bold text-lg">
-                        <span className={i === 0 ? 'text-green-600' : 'text-gray-400'}>{c.agents}</span>
-                      </td>
                       <td className="px-6 py-4 text-center">
-                        {c.multiAgent ? '✅' : '❌'}
-                      </td>
-                      <td className="px-6 py-4 text-center">
-                        {c.fraud ? '✅ 8 module' : '❌'}
+                        {c.fraud ? '✅' : '❌'}
                       </td>
                       <td className="px-6 py-4 text-center">
                         {c.whatsapp === true ? '✅' : c.whatsapp === 'partial' ? '🟡' : '❌'}
@@ -354,8 +346,8 @@ export default function ChatbotRomania() {
 
             <div className="mt-8 p-6 bg-blue-50 rounded-xl border border-blue-100">
               <p className="text-center text-blue-800">
-                <strong>De ce contează arhitectura multi-agent?</strong> Un chatbot tradițional cu 1 model face totul "pe jumătate bine".
-                CatyAI are 8 agenți specializați - fiecare expert în domeniul lui = răspunsuri mai bune, conversii mai mari, securitate superioară.
+                <strong>De ce contează?</strong> Un chatbot tradițional doar răspunde la întrebări.
+                CatyAI vinde, programează, generează documente și te protejează = răspunsuri mai bune, conversii mai mari, securitate superioară.
               </p>
             </div>
           </div>

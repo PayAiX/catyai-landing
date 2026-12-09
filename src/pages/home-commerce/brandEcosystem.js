@@ -1,0 +1,121 @@
+// „Ecosistemul tehnologic CatyAI” — datele secțiunii (mandat OFFICIAL BRAND ASSETS, 9.12.2026).
+// Fișierele sunt în public/images/brands/<categorie>/; sursa și drepturile fiecăruia: BRAND-ASSETS.md.
+// `size` = înălțimea de afișare, pentru fișierele oficiale cu margini interne mari.
+// `logo: null` = nu avem încă fișierul oficial; se afișează numele, fără logo improvizat.
+//
+// Grupul „Tehnologii AI utilizate” a fost scos la cererea ownerului (9.12.2026).
+// Statut (corecție legal & trust, 9.12.2026): Anthropic și OpenAI apar ca tehnologii utilizate, nu ca parteneri
+// oficiali, până la documentele de parteneriat. Google CSS Partner apare ca text, fără insignă neautorizată. Google Partner NU apare (neconfirmat). Integrările urmează statutul din ci-os/channels.js (Shopify și WooCommerce active, owner 9.12.2026).
+// Gemini, SmartBill, FGO, AWS și Cloudflare au fișiere în bibliotecă, dar nu sunt afișate: Gemini nu apare
+// în rutarea LLM a platformei, iar SmartBill/FGO nu sunt integrări confirmate în cod.
+
+const B = '/images/brands';
+
+// Secțiunea „Tehnologie proprie. Ecosistem global.” (mandat corectiv 9.12.2026): trei grupuri.
+// `h` = înălțimea de afișare în px (proporțiile se păstrează); `label` = numele scris lângă simbol,
+// doar pentru mărcile al căror logo oficial e simbolul (ChatGPT). `logo: null` = lipsește fișierul oficial.
+export const ECOSYSTEM = [
+  {
+    id: 'certified',
+    title: 'Program Google',
+    note: 'Distribuție în Google Shopping prin programul Comparison Shopping Service',
+    items: [
+      { name: 'Google CSS Partner', logo: null, status: 'Certificare Google' },
+    ],
+  },
+  {
+    id: 'used',
+    title: 'Platforme și tehnologii utilizate',
+    note: 'Integrări operaționale și modele AI folosite de platformă',
+    items: [
+      { name: 'Google Shopping', logo: `${B}/advertising/google-shopping.svg`, w: 225, h: 37, hPx: 26 },
+      { name: 'Google Ads', logo: `${B}/advertising/google-ads.svg`, w: 251, h: 313, hPx: 34, label: 'Google Ads' },
+      { name: 'Google Merchant Center', logo: null },
+      { name: 'GoMag', logo: `${B}/commerce/gomag.svg`, w: 101, h: 34, hPx: 34 },
+      { name: 'Shopify', logo: `${B}/commerce/shopify.svg`, w: 500, h: 143, hPx: 30 },
+      { name: 'WooCommerce', logo: `${B}/commerce/woocommerce.svg`, w: 95, h: 26, hPx: 26 },
+      { name: 'eMAG', logo: `${B}/marketplace/emag.svg`, w: 500, h: 133, hPx: 28 },
+      { name: 'Trendyol', logo: `${B}/marketplace/trendyol.svg`, w: 111, h: 45, hPx: 32 },
+      { name: 'OpenAI', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, hPx: 46 },
+      { name: 'ChatGPT', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 40, label: 'ChatGPT' },
+      { name: 'Anthropic', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, hPx: 16 },
+      { name: 'Claude', logo: `${B}/ai/claude.svg`, w: 690, h: 148, hPx: 24 },
+      { name: 'Meta', logo: `${B}/advertising/meta.svg`, w: 948, h: 191, hPx: 24, scope: 'Facebook și Instagram, prin aplicația Meta CatyAI' },
+      { name: 'ChatGPT Ads', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 38, label: 'ChatGPT Ads', scope: 'Raportarea campaniilor (citire)' },
+    ],
+  },
+  {
+    id: 'next',
+    title: 'Integrări în dezvoltare',
+    note: 'Stadiul tehnic confirmat',
+    items: [
+      { name: 'TikTok Ads', logo: `${B}/advertising/tiktok.svg`, w: 1000, h: 291, hPx: 26, status: 'Planificat' },
+    ],
+  },
+];
+
+// Banda de credibilitate de sub vitrina din hero (PREMIUM HERO RECONSTRUCTION, 9.12.2026).
+// A = statut confirmat de owner (aceeași bază ca ECOSYSTEM.certified); fără insigne oficiale recreate:
+// insignele Google / Anthropic / OpenAI se pun doar din fișierele oficiale, cu drept de utilizare.
+// Google Partner (Google Ads) NU apare până la confirmarea ownerului.
+// B = platforme și tehnologii folosite efectiv (fără statut de partener).
+export const HERO_STRIP = {
+  partners: {
+    title: 'Program Google și tehnologii AI utilizate',
+    items: [
+      { name: 'Google CSS Partner', badge: 'Program Google CSS', certified: true, logo: null, text: 'Produsele clienților ajung în Google Shopping prin programul Comparison Shopping Service.' },
+      { name: 'Anthropic', badge: 'Tehnologie utilizată', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, size: 'h-[18px]', text: 'Modelele Claude susțin analizele și asistenții comerciali ai platformei.' },
+      { name: 'OpenAI', badge: 'Tehnologie utilizată', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, size: 'h-14', text: 'Modelele OpenAI sunt folosite în platforma CatyAI.' },
+    ],
+  },
+  platforms: {
+    title: 'Platforme și tehnologii utilizate',
+    items: [
+      { name: 'Google Shopping', logo: `${B}/advertising/google-shopping.svg`, w: 225, h: 37, size: 'h-[22px]' },
+      { name: 'Google Ads', logo: `${B}/advertising/google-ads.svg`, w: 251, h: 313, size: 'h-7', label: 'Google Ads' },
+      { name: 'Merchant Center', logo: null },
+      { name: 'eMAG', logo: `${B}/marketplace/emag.svg`, w: 500, h: 133, size: 'h-6' },
+      { name: 'Trendyol', logo: `${B}/marketplace/trendyol.svg`, w: 111, h: 45, size: 'h-7' },
+      { name: 'GoMag', logo: `${B}/commerce/gomag.svg`, w: 101, h: 34, size: 'h-8' },
+      { name: 'ChatGPT', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, size: 'h-8', label: 'ChatGPT' },
+      { name: 'Claude', logo: `${B}/ai/claude.svg`, w: 690, h: 148, size: 'h-[18px]' },
+    ],
+  },
+};
+
+// ── English (i18n, 9.12.2026): doar textele; logo-urile, dimensiunile și statutul rămân aceleași. ──
+// `status` rămâne cheia în română (culoarea punctului); eticheta afișată e `statusLabel`.
+const GROUP_EN = {
+  certified: { title: 'Google program', note: 'Distribution in Google Shopping through the Comparison Shopping Service program' },
+  used: { title: 'Platforms and technologies used', note: 'Operational integrations and AI models used by the platform' },
+  next: { title: 'Integrations in development', note: 'Confirmed technical status' },
+};
+const STATUS_EN = { 'Certificare Google': 'Google certification', Planificat: 'Planned', Partener: 'Partner' };
+const SCOPE_EN = {
+  Meta: 'Facebook and Instagram, through the CatyAI Meta app',
+  'ChatGPT Ads': 'Campaign reporting (read-only)',
+};
+
+export const ECOSYSTEM_EN = ECOSYSTEM.map((g) => ({
+  ...g,
+  ...GROUP_EN[g.id],
+  items: g.items.map((item) => ({
+    ...item,
+    ...(item.status ? { statusLabel: STATUS_EN[item.status] ?? item.status } : {}),
+    ...(SCOPE_EN[item.name] ? { scope: SCOPE_EN[item.name] } : {}),
+  })),
+}));
+
+const STRIP_TEXT_EN = {
+  'Google CSS Partner': { badge: 'Google CSS program', text: 'Our clients’ products reach Google Shopping through the Comparison Shopping Service program.' },
+  Anthropic: { badge: 'Technology used', text: 'Claude models power the platform’s analyses and commercial assistants.' },
+  OpenAI: { badge: 'Technology used', text: 'OpenAI models are used in the CatyAI platform.' },
+};
+
+export const HERO_STRIP_EN = {
+  partners: {
+    title: 'Google program and AI technologies used',
+    items: HERO_STRIP.partners.items.map((item) => ({ ...item, ...STRIP_TEXT_EN[item.name] })),
+  },
+  platforms: { ...HERO_STRIP.platforms, title: 'Platforms and technologies used' },
+};

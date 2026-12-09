@@ -8,7 +8,7 @@ const jsonLd = {
   description: 'AI assistant that answers product questions, recovers abandoned carts on WhatsApp, and increases conversion. Works with Shopify, WooCommerce, GoMag.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
   availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/ecommerce', serviceType: 'AI E-commerce Sales Assistant' },
-  provider: { '@type': 'Organization', name: 'PayAi-X FZE', url: 'https://catyai.io' },
+  provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
 const PLATFORMS = ['WordPress', 'Shopify', 'WooCommerce', 'Wix', 'GoMag', 'Magento']
@@ -26,9 +26,9 @@ const T = {
     painsTitle: 'Problems costing you sales every day',
     painsSub: 'The most expensive friction points in e-commerce — solved by CatyAI.',
     pains: [
-      { icon: '🛒', title: 'Abandoned carts', desc: '70% of carts are abandoned. CatyAI sends a WhatsApp message with a recovery coupon within 30 minutes — 15-25% recovery rate.' },
+      { icon: '🛒', title: 'Abandoned carts', desc: 'The global average cart abandonment rate is around 70% (Baymard Institute). CatyAI automatically sends a WhatsApp message with a recovery coupon 30 minutes after abandonment.' },
       { icon: '🔁', title: 'Repetitive pre-sale questions', desc: "'Is it in stock?', 'When will it arrive?', 'Can I return it?'. CatyAI answers instantly, 24/7, no human agent needed." },
-      { icon: '📱', title: "Customers who don't return", desc: 'CatyAI sends automated post-purchase follow-ups and relevant cross-sell — on WhatsApp, the channel with 98% open rate.' },
+      { icon: '📱', title: "Customers who don't return", desc: 'CatyAI sends automated post-purchase follow-ups and relevant cross-sell — on WhatsApp, where customers already read their messages.' },
     ],
     stepsTitle: 'How it works for your store',
     steps: [
@@ -43,7 +43,7 @@ const T = {
       { icon: '💬', text: 'Live chat on site + WhatsApp unified — one inbox for everything.' },
       { icon: '📊', text: "Conversion analytics in dashboard — see what's working." },
       { icon: '🔗', text: 'Native Shopify, WooCommerce, GoMag integrations.' },
-      { icon: '🛡️', text: 'FraudAI Shield — detects fake orders before they cost you money.' },
+      { icon: '🛡️', text: 'Anti-fraud protection — detects fake orders before they cost you money.' },
     ],
     finalTitle: 'More sales, less support tickets',
     finalSub: 'CatyAI turns visitors into buyers — and buyers into repeat customers.',
@@ -63,7 +63,7 @@ const T = {
     pains: [
       { icon: '🛒', title: 'Coșuri abandonate.', desc: 'Media globală a abandonului de coș e în jur de 70% (Baymard Institute). CatyAI trimite automat un mesaj WhatsApp cu cupon de recuperare la 30 de minute după abandon.' },
       { icon: '🔁', title: 'Aceleași întrebări pre-vânzare, la infinit.', desc: '„E pe stoc?", „Când ajunge?", „Pot returna?". CatyAI răspunde instant, 24/7, fără agent uman.' },
-      { icon: '📱', title: 'Clienți care nu revin.', desc: 'CatyAI trimite follow-up-uri automate post-cumpărare și recomandări relevante, pe WhatsApp — canalul cu cea mai mare rată de deschidere dintre canalele de mesagerie.' },
+      { icon: '📱', title: 'Clienți care nu revin.', desc: 'CatyAI trimite follow-up-uri automate post-cumpărare și recomandări relevante, pe WhatsApp — acolo unde clienții își citesc deja mesajele.' },
     ],
     stepsTitle: 'Cum funcționează pentru magazinul tău',
     steps: [
@@ -78,7 +78,7 @@ const T = {
       { icon: '💬', text: 'Live chat pe site + WhatsApp unificat — o singură căsuță pentru tot.' },
       { icon: '📊', text: 'Analitice de conversie în dashboard.' },
       { icon: '🔗', text: 'Integrări native Shopify, WooCommerce, GoMag.' },
-      { icon: '🛡️', text: 'FraudAI Shield — detectează comenzile false înainte să te coste.' },
+      { icon: '🛡️', text: 'Protecție anti-fraudă — detectează comenzile false înainte să te coste.' },
     ],
     finalTitle: 'Mai multe vânzări, mai puține tichete de suport.',
     finalPrimary: 'Începe gratuit →',

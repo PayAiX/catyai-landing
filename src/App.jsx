@@ -1,10 +1,8 @@
-import { useState, useEffect, useRef, useMemo, createContext, useContext, lazy, Suspense } from 'react'
+import { useState, useEffect, useRef, useMemo, lazy, Suspense } from 'react'
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
 import SEO from './components/SEO'
 import FooterComponent from './components/Footer'
 import Testimonials from './components/Testimonials'
-import PartnersPress from './components/PartnersPress'
-import AurexPromo from './components/AurexPromo'
 import CaseStudies from './components/CaseStudies'
 import ROICalculator from './components/ROICalculator'
 import ComparisonTable from './components/ComparisonTable'
@@ -13,6 +11,9 @@ import ComparisonTable from './components/ComparisonTable'
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const TermsOfService = lazy(() => import('./pages/TermsOfService'))
 const GDPRPolicy = lazy(() => import('./pages/GDPRPolicy'))
+import ExternalRedirect from './components/ExternalRedirect'
+import { AUDIT_URL } from './data/links'
+import { LanguageContext, useLanguage } from './lib/languageContext'
 const Licensing = lazy(() => import('./pages/Licensing'))
 const LicenseAGPL = lazy(() => import('./pages/LicenseAGPL'))
 const SiteAnalyzer = lazy(() => import('./pages/SiteAnalyzer'))
@@ -39,6 +40,10 @@ const TechPartnersPage = lazy(() => import('./pages/TechPartnersPage'))
 const EnterprisePage = lazy(() => import('./pages/EnterprisePage'))
 const EcommercePage = lazy(() => import('./pages/EcommercePage'))
 const HomePage = lazy(() => import('./pages/HomePage'))
+const CommercialIntelligenceOS = lazy(() => import('./pages/CommercialIntelligenceOS'))
+const ProfitIntelligence = lazy(() => import('./pages/ProfitIntelligence'))
+const CatalogIntelligence = lazy(() => import('./pages/CatalogIntelligence'))
+const TrafficIntelligence = lazy(() => import('./pages/TrafficIntelligence'))
 const CareersPage = lazy(() => import('./pages/Careers'))
 const ApiReferencePage = lazy(() => import('./pages/ApiReference'))
 const ZeroTrustAiAdsEn = lazy(() => import('./pages/research/ZeroTrustAiAdsEn'))
@@ -60,9 +65,6 @@ const GoogleShoppingFeed = lazy(() => import('./pages/GoogleShoppingFeed'))
 const ChatGPTFeed = lazy(() => import('./pages/ChatGPTFeed'))
 const FeedAuditResult = lazy(() => import('./pages/FeedAuditResult'))
 const FacebookInstagramFeed = lazy(() => import('./pages/FacebookInstagramFeed'))
-const Campanii = lazy(() => import('./pages/Campanii'))
-const AuditGratuit = lazy(() => import('./pages/AuditGratuit'))
-const VanzatoriMarketplace = lazy(() => import('./pages/VanzatoriMarketplace'))
 
 // Loading fallback component
 const PageLoader = () => (
@@ -75,11 +77,10 @@ const PageLoader = () => (
 )
 
 // Language Context
-const LanguageContext = createContext()
 
 const translations = {
   en: {
-    nav: { home: 'Home', features: 'Features', howItWorks: 'How it Works', pricing: 'Pricing', faq: 'FAQ', products: 'Products', whatsappSecretary: 'WhatsApp AI Secretary', whatsappDesc: 'Full-featured AI secretary', qrFirst: 'QR-First (No Website)', qrFirstDesc: 'No website? No problem.', fraudai: 'FraudAI', fraudaiDesc: 'AI scam protection', catyWidget: 'Caty Widget', catyWidgetDesc: 'AI sales agent for websites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Intelligent geographic routing', login: 'Login', getStarted: 'Start Free' },
+    nav: { home: 'Home', features: 'Features', howItWorks: 'How it Works', pricing: 'Pricing', faq: 'FAQ', products: 'Products', whatsappSecretary: 'WhatsApp AI Secretary', whatsappDesc: 'Full-featured AI secretary', qrFirst: 'QR-First (No Website)', qrFirstDesc: 'No website? No problem.', fraudai: 'Anti-fraud protection', fraudaiDesc: 'AI scam protection', catyWidget: 'Caty Widget', catyWidgetDesc: 'AI sales agent for websites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Intelligent geographic routing', login: 'Login', getStarted: 'Start Free' },
     hero: {
       tagline: 'High-Performance Artificial Intelligence',
       title1: 'We Grow Your Revenue with',
@@ -107,14 +108,6 @@ const translations = {
       msg3: "Book! 🎉",
       msg4: "Confirmed! 😊"
     },
-    problem: {
-      title: "You're Losing Customers Every Day",
-      stats: [
-        { value: '40%', label: 'of messages come after hours' },
-        { value: '67%', label: 'leave if no reply in 1 hour' },
-        { value: '€0', label: 'revenue from missed leads' }
-      ]
-    },
     solution: {
       badge: 'THE SOLUTION',
       title1: 'This Is Not a Chatbot.',
@@ -139,8 +132,8 @@ const translations = {
       feature2Desc: 'Syncs with Google Calendar. Checks availability in real-time. Sends booking confirmations and 30-minute reminders directly on WhatsApp.',
       feature3Title: 'Generates Documents',
       feature3Desc: 'Creates quotes, invoices, booking confirmations, and receipts as PDF. Sends them directly in WhatsApp chat. Payment links included.',
-      feature4Title: 'Blocks Scams with FraudAI',
-      feature4Desc: 'FraudAI Shield with 8 detection modules: phishing links, fake urgency, impersonation, suspicious requests. Protects you before you even see the message.',
+      feature4Title: 'Blocks Scams with Anti-Fraud Protection',
+      feature4Desc: 'Built-in anti-fraud protection flags phishing links, fake urgency, impersonation and suspicious requests. Protects you before you even see the message.',
       feature5Title: 'Extracts Tasks Automatically',
       feature5Desc: '"Call Ion tomorrow at 10" becomes a task with reminder. "Order supplies" gets tracked. Daily digest email with everything extracted.',
       feature6Title: 'Knows Your Business Inside Out',
@@ -160,7 +153,7 @@ const translations = {
       whatsapp: {
         title: 'WhatsApp Secretary',
         desc: 'Responds to customers on WhatsApp. Books appointments, generates documents, blocks scams.',
-        features: ['QR code setup', 'Calendar sync', 'Document generation', 'FraudAI Shield']
+        features: ['QR code setup', 'Calendar sync', 'Document generation', 'Anti-fraud protection']
       }
     },
     integrations: {
@@ -184,7 +177,7 @@ const translations = {
       titleHighlight: '5 Minutes',
       subtitle: 'No app to install. No complex setup. Just connect and go.',
       step1Title: 'Scan QR Code',
-      step1Desc: 'Connects your WhatsApp number instantly. Like WhatsApp Web.',
+      step1Desc: 'Connect your WhatsApp number by scanning a QR code.',
       step2Title: 'Tell CatyAI About Your Business',
       step2Desc: 'Services, prices, hours, team. CatyAI learns in minutes.',
       step3Title: 'CatyAI Takes Over',
@@ -222,7 +215,7 @@ const translations = {
       enterprise: {
         name: 'ENTERPRISE',
         price: '€499',
-        features: ['Unlimited sessions', 'Unlimited widgets', 'Unlimited KB docs', 'White-label branding', 'SSO / SAML', 'Dedicated support', 'SLA guarantee', 'Custom development']
+        features: ['Unlimited sessions', 'Unlimited widgets', 'Unlimited KB docs', 'White-label branding', 'SSO / SAML', 'Dedicated support', 'SLA defined by contract', 'Custom development']
       }
     },
     faq: {
@@ -232,13 +225,13 @@ const translations = {
       q1: 'Is it really free?',
       a1: 'Yes. 100 sessions per month, forever. No credit card required.',
       q2: 'How does it connect to my WhatsApp?',
-      a2: 'Scan a QR code, like WhatsApp Web. Uses your existing business number. Takes 2 minutes.',
+      a2: 'Scan a QR code. Uses your existing business number. Takes 2 minutes.',
       q3: 'Will customers know it\'s AI?',
-      a3: 'Only if you want them to. CatyAI responds as your business, with your style.',
+      a3: 'Yes. The assistant introduces itself as an AI assistant, and customers can ask for a person at any time.',
       q4: 'What if CatyAI can\'t answer a question?',
       a4: 'It forwards the conversation to you with full context. You take over seamlessly.',
       q5: 'Is my data safe?',
-      a5: 'GDPR compliant. AWS Ireland servers. You own your data. We never share or sell it.',
+      a5: 'You own your data. We never share or sell it. Details in our privacy policy (/privacy) and GDPR page (/gdpr).',
       q6: 'Does it work in Romanian?',
       a6: 'Fluently! Also English, Spanish, Portuguese, French, and Arabic with auto-detection.'
     },
@@ -264,21 +257,9 @@ const translations = {
       docs: 'Documentation',
       dashboard: 'Dashboard',
       feedAudit: 'Free feed audit',
-      copyright: 'PayAi-X FZE (Caty.AI). All rights reserved.'
+      copyright: 'PAYAI-X S.R.L. (Caty.AI). All rights reserved.'
     },
     floatingIndicator: 'Try me!',
-    realitatea: {
-      title: 'Your Website Is Dead. You Just Haven\'t Buried It Yet.',
-      subtitle: 'Something no marketing agency, no web designer, and no Google Ads consultant will ever tell you.',
-      paragraph: 'In 2025, something unprecedented happened. Google search traffic to websites dropped by 33% globally. Not a small dip — a third of all traffic, gone.',
-      stat1Label: 'Google search traffic dropped globally in 2025',
-      stat2Label: 'of searches end without a single click',
-      stat3Label: 'Google Ads CTR — crashed from 11% in one month',
-      bullet1: 'Organic click-through rates dropped 61% on queries where AI Overviews appear.',
-      bullet2: 'Publishers lost 38% of their Google referral traffic year-over-year.',
-      bullet3: 'HubSpot — one of the best SEO teams in the world — lost nearly half their organic traffic.',
-      closing: 'AI is the new storefront. WhatsApp is the new channel. A QR code replaces a €5,000 website.'
-    },
     products3: {
       title: 'One AI.',
       titleHighlight: 'Four products.',
@@ -301,11 +282,11 @@ const translations = {
         cta: 'Add to site'
       },
       fraudAI: {
-        name: 'FraudAI',
+        name: 'Anti-fraud protection',
         tagline: 'Anti-scam protection',
         price: 'FREE',
         period: 'forever',
-        features: ['8 detection modules', 'Blocks phishing', 'Real-time alert', 'Zero false positives'],
+        features: ['Scam detection', 'Blocks phishing', 'Real-time alert'],
         cta: 'Activate Free'
       },
       geoGateway: {
@@ -322,7 +303,7 @@ const translations = {
       titleHighlight: '2 minutes',
       subtitle: 'No installation. No code. No waiting.',
       steps: [
-        { number: '01', title: 'Scan QR', desc: 'Like WhatsApp Web. 30 seconds.', icon: '📱' },
+        { number: '01', title: 'Scan QR', desc: 'Connect your number with a QR code. 30 seconds.', icon: '📱' },
         { number: '02', title: 'Connect WhatsApp', desc: 'Use your existing number.', icon: '💬' },
         { number: '03', title: 'Tell about your business', desc: 'Services, prices, schedule.', icon: '📝' },
         { number: '04', title: 'Start selling', desc: 'CatyAI takes over.', icon: '🚀' }
@@ -355,24 +336,23 @@ const translations = {
       title: 'What our',
       titleHighlight: 'clients say',
       subtitle: 'Companies from Romania using CatyAI to increase conversions and automate customer support.',
-      trustBadge: '6+ active companies',
       metric1: 'more leads',
       metric2: 'conversion',
       metric3: 'less response time',
       leaveReview: 'Leave a review',
       seeAllReviews: 'See all reviews on Google',
       companies: [
-        { company: 'INOTOOLS', industry: 'DIY E-commerce', quote: 'CatyAI instantly answers customer questions about products and availability. We reduced response time from hours to seconds.', metric: '+35%', metricLabel: 'conversions' },
+        { company: 'INOTOOLS', industry: 'DIY E-commerce', quote: 'CatyAI instantly answers customer questions about products and availability. We reduced response time from hours to seconds.', metric: '✓', metricLabel: 'conversions' },
         { company: 'Simple Smile', industry: 'Dentistry', quote: 'Patients can schedule consultations 24/7 via chatbot. It freed up our time for what matters - patient treatment.', metric: '24/7', metricLabel: 'appointments' },
-        { company: 'D&S GAZ Services', industry: 'Gas Installation', quote: 'Clients get instant information about our services and can request quotes. Team efficiency increased significantly.', metric: '+50%', metricLabel: 'leads' },
-        { company: 'AiuDance', industry: 'Dance School', quote: 'Students quickly find course schedule info and can register directly. Less time on phone, more time for dancing!', metric: '3x', metricLabel: 'online signups' },
-        { company: 'Digital Romania', industry: 'IT Consulting', quote: 'CatyAI helps us qualify leads automatically. We know exactly what each client is looking for before we talk to them.', metric: '+40%', metricLabel: 'qualified leads' },
-        { company: 'VendX', industry: 'SaaS Platform', quote: 'Integration was simple and results came quickly. Our clients get instant support for product configuration.', metric: '-60%', metricLabel: 'support tickets' }
+        { company: 'D&S GAZ Services', industry: 'Gas Installation', quote: 'Clients get instant information about our services and can request quotes. Team efficiency increased significantly.', metric: '✓', metricLabel: 'leads' },
+        { company: 'AiuDance', industry: 'Dance School', quote: 'Students quickly find course schedule info and can register directly. Less time on phone, more time for dancing!', metric: '✓', metricLabel: 'online signups' },
+        { company: 'Digital Romania', industry: 'IT Consulting', quote: 'CatyAI helps us qualify leads automatically. We know exactly what each client is looking for before we talk to them.', metric: '✓', metricLabel: 'qualified leads' },
+        { company: 'VendX', industry: 'SaaS Platform', quote: 'Integration was simple and results came quickly. Our clients get instant support for product configuration.', metric: '✓', metricLabel: 'support tickets' }
       ]
     }
   },
   ro: {
-    nav: { home: 'Acasă', features: 'Funcții', howItWorks: 'Cum funcționează', pricing: 'Prețuri', faq: 'Întrebări', products: 'Produse', whatsappSecretary: 'Secretar AI WhatsApp', whatsappDesc: 'Secretar AI complet', qrFirst: 'QR-First (Fără Site)', qrFirstDesc: 'Fără site? Nicio problemă.', fraudai: 'FraudAI', fraudaiDesc: 'Protecție AI anti-escrocherii', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agent AI vânzări pentru site-uri', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Rutare geografică inteligentă', login: 'Autentificare', getStarted: 'Începe Gratuit' },
+    nav: { home: 'Acasă', features: 'Funcții', howItWorks: 'Cum funcționează', pricing: 'Prețuri', faq: 'Întrebări', products: 'Produse', whatsappSecretary: 'Secretar AI WhatsApp', whatsappDesc: 'Secretar AI complet', qrFirst: 'QR-First (Fără Site)', qrFirstDesc: 'Fără site? Nicio problemă.', fraudai: 'Protecție anti-fraudă', fraudaiDesc: 'Protecție AI anti-escrocherii', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agent AI vânzări pentru site-uri', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Rutare geografică inteligentă', login: 'Autentificare', getStarted: 'Începe Gratuit' },
     hero: {
       tagline: 'Inteligență Artificială de Performanță',
       title1: 'Creștem Veniturile Tale cu',
@@ -400,14 +380,6 @@ const translations = {
       msg3: "Rezerv! 🎉",
       msg4: "Confirmat! 😊"
     },
-    problem: {
-      title: 'Pierzi Clienți în Fiecare Zi',
-      stats: [
-        { value: '40%', label: 'din mesaje vin după program' },
-        { value: '67%', label: 'pleacă dacă nu răspunzi în 1h' },
-        { value: '€0', label: 'venit din lead-uri pierdute' }
-      ]
-    },
     solution: {
       badge: 'SOLUȚIA',
       title1: 'Nu Este un Chatbot.',
@@ -432,8 +404,8 @@ const translations = {
       feature2Desc: 'Sincronizare cu Google Calendar. Verifică disponibilitatea în timp real. Trimite confirmări și remindere la 30 minute direct pe WhatsApp.',
       feature3Title: 'Generează Documente',
       feature3Desc: 'Creează oferte, facturi, confirmări rezervări și chitanțe ca PDF. Le trimite direct în chat WhatsApp. Include link-uri de plată.',
-      feature4Title: 'Blochează Escrocherii cu FraudAI',
-      feature4Desc: 'FraudAI Shield cu 8 module de detecție: link-uri phishing, urgențe false, impersonare, cereri suspecte. Te protejează înainte să vezi mesajul.',
+      feature4Title: 'Blochează escrocheriile cu protecție anti-fraudă',
+      feature4Desc: 'Protecția anti-fraudă integrată semnalează link-uri phishing, urgențe false, impersonare și cereri suspecte. Te protejează înainte să vezi mesajul.',
       feature5Title: 'Extrage Sarcini Automat',
       feature5Desc: '"Sună-l pe Ion mâine la 10" devine task cu reminder. "Comandă consumabile" e urmărit. Email zilnic cu tot ce a extras.',
       feature6Title: 'Cunoaște Afacerea Ta în Detaliu',
@@ -453,7 +425,7 @@ const translations = {
       whatsapp: {
         title: 'Secretară pe WhatsApp',
         desc: 'Răspunde clienților pe WhatsApp. Programează întâlniri, generează documente, blochează escrocherii.',
-        features: ['Setup cu cod QR', 'Sincronizare calendar', 'Generare documente', 'FraudAI Shield']
+        features: ['Setup cu cod QR', 'Sincronizare calendar', 'Generare documente', 'Protecție anti-fraudă']
       }
     },
     integrations: {
@@ -477,7 +449,7 @@ const translations = {
       titleHighlight: '5 Minute',
       subtitle: 'Nicio aplicație de instalat. Nicio configurare complicată. Conectezi și gata.',
       step1Title: 'Scanezi Codul QR',
-      step1Desc: 'Îți conectează numărul de WhatsApp instant. Ca WhatsApp Web.',
+      step1Desc: 'Conectezi numărul scanând un cod QR.',
       step2Title: 'Spui CatyAI Despre Afacerea Ta',
       step2Desc: 'Servicii, prețuri, orar, echipă. CatyAI învață în câteva minute.',
       step3Title: 'CatyAI Preia Controlul',
@@ -515,7 +487,7 @@ const translations = {
       enterprise: {
         name: 'ENTERPRISE',
         price: '€499',
-        features: ['Sesiuni nelimitate', 'Widget-uri nelimitate', 'KB docs nelimitate', 'White-label branding', 'SSO / SAML', 'Suport dedicat', 'Garanție SLA', 'Dezvoltare custom']
+        features: ['Sesiuni nelimitate', 'Widget-uri nelimitate', 'KB docs nelimitate', 'White-label branding', 'SSO / SAML', 'Suport dedicat', 'SLA stabilit prin contract', 'Dezvoltare custom']
       }
     },
     faq: {
@@ -525,13 +497,13 @@ const translations = {
       q1: 'Este cu adevărat gratuit?',
       a1: 'Da. 100 de sesiuni pe lună, pe viață. Fără card bancar.',
       q2: 'Cum se conectează la WhatsApp-ul meu?',
-      a2: 'Scanezi un cod QR, ca la WhatsApp Web. Folosește numărul tău de business existent. Durează 2 minute.',
+      a2: 'Scanezi un cod QR. Folosește numărul tău de business existent. Durează 2 minute.',
       q3: 'Vor ști clienții că e AI?',
-      a3: 'Doar dacă vrei tu. CatyAI răspunde ca afacerea ta, cu stilul tău.',
+      a3: 'Da. Asistentul se prezintă ca asistent AI, iar clientul poate cere oricând un om.',
       q4: 'Ce se întâmplă dacă CatyAI nu poate răspunde?',
       a4: 'Îți redirecționează conversația cu tot contextul. Preiei controlul fără probleme.',
       q5: 'Datele mele sunt în siguranță?',
-      a5: 'Conform GDPR. Servere AWS Irlanda. Tu ești proprietarul datelor. Nu le împărtășim sau vindem.',
+      a5: 'Tu ești proprietarul datelor. Nu le împărtășim și nu le vindem. Prelucrăm datele cu respectarea drepturilor tale; detalii în politica de confidențialitate (/privacy) și pagina GDPR (/gdpr).',
       q6: 'Funcționează în română?',
       a6: 'Fluent! De asemenea engleză, spaniolă, portugheză, franceză și arabă cu auto-detecție.'
     },
@@ -557,21 +529,9 @@ const translations = {
       docs: 'Documentație',
       dashboard: 'Dashboard',
       feedAudit: 'Audit feed gratuit',
-      copyright: 'PayAi-X FZE (Caty.AI). Toate drepturile rezervate.'
+      copyright: 'PAYAI-X S.R.L. (Caty.AI). Toate drepturile rezervate.'
     },
     floatingIndicator: 'Încearcă-mă!',
-    realitatea: {
-      title: 'Site-ul Tău E Mort. Doar Nu L-ai Îngropat Încă.',
-      subtitle: 'Ceva ce nicio agenție de marketing, niciun web designer și niciun consultant Google Ads nu îți va spune vreodată.',
-      paragraph: 'În 2025, s-a întâmplat ceva fără precedent. Traficul de căutare Google către site-uri web a scăzut cu 33% la nivel global. Nu o scădere mică — o treime din tot traficul, dispărut.',
-      stat1Label: 'Traficul de căutare Google a scăzut global în 2025',
-      stat2Label: 'din căutări se termină fără niciun click',
-      stat3Label: 'CTR Google Ads — prăbușit de la 11% într-o lună',
-      bullet1: 'Rata de click organic a scăzut cu 61% pentru interogările unde apar AI Overviews.',
-      bullet2: 'Publisherii au pierdut 38% din traficul de referință Google de la an la an.',
-      bullet3: 'HubSpot — una dintre cele mai bune echipe SEO din lume — a pierdut aproape jumătate din traficul organic.',
-      closing: 'AI este noua vitrină. WhatsApp este noul canal. Un cod QR înlocuiește un site de €5,000.'
-    },
     products3: {
       title: 'Un singur AI.',
       titleHighlight: 'Patru produse.',
@@ -594,11 +554,11 @@ const translations = {
         cta: 'Adaugă pe site'
       },
       fraudAI: {
-        name: 'FraudAI',
+        name: 'Protecție anti-fraudă',
         tagline: 'Protecție anti-escrocherii',
         price: 'GRATUIT',
         period: 'pentru totdeauna',
-        features: ['8 module detecție', 'Blochează phishing', 'Alertă în timp real', 'Zero false positive'],
+        features: ['Detecție escrocherii', 'Blochează phishing', 'Alertă în timp real'],
         cta: 'Activează Gratuit'
       },
       geoGateway: {
@@ -615,7 +575,7 @@ const translations = {
       titleHighlight: '2 minute',
       subtitle: 'Fără instalare. Fără cod. Fără așteptare.',
       steps: [
-        { number: '01', title: 'Scanează QR', desc: 'Ca WhatsApp Web. 30 secunde.', icon: '📱' },
+        { number: '01', title: 'Scanează QR', desc: 'Conectezi numărul cu un cod QR. 30 de secunde.', icon: '📱' },
         { number: '02', title: 'Conectează WhatsApp', desc: 'Folosește numărul tău existent.', icon: '💬' },
         { number: '03', title: 'Spune-i despre afacere', desc: 'Servicii, prețuri, program.', icon: '📝' },
         { number: '04', title: 'Începe să vinzi', desc: 'CatyAI preia controlul.', icon: '🚀' }
@@ -648,24 +608,23 @@ const translations = {
       title: 'Ce spun',
       titleHighlight: 'clienții noștri',
       subtitle: 'Companii din România care folosesc CatyAI pentru a crește conversiile și a automatiza suportul clienți.',
-      trustBadge: '6+ companii active',
       metric1: 'mai multe lead-uri',
       metric2: 'conversie',
       metric3: 'timp răspuns redus',
       leaveReview: 'Lasă o recenzie',
       seeAllReviews: 'Vezi toate recenziile pe Google',
       companies: [
-        { company: 'INOTOOLS', industry: 'E-commerce Bricolaj', quote: 'CatyAI răspunde instant la întrebările clienților despre produse și disponibilitate. Am redus timpul de răspuns de la ore la secunde.', metric: '+35%', metricLabel: 'conversii' },
+        { company: 'INOTOOLS', industry: 'E-commerce Bricolaj', quote: 'CatyAI răspunde instant la întrebările clienților despre produse și disponibilitate. Am redus timpul de răspuns de la ore la secunde.', metric: '✓', metricLabel: 'conversii' },
         { company: 'Simple Smile', industry: 'Stomatologie', quote: 'Pacienții pot programa consultații 24/7 prin chatbot. Ne-a eliberat timpul pentru ceea ce contează - tratamentul pacienților.', metric: '24/7', metricLabel: 'programări' },
-        { company: 'D&S GAZ Services', industry: 'Instalații Gaz', quote: 'Clienții primesc instant informații despre serviciile noastre și pot solicita oferte. Eficiența echipei a crescut semnificativ.', metric: '+50%', metricLabel: 'lead-uri' },
-        { company: 'AiuDance', industry: 'Școală de Dans', quote: 'Cursanții găsesc rapid informații despre orarul cursurilor și se pot înscrie direct. Mai puțin timp la telefon, mai mult timp pentru dans!', metric: '3x', metricLabel: 'înscrieri online' },
-        { company: 'Digital Romania', industry: 'Consultanță IT', quote: 'CatyAI ne ajută să calificăm lead-urile automat. Știm exact ce caută fiecare client înainte să vorbim cu el.', metric: '+40%', metricLabel: 'lead-uri calificate' },
-        { company: 'VendX', industry: 'Platformă SaaS', quote: 'Integrarea a fost simplă, iar rezultatele au venit rapid. Clienții noștri primesc suport instant pentru configurarea produselor.', metric: '-60%', metricLabel: 'tichete suport' }
+        { company: 'D&S GAZ Services', industry: 'Instalații Gaz', quote: 'Clienții primesc instant informații despre serviciile noastre și pot solicita oferte. Eficiența echipei a crescut semnificativ.', metric: '✓', metricLabel: 'lead-uri' },
+        { company: 'AiuDance', industry: 'Școală de Dans', quote: 'Cursanții găsesc rapid informații despre orarul cursurilor și se pot înscrie direct. Mai puțin timp la telefon, mai mult timp pentru dans!', metric: '✓', metricLabel: 'înscrieri online' },
+        { company: 'Digital Romania', industry: 'Consultanță IT', quote: 'CatyAI ne ajută să calificăm lead-urile automat. Știm exact ce caută fiecare client înainte să vorbim cu el.', metric: '✓', metricLabel: 'lead-uri calificate' },
+        { company: 'VendX', industry: 'Platformă SaaS', quote: 'Integrarea a fost simplă, iar rezultatele au venit rapid. Clienții noștri primesc suport instant pentru configurarea produselor.', metric: '✓', metricLabel: 'tichete suport' }
       ]
     }
   },
   es: {
-    nav: { home: 'Inicio', features: 'Funciones', howItWorks: 'Cómo funciona', pricing: 'Precios', faq: 'FAQ', products: 'Productos', whatsappSecretary: 'Secretario AI WhatsApp', whatsappDesc: 'Secretario AI completo', qrFirst: 'QR-First (Sin Web)', qrFirstDesc: '¿Sin sitio web? Sin problema.', fraudai: 'FraudAI', fraudaiDesc: 'Protección AI anti-estafas', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agente AI de ventas para webs', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Enrutamiento geográfico inteligente', login: 'Iniciar sesión', getStarted: 'Empezar Gratis' },
+    nav: { home: 'Inicio', features: 'Funciones', howItWorks: 'Cómo funciona', pricing: 'Precios', faq: 'FAQ', products: 'Productos', whatsappSecretary: 'Secretario AI WhatsApp', whatsappDesc: 'Secretario AI completo', qrFirst: 'QR-First (Sin Web)', qrFirstDesc: '¿Sin sitio web? Sin problema.', fraudai: 'Protección antifraude', fraudaiDesc: 'Protección AI anti-estafas', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agente AI de ventas para webs', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Enrutamiento geográfico inteligente', login: 'Iniciar sesión', getStarted: 'Empezar Gratis' },
     hero: {
       tagline: 'El empleado digital que vende por ti',
       title1: 'Convierte Conversaciones en',
@@ -693,14 +652,6 @@ const translations = {
       msg3: "¡Reservar! 🎉",
       msg4: "¡Confirmado! 😊"
     },
-    problem: {
-      title: 'Pierdes Clientes Cada Día',
-      stats: [
-        { value: '40%', label: 'de mensajes llegan fuera de horario' },
-        { value: '67%', label: 'se van si no respondes en 1h' },
-        { value: '€0', label: 'ingresos de leads perdidos' }
-      ]
-    },
     solution: {
       badge: 'LA SOLUCIÓN',
       title1: 'Esto No Es un Chatbot.',
@@ -726,7 +677,7 @@ const translations = {
       feature3Title: 'Genera Documentos',
       feature3Desc: 'Presupuestos, facturas, confirmaciones en PDF. Enviados directamente en WhatsApp.',
       feature4Title: 'Bloquea Estafas',
-      feature4Desc: 'FraudAI Shield con 8 módulos de detección. Detecta el phishing antes de que lo veas.',
+      feature4Desc: 'Protección antifraude integrada. Detecta el phishing antes de que lo veas.',
       feature5Title: 'Extrae Tareas',
       feature5Desc: '"Llama a Juan mañana" se convierte en una tarea. Resumen diario de todo.',
       feature6Title: 'Conoce Tu Negocio',
@@ -746,7 +697,7 @@ const translations = {
       whatsapp: {
         title: 'Secretaria WhatsApp',
         desc: 'Responde clientes en WhatsApp. Reserva citas, genera documentos, bloquea estafas.',
-        features: ['Setup con código QR', 'Sincronización calendario', 'Generación de documentos', 'FraudAI Shield']
+        features: ['Setup con código QR', 'Sincronización calendario', 'Generación de documentos', 'Protección antifraude']
       }
     },
     integrations: {
@@ -770,7 +721,7 @@ const translations = {
       titleHighlight: '5 Minutos',
       subtitle: 'Sin app que instalar. Sin configuración compleja. Solo conecta y listo.',
       step1Title: 'Escanea el Código QR',
-      step1Desc: 'Conecta tu número de WhatsApp al instante. Como WhatsApp Web.',
+      step1Desc: 'Conectas tu número escaneando un código QR.',
       step2Title: 'Cuéntale a CatyAI Sobre Tu Negocio',
       step2Desc: 'Servicios, precios, horarios, equipo. CatyAI aprende en minutos.',
       step3Title: 'CatyAI Toma el Control',
@@ -808,7 +759,7 @@ const translations = {
       enterprise: {
         name: 'ENTERPRISE',
         price: '€499',
-        features: ['Sesiones ilimitadas', 'Widgets ilimitados', 'KB docs ilimitados', 'White-label branding', 'SSO / SAML', 'Soporte dedicado', 'Garantía SLA', 'Desarrollo custom']
+        features: ['Sesiones ilimitadas', 'Widgets ilimitados', 'KB docs ilimitados', 'White-label branding', 'SSO / SAML', 'Soporte dedicado', 'SLA definido por contrato', 'Desarrollo custom']
       }
     },
     faq: {
@@ -818,13 +769,13 @@ const translations = {
       q1: '¿Es realmente gratis?',
       a1: 'Sí. 100 sesiones al mes, para siempre. Sin tarjeta de crédito.',
       q2: '¿Cómo se conecta a mi WhatsApp?',
-      a2: 'Escaneas un código QR, como WhatsApp Web. Usa tu número de negocio existente. Tarda 2 minutos.',
+      a2: 'Escaneas un código QR. Usa tu número de negocio existente. Tarda 2 minutos.',
       q3: '¿Sabrán los clientes que es IA?',
-      a3: 'Solo si tú quieres. CatyAI responde como tu negocio, con tu estilo.',
+      a3: 'Sí. El asistente se presenta como asistente de IA y el cliente puede pedir hablar con una persona en cualquier momento.',
       q4: '¿Qué pasa si CatyAI no puede responder?',
       a4: 'Te reenvía la conversación con todo el contexto. Tomas el control sin problemas.',
       q5: '¿Mis datos están seguros?',
-      a5: 'Cumple con el RGPD. Servidores AWS Irlanda. Tú eres dueño de tus datos. Nunca los compartimos ni vendemos.',
+      a5: 'Tú eres dueño de tus datos. Nunca los compartimos ni vendemos. Detalles en nuestra política de privacidad (/privacy) y la página RGPD (/gdpr).',
       q6: '¿Funciona en español?',
       a6: '¡Con fluidez! También inglés, rumano, portugués, francés y árabe con auto-detección.'
     },
@@ -850,21 +801,9 @@ const translations = {
       docs: 'Documentación',
       dashboard: 'Dashboard',
       feedAudit: 'Auditoría de feed gratuita',
-      copyright: 'PayAi-X FZE (Caty.AI). Todos los derechos reservados.'
+      copyright: 'PAYAI-X S.R.L. (Caty.AI). Todos los derechos reservados.'
     },
     floatingIndicator: '¡Pruébame!',
-    realitatea: {
-      title: 'Tu Sitio Web Está Muerto. Solo No Lo Has Enterrado Todavía.',
-      subtitle: 'Algo que ninguna agencia de marketing, ningún diseñador web y ningún consultor de Google Ads te dirá jamás.',
-      paragraph: 'En 2025, sucedió algo sin precedentes. El tráfico de búsqueda de Google a sitios web cayó un 33% a nivel mundial. No una pequeña caída — un tercio de todo el tráfico, desaparecido.',
-      stat1Label: 'El tráfico de búsqueda de Google cayó globalmente en 2025',
-      stat2Label: 'de las búsquedas terminan sin un solo clic',
-      stat3Label: 'CTR de Google Ads — se desplomó del 11% en un mes',
-      bullet1: 'Las tasas de clics orgánicos cayeron un 61% en consultas donde aparecen AI Overviews.',
-      bullet2: 'Los editores perdieron el 38% de su tráfico de referencia de Google año tras año.',
-      bullet3: 'HubSpot — uno de los mejores equipos de SEO del mundo — perdió casi la mitad de su tráfico orgánico.',
-      closing: 'La IA es el nuevo escaparate. WhatsApp es el nuevo canal. Un código QR reemplaza un sitio web de €5,000.'
-    },
     products3: {
       title: 'Una IA.',
       titleHighlight: 'Cuatro productos.',
@@ -887,11 +826,11 @@ const translations = {
         cta: 'Añadir al sitio'
       },
       fraudAI: {
-        name: 'FraudAI',
+        name: 'Protección antifraude',
         tagline: 'Protección anti-estafas',
         price: 'GRATIS',
         period: 'para siempre',
-        features: ['8 módulos de detección', 'Bloquea phishing', 'Alerta en tiempo real', 'Cero falsos positivos'],
+        features: ['Detección de estafas', 'Bloquea phishing', 'Alerta en tiempo real'],
         cta: 'Activar Gratis'
       },
       geoGateway: {
@@ -908,7 +847,7 @@ const translations = {
       titleHighlight: '2 minutos',
       subtitle: 'Sin instalación. Sin código. Sin esperas.',
       steps: [
-        { number: '01', title: 'Escanea QR', desc: 'Como WhatsApp Web. 30 segundos.', icon: '📱' },
+        { number: '01', title: 'Escanea QR', desc: 'Conectas tu número con un código QR. 30 segundos.', icon: '📱' },
         { number: '02', title: 'Conecta WhatsApp', desc: 'Usa tu número existente.', icon: '💬' },
         { number: '03', title: 'Cuéntale tu negocio', desc: 'Servicios, precios, horario.', icon: '📝' },
         { number: '04', title: 'Empieza a vender', desc: 'CatyAI toma el control.', icon: '🚀' }
@@ -941,24 +880,23 @@ const translations = {
       title: 'Lo que dicen',
       titleHighlight: 'nuestros clientes',
       subtitle: 'Empresas de Rumanía que usan CatyAI para aumentar conversiones y automatizar el soporte al cliente.',
-      trustBadge: '6+ empresas activas',
       metric1: 'más leads',
       metric2: 'conversión',
       metric3: 'menos tiempo de respuesta',
       leaveReview: 'Dejar una reseña',
       seeAllReviews: 'Ver todas las reseñas en Google',
       companies: [
-        { company: 'INOTOOLS', industry: 'E-commerce Bricolaje', quote: 'CatyAI responde instantáneamente a las preguntas de los clientes sobre productos y disponibilidad. Redujimos el tiempo de respuesta de horas a segundos.', metric: '+35%', metricLabel: 'conversiones' },
+        { company: 'INOTOOLS', industry: 'E-commerce Bricolaje', quote: 'CatyAI responde instantáneamente a las preguntas de los clientes sobre productos y disponibilidad. Redujimos el tiempo de respuesta de horas a segundos.', metric: '✓', metricLabel: 'conversiones' },
         { company: 'Simple Smile', industry: 'Odontología', quote: 'Los pacientes pueden programar consultas 24/7 mediante chatbot. Nos liberó tiempo para lo que importa - el tratamiento de pacientes.', metric: '24/7', metricLabel: 'citas' },
-        { company: 'D&S GAZ Services', industry: 'Instalaciones de Gas', quote: 'Los clientes obtienen información instantánea sobre nuestros servicios y pueden solicitar presupuestos. La eficiencia del equipo aumentó significativamente.', metric: '+50%', metricLabel: 'leads' },
-        { company: 'AiuDance', industry: 'Escuela de Baile', quote: 'Los estudiantes encuentran rápidamente información sobre horarios y pueden inscribirse directamente. ¡Menos tiempo al teléfono, más tiempo para bailar!', metric: '3x', metricLabel: 'inscripciones online' },
-        { company: 'Digital Romania', industry: 'Consultoría IT', quote: 'CatyAI nos ayuda a calificar leads automáticamente. Sabemos exactamente qué busca cada cliente antes de hablar con él.', metric: '+40%', metricLabel: 'leads cualificados' },
-        { company: 'VendX', industry: 'Plataforma SaaS', quote: 'La integración fue simple y los resultados llegaron rápido. Nuestros clientes reciben soporte instantáneo para configurar productos.', metric: '-60%', metricLabel: 'tickets de soporte' }
+        { company: 'D&S GAZ Services', industry: 'Instalaciones de Gas', quote: 'Los clientes obtienen información instantánea sobre nuestros servicios y pueden solicitar presupuestos. La eficiencia del equipo aumentó significativamente.', metric: '✓', metricLabel: 'leads' },
+        { company: 'AiuDance', industry: 'Escuela de Baile', quote: 'Los estudiantes encuentran rápidamente información sobre horarios y pueden inscribirse directamente. ¡Menos tiempo al teléfono, más tiempo para bailar!', metric: '✓', metricLabel: 'inscripciones online' },
+        { company: 'Digital Romania', industry: 'Consultoría IT', quote: 'CatyAI nos ayuda a calificar leads automáticamente. Sabemos exactamente qué busca cada cliente antes de hablar con él.', metric: '✓', metricLabel: 'leads cualificados' },
+        { company: 'VendX', industry: 'Plataforma SaaS', quote: 'La integración fue simple y los resultados llegaron rápido. Nuestros clientes reciben soporte instantáneo para configurar productos.', metric: '✓', metricLabel: 'tickets de soporte' }
       ]
     }
   },
   pt: {
-    nav: { home: 'Início', features: 'Recursos', howItWorks: 'Como funciona', pricing: 'Preços', faq: 'FAQ', products: 'Produtos', whatsappSecretary: 'Secretário AI WhatsApp', whatsappDesc: 'Secretário AI completo', qrFirst: 'QR-First (Sem Site)', qrFirstDesc: 'Sem site? Sem problema.', fraudai: 'FraudAI', fraudaiDesc: 'Proteção AI anti-fraudes', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agente AI de vendas para sites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Roteamento geográfico inteligente', login: 'Entrar', getStarted: 'Começar Grátis' },
+    nav: { home: 'Início', features: 'Recursos', howItWorks: 'Como funciona', pricing: 'Preços', faq: 'FAQ', products: 'Produtos', whatsappSecretary: 'Secretário AI WhatsApp', whatsappDesc: 'Secretário AI completo', qrFirst: 'QR-First (Sem Site)', qrFirstDesc: 'Sem site? Sem problema.', fraudai: 'Proteção antifraude', fraudaiDesc: 'Proteção AI anti-fraudes', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agente AI de vendas para sites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Roteamento geográfico inteligente', login: 'Entrar', getStarted: 'Começar Grátis' },
     hero: {
       tagline: 'O funcionário digital que vende por você',
       title1: 'Transforme Conversas em',
@@ -986,14 +924,6 @@ const translations = {
       msg3: "Reservar! 🎉",
       msg4: "Confirmado! 😊"
     },
-    problem: {
-      title: 'Você Perde Clientes Todo Dia',
-      stats: [
-        { value: '40%', label: 'das mensagens chegam fora do horário' },
-        { value: '67%', label: 'vão embora sem resposta em 1h' },
-        { value: '€0', label: 'receita de leads perdidos' }
-      ]
-    },
     solution: {
       badge: 'A SOLUÇÃO',
       title1: 'Isso Não É um Chatbot.',
@@ -1019,7 +949,7 @@ const translations = {
       feature3Title: 'Gera Documentos',
       feature3Desc: 'Orçamentos, faturas, confirmações em PDF. Enviados diretamente no WhatsApp.',
       feature4Title: 'Bloqueia Golpes',
-      feature4Desc: 'FraudAI Shield com 8 módulos de detecção. Detecta phishing antes de você ver.',
+      feature4Desc: 'Proteção antifraude integrada. Detecta phishing antes de você ver.',
       feature5Title: 'Extrai Tarefas',
       feature5Desc: '"Liga para o João amanhã" vira uma tarefa. Resumo diário de tudo.',
       feature6Title: 'Conhece Seu Negócio',
@@ -1039,7 +969,7 @@ const translations = {
       whatsapp: {
         title: 'Secretária WhatsApp',
         desc: 'Responde clientes no WhatsApp. Agenda consultas, gera documentos, bloqueia golpes.',
-        features: ['Setup com código QR', 'Sincronização calendário', 'Geração de documentos', 'FraudAI Shield']
+        features: ['Setup com código QR', 'Sincronização calendário', 'Geração de documentos', 'Proteção antifraude']
       }
     },
     integrations: {
@@ -1063,7 +993,7 @@ const translations = {
       titleHighlight: '5 Minutos',
       subtitle: 'Nenhum app para instalar. Sem configuração complexa. Só conectar e pronto.',
       step1Title: 'Escaneie o Código QR',
-      step1Desc: 'Conecta seu número de WhatsApp instantaneamente. Como o WhatsApp Web.',
+      step1Desc: 'Você conecta seu número escaneando um código QR.',
       step2Title: 'Conte ao CatyAI Sobre Seu Negócio',
       step2Desc: 'Serviços, preços, horários, equipe. CatyAI aprende em minutos.',
       step3Title: 'CatyAI Assume o Controle',
@@ -1101,7 +1031,7 @@ const translations = {
       enterprise: {
         name: 'ENTERPRISE',
         price: '€499',
-        features: ['Sessões ilimitadas', 'Widgets ilimitados', 'KB docs ilimitados', 'White-label branding', 'SSO / SAML', 'Suporte dedicado', 'Garantia SLA', 'Desenvolvimento custom']
+        features: ['Sessões ilimitadas', 'Widgets ilimitados', 'KB docs ilimitados', 'White-label branding', 'SSO / SAML', 'Suporte dedicado', 'SLA definido por contrato', 'Desenvolvimento custom']
       }
     },
     faq: {
@@ -1111,13 +1041,13 @@ const translations = {
       q1: 'É realmente grátis?',
       a1: 'Sim. 100 sessões por mês, para sempre. Sem cartão de crédito.',
       q2: 'Como se conecta ao meu WhatsApp?',
-      a2: 'Você escaneia um código QR, como o WhatsApp Web. Usa seu número de negócio existente. Leva 2 minutos.',
+      a2: 'Você escaneia um código QR. Usa seu número de negócio existente. Leva 2 minutos.',
       q3: 'Os clientes vão saber que é IA?',
-      a3: 'Só se você quiser. CatyAI responde como seu negócio, com seu estilo.',
+      a3: 'Sim. O assistente se apresenta como assistente de IA e o cliente pode pedir para falar com uma pessoa a qualquer momento.',
       q4: 'E se CatyAI não puder responder?',
       a4: 'Ela encaminha a conversa para você com todo o contexto. Você assume sem problemas.',
       q5: 'Meus dados estão seguros?',
-      a5: 'Em conformidade com LGPD/GDPR. Servidores AWS Irlanda. Você é dono dos seus dados. Nunca compartilhamos ou vendemos.',
+      a5: 'Você é dono dos seus dados. Nunca compartilhamos ou vendemos. Detalhes na nossa política de privacidade (/privacy) e na página GDPR (/gdpr).',
       q6: 'Funciona em português?',
       a6: 'Com fluência! Também inglês, espanhol, romeno, francês e árabe com auto-detecção.'
     },
@@ -1143,21 +1073,9 @@ const translations = {
       docs: 'Documentação',
       dashboard: 'Dashboard',
       feedAudit: 'Auditoria de feed gratuita',
-      copyright: 'PayAi-X FZE (Caty.AI). Todos os direitos reservados.'
+      copyright: 'PAYAI-X S.R.L. (Caty.AI). Todos os direitos reservados.'
     },
     floatingIndicator: 'Experimente!',
-    realitatea: {
-      title: 'Seu Site Está Morto. Você Só Não O Enterrou Ainda.',
-      subtitle: 'Algo que nenhuma agência de marketing, nenhum web designer e nenhum consultor de Google Ads jamais te dirá.',
-      paragraph: 'Em 2025, algo sem precedentes aconteceu. O tráfego de busca do Google para sites caiu 33% globalmente. Não uma pequena queda — um terço de todo o tráfego, desaparecido.',
-      stat1Label: 'O tráfego de busca do Google caiu globalmente em 2025',
-      stat2Label: 'das buscas terminam sem um único clique',
-      stat3Label: 'CTR do Google Ads — despencou de 11% em um mês',
-      bullet1: 'As taxas de cliques orgânicos caíram 61% em consultas onde aparecem AI Overviews.',
-      bullet2: 'Os editores perderam 38% do tráfego de referência do Google ano a ano.',
-      bullet3: 'HubSpot — uma das melhores equipes de SEO do mundo — perdeu quase metade do tráfego orgânico.',
-      closing: 'IA é a nova vitrine. WhatsApp é o novo canal. Um código QR substitui um site de €5.000.'
-    },
     products3: {
       title: 'Uma IA.',
       titleHighlight: 'Quatro produtos.',
@@ -1180,11 +1098,11 @@ const translations = {
         cta: 'Adicionar ao site'
       },
       fraudAI: {
-        name: 'FraudAI',
+        name: 'Proteção antifraude',
         tagline: 'Proteção anti-fraudes',
         price: 'GRÁTIS',
         period: 'para sempre',
-        features: ['8 módulos de detecção', 'Bloqueia phishing', 'Alerta em tempo real', 'Zero falsos positivos'],
+        features: ['Detecção de golpes', 'Bloqueia phishing', 'Alerta em tempo real'],
         cta: 'Ativar Grátis'
       },
       geoGateway: {
@@ -1201,7 +1119,7 @@ const translations = {
       titleHighlight: '2 minutos',
       subtitle: 'Sem instalação. Sem código. Sem espera.',
       steps: [
-        { number: '01', title: 'Escaneie QR', desc: 'Como WhatsApp Web. 30 segundos.', icon: '📱' },
+        { number: '01', title: 'Escaneie QR', desc: 'Conecte seu número com um código QR. 30 segundos.', icon: '📱' },
         { number: '02', title: 'Conecte WhatsApp', desc: 'Use seu número existente.', icon: '💬' },
         { number: '03', title: 'Conte sobre o negócio', desc: 'Serviços, preços, horário.', icon: '📝' },
         { number: '04', title: 'Comece a vender', desc: 'CatyAI assume o controle.', icon: '🚀' }
@@ -1234,24 +1152,23 @@ const translations = {
       title: 'O que nossos',
       titleHighlight: 'clientes dizem',
       subtitle: 'Empresas da Romênia que usam CatyAI para aumentar conversões e automatizar o suporte ao cliente.',
-      trustBadge: '6+ empresas ativas',
       metric1: 'mais leads',
       metric2: 'conversão',
       metric3: 'menos tempo de resposta',
       leaveReview: 'Deixar uma avaliação',
       seeAllReviews: 'Ver todas as avaliações no Google',
       companies: [
-        { company: 'INOTOOLS', industry: 'E-commerce Bricolagem', quote: 'CatyAI responde instantaneamente às perguntas dos clientes sobre produtos e disponibilidade. Reduzimos o tempo de resposta de horas para segundos.', metric: '+35%', metricLabel: 'conversões' },
+        { company: 'INOTOOLS', industry: 'E-commerce Bricolagem', quote: 'CatyAI responde instantaneamente às perguntas dos clientes sobre produtos e disponibilidade. Reduzimos o tempo de resposta de horas para segundos.', metric: '✓', metricLabel: 'conversões' },
         { company: 'Simple Smile', industry: 'Odontologia', quote: 'Pacientes podem agendar consultas 24/7 via chatbot. Liberou nosso tempo para o que importa - tratamento de pacientes.', metric: '24/7', metricLabel: 'agendamentos' },
-        { company: 'D&S GAZ Services', industry: 'Instalações de Gás', quote: 'Clientes obtêm informações instantâneas sobre nossos serviços e podem solicitar orçamentos. A eficiência da equipe aumentou significativamente.', metric: '+50%', metricLabel: 'leads' },
-        { company: 'AiuDance', industry: 'Escola de Dança', quote: 'Alunos encontram rapidamente informações sobre horários e podem se inscrever diretamente. Menos tempo no telefone, mais tempo para dançar!', metric: '3x', metricLabel: 'inscrições online' },
-        { company: 'Digital Romania', industry: 'Consultoria TI', quote: 'CatyAI nos ajuda a qualificar leads automaticamente. Sabemos exatamente o que cada cliente busca antes de falar com ele.', metric: '+40%', metricLabel: 'leads qualificados' },
-        { company: 'VendX', industry: 'Plataforma SaaS', quote: 'A integração foi simples e os resultados vieram rápido. Nossos clientes recebem suporte instantâneo para configurar produtos.', metric: '-60%', metricLabel: 'tickets de suporte' }
+        { company: 'D&S GAZ Services', industry: 'Instalações de Gás', quote: 'Clientes obtêm informações instantâneas sobre nossos serviços e podem solicitar orçamentos. A eficiência da equipe aumentou significativamente.', metric: '✓', metricLabel: 'leads' },
+        { company: 'AiuDance', industry: 'Escola de Dança', quote: 'Alunos encontram rapidamente informações sobre horários e podem se inscrever diretamente. Menos tempo no telefone, mais tempo para dançar!', metric: '✓', metricLabel: 'inscrições online' },
+        { company: 'Digital Romania', industry: 'Consultoria TI', quote: 'CatyAI nos ajuda a qualificar leads automaticamente. Sabemos exatamente o que cada cliente busca antes de falar com ele.', metric: '✓', metricLabel: 'leads qualificados' },
+        { company: 'VendX', industry: 'Plataforma SaaS', quote: 'A integração foi simples e os resultados vieram rápido. Nossos clientes recebem suporte instantâneo para configurar produtos.', metric: '✓', metricLabel: 'tickets de suporte' }
       ]
     }
   },
   fr: {
-    nav: { home: 'Accueil', features: 'Fonctionnalités', howItWorks: 'Comment ça marche', pricing: 'Tarifs', faq: 'FAQ', products: 'Produits', whatsappSecretary: 'Secrétaire AI WhatsApp', whatsappDesc: 'Secrétaire AI complet', qrFirst: 'QR-First (Sans Site)', qrFirstDesc: 'Pas de site ? Pas de problème.', fraudai: 'FraudAI', fraudaiDesc: 'Protection AI anti-arnaques', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agent AI de ventes pour sites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Routage géographique intelligent', login: 'Connexion', getStarted: 'Commencer Gratuit' },
+    nav: { home: 'Accueil', features: 'Fonctionnalités', howItWorks: 'Comment ça marche', pricing: 'Tarifs', faq: 'FAQ', products: 'Produits', whatsappSecretary: 'Secrétaire AI WhatsApp', whatsappDesc: 'Secrétaire AI complet', qrFirst: 'QR-First (Sans Site)', qrFirstDesc: 'Pas de site ? Pas de problème.', fraudai: 'Protection anti-fraude', fraudaiDesc: 'Protection AI anti-arnaques', catyWidget: 'Caty Widget', catyWidgetDesc: 'Agent AI de ventes pour sites', geoGateway: 'GEO Gateway', geoGatewayDesc: 'Routage géographique intelligent', login: 'Connexion', getStarted: 'Commencer Gratuit' },
     hero: {
       tagline: "L'employé digital qui vend pour vous",
       title1: 'Transformez les Conversations en',
@@ -1279,14 +1196,6 @@ const translations = {
       msg3: "Réserver ! 🎉",
       msg4: "Confirmé ! 😊"
     },
-    problem: {
-      title: 'Vous Perdez des Clients Chaque Jour',
-      stats: [
-        { value: '40%', label: 'des messages arrivent hors horaires' },
-        { value: '67%', label: 'partent sans réponse en 1h' },
-        { value: '€0', label: 'revenus des leads perdus' }
-      ]
-    },
     solution: {
       badge: 'LA SOLUTION',
       title1: "Ce N'est Pas un Chatbot.",
@@ -1312,7 +1221,7 @@ const translations = {
       feature3Title: 'Génère des Documents',
       feature3Desc: 'Devis, factures, confirmations en PDF. Envoyés directement dans WhatsApp.',
       feature4Title: 'Bloque les Arnaques',
-      feature4Desc: 'FraudAI Shield avec 8 modules de détection. Détecte le phishing avant que vous le voyiez.',
+      feature4Desc: 'Protection anti-fraude intégrée. Détecte le phishing avant que vous le voyiez.',
       feature5Title: 'Extrait des Tâches',
       feature5Desc: '"Appelle Jean demain" devient une tâche. Résumé quotidien de tout.',
       feature6Title: 'Connaît Votre Entreprise',
@@ -1332,7 +1241,7 @@ const translations = {
       whatsapp: {
         title: 'Secrétaire WhatsApp',
         desc: 'Répond aux clients sur WhatsApp. Prend des rendez-vous, génère des documents, bloque les arnaques.',
-        features: ['Setup avec code QR', 'Synchronisation calendrier', 'Génération de documents', 'FraudAI Shield']
+        features: ['Setup avec code QR', 'Synchronisation calendrier', 'Génération de documents', 'Protection anti-fraude']
       }
     },
     integrations: {
@@ -1356,7 +1265,7 @@ const translations = {
       titleHighlight: '5 Minutes',
       subtitle: 'Aucune appli à installer. Pas de configuration complexe. Connectez et c\'est parti.',
       step1Title: 'Scannez le Code QR',
-      step1Desc: 'Connecte votre numéro WhatsApp instantanément. Comme WhatsApp Web.',
+      step1Desc: 'Vous connectez votre numéro en scannant un code QR.',
       step2Title: 'Présentez Votre Entreprise à CatyAI',
       step2Desc: 'Services, prix, horaires, équipe. CatyAI apprend en quelques minutes.',
       step3Title: 'CatyAI Prend le Relais',
@@ -1394,7 +1303,7 @@ const translations = {
       enterprise: {
         name: 'ENTERPRISE',
         price: '€499',
-        features: ['Sessions illimitées', 'Widgets illimités', 'KB docs illimités', 'White-label branding', 'SSO / SAML', 'Support dédié', 'Garantie SLA', 'Développement custom']
+        features: ['Sessions illimitées', 'Widgets illimités', 'KB docs illimités', 'White-label branding', 'SSO / SAML', 'Support dédié', 'SLA défini par contrat', 'Développement custom']
       }
     },
     faq: {
@@ -1404,13 +1313,13 @@ const translations = {
       q1: 'Est-ce vraiment gratuit?',
       a1: 'Oui. 100 sessions par mois, pour toujours. Sans carte bancaire.',
       q2: 'Comment se connecte-t-il à mon WhatsApp?',
-      a2: 'Vous scannez un code QR, comme WhatsApp Web. Utilise votre numéro professionnel existant. Prend 2 minutes.',
+      a2: 'Vous scannez un code QR. Utilise votre numéro professionnel existant. Prend 2 minutes.',
       q3: 'Les clients sauront-ils que c\'est une IA?',
-      a3: 'Seulement si vous le souhaitez. CatyAI répond comme votre entreprise, avec votre style.',
+      a3: 'Oui. L’assistant se présente comme un assistant IA et le client peut demander à parler à une personne à tout moment.',
       q4: 'Que se passe-t-il si CatyAI ne peut pas répondre?',
       a4: 'Elle vous transfère la conversation avec tout le contexte. Vous prenez le relais sans problème.',
       q5: 'Mes données sont-elles sécurisées?',
-      a5: 'Conforme au RGPD. Serveurs AWS Irlande. Vous êtes propriétaire de vos données. Nous ne les partageons ni ne les vendons jamais.',
+      a5: 'Vous êtes propriétaire de vos données. Nous ne les partageons ni ne les vendons jamais. Détails dans notre politique de confidentialité (/privacy) et la page RGPD (/gdpr).',
       q6: 'Fonctionne-t-il en français?',
       a6: 'Couramment! Aussi anglais, espagnol, roumain, portugais et arabe avec auto-détection.'
     },
@@ -1436,21 +1345,9 @@ const translations = {
       docs: 'Documentation',
       dashboard: 'Dashboard',
       feedAudit: 'Audit de flux gratuit',
-      copyright: 'PayAi-X FZE (Caty.AI). Tous droits réservés.'
+      copyright: 'PAYAI-X S.R.L. (Caty.AI). Tous droits réservés.'
     },
     floatingIndicator: 'Essayez-moi!',
-    realitatea: {
-      title: 'Votre Site Web Est Mort. Vous Ne L\'avez Pas Encore Enterré.',
-      subtitle: 'Quelque chose qu\'aucune agence marketing, aucun web designer et aucun consultant Google Ads ne vous dira jamais.',
-      paragraph: 'En 2025, quelque chose de sans précédent s\'est produit. Le trafic de recherche Google vers les sites web a chuté de 33% à l\'échelle mondiale. Pas une petite baisse — un tiers de tout le trafic, disparu.',
-      stat1Label: 'Le trafic de recherche Google a chuté globalement en 2025',
-      stat2Label: 'des recherches se terminent sans un seul clic',
-      stat3Label: 'CTR Google Ads — effondré de 11% en un mois',
-      bullet1: 'Les taux de clics organiques ont chuté de 61% sur les requêtes où apparaissent les AI Overviews.',
-      bullet2: 'Les éditeurs ont perdu 38% de leur trafic de référence Google d\'une année sur l\'autre.',
-      bullet3: 'HubSpot — l\'une des meilleures équipes SEO au monde — a perdu près de la moitié de son trafic organique.',
-      closing: 'L\'IA est la nouvelle vitrine. WhatsApp est le nouveau canal. Un code QR remplace un site web à 5 000€.'
-    },
     products3: {
       title: 'Une IA.',
       titleHighlight: 'Quatre produits.',
@@ -1473,11 +1370,11 @@ const translations = {
         cta: 'Ajouter au site'
       },
       fraudAI: {
-        name: 'FraudAI',
+        name: 'Protection anti-fraude',
         tagline: 'Protection anti-arnaques',
         price: 'GRATUIT',
         period: 'pour toujours',
-        features: ['8 modules de détection', 'Bloque le phishing', 'Alerte en temps réel', 'Zéro faux positifs'],
+        features: ['Détection des arnaques', 'Bloque le phishing', 'Alerte en temps réel'],
         cta: 'Activer Gratuit'
       },
       geoGateway: {
@@ -1494,7 +1391,7 @@ const translations = {
       titleHighlight: '2 minutes',
       subtitle: 'Sans installation. Sans code. Sans attente.',
       steps: [
-        { number: '01', title: 'Scannez QR', desc: 'Comme WhatsApp Web. 30 secondes.', icon: '📱' },
+        { number: '01', title: 'Scannez QR', desc: 'Connectez votre numéro avec un code QR. 30 secondes.', icon: '📱' },
         { number: '02', title: 'Connectez WhatsApp', desc: 'Utilisez votre numéro existant.', icon: '💬' },
         { number: '03', title: 'Parlez de votre entreprise', desc: 'Services, prix, horaires.', icon: '📝' },
         { number: '04', title: 'Commencez à vendre', desc: 'CatyAI prend le relais.', icon: '🚀' }
@@ -1519,19 +1416,18 @@ const translations = {
       title: 'Ce que disent',
       titleHighlight: 'nos clients',
       subtitle: 'Entreprises qui utilisent CatyAI pour augmenter les conversions et automatiser le support client.',
-      trustBadge: '6+ entreprises actives',
       metric1: 'plus de leads',
       metric2: 'conversion',
       metric3: 'temps de réponse réduit',
       leaveReview: 'Laisser un avis',
       seeAllReviews: 'Voir tous les avis sur Google',
       companies: [
-        { company: 'INOTOOLS', industry: 'E-commerce Bricolage', quote: 'CatyAI répond instantanément aux questions des clients sur les produits et la disponibilité. Nous avons réduit le temps de réponse de plusieurs heures à quelques secondes.', metric: '+35%', metricLabel: 'conversions', color: 'from-orange-500 to-red-500' },
+        { company: 'INOTOOLS', industry: 'E-commerce Bricolage', quote: 'CatyAI répond instantanément aux questions des clients sur les produits et la disponibilité. Nous avons réduit le temps de réponse de plusieurs heures à quelques secondes.', metric: '✓', metricLabel: 'conversions', color: 'from-orange-500 to-red-500' },
         { company: 'Simple Smile', industry: 'Dentisterie', quote: 'Les patients peuvent prendre rendez-vous 24h/24 via le chatbot. Cela nous a libéré du temps pour ce qui compte vraiment — le traitement des patients.', metric: '24/7', metricLabel: 'rendez-vous', color: 'from-blue-500 to-cyan-500' },
-        { company: 'D&S GAZ Services', industry: 'Installations Gaz', quote: 'Les clients obtiennent instantanément des informations sur nos services et peuvent demander des devis. L\'efficacité de l\'équipe a considérablement augmenté.', metric: '+50%', metricLabel: 'leads', color: 'from-yellow-500 to-orange-500' },
-        { company: 'AiuDance', industry: 'École de Danse', quote: 'Les élèves trouvent rapidement les infos sur les horaires et peuvent s\'inscrire directement. Moins de temps au téléphone, plus de temps pour la danse!', metric: '3x', metricLabel: 'inscriptions en ligne', color: 'from-pink-500 to-purple-500' },
-        { company: 'Digital Romania', industry: 'Conseil IT', quote: 'CatyAI nous aide à qualifier les leads automatiquement. Nous savons exactement ce que recherche chaque client avant de lui parler.', metric: '+40%', metricLabel: 'leads qualifiés', color: 'from-indigo-500 to-blue-500' },
-        { company: 'VendX', industry: 'Plateforme SaaS', quote: 'L\'intégration a été simple et les résultats sont arrivés rapidement. Nos clients reçoivent un support instantané pour la configuration des produits.', metric: '-60%', metricLabel: 'tickets support', color: 'from-gold to-[#D4B57A]' }
+        { company: 'D&S GAZ Services', industry: 'Installations Gaz', quote: 'Les clients obtiennent instantanément des informations sur nos services et peuvent demander des devis. L\'efficacité de l\'équipe a considérablement augmenté.', metric: '✓', metricLabel: 'leads', color: 'from-yellow-500 to-orange-500' },
+        { company: 'AiuDance', industry: 'École de Danse', quote: 'Les élèves trouvent rapidement les infos sur les horaires et peuvent s\'inscrire directement. Moins de temps au téléphone, plus de temps pour la danse!', metric: '✓', metricLabel: 'inscriptions en ligne', color: 'from-pink-500 to-purple-500' },
+        { company: 'Digital Romania', industry: 'Conseil IT', quote: 'CatyAI nous aide à qualifier les leads automatiquement. Nous savons exactement ce que recherche chaque client avant de lui parler.', metric: '✓', metricLabel: 'leads qualifiés', color: 'from-indigo-500 to-blue-500' },
+        { company: 'VendX', industry: 'Plateforme SaaS', quote: 'L\'intégration a été simple et les résultats sont arrivés rapidement. Nos clients reçoivent un support instantané pour la configuration des produits.', metric: '✓', metricLabel: 'tickets support', color: 'from-gold to-[#D4B57A]' }
       ]
     },
     ctaFinal: {
@@ -1574,10 +1470,6 @@ function LanguageProvider({ children }) {
       {children}
     </LanguageContext.Provider>
   )
-}
-
-export function useLanguage() {
-  return useContext(LanguageContext)
 }
 
 // Icons
@@ -1682,8 +1574,8 @@ function Header() {
                   <Link to="/infrastructura" className="flex items-center gap-3 px-4 py-3 hover:bg-[#0A1628] transition-colors" onClick={() => setProductsOpen(false)}>
                     <span className="text-lg">🧠</span>
                     <div>
-                      <div className="text-sm font-medium text-white">Infrastructură Neurală</div>
-                      <div className="text-xs text-gray-400">SENTINEL, NAP, Universal Brain</div>
+                      <div className="text-sm font-medium text-white">Infrastructură</div>
+                      <div className="text-xs text-gray-400">Vizibilitate AI monitorizată, date verificate</div>
                     </div>
                   </Link>
                 </div>
@@ -2046,28 +1938,6 @@ function Hero() {
 }
 
 
-// Problem Section
-function Problem() {
-  const { t } = useLanguage()
-  return (
-    <section className="relative -mt-16 pt-24 pb-16 px-4 sm:px-6 lg:px-8 bg-[#010A1F] z-20">
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-red-400 mb-12">
-          {t.problem.title}
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {t.problem.stats.map((stat, i) => (
-            <div key={i} className="bg-[#0A1628]/50 rounded-xl p-6 border border-red-500/20">
-              <div className="text-4xl md:text-5xl font-bold text-red-400 mb-2">{stat.value}</div>
-              <div className="text-gray-400 text-sm">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
 
 // Solution Section
 function Solution() {
@@ -2601,7 +2471,6 @@ function Footer() {
 
 // Promotional Popup - appears after 3 seconds
 function PromotionalPopup() {
-  const { t } = useLanguage()
   const [show, setShow] = useState(false)
   const [dismissed, setDismissed] = useState(false)
 
@@ -2852,139 +2721,6 @@ function FloatingWidgetIndicator() {
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
       </svg>
     </div>
-  )
-}
-
-// Home Page FAQ data for structured data
-const homepageFAQ = [
-  {
-    question: 'Is CatyAI really free?',
-    answer: 'Yes. QR-First starts at just €10/month. FraudAI Shield is FREE forever.'
-  },
-  {
-    question: 'What does CatyAI do?',
-    answer: 'CatyAI is an AI sales agent that responds to customers 24/7 on WhatsApp and websites, books appointments, and blocks scams.'
-  },
-  {
-    question: 'How fast can I get started?',
-    answer: 'Live in 2 minutes. Scan QR, connect WhatsApp, start selling.'
-  },
-  {
-    question: 'Does CatyAI work in Romanian?',
-    answer: 'Fluently. Also English, Spanish, Portuguese, French, Arabic with auto-detection.'
-  }
-];
-
-// SECTION 2: Realitatea - Your Website Is Dead
-function Realitatea() {
-  const { t } = useLanguage()
-  const [counts, setCounts] = useState({ google: 0, zero: 0, ctr: 0 })
-  const sectionRef = useRef(null)
-  const hasAnimated = useRef(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true
-          const duration = 2000
-          const steps = 60
-          const interval = duration / steps
-          let step = 0
-
-          const timer = setInterval(() => {
-            step++
-            const progress = step / steps
-            const eased = 1 - Math.pow(1 - progress, 3)
-
-            setCounts({
-              google: Math.round(33 * eased),
-              zero: Math.round(60 * eased),
-              ctr: Math.round(3 * eased)
-            })
-
-            if (step >= steps) clearInterval(timer)
-          }, interval)
-        }
-      },
-      { threshold: 0.3 }
-    )
-
-    if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <section ref={sectionRef} className="pt-0 pb-24 px-4 sm:px-6 lg:px-8 bg-[#010A1F]">
-      <div className="max-w-5xl mx-auto">
-        {/* Main Headline - Half white, half gold */}
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-6">
-          <span className="text-white">Your Website Is Dead.</span>{' '}
-          <span className="text-gold">You Just Haven't Buried It Yet.</span>
-        </h2>
-
-        {/* Italic Subtext */}
-        <p className="text-center text-lg md:text-xl italic mb-10 max-w-3xl mx-auto" style={{ color: '#A1A1AA' }}>
-          {t.realitatea.subtitle}
-        </p>
-
-        {/* Paragraph */}
-        <p className="text-white text-lg md:text-xl text-center mb-16 max-w-4xl mx-auto leading-relaxed">
-          {t.realitatea.paragraph}
-        </p>
-
-        {/* 3 Stats Cards */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
-          {/* Card 1: -33% */}
-          <div className="bg-[#010A1F] rounded-2xl p-8 border border-[#1a2744]/50 text-center">
-            <div className="text-4xl md:text-5xl font-bold mb-3 text-gold">
-              -{counts.google}%
-            </div>
-            <div className="text-white text-base">
-              {t.realitatea.stat1Label}
-            </div>
-          </div>
-
-          {/* Card 2: 60% */}
-          <div className="bg-[#010A1F] rounded-2xl p-8 border border-[#1a2744]/50 text-center">
-            <div className="text-4xl md:text-5xl font-bold mb-3 text-gold">
-              {counts.zero}%
-            </div>
-            <div className="text-white text-base">
-              {t.realitatea.stat2Label}
-            </div>
-          </div>
-
-          {/* Card 3: 3% */}
-          <div className="bg-[#010A1F] rounded-2xl p-8 border border-[#1a2744]/50 text-center">
-            <div className="text-4xl md:text-5xl font-bold mb-3 text-gold">
-              {counts.ctr}%
-            </div>
-            <div className="text-white text-base">
-              {t.realitatea.stat3Label}
-            </div>
-          </div>
-        </div>
-
-        {/* Bullet Points */}
-        <div className="max-w-3xl mx-auto mb-16 space-y-4">
-          <p className="text-white text-lg">
-            • {t.realitatea.bullet1}
-          </p>
-          <p className="text-white text-lg">
-            • {t.realitatea.bullet2}
-          </p>
-          <p className="text-white text-lg">
-            • {t.realitatea.bullet3}
-          </p>
-        </div>
-
-        {/* Gold Closing Statement */}
-        <p className="text-center text-xl md:text-2xl font-bold text-gold">
-          {t.realitatea.closing}
-        </p>
-      </div>
-    </section>
   )
 }
 
@@ -3256,9 +2992,11 @@ function AppContent() {
   const location = useLocation()
 
   // Pages with their own layout (no shared Header/Footer)
-  const standalonePages = ['/', '/geo-gateway', '/ecommerce', '/healthcare', '/enterprise', '/platform', '/solutions', '/partners', '/company', '/investor-relations', '/protocol', '/nap', '/trust-center', '/white-label', '/agency-network', '/technology-partners', '/careers', '/api-reference', '/licensing', '/pricing', '/contact', '/press', '/research/zero-trust-ai-ads-en', '/check', '/mcp', '/agentic-marketplace', '/trust-gateway', '/marketplace', '/google-shopping-feed', '/facebook-instagram-feed', '/chatgpt-feed', '/campanii', '/audit-gratuit', '/pentru-vanzatori-marketplace',
+  const standalonePages = ['/', '/privacy', '/terms', '/gdpr', '/analiza-catalogului', '/commercial-intelligence-os', '/profit-intelligence', '/catalog-intelligence', '/traffic-intelligence', '/geo-gateway', '/ecommerce', '/healthcare', '/enterprise', '/platform', '/solutions', '/partners', '/company', '/investor-relations', '/protocol', '/nap', '/trust-center', '/white-label', '/agency-network', '/technology-partners', '/careers', '/api-reference', '/licensing', '/pricing', '/contact', '/press', '/research/zero-trust-ai-ads-en', '/check', '/mcp', '/agentic-marketplace', '/trust-gateway', '/marketplace', '/google-shopping-feed', '/facebook-instagram-feed', '/chatgpt-feed', '/campanii', '/audit-gratuit', '/pentru-vanzatori-marketplace',
     // versiunile RO (6 oct 2026) — listă explicită, ca /ro/<altceva> să ajungă la NotFound
-    '/ro/chatgpt-feed', '/ro/google-shopping-feed', '/ro/facebook-instagram-feed', '/ro/mcp', '/ro/geo-gateway', '/ro/trust-gateway', '/ro/campanii', '/ro/pentru-vanzatori-marketplace']
+    '/ro/chatgpt-feed', '/ro/google-shopping-feed', '/ro/facebook-instagram-feed', '/ro/mcp', '/ro/geo-gateway', '/ro/trust-gateway', '/ro/campanii', '/ro/pentru-vanzatori-marketplace',
+    // versiunile EN ale site-ului comercial (i18n 9 dec 2026: româna e baza, engleza sub /en)
+    '/en', '/en/commercial-intelligence-os', '/en/profit-intelligence', '/en/catalog-intelligence', '/en/traffic-intelligence', '/en/pricing']
   // S3 website hosting redirecționează /pagina → /pagina/ (index.html din folder),
   // iar potrivirea exactă pe '/pagina/' pică: paginile noi (chatgpt-feed, mcp,
   // geo-gateway, google-shopping-feed, facebook-instagram-feed, trust-gateway)
@@ -3298,6 +3036,20 @@ function AppContent() {
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/commercial-intelligence-os" element={<CommercialIntelligenceOS />} />
+            <Route path="/profit-intelligence" element={<ProfitIntelligence />} />
+            <Route path="/catalog-intelligence" element={<CatalogIntelligence />} />
+            <Route path="/traffic-intelligence" element={<TrafficIntelligence />} />
+            <Route path="/en" element={<HomePage />} />
+            <Route path="/en/commercial-intelligence-os" element={<CommercialIntelligenceOS />} />
+            <Route path="/en/profit-intelligence" element={<ProfitIntelligence />} />
+            <Route path="/en/catalog-intelligence" element={<CatalogIntelligence />} />
+            <Route path="/en/traffic-intelligence" element={<TrafficIntelligence />} />
+            <Route path="/en/pricing" element={<PricingPage />} />
+            <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<TermsOfService />} />
+            <Route path="/gdpr" element={<GDPRPolicy />} />
+            <Route path="/analiza-catalogului" element={<ExternalRedirect to={AUDIT_URL} />} />
             <Route path="/geo-gateway" element={<GeoGateway />} />
             <Route path="/ecommerce" element={<EcommercePage />} />
             <Route path="/healthcare" element={<HealthcarePage />} />
@@ -3325,10 +3077,10 @@ function AppContent() {
             <Route path="/google-shopping-feed" element={<GoogleShoppingFeed />} />
             <Route path="/facebook-instagram-feed" element={<FacebookInstagramFeed />} />
             <Route path="/chatgpt-feed" element={<ChatGPTFeed />} />
-            <Route path="/campanii" element={<Campanii />} />
-            <Route path="/audit-gratuit" element={<AuditGratuit />} />
-            <Route path="/pentru-vanzatori-marketplace" element={<VanzatoriMarketplace />} />
-            <Route path="/ro/pentru-vanzatori-marketplace" element={<VanzatoriMarketplace locale="ro" />} />
+            <Route path="/campanii" element={<Navigate to="/" replace />} />
+            <Route path="/audit-gratuit" element={<ExternalRedirect to={AUDIT_URL} />} />
+            <Route path="/pentru-vanzatori-marketplace" element={<Navigate to="/" replace />} />
+            <Route path="/ro/pentru-vanzatori-marketplace" element={<Navigate to="/" replace />} />
             <Route path="/feed-audit/:auditId" element={<FeedAuditResult />} />
             <Route path="/trust-gateway" element={<TrustGateway />} />
             {/* Versiunile RO (hreflang ro) ale paginilor EN de mai sus */}
@@ -3338,7 +3090,7 @@ function AppContent() {
             <Route path="/ro/mcp" element={<McpPage locale="ro" />} />
             <Route path="/ro/geo-gateway" element={<GeoGateway locale="ro" />} />
             <Route path="/ro/trust-gateway" element={<TrustGateway locale="ro" />} />
-            <Route path="/ro/campanii" element={<Campanii locale="ro" />} />
+            <Route path="/ro/campanii" element={<Navigate to="/" replace />} />
             <Route path="/marketplace" element={<Navigate to="/agentic-marketplace" replace />} />
             <Route path="/research/zero-trust-ai-ads-en" element={<ZeroTrustAiAdsEn />} />
             <Route path="/blog" element={<Blog />} />
@@ -3401,7 +3153,7 @@ function AppContent() {
           </Routes>
         </Suspense>
       </main>
-      <PoweredBy />
+      {/* PoweredBy (AUREX) scos de pe site-ul de comerț (decizia ownerului, 9.12.2026); materialele rămân pentru un mandat separat. */}
       <Footer />
 
       {/* WhatsApp Direct Button - Left Side */}

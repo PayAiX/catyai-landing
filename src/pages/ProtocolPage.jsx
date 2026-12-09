@@ -7,58 +7,55 @@ import GlobalHeader from '../components/GlobalHeader'
 const PROTOCOL_LAYERS = [
   {
     num: '01',
-    title: 'NAP V3 — Native AI Protocol',
-    desc: 'NAP V3 (Native AI Protocol) is the third-generation specification for exposing business data as first-class AI-readable endpoints. Every payload is structured as JSON-LD + Schema.org and delivered through a standardized /.well-known/ai-context discovery endpoint.',
-    detail: 'JSON-LD · Schema.org · /.well-known/ai-context',
+    title: 'Verified business data',
+    desc: 'Your business details — services, prices, hours, contacts — are published in a format AI assistants read first and trust, so they describe you accurately.',
+    detail: 'Accurate · Trusted · AI-readable',
   },
   {
     num: '02',
-    title: 'AKL v2 — AI Knowledge Layer',
-    desc: 'The AI Knowledge Layer sits between your raw business content and AI crawlers. AKL v2 normalises pricing, services, FAQs, team, and hours into a unified semantic graph that 9 major LLMs can traverse natively — without custom adapters per model.',
-    detail: 'Semantic graph · Vector-ready · Cross-model',
+    title: 'One consistent profile',
+    desc: 'Pricing, services, FAQs, team and hours are kept consistent everywhere, so every major AI assistant gets the same, correct picture of your business.',
+    detail: 'Consistent · Cross-assistant',
   },
   {
     num: '03',
-    title: 'EdDSA Signing + JWKS Endpoint',
-    desc: 'Every knowledge payload is signed with Ed25519 (EdDSA) asymmetric cryptography. AI crawlers and third-party verifiers can retrieve the public key set from our JWKS endpoint and independently validate the integrity and origin of your business data.',
-    detail: 'Ed25519 · X.509 · HTTPS pinning',
+    title: 'Proof it comes from you',
+    desc: 'Your information is tied to your verified domain, so AI engines and partners can trust that it really comes from your business.',
+    detail: 'Verified ownership',
   },
   {
     num: '04',
-    title: '/.well-known/ai-context Discovery',
-    desc: 'The ai-context well-known endpoint exposes the full machine-readable business identity in a single authenticated fetch. It follows the emerging AI Discovery standard, making your data natively indexable by GPT, Gemini, Claude, Perplexity, and every major LLM crawler.',
-    detail: 'RFC 8615 · AI Discovery · LLM-native',
+    title: 'Easy for AI to discover',
+    desc: 'Your business identity is easy for GPT, Gemini, Claude, Perplexity and other AI assistants to find and cite — and stays current as you make changes.',
+    detail: 'Discoverable · Always current',
   },
 ]
 
 const METRICS = [
   { value: '9', label: 'AI Crawlers Supported' },
-  { value: '<15m', label: 'Sync Latency' },
-  { value: 'Ed25519', label: 'Signing Algorithm' },
-  { value: '99.97%', label: 'Uptime SLA' },
+  { value: '<15m', label: 'Update Time' },
+  { value: '24/7', label: 'Always Current' },
 ]
 
 const ENDPOINTS = [
   {
-    label: '/.well-known/ai-context',
-    url: 'https://api.catyai.io/.well-known/ai-context',
-    desc: 'Live machine-readable business identity endpoint',
+    label: 'GEO Gateway',
+    url: '/geo-gateway',
+    desc: 'Be found and cited by AI assistants',
   },
   {
-    label: '/.well-known/jwks.json',
-    url: 'https://api.catyai.io/.well-known/jwks.json',
-    desc: 'Public key set for EdDSA signature verification',
+    label: 'Platform',
+    url: '/platform',
+    desc: 'Visible, verified and protected in AI',
   },
 ]
 
 export default function ProtocolPage() {
-  const [lang, setLang] = useState('en')
+  const [lang, setLang] = useState(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved ? saved : 'en'
+  })
   const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved) setLang(saved)
-  }, [])
 
   useEffect(() => {
     localStorage.setItem('catyai_lang', lang)
@@ -73,8 +70,8 @@ export default function ProtocolPage() {
   return (
     <>
       <SEO
-        title="NAP V3 Protocol — Native AI Protocol by CatyAI"
-        description="Open protocol for AI crawler discovery. NAP V3 + AKL v2 transforms your business data into cryptographically signed, AI-native endpoints indexed by GPT, Gemini, Claude, and Perplexity."
+        title="Verified Business Data for AI — CatyAI"
+        description="CatyAI keeps your business data verified, consistent and easy for GPT, Gemini, Claude and Perplexity to find and cite."
         canonical="https://catyai.io/protocol"
       />
       <style>{`
@@ -285,7 +282,7 @@ export default function ProtocolPage() {
           max-width: 1000px;
           margin: 0 auto;
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(3, 1fr);
           gap: 2rem;
           text-align: center;
         }
@@ -537,20 +534,18 @@ export default function ProtocolPage() {
           <div className="np-hero-inner">
             <div>
               <div className="np-badge-row">
-                <span className="np-badge">⬡ NAP V3</span>
-                <span className="np-badge">AKL v2</span>
-                <span className="np-badge np-badge-anthropic">✦ Anthropic Claude Partner Network</span>
+                <span className="np-badge">⬡ Verified business data</span>
               </div>
               <h1 className="np-hero-title">
-                Native AI Protocol<br />
-                <span>V3 Specification.</span>
+                Your business,<br />
+                <span>verified for AI.</span>
               </h1>
               <p className="np-hero-sub">
-                NAP V3 + AKL v2 transform your business data into cryptographically signed, AI-native endpoints — verified by Ed25519, discovered via /.well-known/ai-context, and indexed natively by GPT, Gemini, Claude, and Perplexity.
+                CatyAI turns your business data into verified, AI-ready information that GPT, Gemini, Claude and Perplexity can find, trust and cite.
               </p>
               <div className="np-cta-row">
-                <a href="https://app.catyai.io/register" className="np-cta-primary">Deploy NAP Protocol</a>
-                <Link to="/platform" className="np-cta-secondary">View Platform Architecture →</Link>
+                <a href="https://app.catyai.io/register" className="np-cta-primary">Get verified</a>
+                <Link to="/platform" className="np-cta-secondary">View the Platform →</Link>
               </div>
             </div>
 
@@ -563,8 +558,6 @@ export default function ProtocolPage() {
                   <a
                     key={ep.url}
                     href={ep.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="np-endpoint-pill"
                   >
                     <span className="np-endpoint-dot" />
@@ -592,10 +585,10 @@ export default function ProtocolPage() {
         {/* Protocol Layers */}
         <section className="np-section">
           <div className="np-container">
-            <div className="np-section-label">Protocol Stack</div>
-            <h2 className="np-section-title">Four Layers of<br />AI-Native Authority</h2>
+            <div className="np-section-label">What you get</div>
+            <h2 className="np-section-title">Four ways AI<br />gets you right</h2>
             <p className="np-section-sub">
-              NAP V3 is not a plugin. It is a foundational infrastructure specification that makes your business data verifiable, structured, cryptographically signed, and continuously synchronized with every major AI model.
+              Your business data becomes verifiable, well-organised and continuously up to date across every major AI assistant.
             </p>
             <div className="np-steps">
               {PROTOCOL_LAYERS.map((s) => (
@@ -612,22 +605,21 @@ export default function ProtocolPage() {
           </div>
         </section>
 
-        {/* Well-known endpoints */}
+        {/* Explore */}
         <section className="np-section-alt">
           <div className="np-container">
             <div className="np-wk-grid">
               <div>
-                <div className="np-section-label">Live Endpoints</div>
-                <h2 className="np-wk-title">Public discovery<br />endpoints.</h2>
+                <div className="np-section-label">Explore</div>
+                <h2 className="np-wk-title">See it<br />in action.</h2>
                 <p className="np-wk-sub">
-                  CatyAI's own infrastructure implements the full NAP V3 spec. Both endpoints are live, publicly accessible, and signed with our Ed25519 key pair. Use them to verify the protocol works before deploying for your business.
+                  Learn how CatyAI makes your business visible, verified and protected in AI answers before you get started.
                 </p>
                 <ul className="np-feature-list">
-                  <li>ai-context returns full JSON-LD business identity</li>
-                  <li>jwks.json exposes the Ed25519 public key for verification</li>
-                  <li>Both endpoints are RFC 8615 well-known compliant</li>
-                  <li>Signed payloads verifiable by any JOSE-compliant client</li>
-                  <li>Zero authentication required for public discovery</li>
+                  <li>Accurate business details in AI answers</li>
+                  <li>Information tied to your verified domain</li>
+                  <li>Updates reach AI assistants quickly</li>
+                  <li>No technical work required on your side</li>
                 </ul>
               </div>
               <div className="np-endpoint-cards">
@@ -635,8 +627,6 @@ export default function ProtocolPage() {
                   <a
                     key={ep.url}
                     href={ep.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="np-endpoint-card"
                   >
                     <div className="np-endpoint-card-header">
@@ -646,24 +636,6 @@ export default function ProtocolPage() {
                     <div className="np-endpoint-card-desc">{ep.desc}</div>
                   </a>
                 ))}
-
-                {/* JWKS verification snippet */}
-                <div className="np-code-block">
-                  <div className="np-code-header">
-                    <div className="np-code-dot" style={{ background: '#ef4444' }} />
-                    <div className="np-code-dot" style={{ background: '#f59e0b' }} />
-                    <div className="np-code-dot" style={{ background: '#22c55e' }} />
-                    <span className="np-code-title">Verify EdDSA signature</span>
-                  </div>
-                  <div className="np-code-body">{`# Fetch public key set
-curl https://api.catyai.io/.well-known/jwks.json
-
-# Fetch signed ai-context payload
-curl https://api.catyai.io/.well-known/ai-context
-
-# Verify with jose CLI
-jose verify --jwks jwks.json payload.json`}</div>
-                </div>
               </div>
             </div>
           </div>
@@ -674,7 +646,7 @@ jose verify --jwks jwks.json payload.json`}</div>
           <div className="np-section-label" style={{ marginBottom: '1.2rem' }}>Get Started</div>
           <h2 className="np-cta-title">Your business,<br />native to every AI.</h2>
           <p className="np-cta-sub">
-            Join 3,000+ businesses already verified on the NAP Protocol. 14-day free trial, no credit card required.
+            Get your business verified with CatyAI. 14-day free trial, no credit card required.
           </p>
           <div className="np-cta-btns">
             <a href="https://app.catyai.io/register" className="np-cta-primary">Start Free Trial</a>

@@ -8,7 +8,7 @@ const jsonLd = {
   description: 'AI assistant for reservations and menu inquiries 24/7. QR at the table, no receptionist needed.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
   availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/restaurante', serviceType: 'AI Restaurant Reservation Assistant' },
-  provider: { '@type': 'Organization', name: 'PayAi-X FZE', url: 'https://catyai.io' },
+  provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
 const T = {
@@ -40,7 +40,7 @@ const T = {
       { icon: '🌐', text: '14 languages automatic — perfect for tourist areas.' },
       { icon: '🔔', text: 'Real-time reservation notifications to your team.' },
       { icon: '💬', text: 'WhatsApp Business without Meta API — zero BSP costs.' },
-      { icon: '🛡️', text: 'FraudAI Shield — blocks fake reservations before they reach staff.' },
+      { icon: '🛡️', text: 'Anti-fraud protection — blocks fake reservations before they reach staff.' },
     ],
     finalTitle: 'Your restaurant open for reservations 24/7',
     finalSub: 'One QR code replaces the night receptionist. Setup in 30 minutes.',
@@ -74,7 +74,7 @@ const T = {
       { icon: '🌐', text: '14 limbi automate — perfect pentru zone turistice.' },
       { icon: '🔔', text: 'Notificări de rezervare în timp real pentru echipă.' },
       { icon: '💬', text: 'WhatsApp Business fără Meta API — zero costuri BSP.' },
-      { icon: '🛡️', text: 'FraudAI Shield — blochează rezervările false înainte să ajungă la personal.' },
+      { icon: '🛡️', text: 'Protecție anti-fraudă — blochează rezervările false înainte să ajungă la personal.' },
     ],
     finalTitle: 'Restaurantul tău deschis pentru rezervări 24/7.',
     finalSub: 'Un QR code înlocuiește recepționerul de noapte. Setup în 30 de minute.',

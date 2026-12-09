@@ -8,7 +8,7 @@ const jsonLd = {
   description: 'White-label AI Sales Agent for your agency clients — functional in 24 hours. Multi-widget, custom branding, exportable analytics.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
   availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/agentii-marketing', serviceType: 'AI Agency White-Label Solution' },
-  provider: { '@type': 'Organization', name: 'PayAi-X FZE', url: 'https://catyai.io' },
+  provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
 const T = {
@@ -40,7 +40,7 @@ const T = {
       { icon: '🔗', text: 'Multi-widget — one account, multiple clients.' },
       { icon: '🌐', text: 'Web widget + WhatsApp for each client.' },
       { icon: '⚡', text: 'Setup under 24h per client.' },
-      { icon: '🛡️', text: 'FraudAI Shield included in all plans.' },
+      { icon: '🛡️', text: 'Anti-fraud protection included in all plans.' },
     ],
     reseller: { title: 'CatyAI Reseller Model', text: 'Resell CatyAI under your own brand with your own margin. Special pricing for agencies with a portfolio of 5+ active clients.', cta: 'Request Reseller Details' },
     finalTitle: 'Add AI to your agency offering',
@@ -75,7 +75,7 @@ const T = {
       { icon: '🔗', text: 'Multi-widget — un cont, mai mulți clienți.' },
       { icon: '🌐', text: 'Widget web + WhatsApp pentru fiecare client.' },
       { icon: '⚡', text: 'Setup sub 24h per client.' },
-      { icon: '🛡️', text: 'FraudAI Shield inclus în toate planurile.' },
+      { icon: '🛡️', text: 'Protecție anti-fraudă inclusă în toate planurile.' },
     ],
     reseller: { title: 'Modelul Reseller CatyAI', text: 'Revinzi CatyAI sub brandul tău, cu marja ta. Prețuri speciale pentru agenții cu portofoliu de 5+ clienți activi.', cta: 'Cere detalii Reseller' },
     finalTitle: 'Adaugă AI în oferta agenției tale.',

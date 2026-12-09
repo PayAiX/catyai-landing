@@ -8,7 +8,7 @@ const jsonLd = {
   description: 'AI agent that qualifies leads and schedules property viewings automatically. 24/7 on WhatsApp and web.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
   availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/agentii-imobiliare', serviceType: 'AI Real Estate Lead Qualification' },
-  provider: { '@type': 'Organization', name: 'PayAi-X FZE', url: 'https://catyai.io' },
+  provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
 const T = {
@@ -40,7 +40,7 @@ const T = {
       { icon: '📋', text: 'Exportable leads from dashboard with all collected data.' },
       { icon: '🔔', text: 'Instant notifications for new qualified leads.' },
       { icon: '🌐', text: 'Web widget on your agency website — same AI, unified inbox.' },
-      { icon: '🛡️', text: 'FraudAI Shield included — filters fake inquiries before they waste your time.' },
+      { icon: '🛡️', text: 'Anti-fraud protection included — filters fake inquiries before they waste your time.' },
     ],
     finalTitle: 'More viewings, less phone tag',
     finalSub: 'CatyAI works 24/7 — you focus on closing deals.',
@@ -74,7 +74,7 @@ const T = {
       { icon: '📋', text: 'Leaduri exportabile din dashboard, cu toate datele colectate.' },
       { icon: '🔔', text: 'Notificări instant pentru leaduri noi calificate.' },
       { icon: '🌐', text: 'Widget web pe site-ul agenției — același AI, căsuță unificată.' },
-      { icon: '🛡️', text: 'FraudAI Shield inclus — filtrează cererile false înainte să-ți mănânce timpul.' },
+      { icon: '🛡️', text: 'Protecție anti-fraudă inclusă — filtrează cererile false înainte să-ți mănânce timpul.' },
     ],
     finalTitle: 'Mai multe vizionări, mai puțin telefon după telefon.',
     finalPrimary: 'Începe gratuit →',

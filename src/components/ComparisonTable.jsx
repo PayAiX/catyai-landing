@@ -9,7 +9,7 @@ const translations = {
     feature: 'Feature',
     total: 'TOTAL',
     calloutTitle: 'At CatyAI, AI is included. Not an add-on.',
-    calloutDesc: 'You pay one price, you get everything: AI, WhatsApp, FraudAI, documents, automations.',
+    calloutDesc: 'You pay one price, you get everything: AI, WhatsApp, anti-fraud protection, documents, automations.',
     cta: 'Start Free →',
     source: '* Prices verified on official Tidio and Intercom websites, March 2026. Tidio Lyro: €32.50/month for 50 conv. Tidio Flows: €24.17/month.',
     features: [
@@ -17,7 +17,7 @@ const translations = {
       { name: 'Conversational AI', caty: '✓ Included', tidio: '+€32/mo (Lyro)', intercom: '+$0.99/resolution' },
       { name: 'Automations', caty: '✓ Included', tidio: '+€24/mo (Flows)', intercom: '✓ Limited' },
       { name: 'Native WhatsApp', caty: '✓ Included', tidio: '✗ No', intercom: '✗ No' },
-      { name: 'FraudAI (anti-scam)', caty: '✓ Included', tidio: '✗ Doesn\'t exist', intercom: '✗ Doesn\'t exist' },
+      { name: 'Anti-fraud protection', caty: '✓ Included', tidio: '✗ Doesn\'t exist', intercom: '✗ Doesn\'t exist' },
       { name: 'Document generation', caty: '✓ Included', tidio: '✗ Doesn\'t exist', intercom: '✗ Doesn\'t exist' },
       { name: 'QR setup in 2 min', caty: '✓ Yes', tidio: '✗ No', intercom: '✗ No' },
       { name: 'REAL cost/month', caty: '€49', tidio: '€205+', intercom: '$500+' }
@@ -31,7 +31,7 @@ const translations = {
     feature: 'Funcție',
     total: 'TOTAL',
     calloutTitle: 'La CatyAI, AI-ul e inclus. Nu e add-on.',
-    calloutDesc: 'Plătești un preț, primești totul: AI, WhatsApp, FraudAI, documente, automatizări.',
+    calloutDesc: 'Plătești un preț, primești totul: AI, WhatsApp, protecție anti-fraudă, documente, automatizări.',
     cta: 'Începe Gratuit →',
     source: '* Prețuri verificate pe site-urile oficiale Tidio și Intercom, Martie 2026. Tidio Lyro: €32.50/lună pentru 50 conv. Tidio Flows: €24.17/lună.',
     features: [
@@ -39,7 +39,7 @@ const translations = {
       { name: 'AI conversațional', caty: '✓ Inclus', tidio: '+€32/lună (Lyro)', intercom: '+$0.99/rezoluție' },
       { name: 'Automatizări', caty: '✓ Inclus', tidio: '+€24/lună (Flows)', intercom: '✓ Limitat' },
       { name: 'WhatsApp nativ', caty: '✓ Inclus', tidio: '✗ Nu', intercom: '✗ Nu' },
-      { name: 'FraudAI (anti-scam)', caty: '✓ Inclus', tidio: '✗ Nu există', intercom: '✗ Nu există' },
+      { name: 'Anti-fraud protection', caty: '✓ Inclus', tidio: '✗ Nu există', intercom: '✗ Nu există' },
       { name: 'Generare documente', caty: '✓ Inclus', tidio: '✗ Nu există', intercom: '✗ Nu există' },
       { name: 'Setup QR în 2 min', caty: '✓ Da', tidio: '✗ Nu', intercom: '✗ Nu' },
       { name: 'Cost REAL/lună', caty: '€49', tidio: '€205+', intercom: '$500+' }
@@ -53,7 +53,7 @@ const translations = {
     feature: 'Función',
     total: 'TOTAL',
     calloutTitle: 'En CatyAI, la IA está incluida. No es un add-on.',
-    calloutDesc: 'Pagas un precio, obtienes todo: IA, WhatsApp, FraudAI, documentos, automatizaciones.',
+    calloutDesc: 'Pagas un precio, obtienes todo: IA, WhatsApp, protección antifraude, documentos, automatizaciones.',
     cta: 'Empieza Gratis →',
     source: '* Precios verificados en los sitios web oficiales de Tidio e Intercom, Marzo 2026. Tidio Lyro: €32.50/mes por 50 conv. Tidio Flows: €24.17/mes.',
     features: [
@@ -61,7 +61,7 @@ const translations = {
       { name: 'IA conversacional', caty: '✓ Incluido', tidio: '+€32/mes (Lyro)', intercom: '+$0.99/resolución' },
       { name: 'Automatizaciones', caty: '✓ Incluido', tidio: '+€24/mes (Flows)', intercom: '✓ Limitado' },
       { name: 'WhatsApp nativo', caty: '✓ Incluido', tidio: '✗ No', intercom: '✗ No' },
-      { name: 'FraudAI (anti-estafa)', caty: '✓ Incluido', tidio: '✗ No existe', intercom: '✗ No existe' },
+      { name: 'Protección antifraude', caty: '✓ Incluido', tidio: '✗ No existe', intercom: '✗ No existe' },
       { name: 'Generación documentos', caty: '✓ Incluido', tidio: '✗ No existe', intercom: '✗ No existe' },
       { name: 'Setup QR en 2 min', caty: '✓ Sí', tidio: '✗ No', intercom: '✗ No' },
       { name: 'Costo REAL/mes', caty: '€49', tidio: '€205+', intercom: '$500+' }

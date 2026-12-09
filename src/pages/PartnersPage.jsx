@@ -27,7 +27,7 @@ const PARTNER_TIERS = [
       'Custom domain & branding',
       'Full white-label client dashboard',
       'Dedicated onboarding engineer',
-      'Priority SLA support',
+      'Priority support, SLA defined by contract',
     ],
     highlighted: true,
   },
@@ -35,7 +35,7 @@ const PARTNER_TIERS = [
     name: 'Technology Partner',
     icon: '🔌',
     margin: 'Custom',
-    desc: 'Build native integrations into CatyAI\'s API and list your product in our marketplace. Reach 3,000+ active CatyAI businesses.',
+    desc: 'Build native integrations into CatyAI\'s API and list your product in our marketplace. Reach businesses using CatyAI.',
     features: [
       'API sandbox & developer docs',
       'Marketplace listing & promotion',
@@ -46,12 +46,10 @@ const PARTNER_TIERS = [
 ]
 
 export default function PartnersPage() {
-  const [lang, setLang] = useState('en')
-
-  useEffect(() => {
-    const saved = localStorage.getItem('catyai_lang')
-    if (saved) setLang(saved)
-  }, [])
+  const [lang, setLang] = useState(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('catyai_lang') : null
+    return saved ? saved : 'en'
+  })
 
   useEffect(() => {
     localStorage.setItem('catyai_lang', lang)
@@ -399,12 +397,12 @@ export default function PartnersPage() {
               <div className="par-label">Multi-Tenant Engine</div>
               <h2 className="par-title">Manage all your clients<br /><em>from one dashboard.</em></h2>
               <p className="par-desc">
-                The White-Label partner dashboard gives you full visibility and control across every client account — NAP sync status, AI visibility scores, fraud alerts, and billing — in a single pane of glass.
+                The White-Label partner dashboard gives you full visibility and control across every client account — verified business data sync status, AI visibility scores, fraud alerts, and billing — in a single pane of glass.
               </p>
               <div className="par-revenue-grid">
                 <div className="par-revenue-card">
-                  <div className="par-revenue-num">3,000+</div>
-                  <div className="par-revenue-label">Active businesses on platform</div>
+                  <div className="par-revenue-num">1</div>
+                  <div className="par-revenue-label">Dashboard for all your clients</div>
                 </div>
                 <div className="par-revenue-card">
                   <div className="par-revenue-num">35%</div>
@@ -416,7 +414,7 @@ export default function PartnersPage() {
                 </div>
                 <div className="par-revenue-card">
                   <div className="par-revenue-num">24/7</div>
-                  <div className="par-revenue-label">Partner support SLA</div>
+                  <div className="par-revenue-label">Partner support</div>
                 </div>
               </div>
             </div>

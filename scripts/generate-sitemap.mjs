@@ -23,6 +23,16 @@ const routes = JSON.parse(
 
 const SITE = 'https://catyai.io';
 const today = new Date().toISOString().split('T')[0];
+const outPath = path.join(__dirname, '../public/sitemap.xml');
+
+// lastmod nu se rescrie pentru paginile nemodificate: (1) `lastmod` explicit din prerenderRoutes.json,
+// (2) altfel valoarea existentă în sitemap-ul curent, (3) altfel data de azi (pagină nouă).
+const previous = new Map();
+if (fs.existsSync(outPath)) {
+  const xml = fs.readFileSync(outPath, 'utf-8');
+  for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g)) previous.set(m[1], m[2]);
+}
+const lastmodFor = (route) => route.lastmod || previous.get(`${SITE}${route.path}`) || today;
 
 function priorityFor(routePath) {
   if (routePath === '/') return { priority: '1.0', changefreq: 'weekly' };
@@ -35,7 +45,21 @@ function priorityFor(routePath) {
 // primesc xhtml:link hreflang (en, ro, x-default=en) ca să nu fie tratate
 // drept duplicate.
 const routePaths = new Set(routes.map((r) => r.path));
+// Site-ul comercial (9 dec 2026): româna e baza pe /<slug>, engleza pe /en/<slug>; x-default = ro.
+function commercialAlternates(routePath) {
+  const isEn = routePath === '/en' || routePath.startsWith('/en/');
+  const roPath = isEn ? routePath.slice(3) || '/' : routePath;
+  const enPath = roPath === '/' ? '/en' : `/en${roPath}`;
+  if (!routePaths.has(enPath) || !routePaths.has(roPath)) return null;
+  return [
+    `    <xhtml:link rel="alternate" hreflang="ro" href="${SITE}${roPath}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${enPath}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${roPath}"/>`,
+  ].join('\n') + '\n';
+}
 function alternatesFor(routePath) {
+  const commercial = commercialAlternates(routePath);
+  if (commercial) return commercial;
   const isRo = routePath.startsWith('/ro/');
   const enPath = isRo ? routePath.slice(3) : routePath;
   const roPath = isRo ? routePath : `/ro${routePath}`;
@@ -47,11 +71,14 @@ function alternatesFor(routePath) {
   ].join('\n') + '\n';
 }
 
-const urls = routes.map((route) => {
+// Rutele marcate `noindex` (conținut fără legătură cu produsul sau duplicat) rămân publicate, dar nu intră în sitemap.
+const indexable = routes.filter((route) => !route.noindex);
+
+const urls = indexable.map((route) => {
   const { priority, changefreq } = priorityFor(route.path);
   return `  <url>
     <loc>${SITE}${route.path}</loc>
-${alternatesFor(route.path)}    <lastmod>${today}</lastmod>
+${alternatesFor(route.path)}    <lastmod>${lastmodFor(route)}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
@@ -63,6 +90,5 @@ ${urls.join('\n')}
 </urlset>
 `;
 
-const outPath = path.join(__dirname, '../public/sitemap.xml');
 fs.writeFileSync(outPath, sitemap, 'utf-8');
-console.log(`✓ public/sitemap.xml generated (${routes.length} URLs, lastmod ${today})`);
+console.log(`✓ public/sitemap.xml generated (${indexable.length} URLs, ${routes.length - indexable.length} noindex excluse; lastmod păstrat pentru paginile nemodificate)`);

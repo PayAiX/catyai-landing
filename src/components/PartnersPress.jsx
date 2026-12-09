@@ -28,14 +28,6 @@ const pressLinks = [
     color: 'from-gold to-[#D4B57A]'
   },
   {
-    id: 4,
-    name: 'Ahauros AEOS',
-    fallbackLetter: 'M',
-    url: 'https://medium.com/@adrianvitan/ahauros-aeos-catyai-inteligența-artificială-economică-pentru-românia-digitală-89108e433672',
-    description: 'AI Economic Operating System pentru Romania',
-    color: 'from-cyan-600 to-blue-600'
-  },
-  {
     id: 5,
     name: 'Digital Romania',
     fallbackLetter: 'DR',

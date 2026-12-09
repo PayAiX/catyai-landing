@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import Footer from '../components/Footer'
-import { useLanguage } from '../App'
+import { useLanguage } from '../lib/languageContext'
 
 const translations = {
   en: {
@@ -15,22 +15,22 @@ const translations = {
     trustBadge1: '500 conversations/month FREE',
     trustBadge2: 'No credit card required',
     trustBadge3: 'Setup in 2 minutes',
-    trustCenterLink: 'WhatsApp Native Connect — No message fees',
+    trustCenterLink: 'WhatsApp conversations handled automatically',
     trustCenterCta: 'Technical Specs',
 
     problemTitle: 'Your Customers Message You.',
     problemHighlight: 'Nobody Answers.',
     problemStats: [
-      { value: '40%', label: 'of customers message after hours' },
-      { value: '67%', label: 'switch to competitor if no reply in 1h' },
-      { value: '€1,500', label: 'monthly cost of a human receptionist' }
+      { value: 'After hours', label: 'many customers write when you are closed' },
+      { value: 'No reply', label: 'often means the customer asks a competitor' },
+      { value: 'Staffing', label: 'a full-time receptionist is a significant monthly cost' }
     ],
     problemSolution: 'CatyAI responds instantly, 24/7, for €0.',
 
     howTitle: 'How It Works',
     howSubtitle: 'Live in 2 minutes. No app to install. No technical skills needed.',
     howSteps: [
-      { title: 'Scan QR Code', desc: 'Just like WhatsApp Web. Uses your existing business number.', icon: '📱' },
+      { title: 'Scan QR Code', desc: 'Uses your existing business number.', icon: '📱' },
       { title: 'Tell Caty About Your Business', desc: 'Services, prices, hours, team. Voice or text, takes 5 minutes.', icon: '💬' },
       { title: 'Caty Takes Over', desc: 'Responds 24/7. Books appointments. Sends quotes. You relax.', icon: '🚀' }
     ],
@@ -58,9 +58,9 @@ const translations = {
       },
       {
         icon: '🛡️',
-        title: 'Blocks Scams with FraudAI',
+        title: 'Blocks Scams Automatically',
         desc: '8 detection modules: phishing links, fake urgency, impersonation, suspicious requests. Protects you before you even see the dangerous message.',
-        highlight: 'FraudAI Shield'
+        highlight: 'Anti-fraud protection'
       },
       {
         icon: '📋',
@@ -100,7 +100,7 @@ const translations = {
       'Unlimited WhatsApp messages',
       'Google Calendar sync',
       'Document generation (PDF)',
-      'FraudAI Shield protection',
+      'Anti-fraud protection',
       'Multi-language support',
       'Task extraction & reminders'
     ],
@@ -108,11 +108,11 @@ const translations = {
 
     faqTitle: 'Questions?',
     faqs: [
-      { q: 'Do I need a new WhatsApp number?', a: 'No. Caty connects to your existing business number via QR code, just like WhatsApp Web.' },
+      { q: 'Do I need a new WhatsApp number?', a: 'No. Caty connects to your existing business number via QR code.' },
       { q: 'Will customers know it\'s AI?', a: 'Only if you want them to. Caty responds as your business, with your name and style.' },
       { q: 'What if Caty can\'t answer?', a: 'It forwards the conversation to you with full context. You take over seamlessly anytime.' },
       { q: 'Can I use it on multiple devices?', a: 'Yes. Caty works alongside your phone. You can see and respond to any conversation.' },
-      { q: 'Is my data safe?', a: 'GDPR compliant. AWS Ireland servers. End-to-end encryption. You own your data.' }
+      { q: 'Is my data safe?', a: 'We process your data with respect for your rights — details in our privacy policy (/privacy) and on our GDPR page (/gdpr). You own your data.' }
     ],
 
     ctaTitle: 'Ready to Never Miss a Customer Again?',
@@ -121,7 +121,7 @@ const translations = {
     ctaDemo: 'Or try demo first →',
 
     footer: {
-      copyright: '© 2026 PayAi-X FZE. All rights reserved.',
+      copyright: '© 2026 PAYAI-X S.R.L.. All rights reserved.',
       privacy: 'Privacy',
       terms: 'Terms',
       contact: 'Contact'
@@ -137,22 +137,22 @@ const translations = {
     trustBadge1: '500 conversații/lună GRATUIT',
     trustBadge2: 'Fără card bancar',
     trustBadge3: 'Setup în 2 minute',
-    trustCenterLink: 'WhatsApp Native Connect — Fără taxe pe mesaj',
+    trustCenterLink: 'Conversații WhatsApp gestionate automat',
     trustCenterCta: 'Specificații Tehnice',
 
     problemTitle: 'Clienții îți scriu pe WhatsApp.',
     problemHighlight: 'Nimeni nu răspunde.',
     problemStats: [
-      { value: '40%', label: 'din clienți scriu după program' },
-      { value: '67%', label: 'aleg competitorul dacă nu primesc răspuns în 1h' },
-      { value: '€1.500', label: 'costul lunar al unei recepționere' }
+      { value: 'După program', label: 'mulți clienți scriu când ești închis' },
+      { value: 'Fără răspuns', label: 'de multe ori clientul întreabă la concurență' },
+      { value: 'Personal', label: 'o recepționeră full-time este un cost lunar important' }
     ],
     problemSolution: 'CatyAI răspunde instant, 24/7, pentru €0.',
 
     howTitle: 'Cum Funcționează',
     howSubtitle: 'Live în 2 minute. Fără aplicație de instalat. Fără cunoștințe tehnice.',
     howSteps: [
-      { title: 'Scanezi Codul QR', desc: 'Exact ca la WhatsApp Web. Folosești numărul tău de business.', icon: '📱' },
+      { title: 'Scanezi Codul QR', desc: 'Folosești numărul tău de business.', icon: '📱' },
       { title: 'Spui Caty Despre Afacerea Ta', desc: 'Servicii, prețuri, program, echipă. Vocal sau text, durează 5 minute.', icon: '💬' },
       { title: 'Caty Preia Controlul', desc: 'Răspunde 24/7. Programează întâlniri. Trimite oferte. Tu te relaxezi.', icon: '🚀' }
     ],
@@ -180,9 +180,9 @@ const translations = {
       },
       {
         icon: '🛡️',
-        title: 'Blochează Escrocherii cu FraudAI',
+        title: 'Blochează Escrocheriile Automat',
         desc: '8 module de detecție: link-uri phishing, urgențe false, impersonare, cereri suspecte. Te protejează înainte să vezi mesajul periculos.',
-        highlight: 'FraudAI Shield'
+        highlight: 'Protecție anti-fraudă'
       },
       {
         icon: '📋',
@@ -222,7 +222,7 @@ const translations = {
       'Mesaje WhatsApp nelimitate',
       'Sincronizare Google Calendar',
       'Generare documente (PDF)',
-      'Protecție FraudAI Shield',
+      'Protecție anti-fraudă',
       'Suport multi-limbă',
       'Extragere sarcini & remindere'
     ],
@@ -230,11 +230,11 @@ const translations = {
 
     faqTitle: 'Întrebări?',
     faqs: [
-      { q: 'Am nevoie de un număr nou de WhatsApp?', a: 'Nu. Caty se conectează la numărul tău existent prin cod QR, exact ca WhatsApp Web.' },
+      { q: 'Am nevoie de un număr nou de WhatsApp?', a: 'Nu. Caty se conectează la numărul tău existent prin cod QR.' },
       { q: 'Vor ști clienții că e AI?', a: 'Doar dacă vrei tu. Caty răspunde ca afacerea ta, cu numele și stilul tău.' },
       { q: 'Ce se întâmplă dacă Caty nu poate răspunde?', a: 'Îți redirecționează conversația cu tot contextul. Preiei tu oricând, fără întrerupere.' },
       { q: 'Pot să-l folosesc pe mai multe dispozitive?', a: 'Da. Caty funcționează în paralel cu telefonul tău. Poți vedea și răspunde la orice conversație.' },
-      { q: 'Datele mele sunt în siguranță?', a: 'Conform GDPR. Servere AWS Irlanda. Criptare end-to-end. Datele tale rămân ale tale.' }
+      { q: 'Datele mele sunt în siguranță?', a: 'Prelucrăm datele cu respectarea drepturilor tale; detalii în politica de confidențialitate (/privacy) și pe pagina GDPR (/gdpr). Datele tale rămân ale tale.' }
     ],
 
     ctaTitle: 'Gata să Nu Mai Pierzi Niciun Client?',
@@ -243,7 +243,7 @@ const translations = {
     ctaDemo: 'Sau încearcă demo întâi →',
 
     footer: {
-      copyright: '© 2026 PayAi-X FZE. Toate drepturile rezervate.',
+      copyright: '© 2026 PAYAI-X S.R.L.. Toate drepturile rezervate.',
       privacy: 'Confidențialitate',
       terms: 'Termeni',
       contact: 'Contact'
@@ -259,22 +259,22 @@ const translations = {
     trustBadge1: '500 conversaciones/mes GRATIS',
     trustBadge2: 'Sin tarjeta de crédito',
     trustBadge3: 'Configuración en 2 minutos',
-    trustCenterLink: 'WhatsApp Native Connect — Sin tarifas por mensaje',
+    trustCenterLink: 'Conversaciones de WhatsApp gestionadas automáticamente',
     trustCenterCta: 'Especificaciones Técnicas',
 
     problemTitle: 'Tus Clientes Te Escriben.',
     problemHighlight: 'Nadie Responde.',
     problemStats: [
-      { value: '40%', label: 'de clientes escriben fuera de horario' },
-      { value: '67%', label: 'cambian a la competencia si no hay respuesta en 1h' },
-      { value: '€1.500', label: 'costo mensual de una recepcionista' }
+      { value: 'Fuera de horario', label: 'muchos clientes escriben cuando estás cerrado' },
+      { value: 'Sin respuesta', label: 'a menudo el cliente pregunta a la competencia' },
+      { value: 'Personal', label: 'una recepcionista a tiempo completo es un coste mensual importante' }
     ],
     problemSolution: 'CatyAI responde al instante, 24/7, por €0.',
 
     howTitle: 'Cómo Funciona',
     howSubtitle: 'Activo en 2 minutos. Sin app que instalar. Sin conocimientos técnicos.',
     howSteps: [
-      { title: 'Escanea el Código QR', desc: 'Igual que WhatsApp Web. Usa tu número de negocio existente.', icon: '📱' },
+      { title: 'Escanea el Código QR', desc: 'Usa tu número de negocio existente.', icon: '📱' },
       { title: 'Cuéntale a Caty Sobre Tu Negocio', desc: 'Servicios, precios, horarios, equipo. Por voz o texto, toma 5 minutos.', icon: '💬' },
       { title: 'Caty Toma el Control', desc: 'Responde 24/7. Agenda citas. Envía presupuestos. Tú descansas.', icon: '🚀' }
     ],
@@ -302,9 +302,9 @@ const translations = {
       },
       {
         icon: '🛡️',
-        title: 'Bloquea Estafas con FraudAI',
+        title: 'Bloquea Estafas Automáticamente',
         desc: '8 módulos de detección: enlaces de phishing, urgencias falsas, suplantación, solicitudes sospechosas. Te protege antes de que veas el mensaje peligroso.',
-        highlight: 'FraudAI Shield'
+        highlight: 'Protección antifraude'
       },
       {
         icon: '📋',
@@ -344,7 +344,7 @@ const translations = {
       'Mensajes WhatsApp ilimitados',
       'Sincronización Google Calendar',
       'Generación de documentos (PDF)',
-      'Protección FraudAI Shield',
+      'Protección antifraude',
       'Soporte multiidioma',
       'Extracción de tareas y recordatorios'
     ],
@@ -352,11 +352,11 @@ const translations = {
 
     faqTitle: '¿Preguntas?',
     faqs: [
-      { q: '¿Necesito un número nuevo de WhatsApp?', a: 'No. Caty se conecta a tu número existente mediante código QR, igual que WhatsApp Web.' },
+      { q: '¿Necesito un número nuevo de WhatsApp?', a: 'No. Caty se conecta a tu número existente mediante código QR.' },
       { q: '¿Sabrán los clientes que es IA?', a: 'Solo si tú quieres. Caty responde como tu negocio, con tu nombre y estilo.' },
       { q: '¿Qué pasa si Caty no puede responder?', a: 'Te reenvía la conversación con todo el contexto. Tú tomas el control en cualquier momento.' },
       { q: '¿Puedo usarlo en múltiples dispositivos?', a: 'Sí. Caty funciona junto con tu teléfono. Puedes ver y responder cualquier conversación.' },
-      { q: '¿Mis datos están seguros?', a: 'Cumplimiento GDPR. Servidores AWS Irlanda. Cifrado de extremo a extremo. Tú eres dueño de tus datos.' }
+      { q: '¿Mis datos están seguros?', a: 'Tratamos tus datos respetando tus derechos; detalles en nuestra política de privacidad (/privacy) y en nuestra página RGPD (/gdpr). Tú eres dueño de tus datos.' }
     ],
 
     ctaTitle: '¿Listo Para No Perder Más Clientes?',
@@ -365,7 +365,7 @@ const translations = {
     ctaDemo: 'O prueba el demo primero →',
 
     footer: {
-      copyright: '© 2026 PayAi-X FZE. Todos los derechos reservados.',
+      copyright: '© 2026 PAYAI-X S.R.L.. Todos los derechos reservados.',
       privacy: 'Privacidad',
       terms: 'Términos',
       contact: 'Contacto'
@@ -381,22 +381,22 @@ const translations = {
     trustBadge1: '500 conversas/mês GRÁTIS',
     trustBadge2: 'Sem cartão de crédito',
     trustBadge3: 'Configuração em 2 minutos',
-    trustCenterLink: 'WhatsApp Native Connect — Sem taxas por mensagem',
+    trustCenterLink: 'Conversas de WhatsApp geridas automaticamente',
     trustCenterCta: 'Especificações Técnicas',
 
     problemTitle: 'Seus Clientes Te Enviam Mensagem.',
     problemHighlight: 'Ninguém Responde.',
     problemStats: [
-      { value: '40%', label: 'dos clientes escrevem fora do horário' },
-      { value: '67%', label: 'mudam para o concorrente se não houver resposta em 1h' },
-      { value: '€1.500', label: 'custo mensal de uma recepcionista' }
+      { value: 'Fora do horário', label: 'muitos clientes escrevem quando você está fechado' },
+      { value: 'Sem resposta', label: 'muitas vezes o cliente pergunta ao concorrente' },
+      { value: 'Pessoal', label: 'uma recepcionista em tempo integral é um custo mensal importante' }
     ],
     problemSolution: 'CatyAI responde instantaneamente, 24/7, por €0.',
 
     howTitle: 'Como Funciona',
     howSubtitle: 'Ativo em 2 minutos. Sem app para instalar. Sem conhecimentos técnicos.',
     howSteps: [
-      { title: 'Escaneie o Código QR', desc: 'Igual ao WhatsApp Web. Use seu número de negócio existente.', icon: '📱' },
+      { title: 'Escaneie o Código QR', desc: 'Use seu número de negócio existente.', icon: '📱' },
       { title: 'Conte à Caty Sobre Seu Negócio', desc: 'Serviços, preços, horários, equipe. Por voz ou texto, leva 5 minutos.', icon: '💬' },
       { title: 'Caty Assume o Controle', desc: 'Responde 24/7. Agenda compromissos. Envia orçamentos. Você relaxa.', icon: '🚀' }
     ],
@@ -424,9 +424,9 @@ const translations = {
       },
       {
         icon: '🛡️',
-        title: 'Bloqueia Golpes com FraudAI',
+        title: 'Bloqueia Golpes Automaticamente',
         desc: '8 módulos de detecção: links de phishing, urgências falsas, personificação, solicitações suspeitas. Protege você antes de ver a mensagem perigosa.',
-        highlight: 'FraudAI Shield'
+        highlight: 'Proteção antifraude'
       },
       {
         icon: '📋',
@@ -466,7 +466,7 @@ const translations = {
       'Mensagens WhatsApp ilimitadas',
       'Sincronização Google Calendar',
       'Geração de documentos (PDF)',
-      'Proteção FraudAI Shield',
+      'Proteção antifraude',
       'Suporte multilíngue',
       'Extração de tarefas e lembretes'
     ],
@@ -474,11 +474,11 @@ const translations = {
 
     faqTitle: 'Perguntas?',
     faqs: [
-      { q: 'Preciso de um número novo de WhatsApp?', a: 'Não. Caty se conecta ao seu número existente via código QR, igual ao WhatsApp Web.' },
+      { q: 'Preciso de um número novo de WhatsApp?', a: 'Não. Caty se conecta ao seu número existente via código QR.' },
       { q: 'Os clientes vão saber que é IA?', a: 'Só se você quiser. Caty responde como seu negócio, com seu nome e estilo.' },
       { q: 'O que acontece se Caty não puder responder?', a: 'Encaminha a conversa para você com todo o contexto. Você assume a qualquer momento.' },
       { q: 'Posso usar em múltiplos dispositivos?', a: 'Sim. Caty funciona junto com seu celular. Você pode ver e responder qualquer conversa.' },
-      { q: 'Meus dados estão seguros?', a: 'Conformidade GDPR. Servidores AWS Irlanda. Criptografia ponta a ponta. Você é dono dos seus dados.' }
+      { q: 'Meus dados estão seguros?', a: 'Tratamos seus dados respeitando seus direitos; detalhes na nossa política de privacidade (/privacy) e na nossa página RGPD (/gdpr). Você é dono dos seus dados.' }
     ],
 
     ctaTitle: 'Pronto Para Não Perder Mais Clientes?',
@@ -487,7 +487,7 @@ const translations = {
     ctaDemo: 'Ou experimente o demo primeiro →',
 
     footer: {
-      copyright: '© 2026 PayAi-X FZE. Todos os direitos reservados.',
+      copyright: '© 2026 PAYAI-X S.R.L.. Todos os direitos reservados.',
       privacy: 'Privacidade',
       terms: 'Termos',
       contact: 'Contato'
@@ -503,22 +503,22 @@ const translations = {
     trustBadge1: '500 conversations/mois GRATUITES',
     trustBadge2: 'Sans carte bancaire',
     trustBadge3: 'Configuration en 2 minutes',
-    trustCenterLink: 'WhatsApp Native Connect — Sans frais de message',
+    trustCenterLink: 'Conversations WhatsApp gérées automatiquement',
     trustCenterCta: 'Spécifications Techniques',
 
     problemTitle: 'Vos Clients Vous Écrivent.',
     problemHighlight: 'Personne Ne Répond.',
     problemStats: [
-      { value: '40%', label: 'des clients écrivent en dehors des heures' },
-      { value: '67%', label: 'changent de concurrent sans réponse en 1h' },
-      { value: '€1.500', label: 'coût mensuel d\'une réceptionniste' }
+      { value: 'Hors horaires', label: 'beaucoup de clients écrivent quand vous êtes fermé' },
+      { value: 'Sans réponse', label: 'le client se tourne souvent vers un concurrent' },
+      { value: 'Personnel', label: 'une réceptionniste à temps plein représente un coût mensuel important' }
     ],
     problemSolution: 'CatyAI répond instantanément, 24/7, pour €0.',
 
     howTitle: 'Comment Ça Marche',
     howSubtitle: 'Actif en 2 minutes. Pas d\'app à installer. Pas de compétences techniques nécessaires.',
     howSteps: [
-      { title: 'Scannez le Code QR', desc: 'Comme WhatsApp Web. Utilisez votre numéro professionnel existant.', icon: '📱' },
+      { title: 'Scannez le Code QR', desc: 'Utilisez votre numéro professionnel existant.', icon: '📱' },
       { title: 'Parlez de Votre Entreprise à Caty', desc: 'Services, prix, horaires, équipe. Par voix ou texte, prend 5 minutes.', icon: '💬' },
       { title: 'Caty Prend le Relais', desc: 'Répond 24/7. Prend des rendez-vous. Envoie des devis. Vous vous détendez.', icon: '🚀' }
     ],
@@ -546,9 +546,9 @@ const translations = {
       },
       {
         icon: '🛡️',
-        title: 'Bloque les Arnaques avec FraudAI',
+        title: 'Bloque les Arnaques Automatiquement',
         desc: '8 modules de détection : liens de phishing, fausses urgences, usurpation d\'identité, demandes suspectes. Vous protège avant que vous voyiez le message dangereux.',
-        highlight: 'FraudAI Shield'
+        highlight: 'Protection anti-fraude'
       },
       {
         icon: '📋',
@@ -588,7 +588,7 @@ const translations = {
       'Messages WhatsApp illimités',
       'Synchronisation Google Calendar',
       'Génération de documents (PDF)',
-      'Protection FraudAI Shield',
+      'Protection anti-fraude',
       'Support multilingue',
       'Extraction de tâches et rappels'
     ],
@@ -596,11 +596,11 @@ const translations = {
 
     faqTitle: 'Questions ?',
     faqs: [
-      { q: 'Ai-je besoin d\'un nouveau numéro WhatsApp ?', a: 'Non. Caty se connecte à votre numéro existant via code QR, comme WhatsApp Web.' },
+      { q: 'Ai-je besoin d\'un nouveau numéro WhatsApp ?', a: 'Non. Caty se connecte à votre numéro existant via code QR.' },
       { q: 'Les clients sauront-ils que c\'est une IA ?', a: 'Seulement si vous le souhaitez. Caty répond comme votre entreprise, avec votre nom et votre style.' },
       { q: 'Que se passe-t-il si Caty ne peut pas répondre ?', a: 'Elle vous transfère la conversation avec tout le contexte. Vous reprenez la main à tout moment.' },
       { q: 'Puis-je l\'utiliser sur plusieurs appareils ?', a: 'Oui. Caty fonctionne en parallèle avec votre téléphone. Vous pouvez voir et répondre à n\'importe quelle conversation.' },
-      { q: 'Mes données sont-elles sécurisées ?', a: 'Conforme RGPD. Serveurs AWS Irlande. Chiffrement de bout en bout. Vos données vous appartiennent.' }
+      { q: 'Mes données sont-elles sécurisées ?', a: 'Nous traitons vos données dans le respect de vos droits ; détails dans notre politique de confidentialité (/privacy) et sur notre page RGPD (/gdpr). Vos données vous appartiennent.' }
     ],
 
     ctaTitle: 'Prêt à Ne Plus Perdre de Clients ?',
@@ -609,7 +609,7 @@ const translations = {
     ctaDemo: 'Ou essayez la démo d\'abord →',
 
     footer: {
-      copyright: '© 2026 PayAi-X FZE. Tous droits réservés.',
+      copyright: '© 2026 PAYAI-X S.R.L.. Tous droits réservés.',
       privacy: 'Confidentialité',
       terms: 'Conditions',
       contact: 'Contact'
@@ -646,9 +646,9 @@ export default function WhatsAppAI() {
         url="https://catyai.io/whatsapp"
         service={{
           name: 'CatyAI WhatsApp Secretary',
-          description: 'AI secretary that works on your existing WhatsApp number. Responds to customers 24/7, books appointments via Google Calendar, generates PDF documents, and blocks scams with FraudAI Shield.',
+          description: 'AI secretary that works on your existing WhatsApp number. Responds to customers 24/7, books appointments via Google Calendar, generates PDF documents, and blocks scams automatically.',
           price: '49',
-          features: ['24/7 AI responses', 'Google Calendar sync', 'PDF document generation', 'FraudAI Shield protection', 'Multi-language support', 'Admin takeover']
+          features: ['24/7 AI responses', 'Google Calendar sync', 'PDF document generation', 'Anti-fraud protection', 'Multi-language support', 'Admin takeover']
         }}
       />
 
