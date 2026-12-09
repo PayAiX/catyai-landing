@@ -1,13 +1,13 @@
-import { Layers, FileSearch, ShoppingBag, Store, Bot, ShieldCheck, Lightbulb, Megaphone } from 'lucide-react';
-import { SERVICES, SOCIAL } from './content';
+import { Layers, FileSearch, ShoppingBag, Store, Bot, ShieldCheck, Lightbulb } from 'lucide-react';
+import { SERVICES } from './content';
 import {
-  CatalogVisual, TrustVisual, IntelligenceVisual, ShoppingVisual, MarketplaceVisual, GeoVisual, SeoVisual, SocialVisual,
+  CatalogVisual, TrustVisual, IntelligenceVisual, ShoppingVisual, MarketplaceVisual, GeoVisual, SeoVisual,
 } from './EcosystemVisuals';
 
 // „CatyAI Commerce Ecosystem”: bento asimetric pe grilă de 12 coloane, fundal Light Surface (#F5F7FA).
-// Fiecare componentă are vizualul ei; textul „Disponibil acum / Urmează” vine din content.js (SERVICES, SOCIAL).
+// Fiecare componentă are vizualul ei; textul „Disponibil acum / Urmează” vine din content.js (SERVICES).
 
-const BY_ID = Object.fromEntries([...SERVICES, SOCIAL].map((s) => [s.id, s]));
+const BY_ID = Object.fromEntries(SERVICES.map((s) => [s.id, s]));
 
 const TILES = [
   { id: 'catalog-core', icon: Layers, title: 'Catalog Core', span: 'lg:col-span-8', Visual: CatalogVisual },
@@ -17,7 +17,6 @@ const TILES = [
   { id: 'geo-gateway', icon: Bot, title: 'GEO Gateway', span: 'lg:col-span-5', Visual: GeoVisual },
   { id: 'marketplace', icon: Store, title: 'Marketplace Intelligence', span: 'lg:col-span-5', Visual: MarketplaceVisual },
   { id: 'site-seo', icon: FileSearch, title: 'Site & SEO', span: 'lg:col-span-7', Visual: SeoVisual },
-  { id: 'social', icon: Megaphone, title: 'Social Commerce', span: 'lg:col-span-12', Visual: SocialVisual, wide: true },
 ];
 
 function Availability({ s, narrow }) {

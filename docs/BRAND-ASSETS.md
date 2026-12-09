@@ -19,6 +19,8 @@ Drepturi: toate mărcile aparțin titularilor. CatyAI le folosește ca să-și i
 | advertising | `advertising/google-ads.svg` | commons.wikimedia.org/wiki/File:Google_Ads_logo.svg | WIKIMEDIA | Da |
 | advertising | `advertising/meta.svg` | commons.wikimedia.org/wiki/File:Meta_Platforms_Inc._logo.svg | WIKIMEDIA | Da (planificat) |
 | advertising | `advertising/tiktok.svg` | commons.wikimedia.org/wiki/File:TikTok_logo.svg | WIKIMEDIA | Da (planificat) |
+| advertising | `advertising/facebook.svg` (simbolul „f”, 2019) | commons.wikimedia.org/wiki/File:Facebook_f_logo_(2019).svg (Public domain pe Commons) | WIKIMEDIA | Da: Social Commerce |
+| advertising | `advertising/instagram.svg` (glif 2016, gradient) | commons.wikimedia.org/wiki/File:Instagram_logo_2016.svg (Public domain pe Commons) | WIKIMEDIA | Da: Social Commerce |
 | commerce | `commerce/shopify.svg` | https://shopify-assets.shopifycdn.com/static/brand-assets/shopify-primary-logo.zip (de pe shopify.com/brand-assets) | OFICIAL | Da (parțial) |
 | commerce | `commerce/woocommerce.svg` (logo „Woo”) | https://woocommerce.com/wp-content/themes/woo/images/woo-logo.svg (de pe woocommerce.com/style-guide) | OFICIAL | Da (parțial) |
 | marketplace | `marketplace/emag.svg` | logo-ul din antetul emag.ro (s13emagst.akamaized.net/layout/ro/images/logo//59/88362.svg) | OFICIAL (site) | Da |

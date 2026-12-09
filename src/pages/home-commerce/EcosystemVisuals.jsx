@@ -1,6 +1,5 @@
 import {
-  Check, X, Search, ShieldCheck, Fingerprint, MapPin, PackageX, Sparkles, Globe, Smartphone, Heart, MessageCircle,
-  Send, ShoppingBag, ArrowUpRight, ArrowDownRight, RefreshCw, BadgeCheck,
+  Check, X, Search, ShieldCheck, Fingerprint, MapPin, PackageX, Sparkles, Globe, ArrowUpRight, ArrowDownRight, RefreshCw,
 } from 'lucide-react';
 
 // Vizualurile componentelor din „CatyAI Commerce Ecosystem”. Produsele sunt fotografii originale din catalogul
@@ -272,50 +271,6 @@ export function SeoVisual() {
         </div>
       </div>
       <p className="mt-3 sm:mt-6"><DemoNote>Pagini reale GoTrendy.ro; indicatorii tehnici sunt demonstrativi.</DemoNote></p>
-    </div>
-  );
-}
-
-/* ── Social Commerce: formate pentru story și feed, cu produse etichetate. ── */
-function Phone({ src, alt, label, children, tall }) {
-  return (
-    <figure className="w-[180px] sm:w-[200px] shrink-0">
-      <div className="rounded-[30px] border-[7px] border-[#0B1930] bg-[#0B1930] overflow-hidden shadow-[0_30px_60px_-30px_rgba(11,25,48,0.8)]">
-        <div className={`relative ${tall ? 'aspect-[9/16]' : 'aspect-[4/5]'} bg-white`}>
-          <img src={src} alt={alt} width="640" height="640" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-          {children}
-        </div>
-      </div>
-      <figcaption className="mt-2 text-center text-[12px] font-semibold text-[#64748B]">{label}</figcaption>
-    </figure>
-  );
-}
-
-export function SocialVisual() {
-  const channels = [
-    ['Facebook și Instagram', 'Prin partener, contract separat', 'ok'],
-    ['Catalog pentru reclame', 'Același feed verificat', 'ok'],
-    ['TikTok', 'În dezvoltare', 'warn'],
-  ];
-  return (
-    <div className="grid md:grid-cols-[auto_auto_minmax(0,1fr)] gap-6 lg:gap-10 items-center justify-items-center">
-      <Phone src="/brand/img/cases/social-story.webp" alt="Imagine de story: mână care ține un flacon de parfum, fundal piersică" label="Story · 9:16" tall>
-        <span className="absolute left-3 right-3 bottom-4 flex items-center justify-between rounded-full bg-white/95 px-3 py-2 text-[11px] font-bold" style={{ color: INK }}><ShoppingBag className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />Vezi produsul<ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" /></span>
-      </Phone>
-      <Phone src="/brand/img/cases/social-post.webp" alt="Imagine de feed: ceas, cercei, lumânare, ruj și cutie cadou, aranjate pe un fundal verde" label="Postare · 4:5">
-        <span className="absolute left-[22%] top-[48%] grid place-items-center w-5 h-5 rounded-full bg-white/95 shadow" aria-hidden="true"><ShoppingBag className="w-3 h-3" strokeWidth={2} /></span>
-        <span className="absolute right-[16%] top-[22%] grid place-items-center w-5 h-5 rounded-full bg-white/95 shadow" aria-hidden="true"><ShoppingBag className="w-3 h-3" strokeWidth={2} /></span>
-        <span className="absolute left-0 right-0 bottom-0 flex items-center gap-3 bg-white px-3 py-2 text-[#0B1930]" aria-hidden="true"><Heart className="w-4 h-4" strokeWidth={1.75} /><MessageCircle className="w-4 h-4" strokeWidth={1.75} /><Send className="w-4 h-4" strokeWidth={1.75} /></span>
-      </Phone>
-      <ul className="w-full space-y-2.5">
-        {channels.map(([k, v, tone]) => (
-          <li key={k} className="flex items-center justify-between gap-3 rounded-2xl bg-white border border-[#E2E8F0] px-4 py-3">
-            <span className="flex items-center gap-2 text-[14px] font-bold" style={{ color: INK }}><Smartphone className="w-4 h-4 text-[#64748B]" strokeWidth={1.75} aria-hidden="true" />{k}</span>
-            <Pill tone={tone}>{tone === 'ok' ? <BadgeCheck className="w-3 h-3" strokeWidth={2} /> : null}{v}</Pill>
-          </li>
-        ))}
-        <li className="px-1"><DemoNote>Fotografii generate, fără mărci, cu produse etichetate pentru cumpărare.</DemoNote></li>
-      </ul>
     </div>
   );
 }

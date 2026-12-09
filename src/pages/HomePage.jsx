@@ -3,6 +3,7 @@ import { Hero } from './home-commerce/HeaderHero';
 import { Problem } from './home-commerce/ProductCards';
 import ManagedService from './home-commerce/ManagedService';
 import TechEcosystem from './home-commerce/TechEcosystem';
+import SocialCommerce from './home-commerce/SocialCommerce';
 import { Services } from './home-commerce/Ecosystem';
 import { Steps } from './home-commerce/ProcessCircuit';
 import { Proof } from './home-commerce/CaseStudies';
@@ -29,6 +30,7 @@ export default function HomePage() {
       <ManagedService />
       <TechEcosystem />
       <Services />
+      <SocialCommerce />
       <OsTeaser />
       <Shop />
       <AuditCta />

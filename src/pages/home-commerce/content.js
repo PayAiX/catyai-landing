@@ -38,11 +38,6 @@ export const PROBLEM = {
   ],
 };
 
-// status: 'ok' = disponibil acum, 'plan' = în dezvoltare (din „structura completă”, secțiunea 3).
-// Extensia social (Meta și TikTok): Meta e livrat de un partener, contractat separat (structura de rebranding,
-// 26.11.2026); TikTok e direcție de extindere, nu integrare activă (documentul Commercial Intelligence OS).
-export const SOCIAL = { id: 'social', name: 'Social: Meta și TikTok', line: 'Catalogul corectat ajunge și în reclamele de pe Facebook, Instagram și TikTok.', now: 'Meta (Facebook și Instagram): campanii livrate de partenerul nostru, contractate separat, pe același catalog.', next: 'TikTok: catalog și campanii, în pregătire.' };
-
 export const SERVICES = [
   { id: 'catalog-core', name: 'Catalog Core', line: 'Pune ordine în informațiile despre produse: titluri, descrieri, coduri, categorii, imagini.', now: 'Audit, corectarea titlurilor și descrierilor, validarea codurilor de bare, feed zilnic.', next: 'Verificarea continuă a calității, cu alertă la fiecare abatere.' },
   { id: 'site-seo', name: 'Site și SEO', line: 'Face fișele de produs ușor de citit pentru oameni și pentru motoarele de căutare.', now: 'Optimizarea fișelor de produs, date structurate, verificări de viteză.' },
