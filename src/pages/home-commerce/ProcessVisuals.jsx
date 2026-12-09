@@ -155,15 +155,15 @@ export function DistributionVisual() {
   );
 }
 
-/* 5. Optimizare continuă: Admin Command Center, concept. */
+/* 5. Optimizare continuă: panoul de control, concept. */
 export function CommandVisual() {
   const decisions = [
-    { engine: 'Buyer Sniper', icon: Crosshair, text: 'Cerere în creștere pentru parfumuri florale', action: 'Promovează' },
+    { engine: 'Buyer Intelligence', icon: Crosshair, text: 'Cerere în creștere pentru parfumuri florale', action: 'Promovează' },
     { engine: 'Profit Intelligence', icon: Coins, text: 'Contribuție negativă după reclame la un ceas', action: 'Revizuiește' },
-    { engine: 'GUARD', icon: ShieldCheck, text: 'Preț modificat cu peste 20%: blocat', action: 'Aprobare' },
+    { engine: 'GUARD', icon: ShieldCheck, text: 'Modificare de preț peste limita aprobată: blocată', action: 'Aprobare' },
   ];
   return (
-    <Frame title="Admin Command Center" tag="Concept · în dezvoltare" dark>
+    <Frame title="Panoul de control" tag="Concept · în dezvoltare" dark>
       <div className="grid grid-cols-3 gap-2.5 mb-4">
         {[['Venituri', '↑ 12%'], ['Contribuție', '↑ 4%'], ['Decizii', '3']].map(([k, v]) => (
           <div key={k} className="rounded-xl bg-white/[0.06] border border-white/10 p-2.5"><p className="text-[10px] text-white/55">{k}</p><p className="cc-display text-[17px] font-extrabold">{v}</p></div>

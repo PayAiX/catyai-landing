@@ -118,14 +118,14 @@
   {
     "slug": "catyai-sub-lupa-raspunsuri-tehnice",
     "title": "CatyAI sub lupă: Răspunsuri tehnice la întrebări legitime",
-    "excerpt": "Un articol pentru cei care vor să înțeleagă, nu pentru cei care vor să atace. Baileys, FraudAI Shield, arhitectura SAG, și de ce nu suntem 'doar un AI wrapper'.",
+    "excerpt": "Un articol pentru cei care vor să înțeleagă, nu pentru cei care vor să atace. Securitate, integrarea WhatsApp și de ce nu suntem 'doar un AI wrapper'.",
     "date": "April 5, 2026",
     "readTime": "12 min read",
     "category": "Technical",
     "image": "/images/catyai-bridge-strategy.webp",
     "keywords": [
       "CatyAI tehnic",
-      "Baileys WhatsApp",
+      "WhatsApp",
       "FraudAI Shield",
       "SAG architecture",
       "WhatsApp API alternative",

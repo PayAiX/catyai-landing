@@ -36,11 +36,10 @@ const TONES = {
   bad: 'bg-[#FEF2F2] text-[#B91C1C] ring-[#FECACA]',
 };
 
-export function VerdictPill({ verdict, label, tone }) {
+export function VerdictPill({ label, tone }) {
   return (
     <span className={`inline-flex flex-col rounded-lg px-2.5 py-1 ring-1 ${TONES[tone]}`}>
       <span className="text-[13px] font-bold leading-tight">{label}</span>
-      <span className="font-mono text-[10.5px] leading-tight opacity-75">{verdict}</span>
     </span>
   );
 }

@@ -1,27 +1,25 @@
 import {
-  BarChart3, Bell, Boxes, Building2, CheckSquare, ChevronDown, Cpu, Factory, Globe, LayoutGrid, Lock, LogOut,
-  Megaphone, PanelLeft, Plug, Route, Settings, ShieldCheck, ShoppingBag, Store, UserCircle, Users, Activity,
+  BarChart3, Bell, Boxes, CheckSquare, ChevronDown, Globe, LayoutGrid, Lock, LogOut,
+  Megaphone, PanelLeft, Settings, ShieldCheck, ShoppingBag, Store, UserCircle, Users,
 } from 'lucide-react';
-import { ACC_ROWS, ACC_GAPS, ACC_ORDERS, SCENARIO as S } from './data';
+import { PNL_ROWS, PNL_GAPS, PNL_ORDERS, SCENARIO as S } from './data';
 import { Kicker } from './ui';
 import { WRAP, lei } from './format';
 
-// Admin Command Center (admin.catyai.io): ecranul Live P&L redat în cod, după structura modulului canonic
-// (navigația pe secțiuni, waterfall cu NECUNOSCUT, goluri de date, linia de proveniență), cu scenariul
-// demonstrativ din data.js. Decizia ownerului (9.12.2026): fără capturi, randare similară.
+// Ecran P&L ilustrativ, cu scenariul demonstrativ din data.js. Nu reproduce interfața internă.
 
 const NAV = [
-  ['Workspace', [['Executive Overview', LayoutGrid], ['Live P&L', BarChart3, true], ['Live Orders', ShoppingBag]]],
-  ['Commercial Intelligence', [['Advertising Intelligence', Megaphone], ['Product Intelligence', Boxes], ['Buyer Intelligence', Users], ['Marketplace Intelligence', Store], ['Organic / GEO', Globe], ['Attribution Center', Route]]],
-  ['System Operations', [['Engine Control', Cpu], ['Traffic Engine', Activity], ['Factories', Factory], ['GUARD Center', ShieldCheck], ['Decision & Approval Center', CheckSquare]]],
-  ['Administration', [['Merchant Management', Building2], ['Integrations', Plug], ['Settings', Settings]]],
+  ['Privire de ansamblu', [['Rezumat', LayoutGrid], ['Profit și pierdere', BarChart3, true], ['Comenzi', ShoppingBag]]],
+  ['Commercial Intelligence', [['Advertising Intelligence', Megaphone], ['Product Intelligence', Boxes], ['Buyer Intelligence', Users], ['Marketplace Intelligence', Store], ['GEO', Globe]]],
+  ['Decizii', [['Recomandări și aprobări', CheckSquare], ['Protecția bugetului', ShieldCheck]]],
+  ['Cont', [['Setări', Settings]]],
 ];
 
 const BAR = { revenue: 'bg-[#F97316]', total: 'bg-[#0B1930]', minus: 'bg-[#DC2626]' };
 
 function Sidebar() {
   return (
-    <nav aria-label="Module Admin Command Center (ilustrativ)" className="hidden lg:flex flex-col bg-[#0B1930]">
+    <nav aria-label="Module (ilustrativ)" className="hidden lg:flex flex-col bg-[#0B1930]">
       <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
         <span className="rounded-lg bg-white px-2.5 py-1 text-[12px] font-extrabold text-[#0B1930]">Caty<span className="text-[#FF7900]">AI</span></span>
         <PanelLeft className="w-4 h-4 text-white/60" aria-hidden="true" />
@@ -52,7 +50,7 @@ function TopBar() {
   const select = 'inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 ring-1 ring-[#E2E8F0] text-[11.5px] font-bold text-[#0B1930]';
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-white px-4 md:px-5 py-2.5">
-      <p className="text-[16px] font-extrabold text-[#0B1930]">Live P&amp;L</p>
+      <p className="text-[16px] font-extrabold text-[#0B1930]">Profit și pierdere</p>
       <div className="flex items-center gap-2.5">
         <span className={select}>Magazin demonstrativ<ChevronDown className="w-3 h-3" aria-hidden="true" /></span>
         <span className={select}>{S.period.replace('de ', '')}<ChevronDown className="w-3 h-3" aria-hidden="true" /></span>
@@ -74,9 +72,9 @@ function Value({ r }) {
 function WaterfallCard() {
   return (
     <div className="rounded-xl bg-white ring-1 ring-[#E2E8F0] p-4 md:p-5">
-      <p className="text-[12.5px] md:text-[13px] font-bold text-[#0B1930] mb-3">Waterfall P&amp;L (ultimele {S.period}) — fiecare valoare verificabilă până la sursă</p>
+      <p className="text-[12.5px] md:text-[13px] font-bold text-[#0B1930] mb-3">Profit și pierdere (ultimele {S.period}) — fiecare valoare verificabilă până la sursă</p>
       <ul className="space-y-[7px]">
-        {ACC_ROWS.map((r) => (
+        {PNL_ROWS.map((r) => (
           <li key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[170px_minmax(0,1fr)_96px] items-center gap-3 text-[12px]">
             <span className={r.kind === 'minus' ? 'text-[#334155]' : 'font-bold text-[#0B1930]'}>{r.sign ? `${r.sign} ` : ''}{r.label}</span>
             <span className="hidden sm:block h-[11px] rounded bg-[#F1F5F9]" aria-hidden="true">
@@ -97,10 +95,10 @@ function GapsCard() {
       <table className="w-full text-[12px]">
         <thead><tr className="text-[10px] font-bold tracking-wide uppercase text-[#64748B]"><th scope="col" className="py-1.5 text-left">Gap</th><th scope="col" className="py-1.5 text-right">Comenzi</th></tr></thead>
         <tbody className="divide-y divide-[#F1F5F9] border-t border-[#E2E8F0]">
-          {ACC_GAPS.map(([gap, n]) => <tr key={gap}><td className="py-1.5 text-[#EA580C]">{gap}</td><td className="py-1.5 text-right tabular-nums text-[#0B1930]">{n}</td></tr>)}
+          {PNL_GAPS.map(([gap, n]) => <tr key={gap}><td className="py-1.5 text-[#EA580C]">{gap}</td><td className="py-1.5 text-right tabular-nums text-[#0B1930]">{n}</td></tr>)}
         </tbody>
       </table>
-      <p className="mt-2 text-[11.5px] text-[#334155]">Profit brut: <strong>{lei(S.gross)}</strong> · comenzi analizate: <strong>{ACC_ORDERS}</strong> · statusuri cost: <strong className="font-mono text-[10.5px]">VERIFIED · ESTIMATED</strong></p>
+      <p className="mt-2 text-[11.5px] text-[#334155]">Profit brut: <strong>{lei(S.gross)}</strong> · comenzi analizate: <strong>{PNL_ORDERS}</strong> · costuri: <strong>verificate și estimate</strong></p>
     </div>
   );
 }
@@ -116,7 +114,7 @@ function Screen() {
           <GapsCard />
         </div>
         <p className="border-t border-[#E2E8F0] px-4 md:px-5 py-2.5 text-[10.5px] leading-relaxed text-[#64748B]">
-          Sursă: comenzi (ingest platformă eCommerce) · profit-engine.computeOrderEconomics · costuri pe SKU · cont de publicitate · Fereastră: {S.period} · Încredere: <span className="rounded-full bg-[#FFF4EA] px-1.5 py-0.5 font-bold text-[#C2410C]">DECLARED</span>
+          Surse: comenzi · costuri pe produs · cont de publicitate · Fereastră: {S.period} · Încredere: <span className="rounded-full bg-[#FFF4EA] px-1.5 py-0.5 font-bold text-[#C2410C]">Declarat</span>
         </p>
       </div>
     </div>
@@ -128,7 +126,7 @@ function BrowserFrame({ children }) {
     <div className="rounded-[18px] bg-white ring-1 ring-black/10 overflow-hidden shadow-[0_50px_100px_-50px_rgba(7,18,34,0.7)]">
       <div className="flex items-center gap-3 bg-[#E9EDF2] px-4 py-2.5">
         <span className="flex gap-1.5" aria-hidden="true"><span className="w-3 h-3 rounded-full bg-[#F87171]" /><span className="w-3 h-3 rounded-full bg-[#FBBF24]" /><span className="w-3 h-3 rounded-full bg-[#34D399]" /></span>
-        <span className="mx-auto flex items-center gap-1.5 rounded-md bg-white px-3 py-1 text-[12px] text-[#475569] max-w-[60%] truncate"><Lock className="w-3 h-3 shrink-0" aria-hidden="true" />admin.catyai.io</span>
+        <span className="mx-auto flex items-center gap-1.5 rounded-md bg-white px-3 py-1 text-[12px] text-[#475569] max-w-[60%] truncate"><Lock className="w-3 h-3 shrink-0" aria-hidden="true" />Simulare demonstrativă</span>
       </div>
       {children}
     </div>
@@ -141,14 +139,14 @@ export default function CommandCenter() {
       <div className={WRAP}>
         <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-6 lg:gap-16 items-end mb-10">
           <div>
-            <Kicker>Admin Command Center</Kicker>
+            <Kicker>Panoul de control</Kicker>
             <h2 id="pi-command" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">Control comercial. Decizii explicabile. Date verificabile.</h2>
           </div>
           <p className="text-[16px] leading-relaxed text-[#475569]">Profitul, comenzile, publicitatea și deciziile, în același loc. Fiecare indicator arată sursa, perioada și nivelul de încredere; ce nu se poate calcula este afișat ca necunoscut.</p>
         </div>
         <figure>
           <BrowserFrame><Screen /></BrowserFrame>
-          <figcaption className="mt-4 text-[13px] text-[#64748B]">Ecranul Live P&amp;L din Admin Command Center, redat cu date demonstrative.</figcaption>
+          <figcaption className="mt-4 text-[13px] text-[#64748B]">Simulare demonstrativă: ecran ilustrativ de profit și pierdere, cu date fictive.</figcaption>
         </figure>
       </div>
     </section>

@@ -3,14 +3,14 @@ import {
 } from 'lucide-react';
 
 // Secțiunea emblematică „Commercial Intelligence OS”: fundal Deep Navy, dashboard mare ca element dominant.
-// Concept de interfață cu date demonstrative; motoarele există, interfața unificată e în dezvoltare.
+// Concept de interfață cu date demonstrative.
 
 const ENGINES = [
   { name: 'Product Intelligence', role: 'Ce produse sunt complete, vandabile și competitive', icon: Package, x: 16, y: 18 },
-  { name: 'Buyer Sniper', role: 'Cine caută acum și cu ce intenție', icon: Crosshair, x: 50, y: 8 },
+  { name: 'Buyer Intelligence', role: 'Cine caută acum și cu ce intenție', icon: Crosshair, x: 50, y: 8 },
   { name: 'Demand Intelligence', role: 'Unde crește cererea, pe categorii și sezon', icon: TrendingUp, x: 84, y: 18 },
   { name: 'Profit Intelligence', role: 'Ce rămâne după cost, transport, reclame și retururi', icon: Coins, x: 84, y: 82 },
-  { name: 'Media Director', role: 'Cât să investești și pe ce canal', icon: Megaphone, x: 50, y: 92 },
+  { name: 'Advertising Intelligence', role: 'Cât să investești și pe ce canal', icon: Megaphone, x: 50, y: 92 },
   { name: 'GUARD', role: 'Nicio acțiune fără reguli și aprobare', icon: ShieldCheck, x: 16, y: 82 },
 ];
 

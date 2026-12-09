@@ -1,7 +1,6 @@
 /**
  * Badge-urile de partener — O SINGURĂ sursă pentru catyai.io (PAS 2).
- * Perechea de pe shop (SSR) e src/api/shop/partner-badges.js în repo-ul
- * Caty.AI — texte identice, aceleași reguli.
+ * Perechea de pe shop folosește texte identice și aceleași reguli.
  *
  * Reguli (brief PAS 2):
  * - Texte EXACTE. Schimbarea statutului OpenAI = UN edit aici.

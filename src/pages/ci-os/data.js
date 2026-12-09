@@ -1,95 +1,20 @@
 // Conținutul paginii /commercial-intelligence-os.
-// SURSA: ~/Downloads/CATYAI-COMMERCIAL-INTELLIGENCE-OS.md (specificație editorială aprobată, 08.12.2026).
-// Doar motoarele din tabelul aprobat; nicio conexiune în afara circuitului descris acolo:
-// date produse + comenzi → economie + semnale de cerere → decizie → protecție/autorizare →
-// execuție → măsurare → următoarea evaluare. Disponibilitatea fiecărei funcții se confirmă cu KIMI CTO.
+// Regula P0 (protecția proprietății intelectuale): pagina descrie rezultatele, nu mecanismele.
+// Fără nume de componente interne, fără ordinea lor, fără praguri sau reguli de decizie.
 
-import { Radar, TrendingUp, Search, ScanSearch, Scale, Fingerprint, Receipt, Coins, ShoppingBasket, Link2, Compass, Crosshair, ShieldCheck, Workflow, Activity, Factory } from 'lucide-react';
-
-// Straturile arhitecturii, de jos în sus pe fluxul de date (01 = cel mai aproape de cumpărător).
-export const LAYERS = [
-  {
-    id: 'market',
-    n: '01',
-    name: 'Market & Buyer Intelligence',
-    ro: 'Piață și cumpărători',
-    tone: '#3B82F6',
-    pitch: 'Unde există cerere și ce caută cumpărătorii, din semnale reale de căutare.',
-    engines: [
-      { icon: Search, name: 'BUYER SNIPER', alias: 'Search Intent', text: 'Identifică intenția comercială din semnale reale de căutare.' },
-      { icon: TrendingUp, name: 'DEMAND', alias: 'TrendMill', text: 'Analizează cererea, tendințele și oportunitățile.' },
-      { icon: Compass, name: 'ORGANIC Buyer Acquisition', alias: 'GEO', text: 'Susține descoperirea organică a produselor și măsurarea rezultatelor.' },
-    ],
-  },
-  {
-    id: 'product',
-    n: '02',
-    name: 'Product & Competitive Intelligence',
-    ro: 'Produs și competitivitate',
-    tone: '#14B8A6',
-    pitch: 'Ce vinzi, cât de complet e descris și cum stai față de ofertele comparabile.',
-    engines: [
-      { icon: Radar, name: 'CORE', text: 'Centralizează verdictul comercial al ofertelor.' },
-      { icon: Fingerprint, name: 'Product Intelligence', text: 'Corelează identitatea produsului, disponibilitatea și datele comerciale.' },
-      { icon: Scale, name: 'COMPARE', text: 'Evaluează competitivitatea atunci când există date comparabile.' },
-    ],
-  },
-  {
-    id: 'economics',
-    n: '03',
-    name: 'Economics & Profit Intelligence',
-    ro: 'Economie și profit',
-    tone: '#FF7900',
-    pitch: 'Ce rămâne după vânzare: costuri cu proveniență, contribuție pe comandă și pe coș.',
-    engines: [
-      { icon: Receipt, name: 'Cost Truth', alias: 'Auto-COGS', text: 'Urmărește costurile și proveniența lor.' },
-      { icon: Coins, name: 'PROFIT Intelligence', text: 'Calculează contribuția economică a comenzilor și produselor.' },
-      { icon: ShoppingBasket, name: 'BASKET Intelligence', text: 'Evaluează oportunități de cross-sell, upsell și profit pe coș.' },
-      { icon: Link2, name: 'Conversion Truth', alias: 'Attribution Recovery', text: 'Corelează comenzile reale și sursele de achiziție disponibile.' },
-    ],
-  },
-  {
-    id: 'decision',
-    n: '04',
-    name: 'Decision & Capital Protection',
-    ro: 'Decizie și protecția capitalului',
-    tone: '#A78BFA',
-    pitch: 'Unde merită investit, ce trebuie oprit și ce limite nu se depășesc.',
-    engines: [
-      { icon: Crosshair, name: 'MEDIA DIRECTOR', text: 'Recomandă alocarea bugetelor în funcție de economie și risc.' },
-      { icon: ScanSearch, name: 'SNIPER', alias: 'Anti-Bluff', text: 'Identifică oferte și cheltuieli care necesită intervenție.' },
-      { icon: ShieldCheck, name: 'GUARD', text: 'Protejează integritatea deciziilor și limitele autorizate.' },
-    ],
-  },
-  {
-    id: 'execution',
-    n: '05',
-    name: 'Execution & Infrastructure',
-    ro: 'Execuție și infrastructură',
-    tone: '#94A3B8',
-    pitch: 'Deciziile autorizate ajung în canale, jurnalizate și verificate.',
-    engines: [
-      { icon: Workflow, name: 'Registry · Dispatcher · FLUX', text: 'Circuit de autorizare, execuție, jurnalizare și verificare.' },
-      { icon: Activity, name: 'Traffic Engine', text: 'Monitorizare tehnică autorizată a disponibilității și experienței magazinului, separată de traficul cumpărătorilor.' },
-      { icon: Factory, name: 'GOLDENMILL · ENRICHPRESS · FEEDPRINT · TRENDMILL', text: 'Procesează, îmbogățește și distribuie datele comerciale prin fabricile existente.' },
-    ],
-  },
-];
-
-// Bucla de decizie (circuitul din specificația aprobată, secțiunea 4).
+// Bucla comercială, din perspectiva comerciantului: ce obține la fiecare etapă.
 export const LOOP = [
-  { id: 'signals', name: 'Signals', ro: 'Semnale', in: 'Produse, comenzi, căutări, cerere', does: 'Colectare din surse autorizate', out: 'Date comerciale brute, cu proveniență' },
-  { id: 'intel', name: 'Intelligence', ro: 'Inteligență', in: 'Date brute', does: 'Identitate produs, intenție, cerere, competitivitate', out: 'Context comercial pe produs și ofertă' },
-  { id: 'econ', name: 'Economics', ro: 'Economie', in: 'Context + costuri', does: 'Contribuție pe comandă, produs și coș', out: 'Marjă economică, cu nivel de încredere' },
-  { id: 'decision', name: 'Decision', ro: 'Decizie', in: 'Economie + risc', does: 'Unde se investește, ce se oprește', out: 'Recomandare explicabilă' },
-  { id: 'guard', name: 'GUARD', ro: 'Protecție', in: 'Recomandare', does: 'Limite autorizate, integritatea deciziei', out: 'Decizie aprobată sau blocată' },
-  { id: 'exec', name: 'Execution', ro: 'Execuție', in: 'Decizie aprobată', does: 'Registry, Dispatcher, FLUX', out: 'Acțiune în canal, jurnalizată' },
-  { id: 'measure', name: 'Measurement', ro: 'Măsurare', in: 'Comenzi și costuri reale', does: 'Conversion Truth, reconciliere', out: 'Rezultat verificat → următoarea evaluare' },
+  { id: 'signals', name: 'Date', ro: 'Produse, comenzi, cerere', out: 'O imagine completă a catalogului și a vânzărilor, cu sursa fiecărei cifre.' },
+  { id: 'intel', name: 'Context', ro: 'Produs și piață', out: 'Știi ce produse au cerere și unde ești competitiv.' },
+  { id: 'econ', name: 'Economie', ro: 'Profit real', out: 'Vezi ce rămâne după cost, livrare, retururi și publicitate.' },
+  { id: 'decision', name: 'Recomandare', ro: 'Ce faci mai departe', out: 'O recomandare explicată: unde investești și ce oprești.' },
+  { id: 'guard', name: 'GUARD', ro: 'Protecție', out: 'Nicio schimbare de buget fără aprobarea ta.' },
+  { id: 'exec', name: 'Execuție', ro: 'Aplicare aprobată', out: 'Doar acțiunile aprobate ajung în canale, cu istoric complet.' },
+  { id: 'measure', name: 'Măsurare', ro: 'Rezultat verificat', out: 'Rezultatul real devine punctul de plecare al următoarei decizii.' },
 ];
 
-// Canale. Operaționale = enumerate în specificația aprobată ca parte a ecosistemului existent.
-// Shopify și WooCommerce sunt active (confirmat de owner 9.12.2026). Planificate = direcții de extindere, NU integrări active.
-export const ACC_MODULES = ['Executive Overview', 'Live P&L', 'Live Orders', 'Campaign Intelligence', 'Product Intelligence', 'Buyer Intelligence', 'Attribution Center', 'Engine Control', 'Traffic Control', 'GUARD Center', 'Decision Center', 'Approval Center', 'Client Management'];
+// Modulele panoului de control, cu numele publice.
+export const PANEL_MODULES = ['Rezumat', 'Profit și pierdere', 'Comenzi', 'Advertising Intelligence', 'Product Intelligence', 'Buyer Intelligence', 'Marketplace Intelligence', 'GEO', 'Recomandări și aprobări', 'Protecția bugetului'];
 
 // Exemplu ilustrativ de contribuție economică pentru o comandă (cifre demonstrative, NU rezultate reale).
 // Fiecare rând are proveniența datei: VERIFIED (document/sistem), DECLARED (furnizat de comerciant),

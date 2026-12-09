@@ -72,7 +72,7 @@ const globalArticles = [
     subtitle: 'Global Syndication',
     logo: 'EIN',
     color: '#f59e0b',
-    subject: 'Lansarea oficială CatyAI v3.0 pe piețele internaționale, detaliind arhitectura Qdrant Vector DB și protocolul EdDSA.',
+    subject: 'Lansarea oficială CatyAI v3.0 pe piețele internaționale, detaliind infrastructura de date verificabilă criptografic și protocolul EdDSA.',
     href: 'https://www.einnews.com/pr_news/800982685/payai-x-fze-launches-catyai-v3-0-with-cryptographically-verifiable-ai-data-infrastructure',
     cta: 'Citește pe EIN News',
   },

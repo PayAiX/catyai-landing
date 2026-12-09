@@ -55,7 +55,7 @@ export function Steps() {
           </ol>
           <p className="cc-reveal mt-16 flex items-center justify-center gap-2 text-[13px] font-semibold text-[var(--cc-ink-soft)]"><ArrowDown className="w-4 h-4 text-[var(--cc-orange)]" strokeWidth={2} aria-hidden="true" />Circuitul se reia lunar, pe datele noi ale magazinului.</p>
         </div>
-        <p className="mt-6 text-center text-xs text-[var(--cc-ink-mute)]">Produsele sunt fotografii originale din catalogul GoTrendy.ro. Valorile din interfețe sunt demonstrative; Admin Command Center e un concept în dezvoltare.</p>
+        <p className="mt-6 text-center text-xs text-[var(--cc-ink-mute)]">Produsele sunt fotografii originale din catalogul GoTrendy.ro. Valorile din interfețe sunt demonstrative; panoul de control e un concept în dezvoltare.</p>
       </div>
     </section>
   );

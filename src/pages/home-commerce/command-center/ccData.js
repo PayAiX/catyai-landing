@@ -7,8 +7,7 @@ import { PRODUCTS } from '../shopShowcase';
 
 export const VAT = 0.21;
 export const PERIOD = '30 de zile';
-export const MONTHLY_CAP = 24000; // plafonul lunar de buget aprobat (GUARD)
-export const MAX_SHIFT = 0.5; // GUARD: modificare maximă de buget pe produs, ±50% / lună
+export const MONTHLY_CAP = 24000; // bugetul lunar aprobat de comerciant în scenariu (fictiv)
 
 const r2 = (n) => Math.round(n * 100) / 100;
 const net = (gross) => r2(gross / (1 + VAT));
@@ -46,19 +45,16 @@ export const ITEMS = RAW.map((r) => {
 const byId = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
 export const item = (id) => byId[id];
 
-// ── Advertising: verdict și alocare recomandată (aceeași regulă pentru toate produsele) ──
-export const adVerdict = (i) => {
-  if (i.breakEven == null) return { key: 'block', label: 'Blocat: cost necunoscut', tone: 'bad' };
-  if (i.roas >= i.breakEven * 1.25) return { key: 'up', label: 'Crește bugetul', tone: 'good' };
-  if (i.roas >= i.breakEven) return { key: 'hold', label: 'Menține', tone: 'info' };
-  return { key: 'down', label: 'Reduce bugetul', tone: 'warn' };
+// ── Advertising: recomandările scenariului, scrise ca date fictive (nu derivă din vreo regulă reală) ──
+const VERDICTS = {
+  up: { key: 'up', label: 'Crește bugetul', tone: 'good' },
+  hold: { key: 'hold', label: 'Menține', tone: 'info' },
+  down: { key: 'down', label: 'Reduce bugetul', tone: 'warn' },
+  block: { key: 'block', label: 'Cost necunoscut', tone: 'bad' },
 };
-
-const SHIFT = { up: 1 + MAX_SHIFT, hold: 1, down: 1 - MAX_SHIFT, block: 0 };
-export const ALLOCATION = ITEMS.map((i) => {
-  const v = adVerdict(i);
-  return { id: i.id, brand: i.brand, current: i.spend, recommended: Math.round(i.spend * SHIFT[v.key]), verdict: v };
-});
+const PLAN = { hermes: ['up', 8200], tissot: ['hold', 7000], ferragamo: ['down', 3600], lancome: ['down', 2900], gerda: ['block', 0] };
+export const adVerdict = (i) => VERDICTS[PLAN[i.id][0]];
+export const ALLOCATION = ITEMS.map((i) => ({ id: i.id, brand: i.brand, current: i.spend, recommended: PLAN[i.id][1], verdict: adVerdict(i) }));
 export const SPEND_NOW = ALLOCATION.reduce((s, a) => s + a.current, 0);
 export const SPEND_NEXT = ALLOCATION.reduce((s, a) => s + a.recommended, 0);
 
@@ -94,7 +90,7 @@ export const MARKET = {
   ],
 };
 
-// ── Decision & GUARD: deciziile rezultă din alocarea de mai sus ──
+// ── Decision & GUARD: deciziile scenariului ──
 export const DECISIONS = ALLOCATION.filter((a) => a.recommended !== a.current).map((a, n) => {
   const i = item(a.id);
   const delta = a.recommended - a.current;
@@ -103,6 +99,6 @@ export const DECISIONS = ALLOCATION.filter((a) => a.recommended !== a.current).m
     : `ROAS ${String(i.roas).replace('.', ',')} față de pragul ${String(i.breakEven).replace('.', ',')}.`;
   return {
     id: `D-${210 + n}`, brand: i.brand, delta, from: a.current, to: a.recommended, evidence, tone: a.verdict.tone,
-    status: a.verdict.key === 'block' ? 'Blocată de GUARD' : 'Așteaptă aprobare',
+    status: a.verdict.key === 'block' ? 'Necesită costul produsului' : 'Așteaptă aprobare',
   };
 });

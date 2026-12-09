@@ -43,7 +43,7 @@ function Verdict({ r }) {
   const v = VERDICT[r.verdict];
   return (
     <span className="block">
-      <VerdictPill verdict={r.verdict} label={v.label} tone={v.tone} />
+      <VerdictPill label={v.label} tone={v.tone} />
       {r.reasons.map((code) => <span key={code} className="mt-1 block text-[12px] leading-snug text-[#64748B]">{REASONS[code]}</span>)}
     </span>
   );
@@ -111,7 +111,7 @@ export default function ProductProfitability() {
         <MobileCards />
         <div className="mt-5 flex flex-col sm:flex-row sm:items-start gap-3">
           <DemoBadge>Scenariu demonstrativ</DemoBadge>
-          <p className="text-[13px] leading-relaxed text-[#64748B]">Produsele și prețurile sunt reale, din catalogul CatyAI Shop la {SNAPSHOT_DATE}. Costurile de achiziție și cheltuielile publicitare sunt ipotetice și nu aparțin magazinelor care vând produsele. Marja și pragul ROAS se calculează pe prețul fără TVA ({VAT * 100}%), după costuri variabile. Verdictele folosesc taxonomia sistemului: ELIGIBLE, ELIGIBLE_PROVISIONAL, HOLD, BLOCK.</p>
+          <p className="text-[13px] leading-relaxed text-[#64748B]">Produsele și prețurile sunt reale, din catalogul CatyAI Shop la {SNAPSHOT_DATE}. Costurile de achiziție și cheltuielile publicitare sunt ipotetice și nu aparțin magazinelor care vând produsele. Marja și pragul ROAS se calculează pe prețul fără TVA ({VAT * 100}%), după costuri variabile.</p>
         </div>
       </div>
     </section>

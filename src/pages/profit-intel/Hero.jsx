@@ -5,7 +5,7 @@ import { WindowBar, DemoBadge } from './ui';
 import { WRAP, lei, dec } from './format';
 
 // Hero Profit Intelligence: consola de profit a produsului, cu scenariul demonstrativ din data.js.
-// Nu folosește capturi ACC (neaprobate) și nu arată cifrele vreunui comerciant.
+// Nu arată cifrele vreunui comerciant.
 
 const KPIS = [
   { label: 'Venit net', value: S.revenue },

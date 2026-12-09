@@ -1,6 +1,6 @@
 import { ShieldCheck, ArrowRight } from 'lucide-react';
 import { lei, lei2, dec } from '../../profit-intel/format';
-import { ITEMS, ALLOCATION, SPEND_NOW, SPEND_NEXT, MONTHLY_CAP, MAX_SHIFT, MARKET, DECISIONS, adVerdict } from './ccData';
+import { ITEMS, ALLOCATION, SPEND_NOW, SPEND_NEXT, MONTHLY_CAP, MARKET, DECISIONS, adVerdict } from './ccData';
 import { Panel, Pill, Metric, ProductPhoto } from './ccUi';
 import { TONE } from './ccTone';
 
@@ -162,21 +162,21 @@ export function DecisionModule() {
                 <p className="text-[14.5px] font-semibold text-white"><span className="font-mono text-[12px] text-white/40 mr-2">{d.id}</span>{d.brand}: {lei(d.from)} → {lei(d.to)}</p>
                 <p className="mt-0.5 text-[13px] text-white/60">{d.evidence}</p>
               </div>
-              <span className="self-start"><Pill tone={d.status.startsWith('Blocată') ? 'bad' : 'warn'}>{d.status}</Pill></span>
+              <span className="self-start"><Pill tone={d.tone === 'bad' ? 'bad' : 'warn'}>{d.status}</Pill></span>
             </li>
           ))}
         </ul>
       </Panel>
       <Panel title="GUARD · protecția capitalului">
-        <div className="flex items-center gap-3"><ShieldCheck className="w-8 h-8 text-[#FF7900]" aria-hidden="true" /><p className="text-[15px] font-semibold text-white">Bugetul recomandat respectă toate limitele.</p></div>
+        <div className="flex items-center gap-3"><ShieldCheck className="w-8 h-8 text-[#FF7900]" aria-hidden="true" /><p className="text-[15px] font-semibold text-white">Bugetul recomandat rămâne în limita aprobată de tine.</p></div>
         <div className="mt-5">
-          <div className="flex justify-between text-[13px] text-white/65"><span>Plafon lunar</span><span className="tabular-nums">{lei(SPEND_NEXT)} din {lei(MONTHLY_CAP)}</span></div>
+          <div className="flex justify-between text-[13px] text-white/65"><span>Buget lunar aprobat</span><span className="tabular-nums">{lei(SPEND_NEXT)} din {lei(MONTHLY_CAP)}</span></div>
           <div className="mt-2 h-2.5 rounded-full bg-white/10"><div className="h-full rounded-full bg-[#FF7900]" style={{ width: `${used * 100}%` }} /></div>
         </div>
         <ul className="mt-5 space-y-2.5 text-[13.5px] text-white/80">
-          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[#34D399]" aria-hidden="true" />Modificare maximă pe produs: ±{MAX_SHIFT * 100}% pe lună</li>
-          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[#34D399]" aria-hidden="true" />Zero buget pe produse cu cost necunoscut</li>
-          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[#34D399]" aria-hidden="true" />Nicio execuție fără aprobare înregistrată</li>
+          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[#34D399]" aria-hidden="true" />Bugetul rămâne în limita aprobată de tine</li>
+          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[#34D399]" aria-hidden="true" />Fiecare recomandare vine cu justificarea ei</li>
+          <li className="flex gap-2"><span className="mt-1.5 w-1.5 h-1.5 shrink-0 rounded-full bg-[#34D399]" aria-hidden="true" />Nicio execuție fără aprobarea ta</li>
         </ul>
       </Panel>
     </div>

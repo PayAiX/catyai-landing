@@ -1,8 +1,8 @@
 import { ArrowRight, LayoutDashboard, Lock } from 'lucide-react';
-import { ACC_MODULES } from './data';
+import { PANEL_MODULES } from './data';
 import { AUDIT_URL } from '../../data/links';
 
-// Admin Command Center (preview — fără capturi aprobate încă) și CTA final.
+// Panoul de control (previzualizare, fără capturi) și CTA final.
 
 export function CommandCenter() {
   return (
@@ -10,22 +10,22 @@ export function CommandCenter() {
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
           <div className="lg:col-span-7">
-            <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">Admin Command Center</p>
+            <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">Panoul de control</p>
             <h2 id="ci-acc" className="cc-display text-[36px] md:text-[52px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">Un singur centru de comandă pentru inteligența comercială.</h2>
           </div>
-          <p className="lg:col-span-5 text-[16px] leading-relaxed text-[#475569]">Imaginea comercială și operațională a magazinelor, într-un singur loc. Fiecare indicator va avea perioadă, proveniență, ultima actualizare și nivel de încredere; acțiunile trec prin mecanismele existente de autorizare.</p>
+          <p className="lg:col-span-5 text-[16px] leading-relaxed text-[#475569]">Imaginea comercială și operațională a magazinelor, într-un singur loc. Fiecare indicator va avea perioadă, proveniență, ultima actualizare și nivel de încredere; acțiunile se aplică doar după aprobare.</p>
         </div>
         <figure className="cc-reveal rounded-[24px] overflow-hidden border border-[#CBD5E1] bg-white shadow-[0_50px_100px_-60px_rgba(11,25,48,0.6)]">
           <div className="flex items-center gap-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3">
             <span className="flex gap-1.5" aria-hidden="true"><span className="w-3 h-3 rounded-full bg-[#F87171]" /><span className="w-3 h-3 rounded-full bg-[#FBBF24]" /><span className="w-3 h-3 rounded-full bg-[#34D399]" /></span>
-            <span className="mx-auto flex items-center gap-1.5 rounded-lg bg-white border border-[#E2E8F0] px-4 py-1 text-[12px] text-[#64748B]"><Lock className="w-3 h-3" aria-hidden="true" />Admin Command Center</span>
+            <span className="mx-auto flex items-center gap-1.5 rounded-lg bg-white border border-[#E2E8F0] px-4 py-1 text-[12px] text-[#64748B]"><Lock className="w-3 h-3" aria-hidden="true" />CatyAI</span>
             <span className="rounded-full bg-[#FFF7ED] px-2.5 py-0.5 text-[11px] font-bold text-[#B45309]">PREVIEW</span>
           </div>
           <div className="grid md:grid-cols-[240px_1fr] min-h-[420px]">
-            <nav aria-label="Modulele Admin Command Center" className="bg-[#0B1930] p-4">
+            <nav aria-label="Modulele panoului de control" className="bg-[#0B1930] p-4">
               <p className="flex items-center gap-2 px-2 pb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-white/45"><LayoutDashboard className="w-4 h-4" aria-hidden="true" />Module</p>
               <ul className="grid grid-cols-2 md:grid-cols-1 gap-0.5">
-                {ACC_MODULES.map((m, i) => <li key={m} className={`rounded-lg px-2.5 py-1.5 text-[12.5px] ${i === 0 ? 'bg-white/10 font-bold text-white' : 'text-white/60'}`}>{m}</li>)}
+                {PANEL_MODULES.map((m, i) => <li key={m} className={`rounded-lg px-2.5 py-1.5 text-[12.5px] ${i === 0 ? 'bg-white/10 font-bold text-white' : 'text-white/60'}`}>{m}</li>)}
               </ul>
             </nav>
             <div className="relative p-6 md:p-8 bg-[#F8FAFC]">

@@ -36,12 +36,12 @@ const COMPLIANCE = [
 ]
 
 const ISOLATION = [
-  { icon: '⬡', title: 'Private Vector Clusters', desc: 'Dedicated Qdrant instance per Enterprise client — zero cross-tenant data access, guaranteed.' },
+  { icon: '⬡', title: 'Private Data Environments', desc: 'Dedicated, isolated environment per Enterprise client — zero cross-tenant data access, guaranteed.' },
   { icon: '🔑', title: 'Customer-Managed Keys', desc: 'Bring your own KMS (AWS KMS, GCP CMEK, Azure Key Vault). We never hold your encryption keys.' },
   { icon: '🌐', title: 'VPC-Isolated Deployment', desc: 'Optional private network deployment with no public internet egress for data processing pipelines.' },
   { icon: '📋', title: 'Full Audit Trail', desc: 'Immutable, cryptographically signed logs of all data access, modifications, and AI sync events.' },
   { icon: '🚫', title: 'No LLM Training', desc: 'Your proprietary data is never used to train public or shared AI models. Zero-retention policy enforced.' },
-  { icon: '⚡', title: 'Sub-100ms Latency', desc: 'Private cluster topology eliminates shared-resource contention. P99 latency guaranteed under SLA.' },
+  { icon: '⚡', title: 'Sub-100ms Latency', desc: 'Private, dedicated resources eliminate shared-resource contention. P99 latency guaranteed under SLA.' },
 ]
 
 const STACK = [
@@ -50,13 +50,13 @@ const STACK = [
   { label: 'Zero-Trust Network (BeyondCorp)', color: 'rgba(200,161,101,0.08)', border: 'rgba(200,161,101,0.2)' },
   { label: 'AES-256 Encryption at Rest', color: 'rgba(99,102,241,0.07)', border: 'rgba(99,102,241,0.18)' },
   { label: 'Ed25519 Payload Signing', color: 'rgba(200,161,101,0.06)', border: 'rgba(200,161,101,0.15)' },
-  { label: 'Private Qdrant Vector Store', color: 'rgba(99,102,241,0.05)', border: 'rgba(99,102,241,0.12)' },
+  { label: 'Private Isolated Data Store', color: 'rgba(99,102,241,0.05)', border: 'rgba(99,102,241,0.12)' },
 ]
 
 const FAQS = [
   {
     q: 'Where is my data stored?',
-    a: 'EU clients: Frankfurt, Germany (AWS eu-central-1). US clients: Virginia, USA (AWS us-east-1). Data never leaves the designated region without explicit client authorization.',
+    a: 'EU clients: Frankfurt, Germany. US clients: Virginia, USA. Data never leaves the designated region without explicit client authorization.',
   },
   {
     q: 'Is my business data used to train AI models?',
@@ -524,7 +524,7 @@ export default function TrustCenter() {
         {/* Data Isolation */}
         <section className="tc-section">
           <div className="tc-container">
-            <div className="tc-section-label">Data Architecture</div>
+            <div className="tc-section-label">Data Protection</div>
             <h2 className="tc-section-title">Absolute Data Isolation</h2>
             <p className="tc-section-sub">
               Your proprietary business data is never shared, never pooled, and never used to train public LLMs. Zero leakage is an architectural guarantee — not a policy.

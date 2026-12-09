@@ -72,7 +72,7 @@ const geoLayers = [
   {
     icon: '🗂️',
     title: 'Knowledge Indexing',
-    desc: 'Indexare automată a conținutului în Qdrant. Răspunsuri bazate pe informațiile tale, nu pe date generice.',
+    desc: 'Indexare automată a conținutului tău, cu căutare semantică. Răspunsuri bazate pe informațiile tale, nu pe date generice.',
   },
   {
     icon: '🌍',
@@ -82,7 +82,7 @@ const geoLayers = [
   {
     icon: '⚡',
     title: 'Dynamic Rendering',
-    desc: 'CloudFront Function detectează crawlere AI și servește HTML pre-randat cu meta-date optimizate GEO.',
+    desc: 'Motoarele AI primesc paginile tale într-o formă ușor de citit, cu meta-date optimizate GEO.',
   },
 ]
 
@@ -99,13 +99,13 @@ const jsonLd = {
     'Lead Capture Forms',
     'Cart Recovery System',
     'Knowledge Base RAG',
-    '10 SAG Agents — deterministic, zero LLM',
+    '10 specialized conversation agents',
     'NAP Protocol',
     'SENTINEL Monitoring',
     'llms.txt Dynamic Generation',
-    'Knowledge Indexing (Qdrant)',
+    'Knowledge Indexing (semantic search)',
     'GEO Manifest v1.0',
-    'Dynamic Rendering via CloudFront',
+    'Dynamic Rendering for AI engines',
   ],
 }
 
@@ -116,10 +116,10 @@ export default function FeaturesPage() {
         <title>CatyAI Features — 10 Agenți AI, GEO Gateway, FraudAI Shield | 14 Limbi</title>
         <meta
           name="description"
-          content="SAG Pipeline cu 10 agenți specializați, GEO Gateway 6 layere, FraudAI Shield, WhatsApp Zero Meta, QR-First, Universal Brain. Fără cod. De la €0/lună."
+          content="10 agenți specializați, GEO Gateway 6 layere, FraudAI Shield, WhatsApp Zero Meta, QR-First. Fără cod. De la €0/lună."
         />
         <meta property="og:title" content="CatyAI Features — 10 Agenți AI, GEO Gateway, FraudAI Shield | 14 Limbi" />
-        <meta property="og:description" content="SAG Pipeline cu 10 agenți specializați, GEO Gateway 6 layere, FraudAI Shield, WhatsApp Zero Meta, QR-First, Universal Brain. Fără cod. De la €0/lună." />
+        <meta property="og:description" content="10 agenți specializați, GEO Gateway 6 layere, FraudAI Shield, WhatsApp Zero Meta, QR-First. Fără cod. De la €0/lună." />
         <meta property="og:image" content="https://catyai.io/og-image.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -143,7 +143,7 @@ export default function FeaturesPage() {
             <span className="text-[#C48D32]">decât să răspundă</span>
           </h1>
           <p className="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto">
-            CatyAI combină conversații AI avansate cu vizibilitate în motoarele de căutare AI, protecție anti-fraud și agenți deterministici — totul dintr-o singură platformă.
+            CatyAI combină conversații AI avansate cu vizibilitate în motoarele de căutare AI, protecție anti-fraud și agenți specializați — totul dintr-o singură platformă.
           </p>
         </div>
       </section>
@@ -173,16 +173,16 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      {/* SAG Agents */}
+      {/* Specialized Agents */}
       <section className="py-20 px-4 bg-[#050D20]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-medium mb-4">
-              ZERO LLM CALLS
+              AGENȚI SPECIALIZAȚI
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">10 Agenți SAG Deterministici</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">10 Agenți Specializați</h2>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              Secretary Agent Grid — agenți specializați care rulează logic deterministică, fără costuri LLM suplimentare.
+              Agenți specializați care preiau automat momentele-cheie ale conversației, fără costuri suplimentare.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">

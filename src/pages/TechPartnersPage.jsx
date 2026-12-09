@@ -17,7 +17,7 @@ const T = {
     integrations: [
       { name: 'CRM & Sales', items: ['Salesforce', 'HubSpot', 'Pipedrive', 'Zoho'] },
       { name: 'Communication', items: ['WhatsApp Business API', 'Slack', 'Microsoft Teams', 'Intercom'] },
-      { name: 'Data & Vector', items: ['Qdrant', 'Pinecone', 'Weaviate', 'PostgreSQL'] },
+      { name: 'Data', items: ['Pinecone', 'Weaviate', 'PostgreSQL'] },
       { name: 'Automation', items: ['Zapier', 'Make', 'n8n', 'Workato'] },
     ],
     benefitsTitle: 'Partner Engineering Benefits',
@@ -46,7 +46,7 @@ const T = {
     integrations: [
       { name: 'CRM & Vânzări', items: ['Salesforce', 'HubSpot', 'Pipedrive', 'Zoho'] },
       { name: 'Comunicare', items: ['WhatsApp Business API', 'Slack', 'Microsoft Teams', 'Intercom'] },
-      { name: 'Date & Vector', items: ['Qdrant', 'Pinecone', 'Weaviate', 'PostgreSQL'] },
+      { name: 'Date', items: ['Pinecone', 'Weaviate', 'PostgreSQL'] },
       { name: 'Automatizare', items: ['Zapier', 'Make', 'n8n', 'Workato'] },
     ],
     benefitsTitle: 'Beneficii de Inginerie pentru Parteneri',
@@ -75,7 +75,7 @@ const T = {
     integrations: [
       { name: 'CRM & Ventes', items: ['Salesforce', 'HubSpot', 'Pipedrive', 'Zoho'] },
       { name: 'Communication', items: ['WhatsApp Business API', 'Slack', 'Microsoft Teams', 'Intercom'] },
-      { name: 'Données & Vecteur', items: ['Qdrant', 'Pinecone', 'Weaviate', 'PostgreSQL'] },
+      { name: 'Données', items: ['Pinecone', 'Weaviate', 'PostgreSQL'] },
       { name: 'Automatisation', items: ['Zapier', 'Make', 'n8n', 'Workato'] },
     ],
     benefitsTitle: 'Avantages Ingénierie Partenaire',
@@ -104,7 +104,7 @@ const T = {
     integrations: [
       { name: 'CRM & Vertrieb', items: ['Salesforce', 'HubSpot', 'Pipedrive', 'Zoho'] },
       { name: 'Kommunikation', items: ['WhatsApp Business API', 'Slack', 'Microsoft Teams', 'Intercom'] },
-      { name: 'Daten & Vektor', items: ['Qdrant', 'Pinecone', 'Weaviate', 'PostgreSQL'] },
+      { name: 'Daten', items: ['Pinecone', 'Weaviate', 'PostgreSQL'] },
       { name: 'Automatisierung', items: ['Zapier', 'Make', 'n8n', 'Workato'] },
     ],
     benefitsTitle: 'Partner-Engineering-Vorteile',
@@ -133,7 +133,7 @@ const T = {
     integrations: [
       { name: 'CRM y Ventas', items: ['Salesforce', 'HubSpot', 'Pipedrive', 'Zoho'] },
       { name: 'Comunicación', items: ['WhatsApp Business API', 'Slack', 'Microsoft Teams', 'Intercom'] },
-      { name: 'Datos y Vector', items: ['Qdrant', 'Pinecone', 'Weaviate', 'PostgreSQL'] },
+      { name: 'Datos', items: ['Pinecone', 'Weaviate', 'PostgreSQL'] },
       { name: 'Automatización', items: ['Zapier', 'Make', 'n8n', 'Workato'] },
     ],
     benefitsTitle: 'Beneficios de Ingeniería para Socios',

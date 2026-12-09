@@ -11,7 +11,7 @@ const COMPLIANCE = [
 ]
 
 const DATA_ISOLATION = [
-  { label: 'Private Qdrant vector cluster per tenant', icon: '🗄️' },
+  { label: 'Private, isolated data environment per tenant', icon: '🗄️' },
   { label: 'Zero cross-tenant data access', icon: '🚫' },
   { label: 'Data never used to train public LLMs', icon: '🔒' },
   { label: 'Encryption at rest (AES-256) and in transit (TLS 1.3)', icon: '🔐' },
@@ -24,7 +24,7 @@ const ARCH_LAYERS = [
   { label: 'WAF / DDoS Protection', bg: 'rgba(200,161,101,0.05)' },
   { label: 'Auth Layer (JWT + RBAC)', bg: 'rgba(16,185,129,0.05)' },
   { label: 'API Gateway (rate-limited)', bg: 'rgba(99,102,241,0.07)' },
-  { label: 'Qdrant Vector Cluster (per tenant)', bg: 'rgba(200,161,101,0.05)' },
+  { label: 'Isolated Data Environment (per tenant)', bg: 'rgba(200,161,101,0.05)' },
   { label: 'Encrypted Object Storage (AES-256)', bg: 'rgba(16,185,129,0.05)' },
 ]
 
@@ -297,7 +297,7 @@ export default function CompanyPage() {
                 Security, compliance, and transparency are embedded at the core of our neural architecture.
               </p>
               <div className="co-cta-row">
-                <a href="https://vawohwlmicgalwpuainm.supabase.co/storage/v1/object/public/ENTERPRISE%20BRIEFING/Whitepaper.pdf" target="_blank" rel="noopener noreferrer" className="co-cta-primary">
+                <a href="/security-whitepaper.html" target="_blank" rel="noopener noreferrer" className="co-cta-primary">
                   Read our Whitepaper
                 </a>
                 <Link to="/trust-center" className="co-cta-secondary">Trust Center →</Link>
@@ -475,10 +475,10 @@ export default function CompanyPage() {
           <div className="co-container">
             <div className="co-isolation-grid">
               <div>
-                <div className="co-label">Data Architecture</div>
+                <div className="co-label">Data Protection</div>
                 <h2 className="co-title">Absolute Data<br /><em>Isolation.</em></h2>
                 <p className="co-desc">
-                  Each customer's knowledge base is stored in a private Qdrant vector cluster — fully isolated from all other tenants. Your data is never used to train public language models or shared with any third party.
+                  Each customer's knowledge base is stored in a private, isolated environment — fully isolated from all other tenants. Your data is never used to train public language models or shared with any third party.
                 </p>
                 <ul className="co-isolation-list">
                   {DATA_ISOLATION.map((item) => (
@@ -490,7 +490,7 @@ export default function CompanyPage() {
                 </ul>
               </div>
               <div className="co-arch-visual">
-                <div className="co-arch-label-top">Infrastructure Stack</div>
+                <div className="co-arch-label-top">Security Layers</div>
                 {ARCH_LAYERS.map((l) => (
                   <div key={l.label} className="co-arch-layer" style={{ background: l.bg }}>
                     <div className="co-arch-layer-label">{l.label}</div>
@@ -532,7 +532,7 @@ export default function CompanyPage() {
           <h2 className="co-cta-title">Read our Security Whitepaper</h2>
           <p className="co-cta-sub">Full technical documentation of our security architecture, compliance posture, and data handling practices.</p>
           <div className="co-cta-row" style={{ justifyContent: 'center' }}>
-            <a href="https://vawohwlmicgalwpuainm.supabase.co/storage/v1/object/public/ENTERPRISE%20BRIEFING/Whitepaper.pdf" target="_blank" rel="noopener noreferrer" className="co-cta-primary">
+            <a href="/security-whitepaper.html" target="_blank" rel="noopener noreferrer" className="co-cta-primary">
               Read our Whitepaper
             </a>
             <a href="mailto:contact@payai-x.com" className="co-cta-secondary">Contact Us</a>

@@ -81,7 +81,7 @@ export default function Investors() {
             </li>
             <li className="flex items-start gap-3">
               <span className="text-[#C8A165]">✦</span>
-              <span><strong>Deterministic Retrieval (Qdrant DB):</strong> Overriding the stochastic nature of LLMs.</span>
+              <span><strong>Deterministic Retrieval:</strong> Overriding the stochastic nature of LLMs.</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="text-[#C8A165]">✦</span>

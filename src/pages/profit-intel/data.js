@@ -4,8 +4,6 @@
 // Costurile, cheltuielile publicitare și rezultatele sunt un SCENARIU DEMONSTRATIV, calculat aici,
 // nu rezultatele vreunui comerciant. Pagina le etichetează explicit. Comerciantul afiliat nu apare
 // lângă costuri, ca să nu se citească drept marja lui.
-// Taxonomia verdictelor și a încrederii e cea din backend: src/services/optimizer/offer-verdict.js
-// (ADS_ELIGIBILITY, aggregateEligibility, confidence HIGH/MEDIUM/LOW/NONE).
 
 export const VAT = 0.21;
 
@@ -62,7 +60,7 @@ export const BELOW_CONTRIBUTION = [
 // ── Rentabilitatea produselor ─────────────────────────────────────────────────────────────────
 export const VERDICT = {
   ELIGIBLE: { label: 'Eligibil', tone: 'good' },
-  ELIGIBLE_PROVISIONAL: { label: 'Eligibil provizoriu', tone: 'info' },
+  PROVISIONAL: { label: 'Eligibil provizoriu', tone: 'info' },
   HOLD: { label: 'În așteptare', tone: 'warn' },
   BLOCK: { label: 'Blocat', tone: 'bad' },
 };
@@ -80,20 +78,20 @@ export const COST_BASIS = {
   MISSING: 'lipsă',
 };
 
-// Motivele sunt codurile emise de aggregateEligibility; textul e traducerea lor.
+// Motivele afișate în tabel (text public, fără coduri interne).
 export const REASONS = {
-  BLOCK_PROFIT: 'Contribuție negativă înainte de publicitate',
-  COST_UNVERIFIED: 'Cost estimat, nu verificat',
-  COST_MISSING: 'Costul de achiziție lipsește',
-  PRICE_COMPETITIVENESS_UNVERIFIED: 'Competitivitatea prețului nu e demonstrată',
+  negative: 'Contribuție negativă înainte de publicitate',
+  estimated: 'Cost estimat, nu verificat',
+  missing: 'Costul de achiziție lipsește',
+  price: 'Competitivitatea prețului nu e demonstrată',
 };
 
 const ROWS = [
   { id: 'tissot', sku: 'T086.407.11.051.00', priceGross: 1799.0, cost: 1050, costBasis: 'VERIFIED', variable: 35, adsPerOrder: 120, confidence: 'HIGH', verdict: 'ELIGIBLE', reasons: [] },
-  { id: 'hue', sku: 'Hue 7W E27 G93', priceGross: 233.75, cost: 120, costBasis: 'VERIFIED', variable: 20, adsPerOrder: 30, confidence: 'HIGH', verdict: 'ELIGIBLE_PROVISIONAL', reasons: ['PRICE_COMPETITIVENESS_UNVERIFIED'] },
-  { id: 'logivibe', sku: 'Zone Vibe 100', priceGross: 490.99, cost: 270, costBasis: 'ESTIMATED', variable: 25, adsPerOrder: 45, confidence: 'LOW', verdict: 'HOLD', reasons: ['COST_UNVERIFIED'] },
-  { id: 'roborock', sku: 'QR 598', priceGross: 1918.99, cost: null, costBasis: 'MISSING', variable: 40, adsPerOrder: 160, confidence: 'NONE', verdict: 'HOLD', reasons: ['COST_MISSING'] },
-  { id: 'sonyevo', sku: 'WH-1000XM5S', priceGross: 1229.99, cost: 980, costBasis: 'VERIFIED', variable: 40, adsPerOrder: 140, confidence: 'HIGH', verdict: 'BLOCK', reasons: ['BLOCK_PROFIT'] },
+  { id: 'hue', sku: 'Hue 7W E27 G93', priceGross: 233.75, cost: 120, costBasis: 'VERIFIED', variable: 20, adsPerOrder: 30, confidence: 'HIGH', verdict: 'PROVISIONAL', reasons: ['price'] },
+  { id: 'logivibe', sku: 'Zone Vibe 100', priceGross: 490.99, cost: 270, costBasis: 'ESTIMATED', variable: 25, adsPerOrder: 45, confidence: 'LOW', verdict: 'HOLD', reasons: ['estimated'] },
+  { id: 'roborock', sku: 'QR 598', priceGross: 1918.99, cost: null, costBasis: 'MISSING', variable: 40, adsPerOrder: 160, confidence: 'NONE', verdict: 'HOLD', reasons: ['missing'] },
+  { id: 'sonyevo', sku: 'WH-1000XM5S', priceGross: 1229.99, cost: 980, costBasis: 'VERIFIED', variable: 40, adsPerOrder: 140, confidence: 'HIGH', verdict: 'BLOCK', reasons: ['negative'] },
 ];
 
 export const PRODUCT_ROWS = ROWS.map((r) => {
@@ -112,35 +110,31 @@ export const PRODUCT_ROWS = ROWS.map((r) => {
 // ── De la date la decizie: același produs (Tissot) pe tot traseul ────────────────────────────
 export const JOURNEY_PRODUCT = PRODUCT_ROWS.find((r) => r.id === 'tissot');
 
-// ── Motoarele, grupate pe patru componente ───────────────────────────────────────────────────
-export const ENGINE_GROUPS = [
+// ── Ce rezolvă platforma, pe patru arii (beneficii, nu mecanisme) ───────────────────────────
+export const CAPABILITIES = [
   {
     id: 'product',
     title: 'Product & Buyer Intelligence',
-    engines: ['Product Intelligence', 'Buyer Intelligence', 'COMPARE'],
     analyzes: 'Produsele reale din catalog, semnalele de intenție de cumpărare, cererea și competitivitatea prețului.',
     value: 'Știi ce produse merită atenție și unde prețul tău e competitiv, înainte de a cheltui buget.',
   },
   {
     id: 'economics',
     title: 'Economics & Profit Intelligence',
-    engines: ['Cost Truth', 'Auto-COGS', 'PROFIT', 'BASKET'],
     analyzes: 'Costul de achiziție și proveniența lui, contribuția fiecărei comenzi și combinațiile de produse din coș.',
     value: 'Fiecare marjă are o sursă și un nivel de încredere. Costul necunoscut rămâne necunoscut, nu zero.',
   },
   {
     id: 'advertising',
     title: 'Advertising & Capital Allocation',
-    engines: ['Media Director', 'Buyer Sniper', 'Anti-Bluff'],
-    analyzes: 'Cheltuielile publicitare raportate la contribuție, pragul ROAS al fiecărui produs și coerența rezultatelor raportate.',
+    analyzes: 'Cheltuielile publicitare raportate la contribuție și pragul de rentabilitate al fiecărui produs.',
     value: 'Bugetul merge spre produsele care își acoperă costurile, nu spre cele cu cel mai mare volum.',
   },
   {
     id: 'decision',
     title: 'Decision & Protection',
-    engines: ['GUARD', 'Decision Registry', 'Approval', 'Execuție autorizată'],
-    analyzes: 'Fiecare recomandare, cu dovezile ei, limitele aplicabile și persoana care o aprobă.',
-    value: 'Nicio schimbare de buget fără justificare înregistrată și aprobare. Execuția se face doar în limitele autorizate.',
+    analyzes: 'Fiecare recomandare, cu justificarea ei și persoana care o aprobă.',
+    value: 'Nicio schimbare de buget fără justificare înregistrată și aprobare.',
   },
 ];
 
@@ -154,11 +148,11 @@ export const FAQ = [
   { q: 'Ce canale sunt disponibile?', a: 'Disponibilitatea se confirmă pentru fiecare comerciant și integrare. Nu se presupune conectarea tuturor platformelor.' },
 ];
 
-// ── Admin Command Center · Live P&L (reprezentare codată, aceeași structură ca modulul canonic) ──
+// ── Ecran P&L ilustrativ (scenariu demonstrativ) ──
 // Costurile variabile ale scenariului (11.500) sunt detaliate pe componente; `value: null` = NECUNOSCUT,
 // `na: true` = nu se aplică (fără canal marketplace în scenariu).
-export const ACC_ORDERS = 412;
-export const ACC_ROWS = [
+export const PNL_ORDERS = 412;
+export const PNL_ROWS = [
   { label: 'Venit net', value: REVENUE, kind: 'revenue' },
   { label: 'COGS', value: -COGS, kind: 'minus', sign: '−' },
   { label: 'Profit brut', value: GROSS, kind: 'total', sign: '=' },
@@ -172,8 +166,8 @@ export const ACC_ROWS = [
   { label: 'Costuri fixe', value: null, kind: 'minus', sign: '−' },
   { label: 'Profit net', value: null, kind: 'total', sign: '=' },
 ];
-export const ACC_GAPS = [
-  ['costuri fixe nedeclarate', ACC_ORDERS],
-  ['rată retururi estimată, neconfirmată', ACC_ORDERS],
+export const PNL_GAPS = [
+  ['costuri fixe nedeclarate', PNL_ORDERS],
+  ['rată retururi estimată, neconfirmată', PNL_ORDERS],
   ['COGS estimat pentru unul sau mai multe SKU-uri', 37],
 ];

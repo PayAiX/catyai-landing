@@ -64,9 +64,9 @@ function Advertising() {
 function Decision() {
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-3"><VerdictPill verdict={J.verdict} label="Eligibil" tone="good" /><span className="text-[13px] text-[#64748B]">Încredere: {CONFIDENCE[J.confidence].toLowerCase()}</span></div>
+      <div className="flex flex-wrap items-center gap-3"><VerdictPill label="Eligibil" tone="good" /><span className="text-[13px] text-[#64748B]">Încredere: {CONFIDENCE[J.confidence].toLowerCase()}</span></div>
       <ul className="space-y-1.5 text-[13.5px] text-[#475569]">
-        {['Propunere înregistrată, cu dovezile ei', 'Limitele GUARD verificate', 'Aprobată de responsabilul comercial'].map((t) => <li key={t} className="flex items-center gap-2"><Check className="w-4 h-4 text-[#10B981]" strokeWidth={3} aria-hidden="true" />{t}</li>)}
+        {['Propunere înregistrată, cu dovezile ei', 'Limitele de protecție verificate', 'Aprobată de responsabilul comercial'].map((t) => <li key={t} className="flex items-center gap-2"><Check className="w-4 h-4 text-[#10B981]" strokeWidth={3} aria-hidden="true" />{t}</li>)}
         <li className="flex items-center gap-2"><span className="w-4 h-4 grid place-items-center" aria-hidden="true"><span className="w-2 h-2 rounded-full bg-[#F59E0B]" /></span>Verificarea rezultatului după 14 zile: programată</li>
       </ul>
     </div>
@@ -75,10 +75,10 @@ function Decision() {
 
 const STEPS = [
   { title: 'Identificarea produsului', window: 'Product Intelligence', body: Identify, real: true },
-  { title: 'Verificarea costului și a cererii', window: 'Cost Truth · Buyer Intelligence', body: CostDemand },
-  { title: 'Calculul rentabilității', window: 'PROFIT', body: Profitability },
-  { title: 'Evaluarea investiției publicitare', window: 'Media Director · Anti-Bluff', body: Advertising },
-  { title: 'Decizia comercială și verificarea rezultatului', window: 'Decision Registry · GUARD', body: Decision },
+  { title: 'Verificarea costului și a cererii', window: 'Cost și cerere', body: CostDemand },
+  { title: 'Calculul rentabilității', window: 'Profit Intelligence', body: Profitability },
+  { title: 'Evaluarea investiției publicitare', window: 'Advertising Intelligence', body: Advertising },
+  { title: 'Decizia comercială și verificarea rezultatului', window: 'Decizie și aprobare', body: Decision },
 ];
 
 export default function DecisionPath() {

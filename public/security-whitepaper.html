@@ -430,18 +430,18 @@
     <span class="section-num">03 &mdash; Data Protection</span>
     <h2 class="section-title">Privacy by architecture</h2>
     <p>
-      Customer data is processed in <strong>AWS eu-west-1 (Ireland)</strong>. EU customer payloads do
+      Customer data is processed on <strong>secured infrastructure in the European Union</strong>. EU customer payloads do
       not leave the European Economic Area for processing. Cross-border transfers, where unavoidable,
-      use AWS Standard Contractual Clauses and are documented in the customer Data Processing Addendum.
+      use Standard Contractual Clauses and are documented in the customer Data Processing Addendum.
     </p>
 
     <ul class="checks">
       <li><strong>Encryption in transit.</strong> TLS 1.2+ enforced at the load balancer; HSTS on all customer-facing domains.</li>
-      <li><strong>Encryption at rest.</strong> AWS-managed KMS for DocumentDB, S3, and Secrets Manager. Per-environment keys with rotation.</li>
-      <li><strong>Tenant isolation.</strong> Logical isolation per tenant ID in DocumentDB, Qdrant collections, and Redis namespaces.</li>
-      <li><strong>Right to erasure.</strong> Tenant-scoped purge endpoint; deletion propagates to vector indices and conversation logs.</li>
-      <li><strong>Minimization.</strong> No mock data in production. <code>ALLOW_MOCK=false</code> is enforced as a runtime invariant.</li>
-      <li><strong>Audit trail.</strong> CloudWatch Logs with structured JSON; ECS task-level access logging on the answer endpoint.</li>
+      <li><strong>Encryption at rest.</strong> Managed encryption keys for all datastores and secrets. Per-environment keys with rotation.</li>
+      <li><strong>Tenant isolation.</strong> Logical isolation per tenant across every datastore, search index, and cache.</li>
+      <li><strong>Right to erasure.</strong> Tenant-scoped purge; deletion propagates to search indices and conversation logs.</li>
+      <li><strong>Minimization.</strong> No mock data in production, enforced at runtime.</li>
+      <li><strong>Audit trail.</strong> Structured JSON logs; access logging on the answer endpoint.</li>
     </ul>
   </section>
 
@@ -481,16 +481,15 @@
   <!-- ============ 5. INFRASTRUCTURE ============ -->
   <section id="infra">
     <span class="section-num">05 &mdash; Infrastructure</span>
-    <h2 class="section-title">AWS-only, infrastructure as code</h2>
+    <h2 class="section-title">EU-hosted, infrastructure as code</h2>
     <table class="kv">
-      <tr><th>Region</th><td>eu-west-1 (Ireland) &mdash; primary</td></tr>
-      <tr><th>Compute</th><td>AWS ECS Fargate, Linux/amd64, pinned image digests &mdash; no <code>:latest</code></td></tr>
-      <tr><th>Edge</th><td>Application Load Balancer + AWS WAF; CloudFront for static assets</td></tr>
-      <tr><th>Datastores</th><td>AWS DocumentDB (primary), Qdrant Cloud (vectors), Upstash Redis (cache), Supabase Postgres (auth)</td></tr>
-      <tr><th>Secrets</th><td>AWS Secrets Manager (<code>caty/production</code>); never written to disk or shipped in images</td></tr>
-      <tr><th>IaC</th><td>Terraform; pull-request gated; no manual console changes in production</td></tr>
-      <tr><th>Build provenance</th><td>GitHub Actions on protected branches; container images signed and scanned in ECR</td></tr>
-      <tr><th>Backups</th><td>S3 versioning enabled on content buckets; point-in-time recovery on DocumentDB</td></tr>
+      <tr><th>Region</th><td>European Union &mdash; primary</td></tr>
+      <tr><th>Compute</th><td>Containerized workloads with pinned, reviewed images</td></tr>
+      <tr><th>Edge</th><td>Web application firewall and CDN in front of all public surfaces</td></tr>
+      <tr><th>Secrets</th><td>Managed secret store; never shipped in images or source code</td></tr>
+      <tr><th>Change management</th><td>Pull-request gated; no unreviewed changes in production</td></tr>
+      <tr><th>Build provenance</th><td>CI on protected branches; container images signed and scanned</td></tr>
+      <tr><th>Backups</th><td>Versioned content storage; point-in-time recovery on the primary datastore</td></tr>
     </table>
   </section>
 
@@ -499,11 +498,11 @@
     <span class="section-num">06 &mdash; Application Security</span>
     <h2 class="section-title">Defense in depth at the API layer</h2>
     <ul class="checks">
-      <li><strong>Authentication.</strong> Supabase Auth with Google OAuth and short-lived JWTs for the dashboard; per-tenant API keys for programmatic access.</li>
+      <li><strong>Authentication.</strong> Google sign-in and short-lived session tokens for the dashboard; per-tenant API keys for programmatic access.</li>
       <li><strong>Authorization.</strong> Tenant scoping enforced at the data layer; row-level isolation on relational stores.</li>
       <li><strong>Rate limiting.</strong> 60 req/hour/IP on the public answer endpoint, with separate per-tenant quotas; 429 with <code>Retry-After</code>.</li>
       <li><strong>Input validation.</strong> Schema validation on all ingress; rejection of unsigned crawler traffic outside the User-Agent allowlist.</li>
-      <li><strong>Cache integrity.</strong> SHA-256 keying on canonicalized request payloads; no cross-tenant cache poisoning surface.</li>
+      <li><strong>Cache integrity.</strong> Tenant-scoped caching; no cross-tenant cache poisoning surface.</li>
       <li><strong>Dependency hygiene.</strong> Automated CVE scanning on every PR; production deploys gated on a clean scan.</li>
     </ul>
   </section>
@@ -513,12 +512,12 @@
     <span class="section-num">07 &mdash; Incident Response</span>
     <h2 class="section-title">Detection, response, disclosure</h2>
     <p>
-      CloudWatch alarms feed an on-call rotation. Severity levels and response targets are defined
+      Monitoring alarms feed an on-call rotation. Severity levels and response targets are defined
       in the runbook. Customers are notified of confirmed incidents affecting their data within
       <strong>72 hours</strong>, in line with GDPR Art. 33.
     </p>
     <table class="kv">
-      <tr><th>Detection</th><td>CloudWatch metrics + log filter alarms; signature verification failures alerted</td></tr>
+      <tr><th>Detection</th><td>Metric and log-based alarms; signature verification failures alerted</td></tr>
       <tr><th>Triage SLO</th><td>SEV-1 acknowledged within 15 minutes, 24/7</td></tr>
       <tr><th>Communication</th><td>Status page; direct email to designated security contacts</td></tr>
       <tr><th>Post-incident</th><td>RCA published to affected customers within 10 business days</td></tr>

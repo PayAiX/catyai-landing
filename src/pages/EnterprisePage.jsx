@@ -10,7 +10,7 @@ const T = {
     heroTitle: 'Enterprise Deployments.',
     heroTitle2: 'Fortress-Grade AI.',
     heroSub: 'SOC2-ready infrastructure for global corporations',
-    heroBody: 'Deploy private vector clusters with Ed25519-signed requests across your entire enterprise stack. CatyAI delivers custom SLAs, dedicated compliance officers, and cryptographic audit trails for the most demanding global environments.',
+    heroBody: 'Deploy private, isolated environments with Ed25519-signed requests across your entire enterprise stack. CatyAI delivers custom SLAs, dedicated compliance officers, and cryptographic audit trails for the most demanding global environments.',
     heroCta: 'Request Enterprise Access',
     heroCtaAlt: 'Download Security Deck',
     metrics: ['SOC2 Type II', 'Ed25519 Auth', 'Private Clusters', '99.99% SLA'],
@@ -29,11 +29,11 @@ const T = {
       {
         n: '02',
         icon: '🔐',
-        title: 'Private Vector Clusters',
+        title: 'Private Isolated Environments',
         tag: 'Data Isolation Layer',
         tagline: 'Your data never touches shared infrastructure.',
-        body: 'Dedicated Qdrant vector database clusters provisioned per enterprise tenant with zero cross-contamination guarantees. On-premises deployment available for regulated industries including healthcare, finance, and defense.',
-        pill: 'Qdrant · Dedicated · On-prem Option',
+        body: 'Dedicated data environments provisioned per enterprise tenant with zero cross-contamination guarantees. On-premises deployment available for regulated industries including healthcare, finance, and defense.',
+        pill: 'Isolated · Dedicated · On-prem Option',
       },
       {
         n: '03',
@@ -86,8 +86,8 @@ const T = {
         a: 'Most enterprise deployments go live within 4–6 weeks. This includes tenant provisioning, private cluster setup, SSO integration, and custom SLA negotiation. Regulated industries requiring on-premises deployment typically take 8–10 weeks.',
       },
       {
-        q: 'How are private vector clusters set up for my organization?',
-        a: 'We provision dedicated Qdrant clusters in your preferred cloud region (AWS, GCP, or Azure) or on-premises. Each cluster is fully isolated — no shared nodes, no shared storage, no cross-tenant traffic. Setup includes network peering, encryption at rest, and TLS in transit.',
+        q: 'How is a private environment set up for my organization?',
+        a: 'We provision a dedicated environment in your preferred cloud region or on-premises. Each environment is fully isolated — no shared nodes, no shared storage, no cross-tenant traffic. Setup includes network peering, encryption at rest, and TLS in transit.',
       },
       {
         q: 'Can the SLA terms be customized beyond the standard 99.99%?',
@@ -95,11 +95,11 @@ const T = {
       },
       {
         q: 'Does CatyAI support multi-region enterprise deployments?',
-        a: 'Yes. We support active-active and active-passive multi-region configurations across AWS, GCP, and Azure. Data residency controls allow you to restrict where vector data is stored and processed to meet sovereignty requirements.',
+        a: 'Yes. We support active-active and active-passive multi-region configurations across major cloud providers. Data residency controls allow you to restrict where your data is stored and processed to meet sovereignty requirements.',
       },
       {
         q: 'How is enterprise pricing structured?',
-        a: 'Enterprise pricing is usage-based with a negotiated floor commitment. Pricing factors include number of tenants, vector cluster size, monthly API call volume, and support tier. Contact our enterprise team for a custom quote and proof-of-concept proposal.',
+        a: 'Enterprise pricing is usage-based with a negotiated floor commitment. Pricing factors include number of tenants, environment size, monthly API call volume, and support tier. Contact our enterprise team for a custom quote and proof-of-concept proposal.',
       },
     ],
     finalCta: 'Ready for Fortress-Grade AI?',
@@ -113,7 +113,7 @@ const T = {
     heroTitle: 'Implementări Enterprise.',
     heroTitle2: 'AI de Grad Fortăreață.',
     heroSub: 'Infrastructură pregătită SOC2 pentru corporații globale',
-    heroBody: 'Implementează clustere vectoriale private cu cereri semnate Ed25519 în întregul tău stack enterprise. CatyAI oferă SLA-uri personalizate, ofițeri de conformitate dedicați și trasee de audit criptografice pentru cele mai solicitante medii globale.',
+    heroBody: 'Implementează medii private izolate cu cereri semnate Ed25519 în întregul tău stack enterprise. CatyAI oferă SLA-uri personalizate, ofițeri de conformitate dedicați și trasee de audit criptografice pentru cele mai solicitante medii globale.',
     heroCta: 'Solicită Acces Enterprise',
     heroCtaAlt: 'Descarcă Documentul de Securitate',
     metrics: ['SOC2 Tip II', 'Autentificare Ed25519', 'Clustere Private', 'SLA 99,99%'],
@@ -132,11 +132,11 @@ const T = {
       {
         n: '02',
         icon: '🔐',
-        title: 'Clustere Vectoriale Private',
+        title: 'Medii Private Izolate',
         tag: 'Stratul de Izolare Date',
         tagline: 'Datele tale nu ating niciodată infrastructura partajată.',
-        body: 'Clustere dedicate de baze de date vectoriale Qdrant provizionate per chiriaș enterprise cu garanții zero contaminare încrucișată. Implementarea on-premises disponibilă pentru industrii reglementate incluzând sănătatea, finanțele și apărarea.',
-        pill: 'Qdrant · Dedicat · Opțiune On-prem',
+        body: 'Medii de date dedicate provizionate per chiriaș enterprise cu garanții zero contaminare încrucișată. Implementarea on-premises disponibilă pentru industrii reglementate incluzând sănătatea, finanțele și apărarea.',
+        pill: 'Izolat · Dedicat · Opțiune On-prem',
       },
       {
         n: '03',
@@ -189,8 +189,8 @@ const T = {
         a: 'Majoritatea implementărilor enterprise sunt active în 4–6 săptămâni. Aceasta include provizionarea chiriaşului, configurarea clusterului privat, integrarea SSO și negocierea SLA personalizat. Industriile reglementate care necesită implementare on-premises durează de obicei 8–10 săptămâni.',
       },
       {
-        q: 'Cum sunt configurate clusterele vectoriale private pentru organizația mea?',
-        a: 'Provizionăm clustere Qdrant dedicate în regiunea cloud preferată (AWS, GCP sau Azure) sau on-premises. Fiecare cluster este complet izolat — fără noduri partajate, fără stocare partajată, fără trafic între chiriași. Configurarea include peering de rețea, criptare în repaus și TLS în tranzit.',
+        q: 'Cum este configurat mediul privat pentru organizația mea?',
+        a: 'Provizionăm un mediu dedicat în regiunea cloud preferată sau on-premises. Fiecare mediu este complet izolat — fără noduri partajate, fără stocare partajată, fără trafic între chiriași. Configurarea include peering de rețea, criptare în repaus și TLS în tranzit.',
       },
       {
         q: 'Pot fi personalizați termenii SLA dincolo de 99,99% standard?',
@@ -198,11 +198,11 @@ const T = {
       },
       {
         q: 'CatyAI suportă implementări enterprise multi-regionale?',
-        a: 'Da. Suportăm configurații active-active și active-pasive multi-regionale pe AWS, GCP și Azure. Controalele rezidențiale ale datelor îți permit să restricționezi unde sunt stocate și procesate datele vectoriale pentru a îndeplini cerințele de suveranitate.',
+        a: 'Da. Suportăm configurații active-active și active-pasive multi-regionale la marii furnizori cloud. Controalele rezidențiale ale datelor îți permit să restricționezi unde sunt stocate și procesate datele tale pentru a îndeplini cerințele de suveranitate.',
       },
       {
         q: 'Cum este structurată prețuirea enterprise?',
-        a: 'Prețuirea enterprise este bazată pe utilizare cu un angajament minim negociat. Factorii de preț includ numărul de chiriași, dimensiunea clusterului vectorial, volumul lunar de apeluri API și nivelul de suport. Contactează echipa noastră enterprise pentru un ofertă personalizată.',
+        a: 'Prețuirea enterprise este bazată pe utilizare cu un angajament minim negociat. Factorii de preț includ numărul de chiriași, dimensiunea mediului dedicat, volumul lunar de apeluri API și nivelul de suport. Contactează echipa noastră enterprise pentru un ofertă personalizată.',
       },
     ],
     finalCta: 'Pregătit pentru AI de Grad Fortăreață?',
@@ -216,7 +216,7 @@ const T = {
     heroTitle: 'Déploiements Enterprise.',
     heroTitle2: 'IA de Niveau Forteresse.',
     heroSub: 'Infrastructure prête SOC2 pour les entreprises mondiales',
-    heroBody: 'Déployez des clusters vectoriels privés avec des requêtes signées Ed25519 dans toute votre pile enterprise. CatyAI offre des SLA personnalisés, des responsables conformité dédiés et des pistes d\'audit cryptographiques pour les environnements mondiaux les plus exigeants.',
+    heroBody: 'Déployez des environnements privés isolés avec des requêtes signées Ed25519 dans toute votre pile enterprise. CatyAI offre des SLA personnalisés, des responsables conformité dédiés et des pistes d\'audit cryptographiques pour les environnements mondiaux les plus exigeants.',
     heroCta: 'Demander l\'Accès Enterprise',
     heroCtaAlt: 'Télécharger le Dossier Sécurité',
     metrics: ['SOC2 Type II', 'Auth Ed25519', 'Clusters Privés', 'SLA 99,99%'],
@@ -235,11 +235,11 @@ const T = {
       {
         n: '02',
         icon: '🔐',
-        title: 'Clusters Vectoriels Privés',
+        title: 'Environnements Privés Isolés',
         tag: 'Couche Isolation Données',
         tagline: 'Vos données ne touchent jamais l\'infrastructure partagée.',
-        body: 'Clusters de bases de données vectorielles Qdrant dédiés provisionnés par locataire enterprise avec des garanties zéro contamination croisée. Déploiement sur site disponible pour les industries réglementées incluant la santé, la finance et la défense.',
-        pill: 'Qdrant · Dédié · Option On-prem',
+        body: 'Environnements de données dédiés provisionnés par locataire enterprise avec des garanties zéro contamination croisée. Déploiement sur site disponible pour les industries réglementées incluant la santé, la finance et la défense.',
+        pill: 'Isolé · Dédié · Option On-prem',
       },
       {
         n: '03',
@@ -292,8 +292,8 @@ const T = {
         a: 'La plupart des déploiements enterprise sont en ligne en 4 à 6 semaines. Cela comprend le provisionnement du locataire, la configuration du cluster privé, l\'intégration SSO et la négociation du SLA personnalisé. Les industries réglementées nécessitant un déploiement sur site prennent généralement 8 à 10 semaines.',
       },
       {
-        q: 'Comment les clusters vectoriels privés sont-ils configurés pour mon organisation ?',
-        a: 'Nous provisionnons des clusters Qdrant dédiés dans votre région cloud préférée (AWS, GCP ou Azure) ou sur site. Chaque cluster est entièrement isolé — pas de nœuds partagés, pas de stockage partagé, pas de trafic entre locataires. La configuration comprend le peering réseau, le chiffrement au repos et TLS en transit.',
+        q: 'Comment l\'environnement privé est-il configuré pour mon organisation ?',
+        a: 'Nous provisionnons un environnement dédié dans votre région cloud préférée ou sur site. Chaque environnement est entièrement isolé — pas de nœuds partagés, pas de stockage partagé, pas de trafic entre locataires. La configuration comprend le peering réseau, le chiffrement au repos et TLS en transit.',
       },
       {
         q: 'Les termes SLA peuvent-ils être personnalisés au-delà du standard 99,99% ?',
@@ -301,11 +301,11 @@ const T = {
       },
       {
         q: 'CatyAI supporte-t-il les déploiements enterprise multi-régions ?',
-        a: 'Oui. Nous supportons des configurations actif-actif et actif-passif multi-régions sur AWS, GCP et Azure. Les contrôles de résidence des données vous permettent de restreindre où les données vectorielles sont stockées et traitées pour répondre aux exigences de souveraineté.',
+        a: 'Oui. Nous supportons des configurations actif-actif et actif-passif multi-régions chez les principaux fournisseurs cloud. Les contrôles de résidence des données vous permettent de restreindre où vos données sont stockées et traitées pour répondre aux exigences de souveraineté.',
       },
       {
         q: 'Comment la tarification enterprise est-elle structurée ?',
-        a: 'La tarification enterprise est basée sur l\'utilisation avec un engagement minimum négocié. Les facteurs de tarification incluent le nombre de locataires, la taille du cluster vectoriel, le volume mensuel d\'appels API et le niveau de support. Contactez notre équipe enterprise pour un devis personnalisé.',
+        a: 'La tarification enterprise est basée sur l\'utilisation avec un engagement minimum négocié. Les facteurs de tarification incluent le nombre de locataires, la taille de l\'environnement dédié, le volume mensuel d\'appels API et le niveau de support. Contactez notre équipe enterprise pour un devis personnalisé.',
       },
     ],
     finalCta: 'Prêt pour une IA de Niveau Forteresse ?',
@@ -319,7 +319,7 @@ const T = {
     heroTitle: 'Enterprise-Deployments.',
     heroTitle2: 'KI auf Festungsniveau.',
     heroSub: 'SOC2-bereite Infrastruktur für globale Konzerne',
-    heroBody: 'Deployen Sie private Vektor-Cluster mit Ed25519-signierten Anfragen in Ihrem gesamten Enterprise-Stack. CatyAI liefert individuelle SLAs, dedizierte Compliance-Beauftragte und kryptografische Prüfpfade für die anspruchsvollsten globalen Umgebungen.',
+    heroBody: 'Deployen Sie private, isolierte Umgebungen mit Ed25519-signierten Anfragen in Ihrem gesamten Enterprise-Stack. CatyAI liefert individuelle SLAs, dedizierte Compliance-Beauftragte und kryptografische Prüfpfade für die anspruchsvollsten globalen Umgebungen.',
     heroCta: 'Enterprise-Zugang anfragen',
     heroCtaAlt: 'Sicherheitsdeck herunterladen',
     metrics: ['SOC2 Typ II', 'Ed25519-Auth', 'Private Cluster', '99,99% SLA'],
@@ -338,11 +338,11 @@ const T = {
       {
         n: '02',
         icon: '🔐',
-        title: 'Private Vektor-Cluster',
+        title: 'Private, isolierte Umgebungen',
         tag: 'Datenisolierungs-Schicht',
         tagline: 'Ihre Daten berühren niemals gemeinsame Infrastruktur.',
-        body: 'Dedizierte Qdrant-Vektordatenbank-Cluster pro Enterprise-Mandant mit Null-Kreuzkontaminations-Garantien. On-Premises-Deployment verfügbar für regulierte Branchen wie Gesundheitswesen, Finanzen und Verteidigung.',
-        pill: 'Qdrant · Dediziert · On-prem Option',
+        body: 'Dedizierte Datenumgebungen pro Enterprise-Mandant mit Null-Kreuzkontaminations-Garantien. On-Premises-Deployment verfügbar für regulierte Branchen wie Gesundheitswesen, Finanzen und Verteidigung.',
+        pill: 'Isoliert · Dediziert · On-prem Option',
       },
       {
         n: '03',
@@ -395,8 +395,8 @@ const T = {
         a: 'Die meisten Enterprise-Deployments gehen in 4–6 Wochen live. Dazu gehören Mandanten-Provisionierung, Private-Cluster-Einrichtung, SSO-Integration und individuelle SLA-Verhandlung. Regulierte Branchen, die On-Premises-Deployment benötigen, dauern typischerweise 8–10 Wochen.',
       },
       {
-        q: 'Wie werden private Vektor-Cluster für meine Organisation eingerichtet?',
-        a: 'Wir stellen dedizierte Qdrant-Cluster in Ihrer bevorzugten Cloud-Region (AWS, GCP oder Azure) oder On-Premises bereit. Jeder Cluster ist vollständig isoliert — keine gemeinsamen Nodes, kein gemeinsamer Speicher, kein mandantenübergreifender Traffic. Die Einrichtung umfasst Netzwerk-Peering, Verschlüsselung im Ruhezustand und TLS im Transit.',
+        q: 'Wie wird die private Umgebung für meine Organisation eingerichtet?',
+        a: 'Wir stellen eine dedizierte Umgebung in Ihrer bevorzugten Cloud-Region oder On-Premises bereit. Jede Umgebung ist vollständig isoliert — keine gemeinsamen Nodes, kein gemeinsamer Speicher, kein mandantenübergreifender Traffic. Die Einrichtung umfasst Netzwerk-Peering, Verschlüsselung im Ruhezustand und TLS im Transit.',
       },
       {
         q: 'Können die SLA-Bedingungen über den Standard 99,99% angepasst werden?',
@@ -404,11 +404,11 @@ const T = {
       },
       {
         q: 'Unterstützt CatyAI Multi-Region Enterprise-Deployments?',
-        a: 'Ja. Wir unterstützen aktiv-aktiv und aktiv-passiv Multi-Region-Konfigurationen auf AWS, GCP und Azure. Datensidenz-Kontrollen ermöglichen es Ihnen einzuschränken, wo Vektordaten gespeichert und verarbeitet werden, um Souveränitätsanforderungen zu erfüllen.',
+        a: 'Ja. Wir unterstützen aktiv-aktiv und aktiv-passiv Multi-Region-Konfigurationen bei den großen Cloud-Anbietern. Datensidenz-Kontrollen ermöglichen es Ihnen einzuschränken, wo Ihre Daten gespeichert und verarbeitet werden, um Souveränitätsanforderungen zu erfüllen.',
       },
       {
         q: 'Wie ist die Enterprise-Preisgestaltung strukturiert?',
-        a: 'Enterprise-Preise sind nutzungsbasiert mit einem verhandelten Mindestengagement. Preisfaktoren umfassen Mandantenanzahl, Vektor-Cluster-Größe, monatliches API-Aufrufvolumen und Support-Tier. Kontaktieren Sie unser Enterprise-Team für ein individuelles Angebot.',
+        a: 'Enterprise-Preise sind nutzungsbasiert mit einem verhandelten Mindestengagement. Preisfaktoren umfassen Mandantenanzahl, Umgebungsgröße, monatliches API-Aufrufvolumen und Support-Tier. Kontaktieren Sie unser Enterprise-Team für ein individuelles Angebot.',
       },
     ],
     finalCta: 'Bereit für KI auf Festungsniveau?',
@@ -422,7 +422,7 @@ const T = {
     heroTitle: 'Despliegues Enterprise.',
     heroTitle2: 'IA de Grado Fortaleza.',
     heroSub: 'Infraestructura lista para SOC2 para corporaciones globales',
-    heroBody: 'Despliega clusters vectoriales privados con solicitudes firmadas Ed25519 en todo tu stack enterprise. CatyAI ofrece SLAs personalizados, oficiales de cumplimiento dedicados y rastros de auditoría criptográficos para los entornos globales más exigentes.',
+    heroBody: 'Despliega entornos privados aislados con solicitudes firmadas Ed25519 en todo tu stack enterprise. CatyAI ofrece SLAs personalizados, oficiales de cumplimiento dedicados y rastros de auditoría criptográficos para los entornos globales más exigentes.',
     heroCta: 'Solicitar Acceso Enterprise',
     heroCtaAlt: 'Descargar Dossier de Seguridad',
     metrics: ['SOC2 Tipo II', 'Auth Ed25519', 'Clusters Privados', 'SLA 99,99%'],
@@ -441,11 +441,11 @@ const T = {
       {
         n: '02',
         icon: '🔐',
-        title: 'Clusters Vectoriales Privados',
+        title: 'Entornos Privados Aislados',
         tag: 'Capa de Aislamiento de Datos',
         tagline: 'Tus datos nunca tocan infraestructura compartida.',
-        body: 'Clusters de bases de datos vectoriales Qdrant dedicados aprovisionados por inquilino enterprise con garantías de cero contaminación cruzada. Despliegue en local disponible para industrias reguladas incluyendo salud, finanzas y defensa.',
-        pill: 'Qdrant · Dedicado · Opción On-prem',
+        body: 'Entornos de datos dedicados aprovisionados por inquilino enterprise con garantías de cero contaminación cruzada. Despliegue en local disponible para industrias reguladas incluyendo salud, finanzas y defensa.',
+        pill: 'Aislado · Dedicado · Opción On-prem',
       },
       {
         n: '03',
@@ -498,8 +498,8 @@ const T = {
         a: 'La mayoría de los despliegues enterprise están activos en 4–6 semanas. Esto incluye el aprovisionamiento del inquilino, la configuración del cluster privado, la integración SSO y la negociación del SLA personalizado. Las industrias reguladas que requieren despliegue en local suelen tardar 8–10 semanas.',
       },
       {
-        q: '¿Cómo se configuran los clusters vectoriales privados para mi organización?',
-        a: 'Aprovisionamos clusters Qdrant dedicados en tu región cloud preferida (AWS, GCP o Azure) o en local. Cada cluster está completamente aislado — sin nodos compartidos, sin almacenamiento compartido, sin tráfico entre inquilinos. La configuración incluye peering de red, cifrado en reposo y TLS en tránsito.',
+        q: '¿Cómo se configura el entorno privado para mi organización?',
+        a: 'Aprovisionamos un entorno dedicado en tu región cloud preferida o en local. Cada entorno está completamente aislado — sin nodos compartidos, sin almacenamiento compartido, sin tráfico entre inquilinos. La configuración incluye peering de red, cifrado en reposo y TLS en tránsito.',
       },
       {
         q: '¿Pueden personalizarse los términos del SLA más allá del estándar 99,99%?',
@@ -507,11 +507,11 @@ const T = {
       },
       {
         q: '¿CatyAI admite despliegues enterprise multi-región?',
-        a: 'Sí. Admitimos configuraciones activo-activo y activo-pasivo multi-región en AWS, GCP y Azure. Los controles de residencia de datos te permiten restringir dónde se almacenan y procesan los datos vectoriales para cumplir con los requisitos de soberanía.',
+        a: 'Sí. Admitimos configuraciones activo-activo y activo-pasivo multi-región en los principales proveedores cloud. Los controles de residencia de datos te permiten restringir dónde se almacenan y procesan tus datos para cumplir con los requisitos de soberanía.',
       },
       {
         q: '¿Cómo está estructurado el precio enterprise?',
-        a: 'El precio enterprise está basado en el uso con un compromiso mínimo negociado. Los factores de precio incluyen el número de inquilinos, el tamaño del cluster vectorial, el volumen mensual de llamadas API y el nivel de soporte. Contacta con nuestro equipo enterprise para una propuesta personalizada.',
+        a: 'El precio enterprise está basado en el uso con un compromiso mínimo negociado. Los factores de precio incluyen el número de inquilinos, el tamaño del entorno dedicado, el volumen mensual de llamadas API y el nivel de soporte. Contacta con nuestro equipo enterprise para una propuesta personalizada.',
       },
     ],
     finalCta: '¿Listo para una IA de Grado Fortaleza?',
@@ -542,7 +542,7 @@ export default function EnterprisePage() {
     <>
       <SEO
         title="Enterprise Deployments. Fortress-Grade AI. | CatyAI"
-        description="SOC2-ready GEO infrastructure for global enterprises. Secure your AI visibility with private vector clusters, Ed25519 signatures, and custom SLAs."
+        description="SOC2-ready GEO infrastructure for global enterprises. Secure your AI visibility with private isolated environments, Ed25519 signatures, and custom SLAs."
       />
 
       <style>{`

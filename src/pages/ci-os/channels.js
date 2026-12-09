@@ -1,12 +1,8 @@
 import { ShoppingCart, Store, MessageSquareText } from 'lucide-react';
 
 // Canalele CatyAI, pe categorii, cu statutul real (sursa unică pentru CI OS și prima pagină).
-// Shopify (aplicație CatyAI, src/api/shopify-app) și WooCommerce (conector comenzi + write-back) = active,
-// confirmat de owner 9.12.2026 și verificat în codul Caty.AI.
-// Meta = aplicația Meta din app.catyai.io (Facebook Login: pagini, Messenger, Instagram DM; src/api/admin/meta-connect.js),
-// fără gestionare de campanii Meta Ads. ChatGPT Ads = adaptor OpenAI Advertiser API, doar citire
-// (src/services/ads/openai-ads-adapter.js). TikTok Ads = planificat (în cod există doar tendințe TikTok).
-// Feedul pentru asistenții AI NU este integrarea ChatGPT Ads.
+// Statut confirmat de owner (9.12.2026). Meta = aplicația Meta CatyAI (pagini, Messenger, Instagram DM);
+// ChatGPT Ads = raportare (citire). TikTok Ads = planificat.
 
 export const STATUS = {
   active: { label: 'Integrare activă', dot: 'bg-[#10B981]', text: 'text-[#047857]' },

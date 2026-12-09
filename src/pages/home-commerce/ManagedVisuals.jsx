@@ -3,7 +3,7 @@ import { PRODUCTS, COMPARISON, SNAPSHOT_DATE } from './shopShowcase';
 import { FASHION_RECORD as R, BUYER_SEARCH as B, LOOKUP_DATE } from '../ci-os/commercialData';
 import { GROUPS, STATUS } from '../ci-os/channels';
 import ChannelMark from '../ci-os/ChannelMark';
-import { ACC_ROWS, SCENARIO } from '../profit-intel/data';
+import { PNL_ROWS, SCENARIO } from '../profit-intel/data';
 import { lei } from '../profit-intel/format';
 
 // Vizualurile celor patru etape din „Tu conduci afacerea”. Etapele 1–3 = date reale din catalogul
@@ -123,7 +123,7 @@ export function ProfitVisual() {
   return (
     <Frame title="CatyAI · Profit Intelligence · Live P&L" note="Scenariu demonstrativ: structura reală a raportului, cifre ipotetice, nu ale unui comerciant.">
       <ul className="space-y-2">
-        {ACC_ROWS.map((r) => (
+        {PNL_ROWS.map((r) => (
           <li key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[190px_minmax(0,1fr)_100px] items-center gap-3 text-[13.5px]">
             <span className={r.kind === 'minus' ? 'text-[#475569]' : 'font-bold text-[#0B1930]'}>{r.sign ? `${r.sign} ` : ''}{r.label}</span>
             <span className="hidden sm:block h-3 rounded bg-[#F1F5F9]" aria-hidden="true">

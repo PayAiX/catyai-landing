@@ -1,9 +1,7 @@
 // Date reale pentru experiențele comerciale ale paginii CI OS.
-// Sursa: căutarea publică CatyAI Shop, GET https://api.catyai.io/geo/v2/lookup (catalog
-// caty_businessleague_affiliate, protocol catyai/akl-affiliate v2), interogată la 9.12.2026.
-// Răspunsurile brute sunt arhivate în raportul de acceptanță (surse-date/*.json).
-// feedTitle = titlul exact din feedul comerciantului; category / features / intents provin din stratul
-// de cunoaștere CatyAI (ai_category, ai_knowledge_layer), cu prescurtări minime de afișare, fără adăugiri.
+// Sursa: fișele publice ale produselor din CatyAI Shop, consultate la 9.12.2026.
+// feedTitle = titlul exact din feedul comerciantului; categoria și atributele sunt cele afișate public,
+// cu prescurtări minime de afișare, fără adăugiri.
 
 export const LOOKUP_DATE = '9.12.2026';
 
@@ -38,7 +36,7 @@ export const PRODUCT_RECORD = {
   signature: 'EdDSA',
 };
 
-// Buyer Intelligence — interogare reală cu filtru de buget (q + max_price=1200), primele două rezultate.
+// Buyer Intelligence — căutare reală cu buget maxim 1.200 lei, primele două rezultate.
 export const BUYER_SEARCH = {
   query: 'căști wireless cu anulare a zgomotului pentru birou',
   budget: 'până la 1.200 lei',
@@ -67,8 +65,8 @@ export const BUYER_SEARCH = {
   ],
 };
 
-// Hero — fișa reală Lancôme La vie est belle 100 ml (lookup public, 9.12.2026; verified_at 8.12.2026).
-// Calitatea datelor = câmpurile prezente în fișă; gtin = null în feed.
+// Hero — fișa reală Lancôme La vie est belle 100 ml (fișă publică, 9.12.2026; verificată 8.12.2026).
+// Calitatea datelor = câmpurile prezente în fișă; gtin lipsește în feed.
 export const HERO_RECORD = {
   image: 'lancome',
   name: 'Lancôme La vie est belle, apă de parfum 100 ml',
@@ -87,8 +85,8 @@ export const HERO_RECORD = {
   ],
 };
 
-// Fashion — fișa reală Anna Fellini Gerda (lookup public, 9.12.2026; verified_at 8.12.2026; semnătură EdDSA,
-// kid catyai-akl-v2-2026-05-05). Atributele vin din description_raw al fișei; gtin = null în feed.
+// Fashion — fișa reală Anna Fellini Gerda (fișă publică, 9.12.2026; verificată 8.12.2026).
+// Atributele vin din descrierea fișei; gtin lipsește în feed.
 export const FASHION_RECORD = {
   image: 'gerda',
   feedTitle: 'Geanta dama piele -  Gerda - bej - 26x12x20 cm',
