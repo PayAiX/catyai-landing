@@ -42,6 +42,8 @@ export const ECOSYSTEM = [
       { name: 'ChatGPT', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 40, label: 'ChatGPT' },
       { name: 'Anthropic', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, hPx: 16 },
       { name: 'Claude', logo: `${B}/ai/claude.svg`, w: 690, h: 148, hPx: 24 },
+      { name: 'Meta', logo: `${B}/advertising/meta.svg`, w: 948, h: 191, hPx: 24, scope: 'Facebook și Instagram, prin aplicația Meta CatyAI' },
+      { name: 'ChatGPT Ads', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 38, label: 'ChatGPT Ads', scope: 'Raportarea campaniilor (citire)' },
     ],
   },
   {
@@ -49,9 +51,7 @@ export const ECOSYSTEM = [
     title: 'Integrări în dezvoltare',
     note: 'Stadiul tehnic confirmat',
     items: [
-      { name: 'Meta', logo: `${B}/advertising/meta.svg`, w: 948, h: 191, hPx: 24, status: 'Planificat' },
-      { name: 'TikTok', logo: `${B}/advertising/tiktok.svg`, w: 1000, h: 291, hPx: 26, status: 'Planificat' },
-      { name: 'ChatGPT Ads', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 38, label: 'ChatGPT Ads', status: 'Planificat' },
+      { name: 'TikTok Ads', logo: `${B}/advertising/tiktok.svg`, w: 1000, h: 291, hPx: 26, status: 'Planificat' },
     ],
   },
 ];

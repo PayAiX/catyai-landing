@@ -34,6 +34,7 @@ function Band({ group, index }) {
         {group.items.map((item) => (
           <li key={`${group.id}-${item.name}`} className="flex flex-col items-start gap-2.5">
             <span className="flex h-[56px] items-center"><Logo item={item} /></span>
+            {!withStatus && item.scope && <span className="text-[13px] font-medium text-[#475569]">{item.scope}</span>}
             {withStatus && item.status && (
               <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#475569]">
                 <span className={`w-1.5 h-1.5 rounded-full ${STATUS_DOT[item.status]}`} aria-hidden="true" />
