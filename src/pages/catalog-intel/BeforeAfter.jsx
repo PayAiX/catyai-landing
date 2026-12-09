@@ -19,11 +19,11 @@ const COPY = {
 function BeforeBody({ s, p, c }) {
   return (
     <div className="p-7 lg:p-10 flex flex-col">
-      <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#94A3B8]">{c.feed}</p>
+      <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#5B6779]">{c.feed}</p>
       <div className="mt-5 grid place-items-center rounded-2xl bg-[#E9ECF1] p-5"><img src={p.img} srcSet={p.srcSet} sizes="240px" alt="" width="640" height="640" loading="lazy" className="w-[55%] max-w-[200px] aspect-square object-contain mix-blend-multiply grayscale opacity-60" /></div>
-      <p className="mt-5 font-mono text-[15px] lg:text-[16px] leading-snug text-[#64748B] break-words">{s.record.feedTitle}</p>
-      <p className="mt-4 text-[14.5px] text-[#94A3B8]">{c.category}: {s.record.category[0]} · {c.attrs}: —</p>
-      <p className="mt-4 text-[14.5px] leading-relaxed text-[#64748B]">{s.beforeNote}</p>
+      <p className="mt-5 font-mono text-[15px] lg:text-[16px] leading-snug text-[#4E5A6D] break-words">{s.record.feedTitle}</p>
+      <p className="mt-4 text-[14.5px] text-[#5B6779]">{c.category}: {s.record.category[0]} · {c.attrs}: —</p>
+      <p className="mt-4 text-[14.5px] leading-relaxed text-[#4E5A6D]">{s.beforeNote}</p>
     </div>
   );
 }
@@ -44,7 +44,7 @@ function AfterBody({ s, p, c }) {
       <ul className="mt-5 flex flex-wrap gap-1.5">{r.features.map((f) => <li key={f} className="rounded-full bg-[#F1F5F9] px-3 py-1.5 text-[13.5px] font-semibold text-[#0B1930]">{f}</li>)}</ul>
       <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
         {r.quality.map(([k, ok]) => (
-          <li key={k} className={`flex items-center gap-1 ${ok ? 'text-[#64748B]' : 'font-bold text-[#B45309]'}`}>
+          <li key={k} className={`flex items-center gap-1 ${ok ? 'text-[#4E5A6D]' : 'font-bold text-[#B45309]'}`}>
             {ok ? <Check className="w-3.5 h-3.5 text-[#10B981]" aria-hidden="true" /> : <X className="w-3.5 h-3.5" aria-hidden="true" />}{k}{!ok && c.missing}
           </li>
         ))}
@@ -107,12 +107,12 @@ export default function BeforeAfter() {
         <figure className="mt-8 md:mt-10">
           <Slider key={sampleId} s={s} p={p} c={c} />
           <Stacked s={s} p={p} c={c} />
-          <figcaption className="mt-3 text-[13px] text-[#64748B]">{c.note(LOOKUP_DATE)}</figcaption>
+          <figcaption className="mt-3 text-[13px] text-[#4E5A6D]">{c.note(LOOKUP_DATE)}</figcaption>
         </figure>
 
         <ol className="mt-10 grid md:grid-cols-3 gap-x-10 gap-y-6 border-t border-[#E2E8F0] pt-8">
           {s.gains.map((g, i) => (
-            <li key={g} className="flex gap-4"><span className="cc-display text-[26px] font-extrabold text-[#FF7900] tabular-nums leading-none">0{i + 1}</span><span className="text-[16.5px] font-semibold leading-snug text-[#0B1930]">{g}</span></li>
+            <li key={g} className="flex gap-4"><span className="cc-display text-[26px] font-extrabold text-[#C2410C] tabular-nums leading-none">0{i + 1}</span><span className="text-[16.5px] font-semibold leading-snug text-[#0B1930]">{g}</span></li>
           ))}
         </ol>
       </div>

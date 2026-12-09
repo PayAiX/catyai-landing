@@ -99,12 +99,12 @@ function StatsBand() {
       <dl className={`grid grid-cols-1 sm:grid-cols-2 ${STATS.length > 3 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} divide-y sm:divide-y-0 divide-[#E2E8F0]`}>
         {STATS.map((s, i) => (
           <div key={s.label} className={`flex flex-col-reverse justify-end px-7 py-8 lg:py-10 ${i > 0 ? 'lg:border-l border-[#E2E8F0]' : ''} ${i % 2 === 1 ? 'sm:border-l' : ''} ${i > 1 ? 'sm:border-t lg:border-t-0' : ''}`}>
-            <dt className="text-[14px] md:text-[15px] text-[#64748B] leading-snug mt-2">{s.label}</dt>
+            <dt className="text-[14px] md:text-[15px] text-[#4E5A6D] leading-snug mt-2">{s.label}</dt>
             <dd className="cc-display text-[34px] md:text-[44px] font-extrabold tracking-tight leading-none text-[#0B1930]">{fmt(s.value)}</dd>
           </div>
         ))}
       </dl>
-      <p className="px-7 py-3 border-t border-[#E2E8F0] text-[12.5px] text-[#64748B]">{c.statsNote(fetchedOn)}</p>
+      <p className="px-7 py-3 border-t border-[#E2E8F0] text-[12.5px] text-[#4E5A6D]">{c.statsNote(fetchedOn)}</p>
     </div>
   );
 }
@@ -123,17 +123,17 @@ function Journey() {
           <li key={s.title} className="relative rounded-[24px] bg-[#F5F7FA] p-6">
             <div className="flex items-center justify-between mb-5">
               <span className={`grid place-items-center w-11 h-11 rounded-xl ${i === JOURNEY.length - 1 ? 'bg-[#FF7900]' : 'bg-[#0B1930]'} text-white`}><s.icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" /></span>
-              <span className="text-[13px] font-bold text-[#94A3B8]">0{i + 1}</span>
+              <span className="text-[13px] font-bold text-[#5B6779]">0{i + 1}</span>
             </div>
             <p className="text-[17px] font-bold text-[#0B1930] leading-snug">{s.title}</p>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-[#64748B]">{s.text}</p>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-[#4E5A6D]">{s.text}</p>
             {i < JOURNEY.length - 1 && <ArrowRight className="hidden md:block absolute -right-[14px] top-1/2 -translate-y-1/2 w-5 h-5 text-[#CBD5E1] z-10" aria-hidden="true" />}
           </li>
         ))}
       </ol>
       <div className="cc-reveal mt-6 grid lg:grid-cols-2 gap-4">
         <div className="rounded-[24px] border border-[#E2E8F0] p-7">
-          <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#64748B]"><Search className="w-4 h-4" strokeWidth={2} aria-hidden="true" />{c.classic}</p>
+          <p className="flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.12em] text-[#4E5A6D]"><Search className="w-4 h-4" strokeWidth={2} aria-hidden="true" />{c.classic}</p>
           <p className="mt-4 rounded-xl bg-[#F5F7FA] px-4 py-3 font-mono text-[14px] text-[#334155]">{c.classicQuery}</p>
           <p className="mt-4 text-[16px] leading-relaxed text-[#475569]">{c.classicText}</p>
         </div>
@@ -143,7 +143,7 @@ function Journey() {
           <p className="mt-4 text-[16px] leading-relaxed text-white/75">{c.aiText}</p>
         </div>
       </div>
-      <p className="cc-reveal mt-5 text-[13.5px] leading-relaxed text-[#64748B] max-w-4xl">{c.apiNote}</p>
+      <p className="cc-reveal mt-5 text-[13.5px] leading-relaxed text-[#4E5A6D] max-w-4xl">{c.apiNote}</p>
     </div>
   );
 }
@@ -155,7 +155,7 @@ export function Shop() {
       <div className="mx-auto max-w-[1440px] px-5 md:px-8 xl:px-12">
         <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-7">
-            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">CatyAI Shop — Agentic Commerce</p>
+            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">CatyAI Shop — Agentic Commerce</p>
             <h2 id="cc-shop" className="cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{c.shopTitle}</h2>
           </div>
           <div className="lg:col-span-5">
@@ -164,7 +164,7 @@ export function Shop() {
           </div>
         </div>
         <ShopStage />
-        <p className="mt-5 text-[12.5px] leading-relaxed text-[#64748B]">{c.shopNote(SNAPSHOT_DATE)}</p>
+        <p className="mt-5 text-[12.5px] leading-relaxed text-[#4E5A6D]">{c.shopNote(SNAPSHOT_DATE)}</p>
         <StatsBand />
         <Journey />
       </div>
@@ -210,7 +210,7 @@ export function AuditCta() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-[12.5px] text-white/45">{c.auditNote}</p>
+          <p className="mt-5 text-[12.5px] text-white/60">{c.auditNote}</p>
         </div>
       </div>
     </section>

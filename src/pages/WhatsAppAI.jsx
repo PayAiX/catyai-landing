@@ -121,7 +121,7 @@ const translations = {
     ctaDemo: 'Or try demo first →',
 
     footer: {
-      copyright: '© 2026 PayAi-X FZE. All rights reserved.',
+      copyright: '© 2026 PAYAI-X S.R.L.. All rights reserved.',
       privacy: 'Privacy',
       terms: 'Terms',
       contact: 'Contact'
@@ -243,7 +243,7 @@ const translations = {
     ctaDemo: 'Sau încearcă demo întâi →',
 
     footer: {
-      copyright: '© 2026 PayAi-X FZE. Toate drepturile rezervate.',
+      copyright: '© 2026 PAYAI-X S.R.L.. Toate drepturile rezervate.',
       privacy: 'Confidențialitate',
       terms: 'Termeni',
       contact: 'Contact'
@@ -365,7 +365,7 @@ const translations = {
     ctaDemo: 'O prueba el demo primero →',
 
     footer: {
-      copyright: '© 2026 PayAi-X FZE. Todos los derechos reservados.',
+      copyright: '© 2026 PAYAI-X S.R.L.. Todos los derechos reservados.',
       privacy: 'Privacidad',
       terms: 'Términos',
       contact: 'Contacto'
@@ -487,7 +487,7 @@ const translations = {
     ctaDemo: 'Ou experimente o demo primeiro →',
 
     footer: {
-      copyright: '© 2026 PayAi-X FZE. Todos os direitos reservados.',
+      copyright: '© 2026 PAYAI-X S.R.L.. Todos os direitos reservados.',
       privacy: 'Privacidade',
       terms: 'Termos',
       contact: 'Contato'
@@ -609,7 +609,7 @@ const translations = {
     ctaDemo: 'Ou essayez la démo d\'abord →',
 
     footer: {
-      copyright: '© 2026 PayAi-X FZE. Tous droits réservés.',
+      copyright: '© 2026 PAYAI-X S.R.L.. Tous droits réservés.',
       privacy: 'Confidentialité',
       terms: 'Conditions',
       contact: 'Contact'

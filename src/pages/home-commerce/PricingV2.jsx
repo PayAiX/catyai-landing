@@ -60,7 +60,7 @@ function Plan({ p, c, commission }) {
       <p className={`mt-1 text-[15.5px] ${soft}`}>{p.size}</p>
       <p className="mt-8 flex items-baseline gap-1.5">
         <span className={`cc-display text-[42px] md:text-[44px] font-extrabold tracking-tight leading-none tabular-nums ${ink}`}>{p.monthlyLabel}</span>
-        <span className={`text-[15px] font-semibold ${dark ? 'text-white/60' : 'text-[#64748B]'}`}>{c.perMonth}</span>
+        <span className={`text-[15px] font-semibold ${dark ? 'text-white/60' : 'text-[#4E5A6D]'}`}>{c.perMonth}</span>
       </p>
       <dl className={`mt-6 divide-y ${dark ? 'divide-white/10 border-white/10' : 'divide-[#EEF2F7] border-[#EEF2F7]'} border-y text-[15px]`}>
         <div className="flex justify-between gap-4 py-3"><dt className={soft}>{c.setup}</dt><dd className={`font-bold tabular-nums ${ink}`}>{p.setupLabel}</dd></div>
@@ -164,7 +164,7 @@ export function Matrix() {
           ))}
         </table>
       </div>
-      <p className="mt-4 text-[14px] text-[#64748B]">{c.matrixNote}</p>
+      <p className="mt-4 text-[14px] text-[#4E5A6D]">{c.matrixNote}</p>
     </div>
   );
 }
@@ -179,7 +179,7 @@ export function PlanGrid() {
         {PLANS.map((p) => <Plan key={p.id} p={p} c={c} commission={COMMISSION} />)}
       </div>
       <div className="cc-reveal mt-6 rounded-[24px] bg-[#F5F7FA] p-6 md:p-7 flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-10">
-        <p className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#64748B] shrink-0">{c.always}</p>
+        <p className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#4E5A6D] shrink-0">{c.always}</p>
         <ul className="flex flex-wrap gap-x-8 gap-y-3">
           {ALWAYS.map((a) => <li key={a} className="flex items-center gap-2 text-[16px] font-semibold text-[#0B1930]"><Check className="w-5 h-5 text-[#157347]" strokeWidth={2.25} aria-hidden="true" />{a}</li>)}
         </ul>
@@ -196,12 +196,12 @@ export function Pricing() {
         <div className="mx-auto max-w-[1360px] px-5 md:px-8">
           <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
             <div className="lg:col-span-7">
-              <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">{c.kicker}</p>
+              <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">{c.kicker}</p>
               <h2 id="cc-pricing" className="cc-display text-[40px] md:text-[56px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{c.title}</h2>
             </div>
             <div className="lg:col-span-5">
               <p className="text-[17px] md:text-[18px] leading-relaxed text-[#475569]">{c.text}</p>
-              <p className="mt-3 text-[15px] text-[#64748B]">{c.grid(GRID_DATE)}</p>
+              <p className="mt-3 text-[15px] text-[#4E5A6D]">{c.grid(GRID_DATE)}</p>
             </div>
           </div>
           <PlanGrid />

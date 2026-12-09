@@ -24,9 +24,9 @@ export const inLanguage = (locale) => LANG[locale] ?? LANG.ro;
 
 // Conducerea, așa cum apare în secțiunea Leadership (ShopTeam.jsx); fără alte profiluri.
 const PEOPLE = [
-  { slug: 'adrian-vitan', name: 'Adrian Vitan', photo: 'adrian-vitan-lopes', sameAs: ['https://www.linkedin.com/in/adrian-vitan-lopes-35525a13'], role: { ro: 'Fondator PayAi-X · arhitectul platformei CatyAI', en: 'Founder of PayAi-X · architect of the CatyAI platform' } },
+  { slug: 'adrian-vitan', name: 'Adrian Vitan', photo: 'adrian-vitan-lopes', sameAs: ['https://www.linkedin.com/in/adrian-vitan-lopes-35525a13', 'https://medium.com/@adrianvitan'], role: { ro: 'Fondator PayAi-X · arhitectul platformei CatyAI', en: 'Founder of PayAi-X · architect of the CatyAI platform' } },
   { slug: 'andrei-nelepcu', name: 'Andrei Nelepcu', photo: 'andrei-nelepcu', sameAs: ['https://www.linkedin.com/in/andrei-nelepcu-40622924a/'], role: { ro: 'PeakScale · strategie comercială și reclame Meta', en: 'PeakScale · commercial strategy and Meta advertising' } },
-  { slug: 'bogdan-manea', name: 'Bogdan Manea', photo: 'bogdan-manea', sameAs: ['https://www.linkedin.com/in/bogdan-manea-75b8889'], role: { ro: 'Marketing & Sales Advisor', en: 'Marketing & Sales Advisor' } },
+  { slug: 'bogdan-manea', name: 'Bogdan Manea', photo: 'bogdan-manea', sameAs: ['https://www.linkedin.com/in/bogdan-manea-75b8889/'], role: { ro: 'Marketing & Sales Advisor', en: 'Marketing & Sales Advisor' } },
 ];
 
 export const personNodes = (locale) => PEOPLE.map((p) => ({
@@ -66,7 +66,8 @@ export const organizationNode = () => ({
     availableLanguage: ['ro', 'en'],
   },
   founder: { '@type': 'Person', '@id': ID.person('adrian-vitan'), name: 'Adrian Vitan' },
-  sameAs: ['https://linkedin.com/company/payai-x', 'https://medium.com/@adrianvitan'],
+  // Profiluri oficiale ale companiei; profilurile personale stau pe entitățile Person.
+  sameAs: ['https://www.youtube.com/@CatyAI-c5n', 'https://www.youtube.com/channel/UCetxg38Wxf6nqCK2JeVLoJg', 'https://linkedin.com/company/payai-x'],
 });
 
 export const websiteNode = () => ({

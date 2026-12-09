@@ -11,7 +11,7 @@ const COPY = {
     title: 'Explorează platforma',
     pages: [
       ['Commercial Intelligence OS', 'Platforma care leagă catalogul, cererea, publicitatea, distribuția și profitul.', '/commercial-intelligence-os'],
-      ['Profit Intelligence', 'Publicitatea măsurată prin profit: ce rămâne după cost, livrare, retururi și reclame.', '/profit-intelligence'],
+      ['Profit Intelligence', 'Publicitatea măsurată prin profit: ce rămâne după cost, livrare, retururi și reclame, când costurile sunt confirmate.', '/profit-intelligence'],
       ['Catalog Intelligence', 'Produse înțelese și ușor de descoperit în magazin, Google Shopping, marketplace-uri și asistenți AI.', '/catalog-intelligence'],
       ['Traffic Intelligence', 'Trafic citit prin intenția de cumpărare: mai puțin trafic inutil, mai multe oportunități comerciale.', '/traffic-intelligence'],
     ],
@@ -20,7 +20,7 @@ const COPY = {
     title: 'Explore the platform',
     pages: [
       ['Commercial Intelligence OS', 'The platform that connects catalog, demand, advertising, distribution and profit.', '/commercial-intelligence-os'],
-      ['Profit Intelligence', 'Advertising measured by profit: what is left after cost, delivery, returns and ads.', '/profit-intelligence'],
+      ['Profit Intelligence', 'Advertising measured by profit: what is left after cost, delivery, returns and ads, once costs are confirmed.', '/profit-intelligence'],
       ['Catalog Intelligence', 'Products that are understood and easy to discover in your store, Google Shopping, marketplaces and AI assistants.', '/catalog-intelligence'],
       ['Traffic Intelligence', 'Traffic read through purchase intent: less wasted traffic, more commercial opportunities.', '/traffic-intelligence'],
     ],

@@ -125,7 +125,7 @@ export function ProductModule() {
                   <ProductPhoto p={i} className="w-10 h-10" />
                   <div className="min-w-0">
                     <p className="text-[14px] font-semibold text-white">{i.brand}</p>
-                    <div className="mt-1.5 flex gap-1" aria-label={c.barsLabel(i.quality, QUALITY_MAX)}>
+                    <div className="mt-1.5 flex gap-1" role="img" aria-label={c.barsLabel(i.quality, QUALITY_MAX)}>
                       {Array.from({ length: QUALITY_MAX }, (_, k) => <span key={k} className={`h-1.5 flex-1 rounded-full ${k < i.quality ? 'bg-[#FF7900]' : 'bg-white/12'}`} />)}
                     </div>
                   </div>

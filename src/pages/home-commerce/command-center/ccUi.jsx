@@ -23,7 +23,7 @@ export function Metric({ label, value, tone, sub }) {
 export function Panel({ title, children, className = '' }) {
   return (
     <div className={`rounded-2xl bg-white/[0.04] ring-1 ring-white/10 p-5 ${className}`}>
-      {title && <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/45 mb-4">{title}</p>}
+      {title && <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/60 mb-4">{title}</p>}
       {children}
     </div>
   );

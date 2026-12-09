@@ -8,7 +8,7 @@ const jsonLd = {
   description: 'AI assistant that answers product questions, recovers abandoned carts on WhatsApp, and increases conversion. Works with Shopify, WooCommerce, GoMag.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
   availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/ecommerce', serviceType: 'AI E-commerce Sales Assistant' },
-  provider: { '@type': 'Organization', name: 'PayAi-X FZE', url: 'https://catyai.io' },
+  provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
 const PLATFORMS = ['WordPress', 'Shopify', 'WooCommerce', 'Wix', 'GoMag', 'Magento']

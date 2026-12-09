@@ -8,7 +8,7 @@ const jsonLd = {
   description: 'AI assistant for reservations and menu inquiries 24/7. QR at the table, no receptionist needed.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
   availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/restaurante', serviceType: 'AI Restaurant Reservation Assistant' },
-  provider: { '@type': 'Organization', name: 'PayAi-X FZE', url: 'https://catyai.io' },
+  provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
 const T = {

@@ -29,9 +29,9 @@ function Stage({ s, i, total }) {
   return (
     <li className="cc-reveal relative flex flex-col">
       <article className={`flex-1 rounded-[22px] border p-5 ${isGuard ? 'border-[#FF7900] bg-[#FFF7F0]' : 'border-[#E2E8F0] bg-white'}`}>
-        <p className="text-[11px] font-bold tabular-nums text-[#94A3B8]">0{i + 1}</p>
+        <p className="text-[11px] font-bold tabular-nums text-[#5B6779]">0{i + 1}</p>
         <h3 className={`mt-1 text-[17px] font-extrabold tracking-tight !text-[#0B1930] ${isGuard ? '!text-[#C2410C]' : ''}`}>{s.name}</h3>
-        <p className="text-[12.5px] text-[#64748B]">{s.ro}</p>
+        <p className="text-[12.5px] text-[#4E5A6D]">{s.ro}</p>
         <p className="mt-4 text-[13.5px] leading-snug font-semibold text-[#0B1930]">{s.out}</p>
       </article>
       {i < total - 1 && (
@@ -50,7 +50,7 @@ export default function DecisionLoop() {
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-7">
-            <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">{c.eyebrow}</p>
+            <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#C2410C] mb-5">{c.eyebrow}</p>
             <h2 id="ci-loop" className="cc-display text-[36px] md:text-[52px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{c.title}</h2>
           </div>
           <p className="lg:col-span-5 text-[16.5px] leading-relaxed text-[#475569]">{c.lead}</p>

@@ -62,7 +62,6 @@ export const PROOF = {
   title: 'Trei magazine, rezultate măsurate pe catalog.',
   body:
     'Cazuri reale, cu perioadă și sursă. Cifrele vin din Google Merchant Center, Search Console, Lighthouse și panourile magazinelor. Nu publicăm cifre de vânzări fără atribuire măsurată.',
-  // Surse interne (repo Caty.AI, docs/audit): caietele de sarcini GoTrendy (13.10), luxoryavelar (14.10, raport 6.10), ToateSmart (14.10).
   cases: [
     {
       id: 'cosmetice',

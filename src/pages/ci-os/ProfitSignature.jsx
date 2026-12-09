@@ -95,7 +95,7 @@ function Waterfall() {
         ))}
       </ul>
       <p className="mt-5 flex items-start gap-2 rounded-xl bg-white/[0.04] px-4 py-3 text-[12.5px] text-white/60">
-        <AlertTriangle className="w-4 h-4 shrink-0 text-[#94A3B8] mt-0.5" aria-hidden="true" />
+        <AlertTriangle className="w-4 h-4 shrink-0 text-[#5B6779] mt-0.5" aria-hidden="true" />
         <span><span className="font-bold text-[#CBD5E1]">UNKNOWN:</span> {c.unknownText}</span>
       </p>
     </figure>
@@ -107,7 +107,7 @@ function Kpi({ label, value, note, accent }) {
     <div className="border-t border-white/10 pt-5">
       <dt className="text-[13px] text-white/50">{label}</dt>
       <dd className={`mt-1 cc-display text-[34px] md:text-[40px] font-extrabold tracking-tight ${accent ? 'text-[#FF7900]' : 'text-white'}`}>{value}</dd>
-      <dd className="text-[13px] text-white/45">{note}</dd>
+      <dd className="text-[13px] text-white/60">{note}</dd>
     </div>
   );
 }

@@ -42,7 +42,7 @@ export default function CompanyPage() {
     <>
       <SEO
         title="Company — Engineered for Absolute Trust | CatyAI"
-        description="Built by PayAi-X FZE in Dubai, CatyAI is the enterprise AI infrastructure engineered for absolute trust. Security practices aligned with industry standards and privacy by design."
+        description="Operated by PAYAI-X S.R.L. (Romania), CatyAI is the enterprise AI infrastructure engineered for absolute trust. Security practices aligned with industry standards and privacy by design."
         url="https://catyai.io/company"
       />
       <style>{`
@@ -286,7 +286,7 @@ export default function CompanyPage() {
 
             {/* Left: copy */}
             <div className="co-hero-text">
-              <div className="co-badge"><span>⬡</span> PayAi-X FZE · Dubai, UAE</div>
+              <div className="co-badge"><span>⬡</span> PAYAI-X S.R.L. · Bucharest, Romania</div>
               <h1 className="co-hero-title">
                 Engineered for
                 <em>absolute trust.</em>
@@ -500,12 +500,12 @@ export default function CompanyPage() {
           </div>
         </section>
 
-        {/* ── Backed by PayAi-X FZE ── */}
+        {/* ── Operated by PAYAI-X S.R.L. ── */}
         <section className="co-section-alt">
           <div className="co-container">
             <div className="co-label">Our Story</div>
             <h2 className="co-title" style={{ marginBottom: '2.5rem' }}>
-              Backed by<br /><em>PayAi-X FZE.</em>
+              Operated by<br /><em>PAYAI-X S.R.L.</em>
             </h2>
             <div className="co-vision-grid">
               <div className="co-vision-block">
@@ -515,9 +515,9 @@ export default function CompanyPage() {
                 </p>
               </div>
               <div className="co-vision-block">
-                <h3>PayAi-X FZE</h3>
+                <h3>PAYAI-X S.R.L.</h3>
                 <p>
-                  CatyAI is a product of PayAi-X FZE, registered in the Dubai Silicon Oasis Free Zone (UAE). Our contracts and enterprise agreements operate under UAE commercial law. Details on how we process EU personal data are in our privacy policy.
+                  CatyAI is operated by PAYAI-X S.R.L., a company registered in Romania (CUI 48134813, Trade Register J2023008653407). Contractual terms are set out in our terms and conditions. Details on how we process EU personal data are in our privacy policy.
                 </p>
               </div>
             </div>

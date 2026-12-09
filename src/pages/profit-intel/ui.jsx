@@ -17,7 +17,7 @@ export function WindowBar({ title, children }) {
   return (
     <div className="flex items-center gap-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5">
       <span className="flex gap-1.5" aria-hidden="true"><span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" /><span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" /><span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" /></span>
-      <span className="min-w-0 truncate text-[12.5px] font-semibold text-[#64748B]">{title}</span>
+      <span className="min-w-0 truncate text-[12.5px] font-semibold text-[#4E5A6D]">{title}</span>
       {children && <span className="ml-auto shrink-0">{children}</span>}
     </div>
   );
@@ -34,7 +34,7 @@ export function DemoBadge({ children }) {
 
 export function Unknown() {
   const c = useT(COPY);
-  return <span className="inline-flex rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[11.5px] font-bold tracking-wide uppercase text-[#64748B]">{c.unknown}</span>;
+  return <span className="inline-flex rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[11.5px] font-bold tracking-wide uppercase text-[#4E5A6D]">{c.unknown}</span>;
 }
 
 const TONES = {

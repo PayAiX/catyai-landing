@@ -46,7 +46,7 @@ export function FinalCta({ id, title, text, cta, href }) {
 // Fir de navigare vizibil (BreadcrumbList JSON-LD îl emite SEO prin prop-ul `breadcrumbs`).
 export function Breadcrumbs({ items, dark = false }) {
   const label = useLocale() === 'en' ? 'Breadcrumb' : 'Fir de navigare';
-  const muted = dark ? 'text-white/55 hover:text-white' : 'text-[#64748B] hover:text-[#0B1930]';
+  const muted = dark ? 'text-white/55 hover:text-white' : 'text-[#4E5A6D] hover:text-[#0B1930]';
   const current = dark ? 'text-white' : 'text-[#0B1930]';
   return (
     <nav aria-label={label} className="text-[13px]">

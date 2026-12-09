@@ -34,7 +34,7 @@ function Ladder({ rows, currency, locale }) {
 function Facts({ rows }) {
   return (
     <dl className="mt-6 grid sm:grid-cols-3 gap-x-8 gap-y-4 border-t border-[#E2E8F0] pt-5">
-      {rows.map(([k, v]) => <div key={k}><dt className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#94A3B8]">{k}</dt><dd className="mt-1 text-[15.5px] font-semibold text-[#0B1930]">{v}</dd></div>)}
+      {rows.map(([k, v]) => <div key={k}><dt className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#5B6779]">{k}</dt><dd className="mt-1 text-[15.5px] font-semibold text-[#0B1930]">{v}</dd></div>)}
     </dl>
   );
 }
@@ -73,7 +73,7 @@ export default function Readings() {
             );
           })}
         </ol>
-        <p className="mt-4 text-[13px] text-[#64748B]">{c.note(SNAPSHOT)}</p>
+        <p className="mt-4 text-[13px] text-[#4E5A6D]">{c.note(SNAPSHOT)}</p>
       </div>
     </section>
   );

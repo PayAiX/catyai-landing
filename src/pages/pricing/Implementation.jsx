@@ -30,7 +30,7 @@ export default function Implementation() {
           <dl className="mt-8 divide-y divide-[#E2E8F0] rounded-2xl bg-white ring-1 ring-[#E2E8F0]">
             {PLANS.map((p) => (
               <div key={p.id} className="flex items-baseline justify-between gap-4 px-5 py-3.5">
-                <dt className="text-[15px] font-semibold text-[#0B1930]">{p.name} <span className="font-normal text-[#64748B]">· {p.sizeShort}</span></dt>
+                <dt className="text-[15px] font-semibold text-[#0B1930]">{p.name} <span className="font-normal text-[#4E5A6D]">· {p.sizeShort}</span></dt>
                 <dd className="text-[16px] font-extrabold tabular-nums text-[#0B1930]">{p.setupLabel}</dd>
               </div>
             ))}

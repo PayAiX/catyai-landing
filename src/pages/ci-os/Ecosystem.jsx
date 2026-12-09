@@ -32,7 +32,7 @@ function Integration({ item, muted }) {
     <li className="flex items-center gap-4 py-3">
       <span className={`grid place-items-center w-14 h-14 shrink-0 rounded-2xl ${muted ? 'bg-[#F8FAFC] ring-1 ring-dashed ring-[#E2E8F0]' : 'bg-[#F5F7FA]'}`}><Mark item={item} muted={muted} /></span>
       <span className="min-w-0">
-        <span className={`block text-[17px] font-bold tracking-tight ${muted ? 'text-[#64748B]' : 'text-[#0B1930]'}`}>{item.name}</span>
+        <span className={`block text-[17px] font-bold tracking-tight ${muted ? 'text-[#4E5A6D]' : 'text-[#0B1930]'}`}>{item.name}</span>
         <span className={`mt-1 inline-flex items-center gap-2 text-[14px] font-medium ${s.text}`}><span className={`w-2 h-2 rounded-full ${s.dot}`} aria-hidden="true" />{s.label}</span>
       </span>
     </li>
@@ -46,7 +46,7 @@ export default function Ecosystem() {
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-end mb-12 md:mb-14">
           <div className="lg:col-span-7">
-            <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">Channel Intelligence</p>
+            <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#C2410C] mb-5">Channel Intelligence</p>
             <h2 id="ci-channels" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-[#0B1930]">{c.title}</h2>
           </div>
           <p className="lg:col-span-5 text-[17px] leading-relaxed text-[#475569]">{c.lead}</p>
@@ -54,14 +54,14 @@ export default function Ecosystem() {
         <div className="cc-reveal rounded-[28px] ring-1 ring-[#E2E8F0] divide-y divide-[#E2E8F0] overflow-hidden">
           {c.groups.map((g) => (
             <div key={g.title} className={`grid lg:grid-cols-[280px_minmax(0,1fr)] gap-x-10 gap-y-2 px-6 md:px-10 py-7 ${g.planned ? 'bg-[#FAFBFC]' : 'bg-white'}`}>
-              <h3 className={`text-[13px] font-bold uppercase tracking-[0.16em] lg:pt-[22px] ${g.planned ? '!text-[#94A3B8]' : '!text-[#64748B]'}`}>{g.title}</h3>
+              <h3 className={`text-[13px] font-bold uppercase tracking-[0.16em] lg:pt-[22px] ${g.planned ? '!text-[#5B6779]' : '!text-[#4E5A6D]'}`}>{g.title}</h3>
               <ul className="grid sm:grid-cols-2 xl:grid-cols-3 gap-x-8">
                 {g.items.map((item) => <Integration key={item.name} item={item} muted={g.planned} />)}
               </ul>
             </div>
           ))}
         </div>
-        <p className="mt-6 max-w-4xl text-[14px] leading-relaxed text-[#64748B]">{c.note}</p>
+        <p className="mt-6 max-w-4xl text-[14px] leading-relaxed text-[#4E5A6D]">{c.note}</p>
       </div>
     </section>
   );

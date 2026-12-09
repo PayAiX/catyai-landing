@@ -214,7 +214,7 @@ const T = {
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', name: 'CatyAI', url: 'https://catyai.io', description: 'Channel-agnostic data-quality pipeline for product feeds: one clean, validated source exported to Google Shopping and Meta catalogs.', parentOrganization: { '@type': 'Organization', name: 'PayAi-X FZE' } },
+    { '@type': 'Organization', name: 'CatyAI', url: 'https://catyai.io', description: 'Channel-agnostic data-quality pipeline for product feeds: one clean, validated source exported to Google Shopping and Meta catalogs.', parentOrganization: { '@type': 'Organization', name: 'PAYAI-X S.R.L.' } },
     { '@type': 'Service', name: 'Facebook & Instagram Shopping Feed Optimisation', serviceType: 'Meta product catalog data-quality pipeline', provider: { '@type': 'Organization', name: 'CatyAI' }, areaServed: 'EU', description: 'Accurate price and availability, structured attributes for catalog matching and audience relevance, versioned validation and sampled-cohort quality measurement — Meta-ready catalogs from the same clean source as Google-ready feeds.' },
   ],
 }

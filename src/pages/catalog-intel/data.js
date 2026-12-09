@@ -72,13 +72,13 @@ export const OUTCOMES = {
   ro: [
     ['Înțeles', 'Marcă, model, categorie și caracteristici pe care cumpărătorii și asistenții AI le citesc fără să ghicească.'],
     ['Descoperit', 'Apare la căutările care descriu produsul, nu doar la cele care repetă titlul din feed.'],
-    ['Coerent', 'Aceleași date în magazin, în Google Shopping, pe marketplace-uri și în asistenții AI.'],
+    ['Coerent', 'Aceleași date în magazin și în canalele conectate: Google Shopping, marketplace-uri, asistenți AI.'],
     ['Gata de cumpărare', 'Preț, stoc și imagini corecte. Ce lipsește e semnalat.'],
   ],
   en: [
     ['Understood', 'Brand, model, category and attributes that buyers and AI assistants can read without guessing.'],
     ['Discovered', 'It shows up for searches that describe the product, not only for those repeating the feed title.'],
-    ['Consistent', 'The same data in your store, in Google Shopping, on marketplaces and in AI assistants.'],
+    ['Consistent', 'The same data in your store and in the connected channels: Google Shopping, marketplaces, AI assistants.'],
     ['Ready to buy', 'Correct price, stock and images. Whatever is missing is flagged.'],
   ],
 };

@@ -15,7 +15,7 @@ const AFTER_ADS = J.beforeAds - J.adsPerOrder;
 const ROAS = J.netPrice / J.adsPerOrder;
 
 function Row({ k, v, strong = false, tone = '' }) {
-  return <li className="flex items-baseline justify-between gap-4 py-2"><span className="text-[13.5px] text-[#64748B]">{k}</span><span className={`text-right text-[14px] tabular-nums whitespace-nowrap ${strong ? 'font-extrabold' : 'font-semibold'} ${tone || 'text-[#0B1930]'}`}>{v}</span></li>;
+  return <li className="flex items-baseline justify-between gap-4 py-2"><span className="text-[13.5px] text-[#4E5A6D]">{k}</span><span className={`text-right text-[14px] tabular-nums whitespace-nowrap ${strong ? 'font-extrabold' : 'font-semibold'} ${tone || 'text-[#0B1930]'}`}>{v}</span></li>;
 }
 
 function Identify({ c }) {
@@ -23,7 +23,7 @@ function Identify({ c }) {
     <div className="flex gap-4">
       <span className="w-[84px] h-[84px] shrink-0 rounded-xl bg-[#F8FAFC] grid place-items-center p-1.5"><img src={P.img} srcSet={P.srcSet} sizes="84px" alt={`${R.brand} ${R.model}`} width="640" height="640" loading="lazy" className="w-full h-full object-contain mix-blend-multiply" /></span>
       <div className="min-w-0">
-        <p className="text-[12.5px] text-[#64748B]">{(c.category ?? R.category).join(' › ')}</p>
+        <p className="text-[12.5px] text-[#4E5A6D]">{(c.category ?? R.category).join(' › ')}</p>
         <p className="mt-0.5 text-[15.5px] font-bold text-[#0B1930]">{R.brand} {R.model}</p>
         <p className="mt-1 text-[13.5px] text-[#475569]">{c.price(R.price)} · {c.inStock}</p>
         <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-[#047857]"><ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />{c.verified} {R.verifiedAt}</p>
@@ -66,7 +66,7 @@ function Advertising({ c, lei2 }) {
 function Decision({ c, confidence }) {
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-3"><VerdictPill label={c.eligible} tone="good" /><span className="text-[13px] text-[#64748B]">{c.confidence}: {confidence[J.confidence].toLowerCase()}</span></div>
+      <div className="flex flex-wrap items-center gap-3"><VerdictPill label={c.eligible} tone="good" /><span className="text-[13px] text-[#4E5A6D]">{c.confidence}: {confidence[J.confidence].toLowerCase()}</span></div>
       <ul className="space-y-1.5 text-[13.5px] text-[#475569]">
         {c.checks.map((t) => <li key={t} className="flex items-center gap-2"><Check className="w-4 h-4 text-[#10B981]" strokeWidth={3} aria-hidden="true" />{t}</li>)}
         <li className="flex items-center gap-2"><span className="w-4 h-4 grid place-items-center" aria-hidden="true"><span className="w-2 h-2 rounded-full bg-[#F59E0B]" /></span>{c.followUp}</li>

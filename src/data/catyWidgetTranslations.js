@@ -296,7 +296,7 @@ export const translations = {
       docs: 'Documentation',
       careers: 'Careers',
       licensing: 'Licensing',
-      copyright: '© 2026 PayAi-X FZE. All rights reserved.'
+      copyright: '© 2026 PAYAI-X S.R.L.. All rights reserved.'
     }
   },
   ro: {
@@ -595,7 +595,7 @@ export const translations = {
       docs: 'Documentație',
       careers: 'Cariere',
       licensing: 'Licențiere',
-      copyright: '© 2026 PayAi-X FZE. Toate drepturile rezervate.'
+      copyright: '© 2026 PAYAI-X S.R.L.. Toate drepturile rezervate.'
     }
   },
   es: {
@@ -894,7 +894,7 @@ export const translations = {
       docs: 'Documentación',
       careers: 'Carreras',
       licensing: 'Licencias',
-      copyright: '© 2026 PayAi-X FZE. Todos los derechos reservados.'
+      copyright: '© 2026 PAYAI-X S.R.L.. Todos los derechos reservados.'
     }
   },
   pt: {
@@ -1169,7 +1169,7 @@ export const translations = {
       docs: 'Documentação',
       careers: 'Carreiras',
       licensing: 'Licenciamento',
-      copyright: '© 2026 PayAi-X FZE. Todos os direitos reservados.'
+      copyright: '© 2026 PAYAI-X S.R.L.. Todos os direitos reservados.'
     }
   },
   fr: {
@@ -1444,7 +1444,7 @@ export const translations = {
       docs: 'Documentation',
       careers: 'Carrières',
       licensing: 'Licences',
-      copyright: '© 2026 PayAi-X FZE. Tous droits réservés.'
+      copyright: '© 2026 PAYAI-X S.R.L.. Tous droits réservés.'
     }
   }
 }

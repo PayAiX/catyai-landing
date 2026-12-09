@@ -76,7 +76,7 @@ const T = {
     ],
     liveLabel: 'Live',
     liveMeta: '45 tools active · Verified data',
-    trustText: 'Built with Anthropic technology · PayAi-X FZE',
+    trustText: 'Built with Anthropic technology · PAYAI-X S.R.L.',
   },
   ro: {
     meta: {
@@ -145,7 +145,7 @@ const T = {
     ],
     liveLabel: 'Live',
     liveMeta: '45 unelte active · Date verificate',
-    trustText: 'Construit cu tehnologie Anthropic · PayAi-X FZE',
+    trustText: 'Construit cu tehnologie Anthropic · PAYAI-X S.R.L.',
   },
   fr: {
     badge1: 'Serveur MCP',
@@ -209,7 +209,7 @@ const T = {
     ],
     liveLabel: 'Live',
     liveMeta: '45 outils actifs · Données vérifiées',
-    trustText: 'Construit avec technologie Anthropic · PayAi-X FZE',
+    trustText: 'Construit avec technologie Anthropic · PAYAI-X S.R.L.',
   },
   es: {
     badge1: 'Servidor MCP',
@@ -273,7 +273,7 @@ const T = {
     ],
     liveLabel: 'Live',
     liveMeta: '45 herramientas activas · Datos verificados',
-    trustText: 'Construido con tecnología Anthropic · PayAi-X FZE',
+    trustText: 'Construido con tecnología Anthropic · PAYAI-X S.R.L.',
   },
   de: {
     badge1: 'MCP Server',
@@ -337,7 +337,7 @@ const T = {
     ],
     liveLabel: 'Live',
     liveMeta: '45 Tools aktiv · Verifizierte Daten',
-    trustText: 'Gebaut mit Anthropic-Technologie · PayAi-X FZE',
+    trustText: 'Gebaut mit Anthropic-Technologie · PAYAI-X S.R.L.',
   },
   pt: {
     badge1: 'Servidor MCP',
@@ -401,7 +401,7 @@ const T = {
     ],
     liveLabel: 'Live',
     liveMeta: '45 ferramentas ativas · Dados verificados',
-    trustText: 'Construído com tecnologia Anthropic · PayAi-X FZE',
+    trustText: 'Construído com tecnologia Anthropic · PAYAI-X S.R.L.',
   },
 }
 
@@ -440,7 +440,7 @@ const SOFTWARE_SCHEMA = {
     { '@type': 'Offer', price: '599', priceCurrency: 'EUR', name: 'Studio' },
     { '@type': 'Offer', price: '1499', priceCurrency: 'EUR', name: 'Enterprise' },
   ],
-  provider: { '@type': 'Organization', name: 'PayAi-X FZE', url: 'https://catyai.io' },
+  provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
 // `locale` vine din rută: /ro/mcp → 'ro' (fixat de URL, nu de localStorage).

@@ -27,8 +27,12 @@ export default function Investors() {
   return (
     <div className="inv-page">
       <Helmet>
-        <title>Investor Relations — PayAi-X FZE</title>
-        <meta name="description" content="PayAi-X FZE is defining the Zero-Trust standard for the AI economy. Investor materials are available on request." />
+        <title>Investor Relations — PayAi-X</title>
+        <meta name="description" content="PayAi-X is defining the Zero-Trust standard for the AI economy. Investor materials are available on request." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta property="og:title" content="Investor Relations — PayAi-X" />
+        <meta property="og:description" content="PayAi-X is defining the Zero-Trust standard for the AI economy. Investor materials are available on request." />
+        <meta property="og:image" content="https://catyai.io/og-image.png" />
       </Helmet>
       <style dangerouslySetInnerHTML={{ __html: investorsCss }} />
 
@@ -40,7 +44,7 @@ export default function Investors() {
           <div className="inline-flex items-center justify-center mb-6">
             <span className="inv-section-tag justify-center">
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#C8A165', display: 'inline-block', boxShadow: '0 0 8px #C8A165' }} />
-              PayAi-X FZE
+              PayAi-X
             </span>
           </div>
           <h1 className="inv-heading text-5xl md:text-7xl mb-6">
@@ -72,7 +76,7 @@ export default function Investors() {
           <div className="inv-section-tag">02 / The Moat</div>
           <h2 className="text-2xl font-bold text-white mb-4">Verified Business Data</h2>
           <p className="text-slate-400 leading-relaxed mb-6">
-            PayAi-X FZE is not an "AI wrapper." We build trust infrastructure for AI commerce. CatyAI is a proprietary platform designed around three outcomes:
+            PayAi-X is not an "AI wrapper." We build trust infrastructure for AI commerce. CatyAI is a proprietary platform designed around three outcomes:
           </p>
           <ul className="space-y-3 text-slate-300">
             <li className="flex items-start gap-3">
@@ -95,7 +99,7 @@ export default function Investors() {
           <div className="inv-section-tag">03 / Corporate Governance</div>
           <h2 className="text-2xl font-bold text-white mb-4">Global Operations</h2>
           <p className="text-slate-400 leading-relaxed mb-4">
-            PayAi-X FZE operates with a scalable legal and operational architecture prepared for global capital markets:
+            PayAi-X operates with a scalable legal and operational architecture prepared for global capital markets:
           </p>
           <div className="grid md:grid-cols-2 gap-6 mt-6">
             <div className="border-l-2 border-[rgba(200,161,101,0.3)] pl-4">
@@ -115,12 +119,12 @@ export default function Investors() {
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-white mb-4">Access the Data Room</h2>
           <p className="text-slate-400 mb-10">
-            PayAi-X FZE maintains a secure Data Room for institutional investors, Venture Capital funds, and strategic partners. Access is granted on request.
+            PayAi-X maintains a secure Data Room for institutional investors, Venture Capital funds, and strategic partners. Access is granted on request.
           </p>
 
           {/* Email Request Button */}
           <a
-            href="mailto:adrian@payai-x.com?subject=Data%20Room%20Access%20Request%20-%20PayAi-X%20FZE&body=Hello%20Adrian%2C%0A%0AI%20would%20like%20to%20request%20access%20to%20the%20PayAi-X%20FZE%20full%20Data%20Room.%20Please%20find%20my%20details%20below%3A%0A%0A---%0AName%3A%20%0ACompany%2FFund%3A%20%0ARole%3A%20%0ALinkedIn%20Profile%3A%20%0A---%0A%0AThank%20you."
+            href="mailto:adrian@payai-x.com?subject=Data%20Room%20Access%20Request%20-%20PayAi-X&body=Hello%20Adrian%2C%0A%0AI%20would%20like%20to%20request%20access%20to%20the%20PayAi-X%20full%20Data%20Room.%20Please%20find%20my%20details%20below%3A%0A%0A---%0AName%3A%20%0ACompany%2FFund%3A%20%0ARole%3A%20%0ALinkedIn%20Profile%3A%20%0A---%0A%0AThank%20you."
             className="pr-kit-btn"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>

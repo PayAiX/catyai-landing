@@ -8,7 +8,7 @@ const jsonLd = {
   description: 'White-label AI Sales Agent for your agency clients — functional in 24 hours. Multi-widget, custom branding, exportable analytics.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
   availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/agentii-marketing', serviceType: 'AI Agency White-Label Solution' },
-  provider: { '@type': 'Organization', name: 'PayAi-X FZE', url: 'https://catyai.io' },
+  provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
 const T = {

@@ -6,7 +6,7 @@
 export const LOOP = [
   { id: 'signals', name: 'Date', ro: 'Produse, comenzi, cerere', out: 'O imagine completă a catalogului și a vânzărilor, cu sursa fiecărei cifre.' },
   { id: 'intel', name: 'Context', ro: 'Produs și piață', out: 'Știi ce produse au cerere și unde ești competitiv.' },
-  { id: 'econ', name: 'Economie', ro: 'Profit real', out: 'Vezi ce rămâne după cost, livrare, retururi și publicitate.' },
+  { id: 'econ', name: 'Economie', ro: 'Profit real', out: 'Vezi ce rămâne după cost, livrare, retururi și publicitate, când costurile sunt confirmate.' },
   { id: 'decision', name: 'Recomandare', ro: 'Ce faci mai departe', out: 'O recomandare explicată: unde investești și ce oprești.' },
   { id: 'guard', name: 'GUARD', ro: 'Protecție', out: 'Nicio schimbare de buget fără aprobarea ta.' },
   { id: 'exec', name: 'Execuție', ro: 'Aplicare aprobată', out: 'Doar acțiunile aprobate ajung în canale, cu istoric complet.' },
@@ -40,7 +40,7 @@ export const PROVENANCE = {
 export const LOOP_EN = [
   { id: 'signals', name: 'Data', ro: 'Products, orders, demand', out: 'A complete view of your catalog and sales, with the source of every figure.' },
   { id: 'intel', name: 'Context', ro: 'Product and market', out: 'You know which products are in demand and where you are competitive.' },
-  { id: 'econ', name: 'Economics', ro: 'Real profit', out: 'See what is left after cost of goods, delivery, returns and advertising.' },
+  { id: 'econ', name: 'Economics', ro: 'Real profit', out: 'See what is left after cost of goods, delivery, returns and advertising, once costs are confirmed.' },
   { id: 'decision', name: 'Recommendation', ro: 'What to do next', out: 'An explained recommendation: where to invest and what to stop.' },
   { id: 'guard', name: 'GUARD', ro: 'Protection', out: 'No budget change without your approval.' },
   { id: 'exec', name: 'Execution', ro: 'Approved actions only', out: 'Only approved actions reach your channels, with a complete history.' },

@@ -97,7 +97,7 @@ export default function SocialCommerce() {
           })}
         </ul>
 
-        <p className="mt-6 text-[13px] leading-relaxed text-[#64748B]">{c.note}</p>
+        <p className="mt-6 text-[13px] leading-relaxed text-[#4E5A6D]">{c.note}</p>
       </div>
     </section>
   );

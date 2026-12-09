@@ -60,7 +60,7 @@ const translations = {
       terms: 'Terms of Service',
       gdpr: 'GDPR',
       licensing: 'Licensing',
-      copyright: 'CatyAI by PayAi-X FZE. All rights reserved.'
+      copyright: 'CatyAI by PAYAI-X S.R.L.. All rights reserved.'
     }
   },
   ro: {
@@ -111,7 +111,7 @@ const translations = {
       terms: 'Termeni și Condiții',
       gdpr: 'GDPR',
       licensing: 'Licențiere',
-      copyright: 'CatyAI de PayAi-X FZE. Toate drepturile rezervate.'
+      copyright: 'CatyAI de PAYAI-X S.R.L.. Toate drepturile rezervate.'
     }
   },
   es: {
@@ -161,7 +161,7 @@ const translations = {
       terms: 'Términos de Servicio',
       gdpr: 'GDPR',
       licensing: 'Licencias',
-      copyright: 'CatyAI por PayAi-X FZE. Todos los derechos reservados.'
+      copyright: 'CatyAI por PAYAI-X S.R.L.. Todos los derechos reservados.'
     }
   },
   pt: {
@@ -211,7 +211,7 @@ const translations = {
       terms: 'Termos de Serviço',
       gdpr: 'GDPR',
       licensing: 'Licenciamento',
-      copyright: 'CatyAI por PayAi-X FZE. Todos os direitos reservados.'
+      copyright: 'CatyAI por PAYAI-X S.R.L.. Todos os direitos reservados.'
     }
   },
   fr: {
@@ -261,7 +261,7 @@ const translations = {
       terms: 'Conditions d\'utilisation',
       gdpr: 'RGPD',
       licensing: 'Licences',
-      copyright: 'CatyAI par PayAi-X FZE. Tous droits réservés.'
+      copyright: 'CatyAI par PAYAI-X S.R.L.. Tous droits réservés.'
     }
   }
 }

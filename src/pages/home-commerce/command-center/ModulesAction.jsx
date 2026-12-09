@@ -172,7 +172,7 @@ export function MarketModule() {
         <div className="flex flex-col md:flex-row md:items-center gap-5">
           <ProductPhoto p={MARKET.photo} className="w-24 h-24" />
           <div className="flex-1 min-w-0">
-            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/45">{c.offersTitle}</p>
+            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">{c.offersTitle}</p>
             <p className="mt-1 text-[20px] font-bold text-white">{tr(MARKET, 'product', locale)}</p>
           </div>
           <div className="grid grid-cols-3 gap-6">
@@ -193,7 +193,7 @@ export function MarketModule() {
         </div>
         <table className="w-full text-[14px]">
           <caption className="sr-only">{c.tableCaption}</caption>
-          <thead><tr className="text-left text-[12px] uppercase tracking-[0.12em] text-white/45"><th scope="col" className="pb-2 font-bold">{c.cols[0]}</th><th scope="col" className="pb-2 font-bold text-right">{c.cols[1]}</th><th scope="col" className="pb-2 font-bold text-right">{c.cols[2]}</th><th scope="col" className="pb-2 font-bold text-right">{c.cols[3]}</th></tr></thead>
+          <thead><tr className="text-left text-[12px] uppercase tracking-[0.12em] text-white/60"><th scope="col" className="pb-2 font-bold">{c.cols[0]}</th><th scope="col" className="pb-2 font-bold text-right">{c.cols[1]}</th><th scope="col" className="pb-2 font-bold text-right">{c.cols[2]}</th><th scope="col" className="pb-2 font-bold text-right">{c.cols[3]}</th></tr></thead>
           <tbody>
             {sorted.map((o) => (
               <tr key={o.name} className={`border-t border-white/10 ${o.you ? 'text-[#FFB26B] font-semibold' : 'text-white/85'}`}>
@@ -226,7 +226,7 @@ export function DecisionModule() {
           {FLOW.map((f, k) => (
             <li key={f} className="flex items-center gap-2">
               <span className={`rounded-full px-3 py-1 text-[12.5px] font-semibold ${k < 3 ? 'bg-white text-[#0B1930]' : k === 3 ? 'bg-[#FF7900] text-[#0B1930]' : 'bg-white/10 text-white/60'}`}>{f}</span>
-              {k < FLOW.length - 1 && <ArrowRight className="w-3.5 h-3.5 text-white/35" aria-hidden="true" />}
+              {k < FLOW.length - 1 && <ArrowRight className="w-3.5 h-3.5 text-white/60" aria-hidden="true" />}
             </li>
           ))}
         </ol>

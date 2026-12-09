@@ -27,7 +27,7 @@ const translations = {
     },
     team: {
       title: 'The Team',
-      text: 'We are a small, dedicated team of AI engineers, designers, and customer success specialists based in Dubai, UAE. We are backed by PayAi-X FZE and committed to building the best AI chatbot platform for businesses.'
+      text: 'We are a small, dedicated team of AI engineers, designers, and customer success specialists based in Romania. CatyAI is operated by PAYAI-X S.R.L. and we are committed to building the best AI chatbot platform for businesses.'
     },
     contact: {
       title: 'Get in Touch',
@@ -60,7 +60,7 @@ const translations = {
     },
     team: {
       title: 'Echipa',
-      text: 'Suntem o echipa mica si dedicata de ingineri AI, designeri si specialisti in succes clienti, cu sediul in Dubai, UAE. Suntem sustinuti de PayAi-X FZE si dedicati construirii celei mai bune platforme de chatbot AI pentru afaceri.'
+      text: 'Suntem o echipa mica si dedicata de ingineri AI, designeri si specialisti in succes clienti, din Romania. CatyAI este operat de PAYAI-X S.R.L. si suntem dedicati construirii celei mai bune platforme de chatbot AI pentru afaceri.'
     },
     contact: {
       title: 'Contacteaza-ne',
@@ -93,7 +93,7 @@ const translations = {
     },
     team: {
       title: 'El Equipo',
-      text: 'Somos un equipo pequeno y dedicado de ingenieros de IA, disenadores y especialistas en exito del cliente con sede en Dubai, EAU. Estamos respaldados por PayAi-X FZE y comprometidos a construir la mejor plataforma de chatbot IA para negocios.'
+      text: 'Somos un equipo pequeno y dedicado de ingenieros de IA, disenadores y especialistas en exito del cliente en Rumania. CatyAI es operado por PAYAI-X S.R.L. y estamos comprometidos a construir la mejor plataforma de chatbot IA para negocios.'
     },
     contact: {
       title: 'Contactanos',
@@ -126,7 +126,7 @@ const translations = {
     },
     team: {
       title: 'A Equipe',
-      text: 'Somos uma equipe pequena e dedicada de engenheiros de IA, designers e especialistas em sucesso do cliente com sede em Dubai, EAU. Somos apoiados pela PayAi-X FZE e comprometidos em construir a melhor plataforma de chatbot IA para negocios.'
+      text: 'Somos uma equipe pequena e dedicada de engenheiros de IA, designers e especialistas em sucesso do cliente na Romenia. A CatyAI e operada pela PAYAI-X S.R.L. e estamos comprometidos em construir a melhor plataforma de chatbot IA para negocios.'
     },
     contact: {
       title: 'Entre em Contato',
@@ -159,7 +159,7 @@ const translations = {
     },
     team: {
       title: 'L\'Equipe',
-      text: 'Nous sommes une petite equipe dediee d\'ingenieurs IA, de designers et de specialistes du succes client basee a Dubai, EAU. Nous sommes soutenus par PayAi-X FZE et engages a construire la meilleure plateforme de chatbot IA pour les entreprises.'
+      text: 'Nous sommes une petite equipe dediee d\'ingenieurs IA, de designers et de specialistes du succes client basee en Roumanie. CatyAI est exploite par PAYAI-X S.R.L. et nous sommes engages a construire la meilleure plateforme de chatbot IA pour les entreprises.'
     },
     contact: {
       title: 'Contactez-nous',

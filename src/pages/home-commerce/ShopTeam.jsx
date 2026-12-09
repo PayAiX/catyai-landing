@@ -23,7 +23,7 @@ const TEAM = [
     name: 'Bogdan Manea',
     initials: 'BM',
     id: 'ms',
-    linkedin: 'https://www.linkedin.com/in/bogdan-manea-75b8889',
+    linkedin: 'https://www.linkedin.com/in/bogdan-manea-75b8889/',
     photo: '/images/team/bogdan-manea',
   },
 ];
@@ -76,7 +76,7 @@ export function Team() {
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
         <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-7">
-            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">Leadership</p>
+            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">Leadership</p>
             <h2 id="cc-team" className="cc-display text-[40px] md:text-[56px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{c.title}</h2>
           </div>
           <p className="lg:col-span-5 text-[17px] md:text-[18px] leading-relaxed text-[#475569]">{c.lead}</p>

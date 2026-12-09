@@ -59,12 +59,12 @@ const techArticleSchema = {
     "@type": "Person",
     "name": "Ioan Adrian Vitan",
     "jobTitle": "Founder",
-    "affiliation": { "@type": "Organization", "name": "PayAi-X FZE" },
+    "affiliation": { "@type": "Organization", "name": "PAYAI-X S.R.L." },
     "sameAs": ["https://www.linkedin.com/in/adrian-vitan-lopes-35525a13/"]
   },
   "publisher": {
     "@type": "Organization",
-    "name": "PayAi-X FZE",
+    "name": "PAYAI-X S.R.L.",
     "logo": { "@type": "ImageObject", "url": "https://catyai.io/logo.png" }
   },
   "mainEntityOfPage": {
@@ -99,7 +99,7 @@ const techArticleSchema = {
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "PayAi-X FZE",
+  "name": "PAYAI-X S.R.L.",
   "url": "https://catyai.io",
   "logo": "https://catyai.io/logo.png",
   "founder": { "@type": "Person", "name": "Ioan Adrian Vitan" },
@@ -150,7 +150,7 @@ export default function ZeroTrustAiAdsEn() {
               <div className="eyebrow">CatyAI Research · May 2026</div>
               <h1>The Zero-Trust Future of AI Advertising</h1>
               <p className="lede">If AI can't read your site, you don't exist. If AI invents your prices, you're liable. OpenAI's programmatic Ads Manager turned conversational AI into a transactional engine — and exposed every platform to a billion-dollar commercial hallucination liability. The cryptographic infrastructure to make AI ads legally defensible already exists. It is signing every CatyAI response in production today.</p>
-              <div className="meta-line">By <a href="https://www.linkedin.com/in/adrian-vitan-lopes-35525a13/" rel="author">Ioan Adrian Vitan</a> · Founder, PayAi-X FZE · Published May 7, 2026 · 12 min read</div>
+              <div className="meta-line">By <a href="https://www.linkedin.com/in/adrian-vitan-lopes-35525a13/" rel="author">Ioan Adrian Vitan</a> · Founder, PayAi-X · Published May 7, 2026 · 12 min read</div>
               <div className="press">
                 <span>Earlier coverage:</span>
                 <a href="https://start-up.ro/cum-incearca-o-companie-romaneasca-sa-rezolve-criza-de-incredere-a-inteligentei-artificiale-prin-semnaturi-criptografice/" rel="noopener noreferrer" target="_blank">start-up.ro · 5 May 2026</a>
@@ -211,8 +211,8 @@ export default function ZeroTrustAiAdsEn() {
             </section>
 
             <footer className="research-footer">
-              <p><strong>About PayAi-X FZE.</strong> Headquartered in Dubai, UAE, with development hubs in Romania. Founder: Ioan Adrian Vitan. CatyAI brings verifiable commercial data to live merchant traffic.</p>
-              <p style={{ marginTop: '24px' }}>© 2026 PayAi-X FZE. This page contains no tracking. Machine-readable.</p>
+              <p><strong>About PayAi-X.</strong> CatyAI is operated by PAYAI-X S.R.L., Romania. Founder: Ioan Adrian Vitan. CatyAI brings verifiable commercial data to live merchant traffic.</p>
+              <p style={{ marginTop: '24px' }}>© 2026 PAYAI-X S.R.L. This page contains no tracking. Machine-readable.</p>
             </footer>
           </article>
         </main>

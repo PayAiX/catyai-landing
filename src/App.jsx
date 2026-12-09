@@ -108,14 +108,6 @@ const translations = {
       msg3: "Book! 🎉",
       msg4: "Confirmed! 😊"
     },
-    problem: {
-      title: "You're Losing Customers Every Day",
-      stats: [
-        { value: '40%', label: 'of messages come after hours' },
-        { value: '67%', label: 'leave if no reply in 1 hour' },
-        { value: '€0', label: 'revenue from missed leads' }
-      ]
-    },
     solution: {
       badge: 'THE SOLUTION',
       title1: 'This Is Not a Chatbot.',
@@ -185,7 +177,7 @@ const translations = {
       titleHighlight: '5 Minutes',
       subtitle: 'No app to install. No complex setup. Just connect and go.',
       step1Title: 'Scan QR Code',
-      step1Desc: 'Connects your WhatsApp number instantly. Like WhatsApp Web.',
+      step1Desc: 'Connect your WhatsApp number by scanning a QR code.',
       step2Title: 'Tell CatyAI About Your Business',
       step2Desc: 'Services, prices, hours, team. CatyAI learns in minutes.',
       step3Title: 'CatyAI Takes Over',
@@ -233,9 +225,9 @@ const translations = {
       q1: 'Is it really free?',
       a1: 'Yes. 100 sessions per month, forever. No credit card required.',
       q2: 'How does it connect to my WhatsApp?',
-      a2: 'Scan a QR code, like WhatsApp Web. Uses your existing business number. Takes 2 minutes.',
+      a2: 'Scan a QR code. Uses your existing business number. Takes 2 minutes.',
       q3: 'Will customers know it\'s AI?',
-      a3: 'Only if you want them to. CatyAI responds as your business, with your style.',
+      a3: 'Yes. The assistant introduces itself as an AI assistant, and customers can ask for a person at any time.',
       q4: 'What if CatyAI can\'t answer a question?',
       a4: 'It forwards the conversation to you with full context. You take over seamlessly.',
       q5: 'Is my data safe?',
@@ -265,21 +257,9 @@ const translations = {
       docs: 'Documentation',
       dashboard: 'Dashboard',
       feedAudit: 'Free feed audit',
-      copyright: 'PayAi-X FZE (Caty.AI). All rights reserved.'
+      copyright: 'PAYAI-X S.R.L. (Caty.AI). All rights reserved.'
     },
     floatingIndicator: 'Try me!',
-    realitatea: {
-      title: 'Your Website Is Dead. You Just Haven\'t Buried It Yet.',
-      subtitle: 'Something no marketing agency, no web designer, and no Google Ads consultant will ever tell you.',
-      paragraph: 'In 2025, something unprecedented happened. Google search traffic to websites dropped by 33% globally. Not a small dip — a third of all traffic, gone.',
-      stat1Label: 'Google search traffic dropped globally in 2025',
-      stat2Label: 'of searches end without a single click',
-      stat3Label: 'Google Ads CTR — crashed from 11% in one month',
-      bullet1: 'Organic click-through rates dropped 61% on queries where AI Overviews appear.',
-      bullet2: 'Publishers lost 38% of their Google referral traffic year-over-year.',
-      bullet3: 'HubSpot — one of the best SEO teams in the world — lost nearly half their organic traffic.',
-      closing: 'AI is the new storefront. WhatsApp is the new channel. A QR code replaces a €5,000 website.'
-    },
     products3: {
       title: 'One AI.',
       titleHighlight: 'Four products.',
@@ -323,7 +303,7 @@ const translations = {
       titleHighlight: '2 minutes',
       subtitle: 'No installation. No code. No waiting.',
       steps: [
-        { number: '01', title: 'Scan QR', desc: 'Like WhatsApp Web. 30 seconds.', icon: '📱' },
+        { number: '01', title: 'Scan QR', desc: 'Connect your number with a QR code. 30 seconds.', icon: '📱' },
         { number: '02', title: 'Connect WhatsApp', desc: 'Use your existing number.', icon: '💬' },
         { number: '03', title: 'Tell about your business', desc: 'Services, prices, schedule.', icon: '📝' },
         { number: '04', title: 'Start selling', desc: 'CatyAI takes over.', icon: '🚀' }
@@ -356,7 +336,6 @@ const translations = {
       title: 'What our',
       titleHighlight: 'clients say',
       subtitle: 'Companies from Romania using CatyAI to increase conversions and automate customer support.',
-      trustBadge: '6+ active companies',
       metric1: 'more leads',
       metric2: 'conversion',
       metric3: 'less response time',
@@ -400,14 +379,6 @@ const translations = {
       msg2: "Da! 3 locuri ✓",
       msg3: "Rezerv! 🎉",
       msg4: "Confirmat! 😊"
-    },
-    problem: {
-      title: 'Pierzi Clienți în Fiecare Zi',
-      stats: [
-        { value: '40%', label: 'din mesaje vin după program' },
-        { value: '67%', label: 'pleacă dacă nu răspunzi în 1h' },
-        { value: '€0', label: 'venit din lead-uri pierdute' }
-      ]
     },
     solution: {
       badge: 'SOLUȚIA',
@@ -478,7 +449,7 @@ const translations = {
       titleHighlight: '5 Minute',
       subtitle: 'Nicio aplicație de instalat. Nicio configurare complicată. Conectezi și gata.',
       step1Title: 'Scanezi Codul QR',
-      step1Desc: 'Îți conectează numărul de WhatsApp instant. Ca WhatsApp Web.',
+      step1Desc: 'Conectezi numărul scanând un cod QR.',
       step2Title: 'Spui CatyAI Despre Afacerea Ta',
       step2Desc: 'Servicii, prețuri, orar, echipă. CatyAI învață în câteva minute.',
       step3Title: 'CatyAI Preia Controlul',
@@ -526,9 +497,9 @@ const translations = {
       q1: 'Este cu adevărat gratuit?',
       a1: 'Da. 100 de sesiuni pe lună, pe viață. Fără card bancar.',
       q2: 'Cum se conectează la WhatsApp-ul meu?',
-      a2: 'Scanezi un cod QR, ca la WhatsApp Web. Folosește numărul tău de business existent. Durează 2 minute.',
+      a2: 'Scanezi un cod QR. Folosește numărul tău de business existent. Durează 2 minute.',
       q3: 'Vor ști clienții că e AI?',
-      a3: 'Doar dacă vrei tu. CatyAI răspunde ca afacerea ta, cu stilul tău.',
+      a3: 'Da. Asistentul se prezintă ca asistent AI, iar clientul poate cere oricând un om.',
       q4: 'Ce se întâmplă dacă CatyAI nu poate răspunde?',
       a4: 'Îți redirecționează conversația cu tot contextul. Preiei controlul fără probleme.',
       q5: 'Datele mele sunt în siguranță?',
@@ -558,21 +529,9 @@ const translations = {
       docs: 'Documentație',
       dashboard: 'Dashboard',
       feedAudit: 'Audit feed gratuit',
-      copyright: 'PayAi-X FZE (Caty.AI). Toate drepturile rezervate.'
+      copyright: 'PAYAI-X S.R.L. (Caty.AI). Toate drepturile rezervate.'
     },
     floatingIndicator: 'Încearcă-mă!',
-    realitatea: {
-      title: 'Site-ul Tău E Mort. Doar Nu L-ai Îngropat Încă.',
-      subtitle: 'Ceva ce nicio agenție de marketing, niciun web designer și niciun consultant Google Ads nu îți va spune vreodată.',
-      paragraph: 'În 2025, s-a întâmplat ceva fără precedent. Traficul de căutare Google către site-uri web a scăzut cu 33% la nivel global. Nu o scădere mică — o treime din tot traficul, dispărut.',
-      stat1Label: 'Traficul de căutare Google a scăzut global în 2025',
-      stat2Label: 'din căutări se termină fără niciun click',
-      stat3Label: 'CTR Google Ads — prăbușit de la 11% într-o lună',
-      bullet1: 'Rata de click organic a scăzut cu 61% pentru interogările unde apar AI Overviews.',
-      bullet2: 'Publisherii au pierdut 38% din traficul de referință Google de la an la an.',
-      bullet3: 'HubSpot — una dintre cele mai bune echipe SEO din lume — a pierdut aproape jumătate din traficul organic.',
-      closing: 'AI este noua vitrină. WhatsApp este noul canal. Un cod QR înlocuiește un site de €5,000.'
-    },
     products3: {
       title: 'Un singur AI.',
       titleHighlight: 'Patru produse.',
@@ -616,7 +575,7 @@ const translations = {
       titleHighlight: '2 minute',
       subtitle: 'Fără instalare. Fără cod. Fără așteptare.',
       steps: [
-        { number: '01', title: 'Scanează QR', desc: 'Ca WhatsApp Web. 30 secunde.', icon: '📱' },
+        { number: '01', title: 'Scanează QR', desc: 'Conectezi numărul cu un cod QR. 30 de secunde.', icon: '📱' },
         { number: '02', title: 'Conectează WhatsApp', desc: 'Folosește numărul tău existent.', icon: '💬' },
         { number: '03', title: 'Spune-i despre afacere', desc: 'Servicii, prețuri, program.', icon: '📝' },
         { number: '04', title: 'Începe să vinzi', desc: 'CatyAI preia controlul.', icon: '🚀' }
@@ -649,7 +608,6 @@ const translations = {
       title: 'Ce spun',
       titleHighlight: 'clienții noștri',
       subtitle: 'Companii din România care folosesc CatyAI pentru a crește conversiile și a automatiza suportul clienți.',
-      trustBadge: '6+ companii active',
       metric1: 'mai multe lead-uri',
       metric2: 'conversie',
       metric3: 'timp răspuns redus',
@@ -693,14 +651,6 @@ const translations = {
       msg2: "¡Sí! 3 horarios ✓",
       msg3: "¡Reservar! 🎉",
       msg4: "¡Confirmado! 😊"
-    },
-    problem: {
-      title: 'Pierdes Clientes Cada Día',
-      stats: [
-        { value: '40%', label: 'de mensajes llegan fuera de horario' },
-        { value: '67%', label: 'se van si no respondes en 1h' },
-        { value: '€0', label: 'ingresos de leads perdidos' }
-      ]
     },
     solution: {
       badge: 'LA SOLUCIÓN',
@@ -771,7 +721,7 @@ const translations = {
       titleHighlight: '5 Minutos',
       subtitle: 'Sin app que instalar. Sin configuración compleja. Solo conecta y listo.',
       step1Title: 'Escanea el Código QR',
-      step1Desc: 'Conecta tu número de WhatsApp al instante. Como WhatsApp Web.',
+      step1Desc: 'Conectas tu número escaneando un código QR.',
       step2Title: 'Cuéntale a CatyAI Sobre Tu Negocio',
       step2Desc: 'Servicios, precios, horarios, equipo. CatyAI aprende en minutos.',
       step3Title: 'CatyAI Toma el Control',
@@ -819,9 +769,9 @@ const translations = {
       q1: '¿Es realmente gratis?',
       a1: 'Sí. 100 sesiones al mes, para siempre. Sin tarjeta de crédito.',
       q2: '¿Cómo se conecta a mi WhatsApp?',
-      a2: 'Escaneas un código QR, como WhatsApp Web. Usa tu número de negocio existente. Tarda 2 minutos.',
+      a2: 'Escaneas un código QR. Usa tu número de negocio existente. Tarda 2 minutos.',
       q3: '¿Sabrán los clientes que es IA?',
-      a3: 'Solo si tú quieres. CatyAI responde como tu negocio, con tu estilo.',
+      a3: 'Sí. El asistente se presenta como asistente de IA y el cliente puede pedir hablar con una persona en cualquier momento.',
       q4: '¿Qué pasa si CatyAI no puede responder?',
       a4: 'Te reenvía la conversación con todo el contexto. Tomas el control sin problemas.',
       q5: '¿Mis datos están seguros?',
@@ -851,21 +801,9 @@ const translations = {
       docs: 'Documentación',
       dashboard: 'Dashboard',
       feedAudit: 'Auditoría de feed gratuita',
-      copyright: 'PayAi-X FZE (Caty.AI). Todos los derechos reservados.'
+      copyright: 'PAYAI-X S.R.L. (Caty.AI). Todos los derechos reservados.'
     },
     floatingIndicator: '¡Pruébame!',
-    realitatea: {
-      title: 'Tu Sitio Web Está Muerto. Solo No Lo Has Enterrado Todavía.',
-      subtitle: 'Algo que ninguna agencia de marketing, ningún diseñador web y ningún consultor de Google Ads te dirá jamás.',
-      paragraph: 'En 2025, sucedió algo sin precedentes. El tráfico de búsqueda de Google a sitios web cayó un 33% a nivel mundial. No una pequeña caída — un tercio de todo el tráfico, desaparecido.',
-      stat1Label: 'El tráfico de búsqueda de Google cayó globalmente en 2025',
-      stat2Label: 'de las búsquedas terminan sin un solo clic',
-      stat3Label: 'CTR de Google Ads — se desplomó del 11% en un mes',
-      bullet1: 'Las tasas de clics orgánicos cayeron un 61% en consultas donde aparecen AI Overviews.',
-      bullet2: 'Los editores perdieron el 38% de su tráfico de referencia de Google año tras año.',
-      bullet3: 'HubSpot — uno de los mejores equipos de SEO del mundo — perdió casi la mitad de su tráfico orgánico.',
-      closing: 'La IA es el nuevo escaparate. WhatsApp es el nuevo canal. Un código QR reemplaza un sitio web de €5,000.'
-    },
     products3: {
       title: 'Una IA.',
       titleHighlight: 'Cuatro productos.',
@@ -909,7 +847,7 @@ const translations = {
       titleHighlight: '2 minutos',
       subtitle: 'Sin instalación. Sin código. Sin esperas.',
       steps: [
-        { number: '01', title: 'Escanea QR', desc: 'Como WhatsApp Web. 30 segundos.', icon: '📱' },
+        { number: '01', title: 'Escanea QR', desc: 'Conectas tu número con un código QR. 30 segundos.', icon: '📱' },
         { number: '02', title: 'Conecta WhatsApp', desc: 'Usa tu número existente.', icon: '💬' },
         { number: '03', title: 'Cuéntale tu negocio', desc: 'Servicios, precios, horario.', icon: '📝' },
         { number: '04', title: 'Empieza a vender', desc: 'CatyAI toma el control.', icon: '🚀' }
@@ -942,7 +880,6 @@ const translations = {
       title: 'Lo que dicen',
       titleHighlight: 'nuestros clientes',
       subtitle: 'Empresas de Rumanía que usan CatyAI para aumentar conversiones y automatizar el soporte al cliente.',
-      trustBadge: '6+ empresas activas',
       metric1: 'más leads',
       metric2: 'conversión',
       metric3: 'menos tiempo de respuesta',
@@ -986,14 +923,6 @@ const translations = {
       msg2: "Sim! 3 horários ✓",
       msg3: "Reservar! 🎉",
       msg4: "Confirmado! 😊"
-    },
-    problem: {
-      title: 'Você Perde Clientes Todo Dia',
-      stats: [
-        { value: '40%', label: 'das mensagens chegam fora do horário' },
-        { value: '67%', label: 'vão embora sem resposta em 1h' },
-        { value: '€0', label: 'receita de leads perdidos' }
-      ]
     },
     solution: {
       badge: 'A SOLUÇÃO',
@@ -1064,7 +993,7 @@ const translations = {
       titleHighlight: '5 Minutos',
       subtitle: 'Nenhum app para instalar. Sem configuração complexa. Só conectar e pronto.',
       step1Title: 'Escaneie o Código QR',
-      step1Desc: 'Conecta seu número de WhatsApp instantaneamente. Como o WhatsApp Web.',
+      step1Desc: 'Você conecta seu número escaneando um código QR.',
       step2Title: 'Conte ao CatyAI Sobre Seu Negócio',
       step2Desc: 'Serviços, preços, horários, equipe. CatyAI aprende em minutos.',
       step3Title: 'CatyAI Assume o Controle',
@@ -1112,9 +1041,9 @@ const translations = {
       q1: 'É realmente grátis?',
       a1: 'Sim. 100 sessões por mês, para sempre. Sem cartão de crédito.',
       q2: 'Como se conecta ao meu WhatsApp?',
-      a2: 'Você escaneia um código QR, como o WhatsApp Web. Usa seu número de negócio existente. Leva 2 minutos.',
+      a2: 'Você escaneia um código QR. Usa seu número de negócio existente. Leva 2 minutos.',
       q3: 'Os clientes vão saber que é IA?',
-      a3: 'Só se você quiser. CatyAI responde como seu negócio, com seu estilo.',
+      a3: 'Sim. O assistente se apresenta como assistente de IA e o cliente pode pedir para falar com uma pessoa a qualquer momento.',
       q4: 'E se CatyAI não puder responder?',
       a4: 'Ela encaminha a conversa para você com todo o contexto. Você assume sem problemas.',
       q5: 'Meus dados estão seguros?',
@@ -1144,21 +1073,9 @@ const translations = {
       docs: 'Documentação',
       dashboard: 'Dashboard',
       feedAudit: 'Auditoria de feed gratuita',
-      copyright: 'PayAi-X FZE (Caty.AI). Todos os direitos reservados.'
+      copyright: 'PAYAI-X S.R.L. (Caty.AI). Todos os direitos reservados.'
     },
     floatingIndicator: 'Experimente!',
-    realitatea: {
-      title: 'Seu Site Está Morto. Você Só Não O Enterrou Ainda.',
-      subtitle: 'Algo que nenhuma agência de marketing, nenhum web designer e nenhum consultor de Google Ads jamais te dirá.',
-      paragraph: 'Em 2025, algo sem precedentes aconteceu. O tráfego de busca do Google para sites caiu 33% globalmente. Não uma pequena queda — um terço de todo o tráfego, desaparecido.',
-      stat1Label: 'O tráfego de busca do Google caiu globalmente em 2025',
-      stat2Label: 'das buscas terminam sem um único clique',
-      stat3Label: 'CTR do Google Ads — despencou de 11% em um mês',
-      bullet1: 'As taxas de cliques orgânicos caíram 61% em consultas onde aparecem AI Overviews.',
-      bullet2: 'Os editores perderam 38% do tráfego de referência do Google ano a ano.',
-      bullet3: 'HubSpot — uma das melhores equipes de SEO do mundo — perdeu quase metade do tráfego orgânico.',
-      closing: 'IA é a nova vitrine. WhatsApp é o novo canal. Um código QR substitui um site de €5.000.'
-    },
     products3: {
       title: 'Uma IA.',
       titleHighlight: 'Quatro produtos.',
@@ -1202,7 +1119,7 @@ const translations = {
       titleHighlight: '2 minutos',
       subtitle: 'Sem instalação. Sem código. Sem espera.',
       steps: [
-        { number: '01', title: 'Escaneie QR', desc: 'Como WhatsApp Web. 30 segundos.', icon: '📱' },
+        { number: '01', title: 'Escaneie QR', desc: 'Conecte seu número com um código QR. 30 segundos.', icon: '📱' },
         { number: '02', title: 'Conecte WhatsApp', desc: 'Use seu número existente.', icon: '💬' },
         { number: '03', title: 'Conte sobre o negócio', desc: 'Serviços, preços, horário.', icon: '📝' },
         { number: '04', title: 'Comece a vender', desc: 'CatyAI assume o controle.', icon: '🚀' }
@@ -1235,7 +1152,6 @@ const translations = {
       title: 'O que nossos',
       titleHighlight: 'clientes dizem',
       subtitle: 'Empresas da Romênia que usam CatyAI para aumentar conversões e automatizar o suporte ao cliente.',
-      trustBadge: '6+ empresas ativas',
       metric1: 'mais leads',
       metric2: 'conversão',
       metric3: 'menos tempo de resposta',
@@ -1279,14 +1195,6 @@ const translations = {
       msg2: "Oui ! 3 créneaux ✓",
       msg3: "Réserver ! 🎉",
       msg4: "Confirmé ! 😊"
-    },
-    problem: {
-      title: 'Vous Perdez des Clients Chaque Jour',
-      stats: [
-        { value: '40%', label: 'des messages arrivent hors horaires' },
-        { value: '67%', label: 'partent sans réponse en 1h' },
-        { value: '€0', label: 'revenus des leads perdus' }
-      ]
     },
     solution: {
       badge: 'LA SOLUTION',
@@ -1357,7 +1265,7 @@ const translations = {
       titleHighlight: '5 Minutes',
       subtitle: 'Aucune appli à installer. Pas de configuration complexe. Connectez et c\'est parti.',
       step1Title: 'Scannez le Code QR',
-      step1Desc: 'Connecte votre numéro WhatsApp instantanément. Comme WhatsApp Web.',
+      step1Desc: 'Vous connectez votre numéro en scannant un code QR.',
       step2Title: 'Présentez Votre Entreprise à CatyAI',
       step2Desc: 'Services, prix, horaires, équipe. CatyAI apprend en quelques minutes.',
       step3Title: 'CatyAI Prend le Relais',
@@ -1405,9 +1313,9 @@ const translations = {
       q1: 'Est-ce vraiment gratuit?',
       a1: 'Oui. 100 sessions par mois, pour toujours. Sans carte bancaire.',
       q2: 'Comment se connecte-t-il à mon WhatsApp?',
-      a2: 'Vous scannez un code QR, comme WhatsApp Web. Utilise votre numéro professionnel existant. Prend 2 minutes.',
+      a2: 'Vous scannez un code QR. Utilise votre numéro professionnel existant. Prend 2 minutes.',
       q3: 'Les clients sauront-ils que c\'est une IA?',
-      a3: 'Seulement si vous le souhaitez. CatyAI répond comme votre entreprise, avec votre style.',
+      a3: 'Oui. L’assistant se présente comme un assistant IA et le client peut demander à parler à une personne à tout moment.',
       q4: 'Que se passe-t-il si CatyAI ne peut pas répondre?',
       a4: 'Elle vous transfère la conversation avec tout le contexte. Vous prenez le relais sans problème.',
       q5: 'Mes données sont-elles sécurisées?',
@@ -1437,21 +1345,9 @@ const translations = {
       docs: 'Documentation',
       dashboard: 'Dashboard',
       feedAudit: 'Audit de flux gratuit',
-      copyright: 'PayAi-X FZE (Caty.AI). Tous droits réservés.'
+      copyright: 'PAYAI-X S.R.L. (Caty.AI). Tous droits réservés.'
     },
     floatingIndicator: 'Essayez-moi!',
-    realitatea: {
-      title: 'Votre Site Web Est Mort. Vous Ne L\'avez Pas Encore Enterré.',
-      subtitle: 'Quelque chose qu\'aucune agence marketing, aucun web designer et aucun consultant Google Ads ne vous dira jamais.',
-      paragraph: 'En 2025, quelque chose de sans précédent s\'est produit. Le trafic de recherche Google vers les sites web a chuté de 33% à l\'échelle mondiale. Pas une petite baisse — un tiers de tout le trafic, disparu.',
-      stat1Label: 'Le trafic de recherche Google a chuté globalement en 2025',
-      stat2Label: 'des recherches se terminent sans un seul clic',
-      stat3Label: 'CTR Google Ads — effondré de 11% en un mois',
-      bullet1: 'Les taux de clics organiques ont chuté de 61% sur les requêtes où apparaissent les AI Overviews.',
-      bullet2: 'Les éditeurs ont perdu 38% de leur trafic de référence Google d\'une année sur l\'autre.',
-      bullet3: 'HubSpot — l\'une des meilleures équipes SEO au monde — a perdu près de la moitié de son trafic organique.',
-      closing: 'L\'IA est la nouvelle vitrine. WhatsApp est le nouveau canal. Un code QR remplace un site web à 5 000€.'
-    },
     products3: {
       title: 'Une IA.',
       titleHighlight: 'Quatre produits.',
@@ -1495,7 +1391,7 @@ const translations = {
       titleHighlight: '2 minutes',
       subtitle: 'Sans installation. Sans code. Sans attente.',
       steps: [
-        { number: '01', title: 'Scannez QR', desc: 'Comme WhatsApp Web. 30 secondes.', icon: '📱' },
+        { number: '01', title: 'Scannez QR', desc: 'Connectez votre numéro avec un code QR. 30 secondes.', icon: '📱' },
         { number: '02', title: 'Connectez WhatsApp', desc: 'Utilisez votre numéro existant.', icon: '💬' },
         { number: '03', title: 'Parlez de votre entreprise', desc: 'Services, prix, horaires.', icon: '📝' },
         { number: '04', title: 'Commencez à vendre', desc: 'CatyAI prend le relais.', icon: '🚀' }
@@ -1520,7 +1416,6 @@ const translations = {
       title: 'Ce que disent',
       titleHighlight: 'nos clients',
       subtitle: 'Entreprises qui utilisent CatyAI pour augmenter les conversions et automatiser le support client.',
-      trustBadge: '6+ entreprises actives',
       metric1: 'plus de leads',
       metric2: 'conversion',
       metric3: 'temps de réponse réduit',
@@ -2043,28 +1938,6 @@ function Hero() {
 }
 
 
-// Problem Section
-function Problem() {
-  const { t } = useLanguage()
-  return (
-    <section className="relative -mt-16 pt-24 pb-16 px-4 sm:px-6 lg:px-8 bg-[#010A1F] z-20">
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-red-400 mb-12">
-          {t.problem.title}
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-6">
-          {t.problem.stats.map((stat, i) => (
-            <div key={i} className="bg-[#0A1628]/50 rounded-xl p-6 border border-red-500/20">
-              <div className="text-4xl md:text-5xl font-bold text-red-400 mb-2">{stat.value}</div>
-              <div className="text-gray-400 text-sm">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
 
 // Solution Section
 function Solution() {
@@ -2848,119 +2721,6 @@ function FloatingWidgetIndicator() {
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
       </svg>
     </div>
-  )
-}
-
-// SECTION 2: Realitatea - Your Website Is Dead
-function Realitatea() {
-  const { t } = useLanguage()
-  const [counts, setCounts] = useState({ google: 0, zero: 0, ctr: 0 })
-  const sectionRef = useRef(null)
-  const hasAnimated = useRef(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true
-          const duration = 2000
-          const steps = 60
-          const interval = duration / steps
-          let step = 0
-
-          const timer = setInterval(() => {
-            step++
-            const progress = step / steps
-            const eased = 1 - Math.pow(1 - progress, 3)
-
-            setCounts({
-              google: Math.round(33 * eased),
-              zero: Math.round(60 * eased),
-              ctr: Math.round(3 * eased)
-            })
-
-            if (step >= steps) clearInterval(timer)
-          }, interval)
-        }
-      },
-      { threshold: 0.3 }
-    )
-
-    if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <section ref={sectionRef} className="pt-0 pb-24 px-4 sm:px-6 lg:px-8 bg-[#010A1F]">
-      <div className="max-w-5xl mx-auto">
-        {/* Main Headline - Half white, half gold */}
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-6">
-          <span className="text-white">Your Website Is Dead.</span>{' '}
-          <span className="text-gold">You Just Haven't Buried It Yet.</span>
-        </h2>
-
-        {/* Italic Subtext */}
-        <p className="text-center text-lg md:text-xl italic mb-10 max-w-3xl mx-auto" style={{ color: '#A1A1AA' }}>
-          {t.realitatea.subtitle}
-        </p>
-
-        {/* Paragraph */}
-        <p className="text-white text-lg md:text-xl text-center mb-16 max-w-4xl mx-auto leading-relaxed">
-          {t.realitatea.paragraph}
-        </p>
-
-        {/* 3 Stats Cards */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
-          {/* Card 1: -33% */}
-          <div className="bg-[#010A1F] rounded-2xl p-8 border border-[#1a2744]/50 text-center">
-            <div className="text-4xl md:text-5xl font-bold mb-3 text-gold">
-              -{counts.google}%
-            </div>
-            <div className="text-white text-base">
-              {t.realitatea.stat1Label}
-            </div>
-          </div>
-
-          {/* Card 2: 60% */}
-          <div className="bg-[#010A1F] rounded-2xl p-8 border border-[#1a2744]/50 text-center">
-            <div className="text-4xl md:text-5xl font-bold mb-3 text-gold">
-              {counts.zero}%
-            </div>
-            <div className="text-white text-base">
-              {t.realitatea.stat2Label}
-            </div>
-          </div>
-
-          {/* Card 3: 3% */}
-          <div className="bg-[#010A1F] rounded-2xl p-8 border border-[#1a2744]/50 text-center">
-            <div className="text-4xl md:text-5xl font-bold mb-3 text-gold">
-              {counts.ctr}%
-            </div>
-            <div className="text-white text-base">
-              {t.realitatea.stat3Label}
-            </div>
-          </div>
-        </div>
-
-        {/* Bullet Points */}
-        <div className="max-w-3xl mx-auto mb-16 space-y-4">
-          <p className="text-white text-lg">
-            • {t.realitatea.bullet1}
-          </p>
-          <p className="text-white text-lg">
-            • {t.realitatea.bullet2}
-          </p>
-          <p className="text-white text-lg">
-            • {t.realitatea.bullet3}
-          </p>
-        </div>
-
-        {/* Gold Closing Statement */}
-        <p className="text-center text-xl md:text-2xl font-bold text-gold">
-          {t.realitatea.closing}
-        </p>
-      </div>
-    </section>
   )
 }
 

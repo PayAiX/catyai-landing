@@ -178,7 +178,7 @@ export default function ExposedFooter() {
       <div className="border-t border-white/5 relative z-10 bg-navy">
         <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-slate-600">
           <div className="flex items-center gap-4">
-            <span>© 2026 PayAi-X FZE</span>
+            <span>© 2026 PAYAI-X S.R.L.</span>
           </div>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5"><IconGlobe className="w-3 h-3" /> RO</span>

@@ -78,6 +78,7 @@ export default function Infrastructure() {
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/png" />
         <link rel="canonical" href="https://catyai.io/infrastructura" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 
       <div className="bg-[#010A1F] min-h-screen pt-24">

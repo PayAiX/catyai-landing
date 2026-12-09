@@ -48,7 +48,7 @@ function Band({ group, index }) {
     <div className="grid lg:grid-cols-[280px_minmax(0,1fr)] gap-6 lg:gap-12 border-t border-[#E2E8F0] py-10 md:py-12">
       <div>
         <h3 className="flex items-baseline gap-3 text-[18px] font-bold !text-[#0B1930]"><span className="font-mono text-[12px] text-[#C2410C]">0{index + 1}</span>{group.title}</h3>
-        <p className="mt-2 pl-[30px] text-[14px] text-[#64748B]">{group.note}</p>
+        <p className="mt-2 pl-[30px] text-[14px] text-[#4E5A6D]">{group.note}</p>
       </div>
       <ul className={`flex flex-wrap items-center gap-x-12 gap-y-8 ${group.id === 'next' ? '[&_img]:opacity-80' : ''}`}>
         {group.items.map((item) => (
@@ -91,7 +91,7 @@ export default function TechEcosystem() {
         <div className="mt-14">
           {c.ecosystem.map((g, i) => <Band key={g.id} group={g} index={i} />)}
         </div>
-        <p className="border-t border-[#E2E8F0] pt-6 text-[13px] text-[#64748B]">{c.note}</p>
+        <p className="border-t border-[#E2E8F0] pt-6 text-[13px] text-[#4E5A6D]">{c.note}</p>
       </div>
     </section>
   );

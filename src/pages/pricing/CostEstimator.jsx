@@ -71,34 +71,34 @@ export default function CostEstimator() {
     <section id="estimare" aria-labelledby="cc-est" className="bg-[#F5F7FA] py-24 md:py-28">
       <div className="mx-auto max-w-[1360px] px-5 md:px-8 grid lg:grid-cols-12 gap-10 lg:gap-14">
         <div className="lg:col-span-7">
-          <p className="flex items-center gap-2 text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5"><Calculator className="w-4 h-4" strokeWidth={2} aria-hidden="true" />{c.kicker}</p>
+          <p className="flex items-center gap-2 text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5"><Calculator className="w-4 h-4" strokeWidth={2} aria-hidden="true" />{c.kicker}</p>
           <h2 id="cc-est" className="cc-display text-[36px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-[#0B1930]">{c.title}</h2>
           <fieldset className="mt-10">
-            <legend className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#64748B] mb-3">{c.plan}</legend>
+            <legend className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#4E5A6D] mb-3">{c.plan}</legend>
             <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
               {plans.map((p) => (
                 <label key={p.id} className="cursor-pointer rounded-2xl border-2 bg-white px-4 py-4 transition-colors has-[:checked]:border-[#0B1930] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#FF7900] border-[#E2E8F0] hover:border-[#0B1930]/40">
                   <input type="radio" name="plan" value={p.id} checked={planId === p.id} onChange={() => setPlanId(p.id)} className="sr-only" />
                   <span className="block text-[17px] font-bold text-[#0B1930]">{p.name}</span>
-                  <span className="block text-[14px] text-[#64748B]">{p.sizeShort}</span>
+                  <span className="block text-[14px] text-[#4E5A6D]">{p.sizeShort}</span>
                 </label>
               ))}
             </div>
           </fieldset>
           <fieldset className="mt-8">
-            <legend className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#64748B] mb-3">{c.options}</legend>
+            <legend className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#4E5A6D] mb-3">{c.options}</legend>
             <div className="grid sm:grid-cols-3 gap-3">
               {addons.map((o) => (
                 <label key={o.id} className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-4 has-[:checked]:border-[#0B1930]">
                   <input type="checkbox" checked={selected.includes(o.id)} onChange={() => toggle(o.id)} className="mt-1 h-4 w-4 accent-[#0B1930]" />
-                  <span><span className="block text-[16px] font-bold text-[#0B1930]">{o.brand}</span><span className="block text-[14px] text-[#64748B]">{o.priceLabel} {o.unit}{o.setup ? ` + ${eur(o.setup)} setup` : ''}</span></span>
+                  <span><span className="block text-[16px] font-bold text-[#0B1930]">{o.brand}</span><span className="block text-[14px] text-[#4E5A6D]">{o.priceLabel} {o.unit}{o.setup ? ` + ${eur(o.setup)} setup` : ''}</span></span>
                 </label>
               ))}
             </div>
           </fieldset>
           <div className="mt-8 grid sm:grid-cols-2 gap-3 items-end">
             <label className="block">
-              <span className="block text-[14px] font-bold uppercase tracking-[0.12em] text-[#64748B] mb-3">{c.extra}</span>
+              <span className="block text-[14px] font-bold uppercase tracking-[0.12em] text-[#4E5A6D] mb-3">{c.extra}</span>
               <input type="number" inputMode="numeric" min="0" max={MAX_EXTRA} value={extra} onChange={onExtra} className="w-full rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3.5 text-[17px] font-semibold text-[#0B1930] focus:outline focus:outline-2 focus:outline-[#FF7900]" />
             </label>
             <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-4">

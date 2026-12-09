@@ -88,7 +88,7 @@ const COPY = {
 // Etapa de acceptanță (9.12.2026): Product și Buyer Intelligence; Competitive, Profit și Decision urmează.
 
 function Eyebrow({ children }) {
-  return <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">{children}</p>;
+  return <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#C2410C] mb-5">{children}</p>;
 }
 
 function Points({ items }) {
@@ -135,21 +135,21 @@ function ProductRecordVisual() {
             <span className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-[#047857] ring-1 ring-[#A7F3D0]"><span className="w-2 h-2 rounded-full bg-[#10B981]" aria-hidden="true" />{c.inStock}</span>
           </div>
           <div className="p-7 sm:p-8">
-            <p className="text-[13px] font-semibold text-[#64748B]">{R.category.join(' › ')}</p>
+            <p className="text-[13px] font-semibold text-[#4E5A6D]">{R.category.join(' › ')}</p>
             <h3 className="mt-2 text-[24px] font-extrabold tracking-tight leading-tight !text-[#0B1930]">{R.brand} {R.model}</h3>
-            <p className="mt-3 flex items-baseline gap-3"><span className="text-[28px] font-extrabold text-[#0B1930] tabular-nums">{R.price}</span><span className="text-[15px] text-[#64748B]">{c.at} {R.merchant}</span></p>
-            <p className="mt-6 text-[13px] font-bold uppercase tracking-[0.14em] text-[#94A3B8]">{c.features}</p>
+            <p className="mt-3 flex items-baseline gap-3"><span className="text-[28px] font-extrabold text-[#0B1930] tabular-nums">{R.price}</span><span className="text-[15px] text-[#4E5A6D]">{c.at} {R.merchant}</span></p>
+            <p className="mt-6 text-[13px] font-bold uppercase tracking-[0.14em] text-[#5B6779]">{c.features}</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {R.features.map((f) => <li key={f} className="rounded-full bg-[#F1F5F9] px-3.5 py-1.5 text-[14px] font-medium text-[#0B1930]">{f}</li>)}
             </ul>
-            <p className="mt-6 text-[13px] font-bold uppercase tracking-[0.14em] text-[#94A3B8]">{c.intents}</p>
+            <p className="mt-6 text-[13px] font-bold uppercase tracking-[0.14em] text-[#5B6779]">{c.intents}</p>
             <ul className="mt-3 space-y-2">
               {R.intents.map((q) => <li key={q} className="flex items-start gap-2 text-[15px] text-[#334155]"><Search className="w-4 h-4 mt-0.5 shrink-0 text-[#FF7900]" aria-hidden="true" />„{q}”</li>)}
             </ul>
           </div>
         </div>
         <div className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-7 sm:px-8 py-4 flex flex-col gap-1.5 text-[14px] text-[#475569] lg:pb-12">
-          <span><span className="text-[#94A3B8]">{c.fromFeed}</span> <span className="font-mono text-[13px] text-[#0B1930]">„{R.feedTitle}”</span></span>
+          <span><span className="text-[#5B6779]">{c.fromFeed}</span> <span className="font-mono text-[13px] text-[#0B1930]">„{R.feedTitle}”</span></span>
           <span className="inline-flex items-center gap-1.5"><ShieldCheck className="w-4 h-4 text-[#0B1930]" aria-hidden="true" />{c.signed(R.verifiedAt, R.signature)}</span>
         </div>
       </div>
@@ -198,15 +198,15 @@ function BuyerResult({ r, first }) {
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
           <div className="min-w-0">
             <p className="text-[18px] font-extrabold tracking-tight text-[#0B1930] leading-tight">{r.name}</p>
-            <p className="mt-1 text-[14.5px] text-[#64748B]">{r.detail}</p>
+            <p className="mt-1 text-[14.5px] text-[#4E5A6D]">{r.detail}</p>
           </div>
-          <p className="text-right"><span className="block text-[20px] font-extrabold text-[#0B1930] tabular-nums">{r.price}</span><span className="text-[13.5px] text-[#64748B]">{r.merchant} · <span className="text-[#047857] font-semibold">{c.resultInStock}</span></span></p>
+          <p className="text-right"><span className="block text-[20px] font-extrabold text-[#0B1930] tabular-nums">{r.price}</span><span className="text-[13.5px] text-[#4E5A6D]">{r.merchant} · <span className="text-[#047857] font-semibold">{c.resultInStock}</span></span></p>
         </div>
-        <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.14em] text-[#94A3B8]">{c.whyMatch}</p>
+        <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.14em] text-[#5B6779]">{c.whyMatch}</p>
         <ul className="mt-2 flex flex-wrap gap-2">
           {r.matches.map((m) => <li key={m} className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EA] px-3 py-1.5 text-[14px] font-medium text-[#9A3412]"><Check className="w-3.5 h-3.5" strokeWidth={3} aria-hidden="true" />{m}</li>)}
         </ul>
-        <p className="mt-3 text-[14.5px] text-[#475569]"><span className="text-[#94A3B8]">{c.productIntent}</span> „{r.intent}”</p>
+        <p className="mt-3 text-[14.5px] text-[#475569]"><span className="text-[#5B6779]">{c.productIntent}</span> „{r.intent}”</p>
       </div>
     </li>
   );
@@ -229,7 +229,7 @@ function BuyerSearchVisual() {
         </div>
       </div>
       <ul>{B.results.map((r, i) => <BuyerResult key={r.image} r={r} first={i === 0} />)}</ul>
-      <figcaption className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-6 py-3.5 text-[13.5px] text-[#64748B]">{c.searchCaption(c.date)}</figcaption>
+      <figcaption className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-6 py-3.5 text-[13.5px] text-[#4E5A6D]">{c.searchCaption(c.date)}</figcaption>
     </figure>
   );
 }

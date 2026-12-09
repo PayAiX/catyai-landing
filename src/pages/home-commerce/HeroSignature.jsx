@@ -82,18 +82,18 @@ export function HeroSpotlight() {
             <Photo key={p.id} p={p} sizes="(min-width:1024px) 440px, 80vw" priority className="w-full h-[240px] sm:h-[320px] lg:h-[360px]" />
           </div>
           <div className="flex flex-col p-6 md:p-7 border-t md:border-t-0 md:border-l border-[#EEF2F7]" aria-live="polite">
-            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">{p.category}</p>
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#4E5A6D]">{p.category}</p>
             <p className="mt-1 text-[22px] font-extrabold leading-tight tracking-tight text-[#0B1930]">{p.brand}</p>
             <p className="text-[15px] text-[#475569]">{p.name}</p>
             <dl className="mt-5 divide-y divide-[#EEF2F7] border-y border-[#EEF2F7]">
               {facts.map(([k, v, note]) => (
                 <div key={k} className="py-3">
-                  <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#94A3B8]">{k}</dt>
-                  <dd className="mt-0.5 text-[16px] font-bold text-[#0B1930]">{v}{note && <span className="block text-[12.5px] font-normal text-[#64748B]">{note}</span>}</dd>
+                  <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#5B6779]">{k}</dt>
+                  <dd className="mt-0.5 text-[16px] font-bold text-[#0B1930]">{v}{note && <span className="block text-[12.5px] font-normal text-[#4E5A6D]">{note}</span>}</dd>
                 </div>
               ))}
               <div className="py-3">
-                <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#94A3B8]">{c.eligibility}</dt>
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#5B6779]">{c.eligibility}</dt>
                 <dd className="mt-1"><Verdict v={p.verdict} /></dd>
               </div>
             </dl>
@@ -102,7 +102,7 @@ export function HeroSpotlight() {
         <ul className="mt-4 grid grid-cols-3 sm:grid-cols-6 gap-2 md:gap-3" aria-label={c.pick}>
           {PRODUCTS.map((x) => (
             <li key={x.id}>
-              <button type="button" onClick={() => setActiveId(x.id)} aria-pressed={x.id === activeId} aria-label={`${x.brand} ${x.name}`}
+              <button type="button" onClick={() => setActiveId(x.id)} aria-pressed={x.id === activeId} aria-label={`${x.short} — ${x.brand} ${x.name}`}
                 className={`w-full flex flex-col items-center gap-2 rounded-2xl p-2 pb-2.5 transition-colors focus-visible:outline-2 focus-visible:outline-[#FF7900] ${x.id === activeId ? 'bg-white' : 'bg-white/[0.07] hover:bg-white/[0.14]'}`}>
                 <span className="grid place-items-center w-full aspect-square rounded-xl bg-white"><Photo p={x} sizes="96px" className="w-[82%] h-[82%]" /></span>
                 <span className={`text-[12.5px] font-semibold ${x.id === activeId ? 'text-[#0B1930]' : 'text-white/80'}`}>{x.short}</span>

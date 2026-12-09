@@ -49,10 +49,10 @@ function DecisionCard() {
   const c = useT(COPY);
   return (
     <div className="rounded-3xl bg-white text-[#0B1930] p-5 shadow-[0_40px_80px_-30px_rgba(255,121,0,0.45)] ring-4 ring-[#FF7900]/30">
-      <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-[#FF7900]"><Target className="w-4 h-4" strokeWidth={2} aria-hidden="true" />Decision Center</p>
+      <p className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-[#C2410C]"><Target className="w-4 h-4" strokeWidth={2} aria-hidden="true" />Decision Center</p>
       <div className="mt-3 flex items-center gap-3">
         <img src="/brand/img/cases/gt-ajmal.webp" alt="" width="600" height="600" loading="lazy" className="w-14 h-14 rounded-xl object-contain bg-white border border-[#E2E8F0] p-1 shrink-0" />
-        <div className="min-w-0"><p className="text-[14px] font-bold leading-snug">Ajmal Gold III, 100 ml</p><p className="text-[12.5px] text-[#64748B]">{c.decision}</p></div>
+        <div className="min-w-0"><p className="text-[14px] font-bold leading-snug">Ajmal Gold III, 100 ml</p><p className="text-[12.5px] text-[#4E5A6D]">{c.decision}</p></div>
       </div>
       <div className="mt-4 flex gap-2">
         <span className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#0B1930] py-2 text-[12.5px] font-bold text-white"><Check className="w-3.5 h-3.5" strokeWidth={2.5} aria-hidden="true" />{c.approve}</span>
@@ -142,7 +142,7 @@ function Dashboard() {
           <p className="flex items-center gap-2 rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3 text-[13px] text-white/70"><ShieldCheck className="w-4 h-4 text-[#5FD39A] shrink-0" strokeWidth={1.75} aria-hidden="true" />{c.guard}<Clock3 className="w-4 h-4 ml-auto text-white/40" strokeWidth={1.75} aria-hidden="true" /></p>
         </aside>
       </div>
-      <figcaption className="px-6 py-3 border-t border-white/10 text-[12px] text-white/45">{c.caption}</figcaption>
+      <figcaption className="px-6 py-3 border-t border-white/10 text-[12px] text-white/60">{c.caption}</figcaption>
     </figure>
   );
 }

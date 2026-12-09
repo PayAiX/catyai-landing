@@ -42,11 +42,11 @@ export const READINGS = {
 
 export const SPLIT = {
   ro: {
-    analysis: { title: 'Analiza traficului', lead: 'Ce s-a întâmplat deja în magazinul tău.', items: ['De unde vin vizitatorii paginilor de produs', 'Ce trafic nu ajunge niciodată la o comandă', 'Pagini cu vizite, dar fără vânzări', 'Diferențe între ce raportează canalele și comenzile reale'] },
+    analysis: { title: 'Analiza traficului', lead: 'Ce s-a întâmplat deja în magazinul tău. Disponibilă la cerere, în funcție de datele de trafic conectate.', items: ['De unde vin vizitatorii paginilor de produs', 'Ce trafic nu ajunge niciodată la o comandă', 'Pagini cu vizite, dar fără vânzări', 'Diferențe între ce raportează canalele și comenzile reale'] },
     acquisition: { title: 'Achiziția cumpărătorilor', lead: 'Unde găsești oameni care vor să cumpere ce vinzi.', items: ['Cererea comercială relevantă pentru catalogul tău', 'Produse pregătite pentru Google Shopping, marketplace-uri și asistenți AI', 'Campanii pe produsele care își acoperă costurile, cu buget aprobat de tine', 'Rezultate citite în comenzi reale, nu în clicuri'] },
   },
   en: {
-    analysis: { title: 'Traffic analysis', lead: 'What has already happened in your store.', items: ['Where product-page visitors come from', 'Which traffic never reaches an order', 'Pages with visits but no sales', 'Gaps between what channels report and real orders'] },
+    analysis: { title: 'Traffic analysis', lead: 'What has already happened in your store. Available on request, depending on the traffic data connected.', items: ['Where product-page visitors come from', 'Which traffic never reaches an order', 'Pages with visits but no sales', 'Gaps between what channels report and real orders'] },
     acquisition: { title: 'Buyer acquisition', lead: 'Where you find people who want to buy what you sell.', items: ['Commercial demand relevant to your catalog', 'Products ready for Google Shopping, marketplaces and AI assistants', 'Campaigns on products that cover their costs, with a budget you approve', 'Results read in real orders, not clicks'] },
   },
 };

@@ -46,7 +46,7 @@ function ProductStage({ c, r }) {
           className="relative mx-auto w-[78%] aspect-square object-contain mix-blend-multiply py-6" />
         <div className="relative flex items-end justify-between gap-4 border-t border-[#EEF1F5] px-6 py-5">
           <div className="min-w-0">
-            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#94A3B8]">{r.category.join(' › ')}</p>
+            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#5B6779]">{r.category.join(' › ')}</p>
             <p className="mt-1 text-[20px] font-extrabold tracking-tight text-[#0B1930]">{r.brand} {r.model}</p>
           </div>
           <p className="shrink-0 text-right"><span className="block text-[22px] font-extrabold tabular-nums text-[#0B1930]">{r.price}</span><span className="text-[12.5px] text-[#047857] font-semibold">{c.stock} · {r.merchant}</span></p>
@@ -57,7 +57,7 @@ function ProductStage({ c, r }) {
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {r.features.slice(0, 5).map((f) => <li key={f} className="rounded-full bg-white/10 px-2.5 py-1 text-[12.5px] font-semibold text-white">{f}</li>)}
         </ul>
-        <p className="mt-4 text-[11.5px] font-bold uppercase tracking-[0.14em] text-white/45">{c.readyFor}</p>
+        <p className="mt-4 text-[11.5px] font-bold uppercase tracking-[0.14em] text-white/60">{c.readyFor}</p>
         <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
           {c.ready.map((x) => <li key={x} className="flex items-center gap-1.5 text-[13px] text-white/85"><Check className="w-3.5 h-3.5 text-[#34D399]" strokeWidth={3} aria-hidden="true" />{x}</li>)}
         </ul>

@@ -39,8 +39,8 @@ function Availability({ s, narrow }) {
   const c = useT(COPY);
   return (
     <dl className={`mt-5 pt-4 border-t border-[#E2E8F0] grid ${narrow ? '' : 'sm:grid-cols-2'} gap-x-6 gap-y-2 text-[14px]`}>
-      <div className="flex gap-2"><dt className="shrink-0 font-semibold text-[#157347]">{c.available}</dt><dd className="text-[#64748B]">{s.now}</dd></div>
-      {s.next && <div className="flex gap-2"><dt className="shrink-0 font-semibold text-[#B45309]">{c.next}</dt><dd className="text-[#64748B]">{s.next}</dd></div>}
+      <div className="flex gap-2"><dt className="shrink-0 font-semibold text-[#157347]">{c.available}</dt><dd className="text-[#4E5A6D]">{s.now}</dd></div>
+      {s.next && <div className="flex gap-2"><dt className="shrink-0 font-semibold text-[#B45309]">{c.next}</dt><dd className="text-[#4E5A6D]">{s.next}</dd></div>}
     </dl>
   );
 }
@@ -73,14 +73,14 @@ export function Services() {
     <section id="servicii" className="py-24 md:py-32 bg-[#F5F7FA]" aria-labelledby="cc-ecosystem">
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
         <div className="cc-reveal max-w-4xl mb-14">
-          <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">CatyAI Commerce Ecosystem</p>
+          <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">CatyAI Commerce Ecosystem</p>
           <h2 id="cc-ecosystem" className="cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930] mb-6">{c.title}</h2>
           <p className="text-[18px] md:text-[20px] leading-relaxed text-[#475569] max-w-3xl">{c.lead}</p>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7">
           {TILES.map((t) => <Tile key={t.id} tile={t} />)}
         </div>
-        <p className="mt-8 text-[13px] text-[#64748B]">{c.note}</p>
+        <p className="mt-8 text-[13px] text-[#4E5A6D]">{c.note}</p>
       </div>
     </section>
   );

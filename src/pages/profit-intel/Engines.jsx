@@ -12,7 +12,7 @@ import { WRAP, dec, moneyFor } from './format';
 const ICONS = { product: Boxes, economics: Calculator, advertising: Megaphone, decision: ShieldCheck };
 
 function Signal({ k, v, tone = 'text-[#0B1930]' }) {
-  return <li className="flex items-center justify-between gap-3 py-1.5"><span className="font-mono text-[12px] text-[#64748B]">{k}</span><span className={`font-mono text-[12.5px] font-bold ${tone}`}>{v}</span></li>;
+  return <li className="flex items-center justify-between gap-3 py-1.5"><span className="font-mono text-[12px] text-[#4E5A6D]">{k}</span><span className={`font-mono text-[12.5px] font-bold ${tone}`}>{v}</span></li>;
 }
 
 function ProductFragment({ c }) {
@@ -52,7 +52,7 @@ function AdvertisingFragment({ c }) {
         <span className="absolute -inset-y-1.5 w-0.5 bg-[#FF7900]" style={{ left: `${(S.breakEvenRoas / scale) * 100}%` }} />
       </div>
       <p className="mt-3 flex justify-between text-[13px]"><span className="text-[#475569]">ROAS <strong className="tabular-nums text-[#0B1930]">{dec(S.roas)}</strong></span><span className="text-[#C2410C]">{c.threshold} <strong className="tabular-nums">{dec(S.breakEvenRoas)}</strong></span></p>
-      <p className="mt-2 text-[12.5px] text-[#64748B]">{c.adsNote}</p>
+      <p className="mt-2 text-[12.5px] text-[#4E5A6D]">{c.adsNote}</p>
     </div>
   );
 }
@@ -60,9 +60,9 @@ function AdvertisingFragment({ c }) {
 function DecisionFragment({ c, lei2 }) {
   return (
     <ul className="divide-y divide-[#F1F5F9] text-[13px]">
-      <li className="flex justify-between gap-3 py-1.5"><span className="text-[#64748B]">{c.proposal}</span><span className="font-semibold text-[#0B1930] text-right">{c.proposalText(PRODUCTS[J.id].brand, lei2(J.adsPerOrder))}</span></li>
-      <li className="flex justify-between gap-3 py-1.5"><span className="text-[#64748B]">{c.protection}</span><span className="font-bold text-[#047857]">{c.withinLimits}</span></li>
-      <li className="flex justify-between gap-3 py-1.5"><span className="text-[#64748B]">{c.approval}</span><span className="font-bold text-[#B45309]">{c.pending}</span></li>
+      <li className="flex justify-between gap-3 py-1.5"><span className="text-[#4E5A6D]">{c.proposal}</span><span className="font-semibold text-[#0B1930] text-right">{c.proposalText(PRODUCTS[J.id].brand, lei2(J.adsPerOrder))}</span></li>
+      <li className="flex justify-between gap-3 py-1.5"><span className="text-[#4E5A6D]">{c.protection}</span><span className="font-bold text-[#047857]">{c.withinLimits}</span></li>
+      <li className="flex justify-between gap-3 py-1.5"><span className="text-[#4E5A6D]">{c.approval}</span><span className="font-bold text-[#B45309]">{c.pending}</span></li>
     </ul>
   );
 }
@@ -121,15 +121,15 @@ export default function Engines() {
                   <h3 className="text-[20px] font-extrabold tracking-tight !text-white">{g.title}</h3>
                 </div>
                 <dl className="mt-5 space-y-3 text-[15px] leading-relaxed">
-                  <div><dt className="text-[12px] font-bold uppercase tracking-wide text-white/45">{c.analyzes}</dt><dd className="text-white/80">{g.analyzes}</dd></div>
-                  <div><dt className="text-[12px] font-bold uppercase tracking-wide text-white/45">{c.value}</dt><dd className="text-white">{g.value}</dd></div>
+                  <div><dt className="text-[12px] font-bold uppercase tracking-wide text-white/60">{c.analyzes}</dt><dd className="text-white/80">{g.analyzes}</dd></div>
+                  <div><dt className="text-[12px] font-bold uppercase tracking-wide text-white/60">{c.value}</dt><dd className="text-white">{g.value}</dd></div>
                 </dl>
                 <div className="mt-6 lg:mt-auto lg:pt-6"><div className="rounded-2xl bg-white p-4"><Fragment c={c} lei2={lei2} /></div></div>
               </li>
             );
           })}
         </ul>
-        <p className="mt-5 text-[13px] text-white/45">{c.footnote}</p>
+        <p className="mt-5 text-[13px] text-white/60">{c.footnote}</p>
       </div>
     </section>
   );

@@ -56,7 +56,7 @@ function Product({ r, locale, size = 56 }) {
       </span>
       <span className="min-w-0">
         <span className="block text-[14.5px] font-bold leading-snug text-[#0B1930]">{p.brand} {p.name}</span>
-        <span className="block font-mono text-[12px] text-[#64748B]">{r.sku}</span>
+        <span className="block font-mono text-[12px] text-[#4E5A6D]">{r.sku}</span>
       </span>
     </span>
   );
@@ -67,7 +67,7 @@ function Verdict({ r, d }) {
   return (
     <span className="block">
       <VerdictPill label={v.label} tone={v.tone} />
-      {r.reasons.map((code) => <span key={code} className="mt-1 block text-[12px] leading-snug text-[#64748B]">{d.REASONS[code]}</span>)}
+      {r.reasons.map((code) => <span key={code} className="mt-1 block text-[12px] leading-snug text-[#4E5A6D]">{d.REASONS[code]}</span>)}
     </span>
   );
 }
@@ -83,7 +83,7 @@ function DesktopTable() {
     <div className="hidden lg:block overflow-hidden rounded-[20px] bg-white ring-1 ring-[#E2E8F0] shadow-[0_30px_60px_-45px_rgba(11,25,48,0.45)]">
       <table className="w-full text-left text-[14px] text-[#0B1930]">
         <caption className="sr-only">{c.caption}</caption>
-        <thead className="bg-[#F8FAFC] text-[12px] font-bold uppercase tracking-wide text-[#64748B]">
+        <thead className="bg-[#F8FAFC] text-[12px] font-bold uppercase tracking-wide text-[#4E5A6D]">
           <tr>{c.head.map((h, i) => <th key={h} scope="col" className={`px-4 py-3 align-bottom ${i === 0 ? 'w-[300px]' : ''}`}>{h}</th>)}</tr>
         </thead>
         <tbody className="divide-y divide-[#E2E8F0]">
@@ -95,7 +95,7 @@ function DesktopTable() {
               <td className="px-4 py-4 tabular-nums">{margin(r)}</td>
               <td className="px-4 py-4 tabular-nums">{lei2(r.adsPerOrder)}</td>
               <td className="px-4 py-4 tabular-nums font-bold">{breakEven(r, c)}</td>
-              <td className="px-4 py-4 text-[13px]">{d.CONFIDENCE[r.confidence]}<span className="block font-mono text-[11px] text-[#94A3B8]">{r.confidence}</span></td>
+              <td className="px-4 py-4 text-[13px]">{d.CONFIDENCE[r.confidence]}<span className="block font-mono text-[11px] text-[#5B6779]">{r.confidence}</span></td>
               <td className="px-4 py-4"><Verdict r={r} d={d} /></td>
             </tr>
           ))}
@@ -115,7 +115,7 @@ function MobileCards() {
           <Product r={r} locale={locale} size={64} />
           <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-[14px]">
             {[[price, localProduct(PRODUCTS[r.id], locale).price], [cost, <Cost key="c" r={r} d={d} lei2={lei2} />], [marginH, margin(r)], [ads, lei2(r.adsPerOrder)], [be, breakEven(r, c)], [conf, d.CONFIDENCE[r.confidence]]].map(([t, v]) => (
-              <div key={t}><dt className="text-[12px] text-[#64748B]">{t}</dt><dd className="font-semibold tabular-nums text-[#0B1930]">{v}</dd></div>
+              <div key={t}><dt className="text-[12px] text-[#4E5A6D]">{t}</dt><dd className="font-semibold tabular-nums text-[#0B1930]">{v}</dd></div>
             ))}
           </dl>
           <div className="mt-4 border-t border-[#E2E8F0] pt-3"><Verdict r={r} d={d} /></div>
@@ -141,7 +141,7 @@ export default function ProductProfitability() {
         <MobileCards />
         <div className="mt-5 flex flex-col sm:flex-row sm:items-start gap-3">
           <DemoBadge>{c.demo}</DemoBadge>
-          <p className="text-[13px] leading-relaxed text-[#64748B]">{c.note(SNAPSHOT_DATE, VAT * 100)}</p>
+          <p className="text-[13px] leading-relaxed text-[#4E5A6D]">{c.note(SNAPSHOT_DATE, VAT * 100)}</p>
         </div>
       </div>
     </section>

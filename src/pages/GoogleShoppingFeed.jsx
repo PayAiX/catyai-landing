@@ -272,7 +272,7 @@ const T = {
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', name: 'CatyAI', url: 'https://catyai.io', description: 'Data-quality service for product feeds: AI-enriched, validated, deduplicated product data for Google Shopping.', parentOrganization: { '@type': 'Organization', name: 'PayAi-X FZE' } },
+    { '@type': 'Organization', name: 'CatyAI', url: 'https://catyai.io', description: 'Data-quality service for product feeds: AI-enriched, validated, deduplicated product data for Google Shopping.', parentOrganization: { '@type': 'Organization', name: 'PAYAI-X S.R.L.' } },
     { '@type': 'Service', name: 'Google Shopping Feed Optimisation', serviceType: 'Product feed data-quality service', provider: { '@type': 'Organization', name: 'CatyAI' }, areaServed: 'EU', description: 'Cleaner, validated and deduplicated product data, honest listings only and continuously measured quality — over ' + MIL_DOT + ' million products processed with a ~95% measured acceptance rate, operated by the team behind the PayAI-x CSS, a Google-approved Comparison Shopping Service serving a network of ' + N_MERCHANTS + ' merchants.' },
   ],
 }

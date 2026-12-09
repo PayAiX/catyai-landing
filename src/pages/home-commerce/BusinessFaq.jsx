@@ -29,12 +29,12 @@ export function Faq() {
       <div className="mx-auto max-w-[1360px] px-5 md:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">{c.kicker}</p>
+            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">{c.kicker}</p>
             <h2 id="cc-faq" className="cc-display text-[40px] md:text-[52px] font-extrabold tracking-tight leading-[1.06] !text-[#0B1930]">{c.title}</h2>
             <nav aria-label={c.nav} className="mt-10 hidden lg:block">
               <ul className="space-y-1">
                 {FAQ_GROUPS.map((g) => (
-                  <li key={g.id}><a href={`#faq-${g.id}`} className="flex items-center justify-between rounded-xl px-4 py-2.5 text-[15.5px] font-semibold text-[#475569] hover:bg-[#F5F7FA] hover:text-[#0B1930]">{g.title}<span className="text-[13px] text-[#94A3B8]">{g.items.length}</span></a></li>
+                  <li key={g.id}><a href={`#faq-${g.id}`} className="flex items-center justify-between rounded-xl px-4 py-2.5 text-[15.5px] font-semibold text-[#475569] hover:bg-[#F5F7FA] hover:text-[#0B1930]">{g.title}<span className="text-[13px] text-[#5B6779]">{g.items.length}</span></a></li>
                 ))}
               </ul>
             </nav>
@@ -43,7 +43,7 @@ export function Faq() {
         <div className="lg:col-span-8 space-y-14">
           {FAQ_GROUPS.map((g) => (
             <div key={g.id} id={`faq-${g.id}`} className="scroll-mt-28">
-              <h3 className="text-[14px] font-bold uppercase tracking-[0.14em] text-[#64748B] mb-4">{g.title}</h3>
+              <h3 className="text-[14px] font-bold uppercase tracking-[0.14em] text-[#4E5A6D] mb-4">{g.title}</h3>
               <div className="border-t border-[#E2E8F0]">
                 {g.items.map((f) => (
                   <details key={f.q} className="cc-faq-item group border-b border-[#E2E8F0]">
@@ -69,7 +69,7 @@ export function FinalCta() {
   return (
     <section id="analiza" className="relative bg-[#0B1930] text-white overflow-hidden" aria-labelledby="cc-final">
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-8 py-24 md:py-36 text-center">
-        <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-6">CatyAI Commerce</p>
+        <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-6">CatyAI Commerce</p>
         <h2 id="cc-final" className="mx-auto max-w-5xl cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-white">{c.finalTitle}</h2>
         <p className="mx-auto mt-7 max-w-3xl text-[18px] md:text-[20px] leading-relaxed text-white/70">{c.finalLead}</p>
         <div className="mt-11 flex flex-col sm:flex-row items-center justify-center gap-4">

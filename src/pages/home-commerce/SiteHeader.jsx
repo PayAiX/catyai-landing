@@ -111,9 +111,9 @@ function Dropdown({ group, isOpen, onToggle, onClose }) {
               <a href={item.href} {...linkProps(item)} onClick={onClose} className="group/item block rounded-xl px-4 py-3 hover:bg-[#F5F7FA] focus-visible:bg-[#F5F7FA] focus-visible:outline-none">
                 <span className="flex items-center gap-1.5 text-[15px] font-semibold text-[#0B1930]">
                   {item.label}
-                  {item.external && <ArrowUpRight className="w-3.5 h-3.5 text-[#94A3B8]" aria-hidden="true" />}
+                  {item.external && <ArrowUpRight className="w-3.5 h-3.5 text-[#5B6779]" aria-hidden="true" />}
                 </span>
-                <span className="mt-0.5 block text-[14px] leading-snug text-[#64748B]">{item.text}</span>
+                <span className="mt-0.5 block text-[14px] leading-snug text-[#4E5A6D]">{item.text}</span>
               </a>
             </li>
           ))}
@@ -129,13 +129,13 @@ function MobileMenu({ onClose, menu, ui }) {
       <div className="mx-auto max-w-[1360px] px-5 md:px-8 py-6">
         {menu.filter((m) => m.items).map((group) => (
           <div key={group.label} className="mb-6">
-            <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#94A3B8] mb-2">{group.label}</p>
+            <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-[#5B6779] mb-2">{group.label}</p>
             <ul>
               {group.items.map((item) => (
                 <li key={item.label}>
                   <a href={item.href} {...linkProps(item)} onClick={onClose} className="flex items-center justify-between py-3 text-[17px] font-semibold text-[#0B1930] border-b border-[#F1F5F9]">
                     {item.label}
-                    {item.external && <ArrowUpRight className="w-4 h-4 text-[#94A3B8]" aria-hidden="true" />}
+                    {item.external && <ArrowUpRight className="w-4 h-4 text-[#5B6779]" aria-hidden="true" />}
                   </a>
                 </li>
               ))}
@@ -191,7 +191,7 @@ export function SiteHeader() {
             <img src="/brand/catyai-wordmark.png" alt="CatyAI" width="400" height="80" className="h-[34px] w-auto" />
           </picture>
           <span className="hidden 2xl:block h-7 w-px bg-[#E2E8F0]" aria-hidden="true" />
-          <span className="hidden 2xl:block text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#64748B] leading-tight">Commercial<br />Intelligence OS</span>
+          <span className="hidden 2xl:block text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#4E5A6D] leading-tight">Commercial<br />Intelligence OS</span>
         </a>
         <nav ref={navRef} aria-label={ui.nav} className="hidden xl:block">
           <ul className="flex items-center gap-7">

@@ -130,7 +130,7 @@ function Pill({ tone = 'ok', children }) {
 
 export function DemoNote({ children, dark = false }) {
   const { demo } = useT(COPY);
-  return <span className={`text-[11px] font-medium ${dark ? 'text-white/50' : 'text-[#64748B]'}`}>{children ?? demo}</span>;
+  return <span className={`text-[11px] font-medium ${dark ? 'text-white/50' : 'text-[#4E5A6D]'}`}>{children ?? demo}</span>;
 }
 
 /* ── Catalog Core: produsul domină; sub el, datele care îl fac vandabil. ── */
@@ -151,9 +151,9 @@ export function CatalogVisual() {
         <Shot name={hero.img} alt={t.alt} className="w-full aspect-square p-6" />
         <div className="p-4 border-t border-[#E2E8F0]">
           <p className="text-[15px] font-bold" style={{ color: INK }}>{hero.name}</p>
-          <div className="mt-1 flex items-baseline gap-2"><span className="text-[18px] font-extrabold" style={{ color: INK }}>{hero.price}</span><span className="text-[12px] text-[#94A3B8] line-through">{hero.old}</span></div>
+          <div className="mt-1 flex items-baseline gap-2"><span className="text-[18px] font-extrabold" style={{ color: INK }}>{hero.price}</span><span className="text-[12px] text-[#5B6779] line-through">{hero.old}</span></div>
           <div className="mt-3 flex flex-wrap gap-1.5"><Pill><Check className="w-3 h-3" strokeWidth={2.5} />{c.inStock}</Pill><Pill tone="mute">GTIN {hero.gtin}</Pill></div>
-          <div className="mt-3"><div className="flex justify-between text-[11.5px] text-[#64748B] mb-1"><span>{c.quality}</span><span className="font-bold text-[#157347]">{hero.q}%</span></div><div className="h-1.5 rounded-full bg-[#EEF2F6]"><div className="cc-bar h-full rounded-full bg-[#157347]" style={{ width: `${hero.q}%` }} /></div></div>
+          <div className="mt-3"><div className="flex justify-between text-[11.5px] text-[#4E5A6D] mb-1"><span>{c.quality}</span><span className="font-bold text-[#157347]">{hero.q}%</span></div><div className="h-1.5 rounded-full bg-[#EEF2F6]"><div className="cc-bar h-full rounded-full bg-[#157347]" style={{ width: `${hero.q}%` }} /></div></div>
         </div>
       </article>
       <ul className="grid gap-3">
@@ -163,7 +163,7 @@ export function CatalogVisual() {
             <div className="min-w-0 flex-1">
               <p className="text-[13.5px] font-bold truncate" style={{ color: INK }}>{p.name}</p>
               <p className="text-[14px] font-extrabold" style={{ color: INK }}>{p.price}</p>
-              <p className="text-[11px] text-[#64748B] truncate">GTIN {p.gtin}</p>
+              <p className="text-[11px] text-[#4E5A6D] truncate">GTIN {p.gtin}</p>
               <div className="mt-1.5 h-1 rounded-full bg-[#EEF2F6]"><div className="cc-bar h-full rounded-full bg-[#157347]" style={{ width: `${p.q}%` }} /></div>
             </div>
           </li>
@@ -225,7 +225,7 @@ export function IntelligenceVisual() {
       <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <p className="text-[14px] font-bold" style={{ color: INK }}>{t.chart}</p>
-          <div className="flex gap-3 text-[11.5px] text-[#64748B]">
+          <div className="flex gap-3 text-[11.5px] text-[#4E5A6D]">
             <span className="flex items-center gap-1.5"><i className="w-3 h-1 rounded bg-[#0B1930]" />{t.legend[0]}</span>
             <span className="flex items-center gap-1.5"><i className="w-3 h-1 rounded bg-[#94A3B8]" />{t.legend[1]}</span>
             <span className="flex items-center gap-1.5"><i className="w-3 h-1 rounded bg-[#FF7900]" />{t.legend[2]}</span>
@@ -244,7 +244,7 @@ export function IntelligenceVisual() {
         </svg>
         <div className="mt-2 grid grid-cols-3 gap-2">
           {[[t.kpis[0], '62%'], [t.kpis[1], '18%'], [t.kpis[2], '84%']].map(([k, v]) => (
-            <div key={k} className="rounded-xl bg-[#F5F7FA] px-3 py-2"><p className="text-[11px] text-[#64748B]">{k}</p><p className="text-[18px] font-extrabold" style={{ color: INK }}>{v}</p></div>
+            <div key={k} className="rounded-xl bg-[#F5F7FA] px-3 py-2"><p className="text-[11px] text-[#4E5A6D]">{k}</p><p className="text-[18px] font-extrabold" style={{ color: INK }}>{v}</p></div>
           ))}
         </div>
         <p className="mt-2"><DemoNote>{t.note}</DemoNote></p>
@@ -256,7 +256,7 @@ export function IntelligenceVisual() {
               <Shot name={d.img} className="w-14 h-14 rounded-xl border border-[#EEF2F6] p-1 shrink-0" />
               <div className="min-w-0 flex-1"><p className="text-[14px] font-bold truncate" style={{ color: INK }}>{d.name}</p><Pill tone={d.tone}><d.Icon className="w-3 h-3" strokeWidth={2.5} />{d.action}</Pill></div>
             </div>
-            <p className="mt-2.5 text-[13px] text-[#64748B] leading-snug"><span className="font-semibold text-[#0B1930]">{t.why}</span>{d.why}</p>
+            <p className="mt-2.5 text-[13px] text-[#4E5A6D] leading-snug"><span className="font-semibold text-[#0B1930]">{t.why}</span>{d.why}</p>
           </li>
         ))}
       </ul>
@@ -280,21 +280,21 @@ export function ShoppingVisual() {
     <div className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden">
       <div className="flex items-center gap-3 px-4 py-3 border-b border-[#E2E8F0]">
         <span className="flex-1 flex items-center gap-2 rounded-full bg-[#F5F7FA] px-4 py-2 text-[13px] text-[#475569]"><Search className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />{t.query}</span>
-        <span className="hidden sm:inline text-[12px] font-semibold text-[#64748B]">{t.tab}</span>
+        <span className="hidden sm:inline text-[12px] font-semibold text-[#4E5A6D]">{t.tab}</span>
       </div>
       <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
         {items.map((p) => (
           <div key={p.img} className="rounded-xl border border-[#EEF2F6] p-2.5">
             <Shot name={p.img} className="w-full aspect-square rounded-lg p-1" />
-            {p.ad && <p className="mt-2 text-[10px] font-bold uppercase tracking-wide text-[#64748B]">{t.sponsored}</p>}
+            {p.ad && <p className="mt-2 text-[10px] font-bold uppercase tracking-wide text-[#4E5A6D]">{t.sponsored}</p>}
             <p className={`${p.ad ? '' : 'mt-2'} text-[12.5px] font-semibold leading-snug line-clamp-2`} style={{ color: INK }}>{p.name}</p>
-            <p className="mt-1 text-[14px] font-extrabold" style={{ color: INK }}>{p.price}{p.old && <span className="ml-1.5 text-[11px] font-medium text-[#94A3B8] line-through">{p.old}</span>}</p>
-            <p className="text-[11.5px] text-[#64748B]">gotrendy.ro</p>
+            <p className="mt-1 text-[14px] font-extrabold" style={{ color: INK }}>{p.price}{p.old && <span className="ml-1.5 text-[11px] font-medium text-[#5B6779] line-through">{p.old}</span>}</p>
+            <p className="text-[11.5px] text-[#4E5A6D]">gotrendy.ro</p>
           </div>
         ))}
       </div>
       <div className="px-4 pb-4 flex flex-wrap items-center gap-2">
-        <span className="text-[12px] font-semibold text-[#64748B] mr-1">{t.labels}</span>
+        <span className="text-[12px] font-semibold text-[#4E5A6D] mr-1">{t.labels}</span>
         <Pill tone="navy">{t.pills[0]}</Pill><Pill tone="mute">{t.pills[1]}</Pill><Pill tone="mute">{t.pills[2]}</Pill><Pill tone="warn">{t.pills[3]}</Pill>
       </div>
     </div>
@@ -318,16 +318,16 @@ export function MarketplaceVisual() {
         <Shot name="lumanare" alt={t.alt} className="w-24 h-24 rounded-2xl border border-[#EEF2F6] p-1.5 shrink-0" />
         <div className="min-w-0">
           <p className="text-[15px] font-bold leading-snug" style={{ color: INK }}>{t.name}</p>
-          <p className="mt-1 flex items-center gap-1.5 text-[12px] text-[#64748B]"><RefreshCw className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />{t.sync}</p>
+          <p className="mt-1 flex items-center gap-1.5 text-[12px] text-[#4E5A6D]"><RefreshCw className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />{t.sync}</p>
         </div>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-[12.5px] sm:min-w-[420px]">
-          <thead><tr className="text-left text-[11px] uppercase tracking-[0.06em] text-[#64748B]"><th className="pb-2 font-semibold">{t.head[0]}</th><th className="pb-2 font-semibold">{t.head[1]}</th><th className="hidden sm:table-cell pb-2 font-semibold">{t.head[2]}</th><th className="hidden sm:table-cell pb-2 font-semibold">{t.head[3]}</th><th className="pb-2 font-semibold text-right">{t.head[4]}</th></tr></thead>
+          <thead><tr className="text-left text-[11px] uppercase tracking-[0.06em] text-[#4E5A6D]"><th className="pb-2 font-semibold">{t.head[0]}</th><th className="pb-2 font-semibold">{t.head[1]}</th><th className="hidden sm:table-cell pb-2 font-semibold">{t.head[2]}</th><th className="hidden sm:table-cell pb-2 font-semibold">{t.head[3]}</th><th className="pb-2 font-semibold text-right">{t.head[4]}</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.ch} className="border-t border-[#EEF2F6]">
-                <td className="py-2.5 pr-3 font-bold" style={{ color: INK }}>{r.ch}</td><td className="py-2.5 font-semibold">{r.price}</td><td className="hidden sm:table-cell py-2.5">{r.stock}</td><td className="hidden sm:table-cell py-2.5 text-[#64748B]">{r.fee}</td>
+                <td className="py-2.5 pr-3 font-bold" style={{ color: INK }}>{r.ch}</td><td className="py-2.5 font-semibold">{r.price}</td><td className="hidden sm:table-cell py-2.5">{r.stock}</td><td className="hidden sm:table-cell py-2.5 text-[#4E5A6D]">{r.fee}</td>
                 <td className="py-2.5 text-right"><Pill tone={r.tone}>{r.pos}</Pill></td>
               </tr>
             ))}
@@ -355,7 +355,7 @@ export function GeoVisual() {
               <Shot name="trio" alt={t.alt} className="w-20 h-20 rounded-xl border border-[#EEF2F6] p-1 shrink-0" />
               <div className="min-w-0"><p className="text-[13.5px] font-bold leading-snug">{t.name}</p><p className="text-[15px] font-extrabold">120,00 {c.cur}</p><p className="text-[12px] text-[#157347] font-semibold">{c.inStock}</p></div>
             </div>
-            <p className="flex items-center gap-1.5 border-t border-[#EEF2F6] px-3 py-2 text-[12px] text-[#64748B]"><Globe className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />{t.source}: gotrendy.ro<ArrowUpRight className="w-3.5 h-3.5 ml-auto" strokeWidth={1.75} aria-hidden="true" /></p>
+            <p className="flex items-center gap-1.5 border-t border-[#EEF2F6] px-3 py-2 text-[12px] text-[#4E5A6D]"><Globe className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />{t.source}: gotrendy.ro<ArrowUpRight className="w-3.5 h-3.5 ml-auto" strokeWidth={1.75} aria-hidden="true" /></p>
           </div>
         </div>
       </div>
@@ -373,12 +373,12 @@ export function SeoVisual() {
       <div className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden">
         <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#E2E8F0] bg-[#F8FAFC]">
           <span className="flex gap-1" aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} className="w-2 h-2 rounded-full bg-[#CBD5E1]" />)}</span>
-          <span className="ml-2 flex-1 rounded-md bg-white border border-[#E2E8F0] px-3 py-1 text-[11.5px] text-[#64748B] truncate">gotrendy.ro/parfumuri/jette-dream-eau-de-parfum-30-ml</span>
+          <span className="ml-2 flex-1 rounded-md bg-white border border-[#E2E8F0] px-3 py-1 text-[11.5px] text-[#4E5A6D] truncate">gotrendy.ro/parfumuri/jette-dream-eau-de-parfum-30-ml</span>
         </div>
         <div className="grid grid-cols-[0.9fr_1.1fr] gap-4 p-4">
           <Shot name="jette" alt={t.alt} className="w-full aspect-square rounded-xl border border-[#EEF2F6] p-3" />
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">Jette Joop</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#4E5A6D]">Jette Joop</p>
             <p className="text-[15px] font-bold leading-snug" style={{ color: INK }}>{t.name}</p>
             <p className="mt-1 text-[17px] font-extrabold" style={{ color: INK }}>151,03 {c.cur}</p>
             <div className="mt-3 flex flex-wrap gap-1.5"><Pill>{t.pills[0]}</Pill><Pill>{t.pills[1]}</Pill><Pill tone="mute">LCP 1,9 s</Pill></div>
@@ -387,12 +387,12 @@ export function SeoVisual() {
         </div>
       </div>
       <div className="relative mx-auto mt-5 sm:mt-0 sm:absolute sm:right-0 sm:-bottom-4 w-[168px] rounded-[26px] border-[6px] border-[#0B1930] bg-white p-3 shadow-[0_30px_60px_-30px_rgba(11,25,48,0.8)]" aria-hidden="true">
-        <p className="flex items-center gap-1 rounded-full bg-[#F5F7FA] px-2 py-1 text-[10px] text-[#64748B]"><Search className="w-3 h-3" strokeWidth={1.75} />{t.query}</p>
-        <p className="mt-2 text-[9.5px] text-[#64748B] truncate">{t.crumb}</p>
+        <p className="flex items-center gap-1 rounded-full bg-[#F5F7FA] px-2 py-1 text-[10px] text-[#4E5A6D]"><Search className="w-3 h-3" strokeWidth={1.75} />{t.query}</p>
+        <p className="mt-2 text-[9.5px] text-[#4E5A6D] truncate">{t.crumb}</p>
         <p className="text-[11.5px] font-semibold text-[#1d4ed8] leading-snug">{t.result}</p>
         <div className="mt-1.5 flex gap-2">
           <Shot name="lyra" className="w-12 h-12 rounded-lg border border-[#EEF2F6] p-1" />
-          <div><p className="text-[11px] font-bold" style={{ color: INK }}>56,23 {c.cur}</p><p className="text-[10px] text-[#157347] font-semibold">{c.inStock}</p><p className="text-[9.5px] text-[#64748B]">{t.delivery}</p></div>
+          <div><p className="text-[11px] font-bold" style={{ color: INK }}>56,23 {c.cur}</p><p className="text-[10px] text-[#157347] font-semibold">{c.inStock}</p><p className="text-[9.5px] text-[#4E5A6D]">{t.delivery}</p></div>
         </div>
       </div>
       <p className="mt-3 sm:mt-6"><DemoNote>{t.note}</DemoNote></p>

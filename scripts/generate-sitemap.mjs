@@ -71,7 +71,10 @@ function alternatesFor(routePath) {
   ].join('\n') + '\n';
 }
 
-const urls = routes.map((route) => {
+// Rutele marcate `noindex` (conținut fără legătură cu produsul sau duplicat) rămân publicate, dar nu intră în sitemap.
+const indexable = routes.filter((route) => !route.noindex);
+
+const urls = indexable.map((route) => {
   const { priority, changefreq } = priorityFor(route.path);
   return `  <url>
     <loc>${SITE}${route.path}</loc>
@@ -88,4 +91,4 @@ ${urls.join('\n')}
 `;
 
 fs.writeFileSync(outPath, sitemap, 'utf-8');
-console.log(`✓ public/sitemap.xml generated (${routes.length} URLs; lastmod păstrat pentru paginile nemodificate)`);
+console.log(`✓ public/sitemap.xml generated (${indexable.length} URLs, ${routes.length - indexable.length} noindex excluse; lastmod păstrat pentru paginile nemodificate)`);

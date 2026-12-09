@@ -8,7 +8,7 @@ const jsonLd = {
   description: 'AI agent that qualifies leads and schedules property viewings automatically. 24/7 on WhatsApp and web.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
   availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/agentii-imobiliare', serviceType: 'AI Real Estate Lead Qualification' },
-  provider: { '@type': 'Organization', name: 'PayAi-X FZE', url: 'https://catyai.io' },
+  provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
 const T = {

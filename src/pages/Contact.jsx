@@ -35,11 +35,6 @@ const translations = {
         value: 'PAYAI-X S.R.L.\nStr. TRAPEZULUI, Nr. 2, Bl. M6, Sc. C, Et. 6, Ap. 113\nSector 3, București, România',
         mapUrl: 'https://maps.google.com/?q=Strada+Trapezului+2,+București,+Romania'
       },
-      addressUae: {
-        label: 'UAE Office',
-        value: 'PayAi-X FZE\nDubai Silicon Oasis\nDubai, UAE',
-        mapUrl: 'https://maps.google.com/?q=Dubai+Silicon+Oasis,+Dubai,+UAE'
-      },
       phone: { label: 'Phone', value: '+40 750 195 048 / +40 756 730 193' }
     },
     social: { title: 'Follow Us' }
@@ -74,11 +69,6 @@ const translations = {
         label: 'Sediu Romania',
         value: 'PAYAI-X S.R.L.\nStr. TRAPEZULUI, Nr. 2, Bl. M6, Sc. C, Et. 6, Ap. 113\nSector 3, București, România',
         mapUrl: 'https://maps.google.com/?q=Strada+Trapezului+2,+București,+Romania'
-      },
-      addressUae: {
-        label: 'Sediu UAE',
-        value: 'PayAi-X FZE\nDubai Silicon Oasis\nDubai, UAE',
-        mapUrl: 'https://maps.google.com/?q=Dubai+Silicon+Oasis,+Dubai,+UAE'
       },
       phone: { label: 'Telefon', value: '+40 750 195 048 / +40 756 730 193' }
     },
@@ -115,11 +105,6 @@ const translations = {
         value: 'PAYAI-X S.R.L.\nStr. TRAPEZULUI, Nr. 2, Bl. M6, Sc. C, Et. 6, Ap. 113\nSector 3, Bucarest, Rumania',
         mapUrl: 'https://maps.google.com/?q=Strada+Trapezului+2,+București,+Romania'
       },
-      addressUae: {
-        label: 'Oficina EAU',
-        value: 'PayAi-X FZE\nDubai Silicon Oasis\nDubai, EAU',
-        mapUrl: 'https://maps.google.com/?q=Dubai+Silicon+Oasis,+Dubai,+UAE'
-      },
       phone: { label: 'Telefono', value: '+40 750 195 048 / +40 756 730 193' }
     },
     social: { title: 'Siguenos' }
@@ -155,11 +140,6 @@ const translations = {
         value: 'PAYAI-X S.R.L.\nStr. TRAPEZULUI, Nr. 2, Bl. M6, Sc. C, Et. 6, Ap. 113\nSetor 3, Bucareste, Romenia',
         mapUrl: 'https://maps.google.com/?q=Strada+Trapezului+2,+București,+Romania'
       },
-      addressUae: {
-        label: 'Escritorio EAU',
-        value: 'PayAi-X FZE\nDubai Silicon Oasis\nDubai, EAU',
-        mapUrl: 'https://maps.google.com/?q=Dubai+Silicon+Oasis,+Dubai,+UAE'
-      },
       phone: { label: 'Telefone', value: '+40 750 195 048 / +40 756 730 193' }
     },
     social: { title: 'Siga-nos' }
@@ -194,11 +174,6 @@ const translations = {
         label: 'Bureau Roumanie',
         value: 'PAYAI-X S.R.L.\nStr. TRAPEZULUI, Nr. 2, Bl. M6, Sc. C, Et. 6, Ap. 113\nSecteur 3, Bucarest, Roumanie',
         mapUrl: 'https://maps.google.com/?q=Strada+Trapezului+2,+București,+Romania'
-      },
-      addressUae: {
-        label: 'Bureau EAU',
-        value: 'PayAi-X FZE\nDubai Silicon Oasis\nDubai, EAU',
-        mapUrl: 'https://maps.google.com/?q=Dubai+Silicon+Oasis,+Dubai,+UAE'
       },
       phone: { label: 'Telephone', value: '+40 750 195 048 / +40 756 730 193' }
     },
@@ -349,13 +324,6 @@ export default function Contact() {
                     <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: 0 }}>{t.info.addressRo.label}</p>
                     <p style={{ color: '#fff', whiteSpace: 'pre-line', margin: '2px 0' }}>{t.info.addressRo.value}</p>
                     <a href={t.info.addressRo.mapUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#5B8DEF', fontSize: '0.8rem', textDecoration: 'none' }}>Google Maps ↗</a>
-                  </InfoRow>
-
-                  {/* UAE Office */}
-                  <InfoRow icon="location" color="#5B8DEF" bg="rgba(91,141,239,0.1)">
-                    <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: 0 }}>{t.info.addressUae.label}</p>
-                    <p style={{ color: '#fff', whiteSpace: 'pre-line', margin: '2px 0' }}>{t.info.addressUae.value}</p>
-                    <a href={t.info.addressUae.mapUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#5B8DEF', fontSize: '0.8rem', textDecoration: 'none' }}>Google Maps ↗</a>
                   </InfoRow>
 
                   {/* Phone */}

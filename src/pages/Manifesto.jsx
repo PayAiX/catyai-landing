@@ -167,7 +167,7 @@ export default function Manifesto() {
 
           <div className="man-sign">
             <div className="man-sign-text">Written and maintained by</div>
-            <div className="man-sign-name">The CatyAI Team — PayAi-X FZE, Dubai, UAE</div>
+            <div className="man-sign-name">The CatyAI Team — PAYAI-X S.R.L., Bucharest, Romania</div>
           </div>
         </div>
 

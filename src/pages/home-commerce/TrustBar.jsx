@@ -39,7 +39,7 @@ export default function TrustBar() {
           {partners.items.map((item) => (
             <li key={item.name} className="flex flex-col rounded-2xl ring-1 ring-[#E2E8F0] bg-white p-6 transition-colors hover:ring-[#0B1930]/30">
               <span className="self-start inline-flex items-center gap-1.5 rounded-full bg-[#F5F7FA] px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#475569]">
-                {item.certified ? <BadgeCheck className="w-3.5 h-3.5 text-[#047857]" aria-hidden="true" /> : <Cpu className="w-3.5 h-3.5 text-[#64748B]" aria-hidden="true" />}{item.badge}
+                {item.certified ? <BadgeCheck className="w-3.5 h-3.5 text-[#047857]" aria-hidden="true" /> : <Cpu className="w-3.5 h-3.5 text-[#4E5A6D]" aria-hidden="true" />}{item.badge}
               </span>
               <span className="mt-5 grid place-items-center h-[92px] rounded-xl bg-[#F5F7FA] px-6"><Logo item={item} /></span>
               <p className="mt-5 text-[15px] leading-relaxed text-[#475569]">{item.text}</p>
@@ -48,12 +48,12 @@ export default function TrustBar() {
         </ul>
 
         <div className="mt-12 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-12 border-t border-[#E2E8F0] pt-8">
-          <h2 id="trust-platforms" className="shrink-0 flex items-baseline gap-3 text-[13px] font-bold uppercase tracking-[0.14em] text-[#64748B]"><Index n="02" />{platforms.title}</h2>
+          <h2 id="trust-platforms" className="shrink-0 flex items-baseline gap-3 text-[13px] font-bold uppercase tracking-[0.14em] text-[#4E5A6D]"><Index n="02" />{platforms.title}</h2>
           <ul aria-labelledby="trust-platforms" className="flex flex-wrap items-center gap-x-9 gap-y-5">
             {platforms.items.map((item) => <li key={item.name} className="flex items-center"><Logo item={item} /></li>)}
           </ul>
         </div>
-        <p className="mt-6 text-[12px] text-[#94A3B8]">{c.note}</p>
+        <p className="mt-6 text-[12px] text-[#5B6779]">{c.note}</p>
       </div>
     </section>
   );

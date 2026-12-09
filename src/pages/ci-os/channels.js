@@ -7,7 +7,7 @@ import { ShoppingCart, Store, MessageSquareText } from 'lucide-react';
 export const STATUS = {
   active: { label: 'Integrare activă', dot: 'bg-[#10B981]', text: 'text-[#047857]' },
   partial: { label: 'Integrare parțială', dot: 'bg-[#F59E0B]', text: 'text-[#B45309]' },
-  planned: { label: 'Planificat', dot: 'bg-[#CBD5E1] ring-1 ring-[#94A3B8]', text: 'text-[#64748B]' },
+  planned: { label: 'Planificat', dot: 'bg-[#CBD5E1] ring-1 ring-[#94A3B8]', text: 'text-[#4E5A6D]' },
 };
 
 export const GROUPS = [

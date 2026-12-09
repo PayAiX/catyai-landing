@@ -55,7 +55,7 @@ function Waterfall({ c, d, lei }) {
           <li key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[200px_minmax(0,1fr)_110px] items-center gap-x-4 gap-y-1">
             <span className={`text-[14px] leading-snug ${r.kind === 'total' ? 'font-bold text-[#0B1930]' : 'text-[#475569]'}`}>
               {r.kind === 'minus' ? '− ' : '= '}{r.label}
-              {r.note && <span className="block text-[12px] text-[#94A3B8]">{r.note}</span>}
+              {r.note && <span className="block text-[12px] text-[#5B6779]">{r.note}</span>}
             </span>
             <span className="order-3 col-span-2 sm:order-none sm:col-span-1 relative h-[22px] rounded bg-[#F1F5F9]" aria-hidden="true">
               <span className={`absolute inset-y-0 rounded ${r.accent ? 'bg-[#FF7900]' : BAR[r.kind]}`} style={{ left: `${(r.from / max) * 100}%`, width: `${Math.max(((r.to - r.from) / max) * 100, 0.6)}%` }} />
@@ -68,7 +68,7 @@ function Waterfall({ c, d, lei }) {
         {BELOW_CONTRIBUTION.map((r, i) => (
           <p key={r.label} className="flex items-center justify-between text-[14px] text-[#475569]"><span>{i === BELOW_CONTRIBUTION.length - 1 ? '= ' : '− '}{r.label}</span><Unknown /></p>
         ))}
-        <p className="text-[12.5px] text-[#64748B]">{c.netNote}</p>
+        <p className="text-[12.5px] text-[#4E5A6D]">{c.netNote}</p>
       </div>
     </figure>
   );
@@ -91,12 +91,12 @@ export default function RoasWaterfall() {
           <dl className="mt-8 grid grid-cols-3 border-y border-[#E2E8F0] divide-x divide-[#E2E8F0]">
             {[[c.reported, dec(S.roas)], [c.breakEven, dec(S.breakEvenRoas)], [c.remains, `${share}%`]].map(([t, v], i) => (
               <div key={t} className={`py-4 ${i ? 'pl-4' : ''}`}>
-                <dt className="text-[12.5px] font-semibold text-[#64748B]">{t}</dt>
+                <dt className="text-[12.5px] font-semibold text-[#4E5A6D]">{t}</dt>
                 <dd className={`mt-1 text-[26px] md:text-[30px] font-extrabold tracking-tight tabular-nums ${i === 2 ? 'text-[#C2410C]' : 'text-[#0B1930]'}`}>{v}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-[14px] leading-relaxed text-[#64748B]">{c.scenario(dec(S.roas), lei(S.afterAds), lei(S.revenue))}</p>
+          <p className="mt-4 text-[14px] leading-relaxed text-[#4E5A6D]">{c.scenario(dec(S.roas), lei(S.afterAds), lei(S.revenue))}</p>
         </div>
         <Waterfall c={c} d={d} lei={lei} />
       </div>

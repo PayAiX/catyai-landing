@@ -71,7 +71,7 @@ export default function CommandCenter() {
                   className={`group relative shrink-0 text-left rounded-2xl px-5 py-4 transition-colors focus-visible:outline-2 focus-visible:outline-[#FF7900] ${on ? 'bg-[#0B1930] ring-1 ring-white/15' : 'hover:bg-white/[0.04]'}`}>
                   <span aria-hidden="true" className={`absolute left-0 top-4 bottom-4 w-[3px] rounded-full transition-colors ${on ? 'bg-[#FF7900]' : 'bg-transparent'}`} />
                   <span className="flex items-baseline gap-3">
-                    <span className={`font-mono text-[12px] font-bold ${on ? 'text-[#FF7900]' : 'text-white/35'}`}>0{i + 1}</span>
+                    <span className={`font-mono text-[12px] font-bold ${on ? 'text-[#FF7900]' : 'text-white/60'}`}>0{i + 1}</span>
                     <span className={`text-[16px] font-bold whitespace-nowrap ${on ? 'text-white' : 'text-white/70 group-hover:text-white'}`}>{m.name}</span>
                   </span>
                   <span className={`hidden lg:block mt-1 pl-[30px] text-[13.5px] leading-snug ${on ? 'text-white/65' : 'text-white/40'}`}>{c.line(m)}</span>
@@ -88,7 +88,7 @@ export default function CommandCenter() {
             <div key={active} className="cc-swap lg:min-h-[470px]"><View /></div>
           </div>
         </div>
-        <p className="mt-5 text-[12.5px] text-white/45">{c.note}</p>
+        <p className="mt-5 text-[12.5px] text-white/60">{c.note}</p>
       </div>
     </section>
   );

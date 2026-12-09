@@ -49,7 +49,7 @@ function Console({ q, c, locale }) {
             <li key={id} className="bg-white p-3 md:p-4 flex flex-col">
               <span className="grid place-items-center rounded-xl bg-[#F7F8FA] p-2"><img src={p.img} srcSet={p.srcSet} sizes="180px" alt={`${p.brand} ${p.name}`} width="640" height="640" className="w-full aspect-square object-contain mix-blend-multiply" /></span>
               <span className="mt-3 text-[13.5px] font-bold leading-tight">{q.showMerchant ? p.merchant : p.brand}</span>
-              <span className="mt-0.5 text-[12px] leading-snug text-[#64748B] line-clamp-2">{q.showMerchant ? c.inStock : p.name}</span>
+              <span className="mt-0.5 text-[12px] leading-snug text-[#4E5A6D] line-clamp-2">{q.showMerchant ? c.inStock : p.name}</span>
               <span className="mt-auto pt-2 text-[15px] font-extrabold tabular-nums">{p.price}</span>
             </li>
           );

@@ -42,7 +42,7 @@ function useStages() {
 
 function Roles({ s, dark = false }) {
   const { c } = useStages();
-  const t = dark ? 'text-white/55' : 'text-[#64748B]';
+  const t = dark ? 'text-white/55' : 'text-[#4E5A6D]';
   const v = dark ? 'text-white/90' : 'text-[#0B1930]';
   return (
     <dl className="grid grid-cols-2 gap-4 text-[14px] leading-snug">
@@ -81,9 +81,9 @@ function TabList({ active, onSelect }) {
             onKeyDown={(e) => onKey(e, i)}
             className={`group text-left rounded-2xl px-5 py-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B1930] ${on ? 'bg-[#0B1930] text-white' : 'hover:bg-[#F5F7FA]'}`}
           >
-            <span className={`block font-mono text-[12px] ${on ? 'text-[#FF7900]' : 'text-[#94A3B8]'}`}>0{i + 1}</span>
+            <span className={`block font-mono text-[12px] ${on ? 'text-[#FF7900]' : 'text-[#5B6779]'}`}>0{i + 1}</span>
             <span className={`block mt-0.5 text-[18px] font-extrabold tracking-tight ${on ? 'text-white' : 'text-[#0B1930]'}`}>{s.name}</span>
-            <span className={`block mt-1 text-[14px] leading-snug ${on ? 'text-white/70' : 'text-[#64748B]'}`}>{s.line}</span>
+            <span className={`block mt-1 text-[14px] leading-snug ${on ? 'text-white/70' : 'text-[#4E5A6D]'}`}>{s.line}</span>
           </button>
         );
       })}

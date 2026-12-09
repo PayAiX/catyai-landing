@@ -540,7 +540,7 @@ const T = {
 const JSON_LD = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Organization', name: 'CatyAI', url: 'https://catyai.io', description: 'Commerce Distribution: catalog engineering, CSS distribution and AI-GEO visibility for real merchants, with deterministic validation and cryptographically signed offers.', parentOrganization: { '@type': 'Organization', name: 'PayAi-X FZE' } },
+    { '@type': 'Organization', name: 'CatyAI', url: 'https://catyai.io', description: 'Commerce Distribution: catalog engineering, CSS distribution and AI-GEO visibility for real merchants, with deterministic validation and cryptographically signed offers.', parentOrganization: { '@type': 'Organization', name: 'PAYAI-X S.R.L.' } },
     { '@type': 'Service', name: 'CatyAI Commerce Distribution', serviceType: 'Catalog engineering, CSS distribution and AI visibility', provider: { '@type': 'Organization', name: 'CatyAI' }, areaServed: 'EU', description: 'Ingest, deduplication, golden records, AI enrichment, GMC feed, CSS distribution with ~20% more bidding power, semantic indexing and llms.txt for AI agents.' },
     { '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'What is CatyAI Commerce Distribution?', acceptedAnswer: { '@type': 'Answer', text: 'Catalog engineering, CSS distribution on Google and AI-GEO visibility — one partner for the entire chain from feed to sale.' } },

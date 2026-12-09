@@ -108,7 +108,7 @@ function TopBar() {
 
 function Value({ r }) {
   const { c, lei } = usePanel();
-  const pill = 'inline-flex rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase text-[#94A3B8]';
+  const pill = 'inline-flex rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase text-[#5B6779]';
   if (r.na) return <span className={pill}>{c.na}</span>;
   if (r.value == null) return <span className={pill}>{c.unknown}</span>;
   return <span className="tabular-nums">{lei(r.value)}</span>;
@@ -140,9 +140,9 @@ function GapsCard() {
     <div className="rounded-xl bg-white ring-1 ring-[#E2E8F0] p-4 md:p-5">
       <p className="text-[13px] font-bold text-[#0B1930] mb-2">{c.gaps}</p>
       <table className="w-full text-[12px]">
-        <thead><tr className="text-[10px] font-bold tracking-wide uppercase text-[#64748B]"><th scope="col" className="py-1.5 text-left">{c.gap}</th><th scope="col" className="py-1.5 text-right">{c.orders}</th></tr></thead>
+        <thead><tr className="text-[10px] font-bold tracking-wide uppercase text-[#4E5A6D]"><th scope="col" className="py-1.5 text-left">{c.gap}</th><th scope="col" className="py-1.5 text-right">{c.orders}</th></tr></thead>
         <tbody className="divide-y divide-[#F1F5F9] border-t border-[#E2E8F0]">
-          {PNL_GAPS.map(([gap, n]) => <tr key={gap}><td className="py-1.5 text-[#EA580C]">{gap}</td><td className="py-1.5 text-right tabular-nums text-[#0B1930]">{n}</td></tr>)}
+          {PNL_GAPS.map(([gap, n]) => <tr key={gap}><td className="py-1.5 text-[#C2410C]">{gap}</td><td className="py-1.5 text-right tabular-nums text-[#0B1930]">{n}</td></tr>)}
         </tbody>
       </table>
       <p className="mt-2 text-[11.5px] text-[#334155]">{c.gross}: <strong>{lei(S.gross)}</strong> · {c.analyzed}: <strong>{PNL_ORDERS}</strong> · {c.costs}: <strong>{c.costsV}</strong></p>
@@ -161,7 +161,7 @@ function Screen() {
           <WaterfallCard />
           <GapsCard />
         </div>
-        <p className="border-t border-[#E2E8F0] px-4 md:px-5 py-2.5 text-[10.5px] leading-relaxed text-[#64748B]">
+        <p className="border-t border-[#E2E8F0] px-4 md:px-5 py-2.5 text-[10.5px] leading-relaxed text-[#4E5A6D]">
           {c.sources} {S.period} · {c.confidence} <span className="rounded-full bg-[#FFF4EA] px-1.5 py-0.5 font-bold text-[#C2410C]">{c.declared}</span>
         </p>
       </div>
@@ -196,7 +196,7 @@ export default function CommandCenter() {
         </div>
         <figure>
           <BrowserFrame><Screen /></BrowserFrame>
-          <figcaption className="mt-4 text-[13px] text-[#64748B]">{c.caption}</figcaption>
+          <figcaption className="mt-4 text-[13px] text-[#4E5A6D]">{c.caption}</figcaption>
         </figure>
       </div>
     </section>

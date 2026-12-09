@@ -26,12 +26,12 @@ const SEO = {
   ro: {
     title: 'CatyAI Commerce — catalog corect în Google Shopping, pe marketplace-uri și în AI',
     description:
-      'Pentru magazine online cu sute sau mii de produse. Punem ordine în informațiile despre produse, corectăm ce le limitează vizibilitatea și arătăm care merită promovate mai mult, cu tehnologia CatyAI Commercial Intelligence OS.',
+      'Pentru magazine online cu sute sau mii de produse: catalog corect în Google Shopping, pe marketplace-uri și în AI, plus decizii comerciale bazate pe profit.',
   },
   en: {
     title: 'CatyAI Commerce — an accurate catalog in Google Shopping, on marketplaces and in AI',
     description:
-      'For online stores with hundreds or thousands of products. We bring order to your product data, fix what limits its visibility and show which products deserve more promotion, powered by CatyAI Commercial Intelligence OS.',
+      'For online stores with hundreds or thousands of products: an accurate catalog in Google Shopping, on marketplaces and in AI, plus decisions based on profit.',
   },
 };
 

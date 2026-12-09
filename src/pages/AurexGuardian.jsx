@@ -69,7 +69,7 @@ const translations = {
     ctaButton: 'Access AUREX Guardian',
 
     footer: {
-      copyright: '© 2024 PayAi-X FZE. All rights reserved.',
+      copyright: '© 2024 PAYAI-X S.R.L.. All rights reserved.',
       company: 'A PayAi-X Product'
     }
   },
@@ -137,7 +137,7 @@ const translations = {
     ctaButton: 'Accesează AUREX Guardian',
 
     footer: {
-      copyright: '© 2024 PayAi-X FZE. Toate drepturile rezervate.',
+      copyright: '© 2024 PAYAI-X S.R.L.. Toate drepturile rezervate.',
       company: 'Un produs PayAi-X'
     }
   },
@@ -205,7 +205,7 @@ const translations = {
     ctaButton: 'Acceder a AUREX Guardian',
 
     footer: {
-      copyright: '© 2024 PayAi-X FZE. Todos los derechos reservados.',
+      copyright: '© 2024 PAYAI-X S.R.L.. Todos los derechos reservados.',
       company: 'Un producto PayAi-X'
     }
   }

@@ -8,7 +8,7 @@ const jsonLd = {
   description: 'AI assistant that handles appointment booking and answers questions about services and insurance 24/7. No dedicated receptionist needed.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
   availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/clinici-medicale', serviceType: 'AI Medical Appointment Assistant' },
-  provider: { '@type': 'Organization', name: 'PayAi-X FZE', url: 'https://catyai.io' },
+  provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
 const T = {

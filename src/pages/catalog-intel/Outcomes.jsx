@@ -15,7 +15,7 @@ export default function Outcomes() {
         <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8">
           {OUTCOMES[locale].map(([title, text], i) => (
             <li key={title} className="border-t-2 border-[#FF7900] pt-5">
-              <p className="text-[12px] font-bold tabular-nums text-white/45">0{i + 1}</p>
+              <p className="text-[12px] font-bold tabular-nums text-white/60">0{i + 1}</p>
               <h3 className="mt-1 text-[22px] font-extrabold tracking-tight !text-white">{title}</h3>
               <p className="mt-2 text-[15.5px] leading-relaxed text-white/70">{text}</p>
             </li>

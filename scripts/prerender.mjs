@@ -73,6 +73,13 @@ function startServer() {
 // din SEO.jsx (homepage) — paginile prerandate serveau toate canonical către
 // https://catyai.io. Rescriem pe baza route.path: eliminăm orice canonical
 // existent și injectăm cel self-referencing al rutei.
+// Rutele marcate `noindex` în prerenderRoutes.json primesc robots noindex, follow în HTML-ul static.
+function applyRouteRobots(html, route) {
+  if (!route.noindex) return html;
+  const stripped = html.replace(/<meta name="robots"[^>]*>/gi, '');
+  return stripped.replace('</head>', '    <meta name="robots" content="noindex, follow">\n  </head>');
+}
+
 function applyRouteCanonical(html, routePath) {
   const canonicalUrl = `https://catyai.io${routePath === '/' ? '/' : routePath}`;
   const stripped = html.replace(/<link rel="canonical"[^>]*>/gi, '');
@@ -161,6 +168,27 @@ async function prerenderWithPuppeteer(route, browser) {
       if (banner) banner.style.display = 'none';
     });
 
+    // Hidratare (main.jsx): paginile standalone au structura #root > div.min-h-screen > [ScrollToHash = null]
+    // + <Suspense>. React recunoaște o graniță Suspense deja randată după comentariile <!--$--> … <!--/$-->;
+    // fără ele, hydrateRoot ar arunca HTML-ul prerandat. Le punem doar pe structura cunoscută; restul
+    // paginilor rămân fără marcaj și se randează pe client, ca înainte.
+    // `hydrate: false` = pagini care își aleg limba la încărcare (textul diferă de cel prerandat): rămân pe randarea client.
+    if (route.hydrate !== false) await page.evaluate(() => {
+      const root = document.getElementById('root');
+      const shell = root && root.children.length === 1 ? root.firstElementChild : null;
+      if (!shell || shell.tagName !== 'DIV' || shell.className !== 'min-h-screen' || !shell.querySelector('main')) return;
+      shell.insertBefore(document.createComment('$'), shell.firstChild);
+      shell.appendChild(document.createComment('/$'));
+      // Ca la randarea pe server: între două noduri de text vecine React pune un separator <!-- -->;
+      // la serializare textele s-ar lipi într-un singur nod și hidratarea n-ar mai corespunde.
+      const walker = document.createTreeWalker(shell, NodeFilter.SHOW_TEXT);
+      const texts = [];
+      while (walker.nextNode()) texts.push(walker.currentNode);
+      for (const t of texts) {
+        if (t.nextSibling && t.nextSibling.nodeType === Node.TEXT_NODE) t.parentNode.insertBefore(document.createComment(' '), t.nextSibling);
+      }
+    });
+
     let html = await page.content();
 
     html = html.replace(
@@ -188,7 +216,7 @@ async function prerenderWithPuppeteer(route, browser) {
       ''
     );
 
-    html = applyRouteCanonical(html, route.path);
+    html = applyRouteRobots(applyRouteCanonical(html, route.path), route);
     html = stripInjectedTrackingScripts(html);
 
     const segments = route.path.split('/').filter(Boolean);
@@ -226,7 +254,7 @@ function prerenderMetaOnly(route) {
     );
   }
 
-  html = applyRouteCanonical(html, route.path);
+  html = applyRouteRobots(applyRouteCanonical(html, route.path), route);
 
   const segments = route.path.split('/').filter(Boolean);
   const dir = path.join(distDir, ...segments);

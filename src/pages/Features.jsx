@@ -128,6 +128,7 @@ export default function FeaturesPage() {
         <meta property="og:type" content="website" />
         <link rel="canonical" href="https://catyai.io/features" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 
       {/* Hero */}

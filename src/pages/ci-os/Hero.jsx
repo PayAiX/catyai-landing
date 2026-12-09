@@ -62,7 +62,7 @@ function WindowBar({ title }) {
   return (
     <div className="flex items-center gap-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5">
       <span className="flex gap-1.5" aria-hidden="true"><span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" /><span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" /><span className="w-2.5 h-2.5 rounded-full bg-[#CBD5E1]" /></span>
-      <span className="text-[12.5px] font-semibold text-[#64748B]">{title}</span>
+      <span className="text-[12.5px] font-semibold text-[#4E5A6D]">{title}</span>
     </div>
   );
 }
@@ -79,14 +79,14 @@ function OfferWindow() {
           <img src={image.img} srcSet={image.srcSet} sizes="200px" alt={c.label} width="640" height="640" fetchPriority="high" className="w-[170px] h-auto object-contain mix-blend-multiply" />
         </div>
         <div className="min-w-0 p-5 sm:p-6">
-          <p className="text-[13px] font-semibold text-[#64748B]">{c.offersLine(OFFERS.length)}</p>
+          <p className="text-[13px] font-semibold text-[#4E5A6D]">{c.offersLine(OFFERS.length)}</p>
           <p className="mt-1 text-[20px] font-extrabold tracking-tight text-[#0B1930]">{c.label}</p>
           <ul className="mt-4 space-y-2">
             {OFFERS.map((offer) => localProduct(offer, locale)).map((o, i) => (
               <li key={o.id} className={`flex items-center justify-between gap-4 rounded-xl px-3.5 py-2.5 ${i === 0 ? 'bg-[#ECFDF5] ring-1 ring-[#A7F3D0]' : 'bg-[#F8FAFC]'}`}>
                 <span className="min-w-0">
                   <span className="block text-[14.5px] font-bold text-[#0B1930]">{o.merchant}</span>
-                  <span className="block truncate text-[12.5px] text-[#64748B]">{o.title}</span>
+                  <span className="block truncate text-[12.5px] text-[#4E5A6D]">{o.title}</span>
                 </span>
                 <span className="shrink-0 text-[16px] font-extrabold tabular-nums text-[#0B1930]">{o.price}</span>
               </li>
@@ -115,9 +115,9 @@ function RecordWindow() {
           <img src={image.img} srcSet={image.srcSet} sizes="76px" alt={R.name} width="640" height="640" loading="lazy" className="w-full h-full object-contain mix-blend-multiply" />
         </div>
         <div className="min-w-0">
-          <p className="text-[12.5px] text-[#64748B] truncate">{R.category.join(' › ')}</p>
+          <p className="text-[12.5px] text-[#4E5A6D] truncate">{R.category.join(' › ')}</p>
           <p className="mt-0.5 text-[15px] font-bold leading-snug text-[#0B1930]">{R.name}</p>
-          <p className="mt-1 text-[13px] text-[#64748B]">{R.price} · {R.merchant}</p>
+          <p className="mt-1 text-[13px] text-[#4E5A6D]">{R.price} · {R.merchant}</p>
         </div>
       </div>
       <div className="border-t border-[#E2E8F0] px-4 py-3">
@@ -125,13 +125,13 @@ function RecordWindow() {
         <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1">
           {R.quality.map(([label, ok]) => (
             <li key={label} className="flex items-center gap-1.5 text-[12.5px]">
-              {ok ? <Check className="w-3.5 h-3.5 text-[#10B981]" strokeWidth={3} aria-label={c.present} /> : <X className="w-3.5 h-3.5 text-[#EA580C]" strokeWidth={3} aria-label={c.missing} />}
+              {ok ? <Check className="w-3.5 h-3.5 text-[#10B981]" strokeWidth={3} aria-label={c.present} /> : <X className="w-3.5 h-3.5 text-[#C2410C]" strokeWidth={3} aria-label={c.missing} />}
               <span className={ok ? 'text-[#475569]' : 'font-bold text-[#C2410C]'}>{label}{ok ? '' : c.missingSuffix}</span>
             </li>
           ))}
         </ul>
       </div>
-      <p className="flex items-center gap-1.5 bg-[#F8FAFC] px-4 py-2 text-[12px] text-[#64748B]"><ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />{c.verified(R.verifiedAt)}</p>
+      <p className="flex items-center gap-1.5 bg-[#F8FAFC] px-4 py-2 text-[12px] text-[#4E5A6D]"><ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />{c.verified(R.verifiedAt)}</p>
     </div>
   );
 }

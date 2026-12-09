@@ -112,6 +112,7 @@ export default function Press() {
         <meta property="og:url" content="https://catyai.io/press" />
         <meta property="og:type" content="website" />
         <link rel="canonical" href="https://catyai.io/press" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
       <style dangerouslySetInnerHTML={{ __html: pressCss }} />
 

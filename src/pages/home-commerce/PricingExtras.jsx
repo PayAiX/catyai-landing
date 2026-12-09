@@ -92,12 +92,12 @@ export function OptionalServices() {
           <li key={o.name} className="cc-reveal flex flex-col rounded-[28px] border border-[#E2E8F0] p-7">
             <p className="cc-display text-[24px] font-extrabold tracking-tight text-[#0B1930]">{o.brand}</p>
             <p className="mt-1 text-[16px] text-[#475569]">{o.name}</p>
-            <p className="mt-8 flex items-baseline gap-1.5"><span className="cc-display text-[36px] font-extrabold tracking-tight leading-none text-[#0B1930]">{o.priceLabel}</span><span className="text-[15px] font-semibold text-[#64748B]">{o.unit}</span></p>
+            <p className="mt-8 flex items-baseline gap-1.5"><span className="cc-display text-[36px] font-extrabold tracking-tight leading-none text-[#0B1930]">{o.priceLabel}</span><span className="text-[15px] font-semibold text-[#4E5A6D]">{o.unit}</span></p>
             <p className="mt-3 text-[15px] text-[#334155] min-h-[1.5em]">{o.setupLabel ? <>+ {o.setupLabel}</> : c.noSetup}</p>
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-[14px] text-[#64748B]">{c.optNote}</p>
+      <p className="mt-4 text-[14px] text-[#4E5A6D]">{c.optNote}</p>
     </div>
   );
 }
@@ -120,7 +120,7 @@ export function Conditions() {
           );
         })}
       </ul>
-      <p className="mt-6 text-[15px] text-[#64748B]">{t.grid(GRID_DATE)}</p>
+      <p className="mt-6 text-[15px] text-[#4E5A6D]">{t.grid(GRID_DATE)}</p>
     </div>
   );
 }
