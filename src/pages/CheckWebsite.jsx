@@ -14,7 +14,7 @@ export default function CheckWebsite() {
         url="https://catyai.io/check/"
         title="AI Visibility Check"
         description="Free 30-second audit. Test if GPTBot, ClaudeBot, and Perplexity can read your business. Seven measurable checks. No signup."
-        image="https://catyai.io/catyai-og-20261209.png"
+        image="https://catyai.io/catyai-og-20261209-v2.png"
         service={{
           name: 'AI Visibility Audit',
           description: 'Real HTTP probe — no JavaScript rendering, no marketing fluff. Runs the same checks AI crawlers (GPTBot, ClaudeBot, PerplexityBot) execute when indexing for answer engines.',

@@ -121,7 +121,7 @@ export default function FeaturesPage() {
         />
         <meta property="og:title" content="CatyAI Features — GEO Gateway, protecție anti-fraudă, WhatsApp AI | 14 Limbi" />
         <meta property="og:description" content="GEO Gateway, protecție anti-fraudă, WhatsApp AI, QR-First. Fără cod. De la €0/lună." />
-        <meta property="og:image" content="https://catyai.io/catyai-og-20261209.png" />
+        <meta property="og:image" content="https://catyai.io/catyai-og-20261209-v2.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/png" />

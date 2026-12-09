@@ -14,7 +14,7 @@ const OG_ALT = {
 const defaultMeta = {
   title: 'CatyAI — Commercial Intelligence OS pentru magazine online',
   description: 'CatyAI pune ordine în catalogul de produse, îl distribuie în Google Shopping, pe marketplace-uri și în asistenții AI și arată ce produse și campanii aduc profit.',
-  image: 'https://catyai.io/catyai-og-20261209.png',
+  image: 'https://catyai.io/catyai-og-20261209-v2.png',
   url: 'https://catyai.io/',
 };
 

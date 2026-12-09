@@ -32,7 +32,7 @@ export default function Investors() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta property="og:title" content="Investor Relations — PayAi-X" />
         <meta property="og:description" content="PayAi-X is defining the Zero-Trust standard for the AI economy. Investor materials are available on request." />
-        <meta property="og:image" content="https://catyai.io/catyai-og-20261209.png" />
+        <meta property="og:image" content="https://catyai.io/catyai-og-20261209-v2.png" />
       </Helmet>
       <style dangerouslySetInnerHTML={{ __html: investorsCss }} />
 

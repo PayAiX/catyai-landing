@@ -55,7 +55,7 @@ export default function CommerceShell({ title, description, seo = {}, children }
   const skip = locale === 'en' ? 'Skip to content' : 'Sari la conținut';
   return (
     <>
-      <SEO url={canonical} title={title} description={description} image="https://catyai.io/catyai-og-20261209.png" lang={locale} {...seo} {...entities} />
+      <SEO url={canonical} title={title} description={description} image="https://catyai.io/catyai-og-20261209-v2.png" lang={locale} {...seo} {...entities} />
       <Helmet>
         <html lang={locale} />
         <title>{title}</title>
