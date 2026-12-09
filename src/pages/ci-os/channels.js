@@ -1,8 +1,9 @@
 import { ShoppingCart, Store, MessageSquareText } from 'lucide-react';
 
 // Canalele CatyAI, pe categorii, cu statutul real (sursa unică pentru CI OS și prima pagină).
-// Statut verificat live cu CTO (9.12.2026, seara): „activă” doar unde rulează un conector de producție
-// cu date reale; unde există cod, dar nu o conexiune de client în producție → „la cerere”. TikTok Ads = planificat.
+// Statut verificat live cu CTO (9.12.2026, seara): „activă” doar unde rulează un conector de producție cu date
+// reale; eMAG = conector funcțional, la cerere; Shopify, WooCommerce, Meta, ChatGPT Ads, TikTok Ads = planificat
+// (cod existent, dar fără flux cap-coadă demonstrat în producție).
 
 export const STATUS = {
   active: { label: 'Integrare activă', dot: 'bg-[#10B981]', text: 'text-[#047857]' },
@@ -18,16 +19,16 @@ export const GROUPS = [
       { name: 'Google Ads', mark: 'googleads', status: 'active' },
       { name: 'Google Merchant Center', mark: 'google', status: 'active' },
       { name: 'Google Shopping CSS', mark: 'google', status: 'active' },
-      { name: 'Meta: Facebook și Instagram', mark: 'meta', status: 'onRequest' },
-      { name: 'ChatGPT Ads: raportare', icon: MessageSquareText, status: 'onRequest' },
+      { name: 'Meta: Facebook și Instagram', mark: 'meta', status: 'planned' },
+      { name: 'ChatGPT Ads: raportare', icon: MessageSquareText, status: 'planned' },
     ],
   },
   {
     title: 'Platforme eCommerce',
     items: [
       { name: 'GoMag', icon: ShoppingCart, status: 'active' },
-      { name: 'Shopify', mark: 'shopify', status: 'onRequest' },
-      { name: 'WooCommerce', mark: 'woocommerce', status: 'onRequest' },
+      { name: 'Shopify', mark: 'shopify', status: 'planned' },
+      { name: 'WooCommerce', mark: 'woocommerce', status: 'planned' },
     ],
   },
   {

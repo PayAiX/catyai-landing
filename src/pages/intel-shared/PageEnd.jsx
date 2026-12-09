@@ -1,6 +1,7 @@
 import { ArrowRight, Mail, Plus } from 'lucide-react';
 import { WRAP } from '../profit-intel/format';
 import { useLocale } from '../../i18n';
+import { tightEnd } from './tightEnd';
 
 // Finalul comun al paginilor Catalog / Traffic Intelligence: întrebări frecvente și CTA.
 
@@ -9,7 +10,7 @@ export function Faq({ id, items }) {
   return (
     <section aria-labelledby={id} className="bg-white py-16 md:py-20">
       <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16`}>
-        <h2 id={id} className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{title}</h2>
+        <h2 id={id} className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{tightEnd(title)}</h2>
         <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
           {items.map((f) => (
             <details key={f.q} className="group">
@@ -31,7 +32,7 @@ export function FinalCta({ id, title, text, cta, href }) {
     <section aria-labelledby={id} className="bg-[#0B1930] text-white py-16 md:py-20">
       <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] gap-10 items-end`}>
         <div>
-          <h2 id={id} className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white max-w-[52rem]">{title}</h2>
+          <h2 id={id} className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white max-w-[52rem]">{tightEnd(title)}</h2>
           <p className="mt-5 max-w-[40rem] text-[17px] leading-relaxed text-white/70">{text}</p>
         </div>
         <div className="flex flex-col gap-4 lg:items-end">

@@ -3,6 +3,7 @@ import { Scale, Mail, Building2, AlertTriangle } from 'lucide-react';
 import CommerceShell from '../home-commerce/CommerceShell';
 import { COMPANY, LEGAL_REVIEW_PENDING, LEGAL_PAGES } from './company';
 import Rich from '../home-commerce/Rich';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // Șablonul comun al paginilor legale (Confidențialitate, Termeni, GDPR): antet, date operator,
 // cuprins fix pe desktop, secțiuni numerotate. Conținutul vine din *.content.js (blocuri simple).
@@ -69,7 +70,7 @@ export default function LegalLayout({ doc, path }) {
       <header className="bg-[#071222] text-white">
         <div className="mx-auto max-w-[1280px] px-5 md:px-8 pt-32 pb-16 md:pt-40 md:pb-20">
           <p className="flex items-center gap-2 text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5"><Scale className="w-4 h-4" strokeWidth={2} aria-hidden="true" />Legal</p>
-          <h1 className="cc-display text-[40px] md:text-[56px] font-extrabold tracking-tight leading-[1.05] !text-white max-w-4xl">{doc.title}</h1>
+          <h1 className="cc-display text-[40px] md:text-[56px] font-extrabold tracking-tight leading-[1.05] !text-white max-w-4xl">{tightEnd(doc.title)}</h1>
           <p className="mt-5 max-w-3xl text-[17px] md:text-[18px] leading-relaxed text-white/70">{doc.summary}</p>
           <p className="mt-6 text-[14px] text-white/50">{doc.dates}</p>
         </div>

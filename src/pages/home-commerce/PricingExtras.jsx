@@ -1,6 +1,7 @@
 import { ArrowRight, Percent, Wrench, Wallet, Receipt, CalendarClock, Building2 } from 'lucide-react';
 import { ENTERPRISE, OPTIONS, CONDITIONS, GRID_DATE, COMMISSION, CONTRACT, MIN_SETUP, MAX_SETUP, eur } from '../../data/commercialOffer';
 import { useT } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // Enterprise (bandă Deep Navy, full-width), servicii opționale și condiții comerciale.
 // Numele platformelor apar ca text: logo-urile oficiale se adaugă doar cu acordul titularilor.
@@ -61,7 +62,7 @@ export function EnterpriseBand() {
       <div className="relative mx-auto max-w-[1360px] px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12 items-center">
         <div className="cc-reveal lg:col-span-7">
           <p className="flex items-center gap-2 text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5"><Building2 className="w-4 h-4" strokeWidth={2} aria-hidden="true" />{ENTERPRISE.name}</p>
-          <h3 className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white">{c.entTitle}</h3>
+          <h3 className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white">{tightEnd(c.entTitle)}</h3>
           <p className="mt-6 text-[17px] md:text-[18px] leading-relaxed text-white/70 max-w-2xl">{c.entLead}</p>
           <a href="mailto:contact@catyai.io?subject=CatyAI%20Enterprise" className="mt-9 inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-7 py-4 text-[16px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">{c.entCta} <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
         </div>
@@ -106,7 +107,7 @@ export function Conditions() {
   const t = useT(COPY);
   return (
     <div className="cc-reveal rounded-[32px] bg-[#F5F7FA] p-7 md:p-12">
-      <h3 className="cc-display text-[28px] md:text-[40px] font-extrabold tracking-tight leading-tight !text-[#0B1930]">{t.condTitle}</h3>
+      <h3 className="cc-display text-[28px] md:text-[40px] font-extrabold tracking-tight leading-tight !text-[#0B1930]">{tightEnd(t.condTitle)}</h3>
       <p className="mt-3 text-[17px] text-[#475569] max-w-3xl">{t.condLead}</p>
       <ul className="mt-10 grid md:grid-cols-2 xl:grid-cols-3 gap-5">
         {t.conditions.map((c) => {

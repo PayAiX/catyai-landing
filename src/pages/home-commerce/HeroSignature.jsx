@@ -5,6 +5,7 @@ import {
   HERO_COPY, HERO_COPY_EN, SIGNATURE_PRODUCTS, SIGNATURE_PRODUCTS_EN, SOURCE_NOTE, SOURCE_NOTE_EN, TONE_DOT,
 } from './heroSignatureData';
 import { useT, useLocalize } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 const COPY = {
   ro: { hero: HERO_COPY, products: SIGNATURE_PRODUCTS, source: SOURCE_NOTE, demand: 'Cerere', price: 'Preț', stock: 'Disponibilitate', eligibility: 'Eligibilitate economică', pick: 'Alege produsul' },
@@ -21,7 +22,7 @@ function HeroText() {
   return (
     <div className="max-w-[620px]">
       <p className="text-[12px] md:text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">{C.kicker}</p>
-      <h1 id="cc-hero-title" className="cc-display text-[40px] sm:text-[52px] lg:text-[56px] xl:text-[60px] font-extrabold tracking-[-0.03em] leading-[1.05] !text-white">{C.title}</h1>
+      <h1 id="cc-hero-title" className="cc-display text-[40px] sm:text-[52px] lg:text-[56px] xl:text-[60px] font-extrabold tracking-[-0.03em] leading-[1.05] !text-white">{tightEnd(C.title)}</h1>
       <p className="mt-6 text-[18px] md:text-[20px] font-semibold text-[#FFB26B]">{C.promise}</p>
       <p className="mt-4 text-[17px] md:text-[19px] leading-relaxed text-white/75 text-pretty">{C.text}</p>
       <div className="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-1">

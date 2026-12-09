@@ -1,5 +1,6 @@
 import { pricingContent } from './pricingContent';
 import { useLocale } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // „Mai mult decât un abonament”: cele șase componente CatyAI. Fiecare rând spune explicit ce e inclus
 // contractual, ce e opțional și ce e doar capabilitate a platformei (fără promisiuni neconfirmate).
@@ -37,7 +38,7 @@ export default function ValueStack() {
         <div className="grid lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">Commercial Intelligence OS</p>
-            <h2 id="pv-value" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white">{c.title}</h2>
+            <h2 id="pv-value" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white">{tightEnd(c.title)}</h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-[17px] leading-relaxed text-white/70">{c.text}</p>

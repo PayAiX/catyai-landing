@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { useT } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // „Cine livrează serviciul” (echipa). Secțiunea CatyAI Shop e în MarketplaceShowcase.jsx.
 
@@ -77,7 +78,7 @@ export function Team() {
         <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-7">
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">Leadership</p>
-            <h2 id="cc-team" className="cc-display text-[40px] md:text-[56px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{c.title}</h2>
+            <h2 id="cc-team" className="cc-display text-[40px] md:text-[56px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{tightEnd(c.title)}</h2>
           </div>
           <p className="lg:col-span-5 text-[17px] md:text-[18px] leading-relaxed text-[#475569]">{c.lead}</p>
         </div>
@@ -86,7 +87,7 @@ export function Team() {
             <li key={m.id} className="cc-reveal flex flex-col rounded-[32px] bg-white overflow-hidden border border-[#E2E8F0]">
               <div className="aspect-square"><Portrait m={m} /></div>
               <div className="p-8 md:p-9 flex flex-col flex-1">
-                <h3 className="cc-display text-[26px] md:text-[28px] font-extrabold tracking-tight leading-tight !text-[#0B1930]">{m.name}</h3>
+                <h3 className="cc-display text-[26px] md:text-[28px] font-extrabold tracking-tight leading-tight !text-[#0B1930]">{tightEnd(m.name)}</h3>
                 <p className="mt-2 text-[16px] font-bold text-[#B45309]">{m.role}</p>
                 <p className="mt-5 text-[16px] leading-relaxed text-[#475569]">{m.text}</p>
                 {m.linkedin && <a href={m.linkedin} target="_blank" rel="noopener" className="mt-auto pt-8 inline-flex items-center gap-2 text-[15.5px] font-bold text-[#0B1930] hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7900] rounded">{c.linkedin} <ExternalLink className="w-4 h-4" aria-hidden="true" /></a>}

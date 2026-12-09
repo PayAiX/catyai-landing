@@ -2,6 +2,7 @@ import { useLocale } from '../../i18n';
 import { piData } from './dataLocale';
 import { Kicker, DemoBadge, Unknown } from './ui';
 import { WRAP, moneyFor } from './format';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // „Un ROAS ridicat nu garantează profitul": waterfall real (barele de scădere pornesc de la totalul
 // anterior), contribuția separată de profitul net, costurile necunoscute afișate ca necunoscute.
@@ -86,7 +87,7 @@ export default function RoasWaterfall() {
       <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-16 items-center`}>
         <div>
           <Kicker>{c.kicker}</Kicker>
-          <h2 id="pi-roas" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{c.title}</h2>
+          <h2 id="pi-roas" className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{tightEnd(c.title)}</h2>
           <p className="mt-5 text-[17px] leading-relaxed text-[#475569]">{c.text}</p>
           <dl className="mt-8 grid grid-cols-3 border-y border-[#E2E8F0] divide-x divide-[#E2E8F0]">
             {[[c.reported, dec(S.roas)], [c.breakEven, dec(S.breakEvenRoas)], [c.remains, `${share}%`]].map(([t, v], i) => (

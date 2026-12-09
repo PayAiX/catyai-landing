@@ -4,6 +4,7 @@ import { HERO_RECORD } from './data';
 import { DemoBadge } from '../profit-intel/ui';
 import { WRAP } from '../profit-intel/format';
 import { useLocale } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // Același produs real (Anna Fellini Gerda) în patru experiențe comerciale. Mockupuri originale,
 // fără capturi și fără mărcile vizuale ale platformelor; datele produsului sunt cele publice.
@@ -147,7 +148,7 @@ export default function Distribution() {
         <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-5 lg:gap-16 items-end mb-10">
           <div>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-4">{c.kicker}</p>
-            <h2 id="cat-dist" className="cc-display text-[32px] md:text-[44px] font-extrabold tracking-tight leading-[1.06] text-[#0B1930]">{c.h2}</h2>
+            <h2 id="cat-dist" className="cc-display text-[32px] md:text-[44px] font-extrabold tracking-tight leading-[1.06] text-[#0B1930]">{tightEnd(c.h2)}</h2>
           </div>
           <div>
             <p className="text-[16.5px] leading-relaxed text-[#475569]">{c.lead}</p>

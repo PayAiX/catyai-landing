@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { CatalogVisual, CommercialVisual, ChannelVisual, ProfitVisual } from './ManagedVisuals';
 import { useT } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // „Tu conduci afacerea. CatyAI optimizează performanța comercială.” (mandat 9.12.2026): înlocuiește
 // secțiunea „Un serviciu administrat”. Patru etape ale platformei; pe desktop = taburi (ARIA tablist),
@@ -100,7 +101,7 @@ export default function ManagedService() {
         <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-6 lg:gap-16 items-end mb-12">
           <div>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-4">{c.kicker}</p>
-            <h2 id="ms-title" className="cc-display text-[34px] md:text-[46px] font-extrabold tracking-tight leading-[1.06] text-[#0B1930]">{c.title}</h2>
+            <h2 id="ms-title" className="cc-display text-[34px] md:text-[46px] font-extrabold tracking-tight leading-[1.06] text-[#0B1930]">{tightEnd(c.title)}</h2>
           </div>
           <p className="text-[17px] leading-relaxed text-[#475569]">{c.lead}</p>
         </div>

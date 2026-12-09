@@ -2,6 +2,7 @@ import { Check, X, Search, ShieldCheck, MapPin, ArrowUpRight } from 'lucide-reac
 import { PRODUCTS } from '../home-commerce/shopShowcase';
 import { PRODUCT_RECORD, PRODUCT_RECORD_EN, BUYER_SEARCH, BUYER_SEARCH_EN, LOOKUP_DATE, LOOKUP_DATE_EN } from './commercialData';
 import { useT } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 const COPY = {
   ro: {
@@ -115,7 +116,7 @@ function Intro() {
     <header className="mx-auto max-w-[1360px] px-5 md:px-8 pt-24 md:pt-32 pb-16 md:pb-20">
       <div className="max-w-4xl">
         <Eyebrow>Commercial Intelligence</Eyebrow>
-        <h2 id="ci-experiences" className="cc-display text-[40px] md:text-[64px] font-extrabold tracking-tight leading-[1.02] !text-[#0B1930]">{c.introTitle}</h2>
+        <h2 id="ci-experiences" className="cc-display text-[40px] md:text-[64px] font-extrabold tracking-tight leading-[1.02] !text-[#0B1930]">{tightEnd(c.introTitle)}</h2>
         <p className="mt-7 max-w-3xl text-[19px] md:text-[21px] leading-relaxed text-[#475569]">{c.introLead}</p>
       </div>
     </header>
@@ -175,7 +176,7 @@ function ProductExperience() {
       <div className="mx-auto max-w-[1360px] px-5 md:px-8 py-24 md:py-32 grid lg:grid-cols-12 gap-14 lg:gap-16 items-center">
         <div className="cc-reveal lg:col-span-5">
           <Eyebrow>Product Intelligence</Eyebrow>
-          <h3 id="ci-product" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.05] !text-[#0B1930]">{c.productTitle}</h3>
+          <h3 id="ci-product" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.05] !text-[#0B1930]">{tightEnd(c.productTitle)}</h3>
           <p className="mt-6 text-[18px] leading-relaxed text-[#475569]">{c.productLead}</p>
           <Points items={c.productPoints} />
         </div>
@@ -244,7 +245,7 @@ function BuyerExperience() {
         </div>
         <div className="cc-reveal lg:col-span-5 order-1 lg:order-2">
           <Eyebrow>Buyer Intelligence</Eyebrow>
-          <h3 id="ci-buyer" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.05] !text-[#0B1930]">{c.buyerTitle}</h3>
+          <h3 id="ci-buyer" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.05] !text-[#0B1930]">{tightEnd(c.buyerTitle)}</h3>
           <p className="mt-6 text-[18px] leading-relaxed text-[#475569]">{c.buyerLead}</p>
           <Points items={c.buyerPoints} />
           <a href="https://shop.catyai.io/" className="mt-9 inline-flex items-center gap-2 text-[16px] font-bold text-[#0B1930] underline decoration-[#FF7900] decoration-2 underline-offset-[6px] hover:text-[#FF7900] transition-colors">{c.tryShop} <ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>

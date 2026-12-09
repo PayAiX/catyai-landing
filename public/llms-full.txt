@@ -45,7 +45,7 @@ Platform overview: https://catyai.io/commercial-intelligence-os/
 
 ## 5. Integrations shown on the website
 
-- Store platforms: direct integration for GoMag; Shopify and WooCommerce available on request; other platforms through the product feed. Compatibility is checked for every store during the initial analysis.
+- Store platforms: direct integration for GoMag; other platforms, including Shopify and WooCommerce, through the product feed. Compatibility is checked for every store during the initial analysis.
 - Channels: Google Shopping (Merchant Center feed, distribution through the CSS programme), feeds for AI assistants, eMAG and Trendyol (optional).
 - Invoicing: SmartBill and FGO (optional, automated invoicing).
 - Meta (Facebook and Instagram) campaigns are coordinated through PeakScale, a contractual partner.

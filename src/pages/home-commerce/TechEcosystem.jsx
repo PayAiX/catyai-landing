@@ -1,5 +1,6 @@
 import { ECOSYSTEM, ECOSYSTEM_EN } from './brandEcosystem';
 import { useT } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // „Tehnologie proprie. Ecosistem global.” (mandat corectiv 9.12.2026). Compoziție centrată, fără carduri:
 // tehnologia proprie sus, apoi trei benzi separate prin linii fine: parteneriate, platforme utilizate,
@@ -75,7 +76,7 @@ export default function TechEcosystem() {
       <div className="mx-auto max-w-[1440px] px-5 md:px-8">
         <div className="mx-auto max-w-[860px] text-center">
           <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">Technology Ecosystem</p>
-          <h2 id="tech-eco" className="cc-display text-[36px] md:text-[52px] font-extrabold tracking-[-0.025em] leading-[1.05] !text-[#0B1930]">{c.title}</h2>
+          <h2 id="tech-eco" className="cc-display text-[36px] md:text-[52px] font-extrabold tracking-[-0.025em] leading-[1.05] !text-[#0B1930]">{tightEnd(c.title)}</h2>
           <p className="mt-5 text-[17px] md:text-[19px] leading-relaxed text-[#475569]">{c.lead}</p>
         </div>
 

@@ -2,6 +2,7 @@ import { Info } from 'lucide-react';
 import { SPLIT } from './data';
 import { WRAP } from '../profit-intel/format';
 import { useLocale } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 const COPY = {
   ro: { kicker: 'Două lucruri diferite', h2: 'Să vezi traficul nu înseamnă să câștigi cumpărători.', past: 'Ce s-a întâmplat', next: 'Ce construiești', note: 'CatyAI nu generează trafic automat și nu garantează vânzări sau un volum de vizitatori. Achiziția se face prin canale și campanii aprobate de tine.' },
@@ -34,7 +35,7 @@ export default function Split() {
       <div className={WRAP}>
         <div className="max-w-3xl mb-10">
           <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-4">{c.kicker}</p>
-          <h2 id="tr-split" className="cc-display text-[32px] md:text-[44px] font-extrabold tracking-tight leading-[1.06] text-[#0B1930]">{c.h2}</h2>
+          <h2 id="tr-split" className="cc-display text-[32px] md:text-[44px] font-extrabold tracking-tight leading-[1.06] text-[#0B1930]">{tightEnd(c.h2)}</h2>
         </div>
         <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-2 rounded-[28px] overflow-hidden ring-1 ring-[#E2E8F0]">
           <Half data={split.analysis} n={c.past} />

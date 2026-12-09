@@ -12,6 +12,7 @@ import { VAT_NOTE, VAT_NOTE_EN, COMMISSION, MIN_SETUP, MAX_SETUP, eur, eurFor } 
 import { AUDIT_URL } from '../data/links';
 import { useLocale, useLocalize } from '../i18n';
 import { ID, offerCatalogNode, softwareNode } from '../seo/graph';
+import { tightEnd } from './intel-shared/tightEnd';
 
 // /pricing — pagina comercială completă. Toate valorile vin din src/data/commercialOffer.js,
 // aceeași sursă ca secțiunea Prețuri de pe homepage (grila oficială din 14.10.2026).
@@ -48,7 +49,7 @@ function Hero({ c, HERO }) {
     <header className="bg-white">
       <div className="mx-auto max-w-[1360px] px-5 md:px-8 pt-16 pb-16 md:pt-24 md:pb-24">
         <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-6">{HERO.kicker}</p>
-        <h1 className="cc-display max-w-[980px] text-[42px] md:text-[60px] lg:text-[68px] font-extrabold tracking-[-0.025em] leading-[1.04] !text-[#0B1930]">{HERO.title}</h1>
+        <h1 className="cc-display max-w-[980px] text-[42px] md:text-[60px] lg:text-[68px] font-extrabold tracking-[-0.025em] leading-[1.04] !text-[#0B1930]">{tightEnd(HERO.title)}</h1>
         <p className="mt-7 max-w-[760px] text-[18px] md:text-[20px] leading-relaxed text-[#475569]">{HERO.text}</p>
         <div className="mt-10 flex flex-col sm:flex-row gap-3">
           <a href={AUDIT_URL} className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF7900] px-8 py-4 text-[17px] font-bold text-[#0B1930] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0B1930] transition-colors">{c.cta} <ArrowRight className="w-5 h-5" aria-hidden="true" /></a>
@@ -66,7 +67,7 @@ function Plans({ c }) {
         <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-7">
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">{c.plansKicker}</p>
-            <h2 id="cc-plans" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-[#0B1930]">{c.plansTitle}</h2>
+            <h2 id="cc-plans" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-[#0B1930]">{tightEnd(c.plansTitle)}</h2>
           </div>
           <p className="lg:col-span-5 text-[17px] leading-relaxed text-[#475569]">{c.plansText}</p>
         </div>
@@ -84,7 +85,7 @@ function PricingFaq({ c, faq }) {
   return (
     <section aria-labelledby="cc-pfaq" className="bg-white py-24 md:py-28 border-t border-[#EEF2F6]">
       <div className="mx-auto max-w-[1100px] px-5 md:px-8">
-        <h2 id="cc-pfaq" className="cc-display text-[34px] md:text-[44px] font-extrabold tracking-tight leading-tight !text-[#0B1930]">{c.faqTitle}</h2>
+        <h2 id="cc-pfaq" className="cc-display text-[34px] md:text-[44px] font-extrabold tracking-tight leading-tight !text-[#0B1930]">{tightEnd(c.faqTitle)}</h2>
         <div className="mt-10 border-t border-[#E2E8F0]">
           {items.map((f) => (
             <details key={f.q} className="cc-faq-item group border-b border-[#E2E8F0]">

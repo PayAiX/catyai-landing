@@ -3,6 +3,7 @@ import { GRID_DATE, localOffer } from '../../data/commercialOffer';
 import { useLocale, useT } from '../../i18n';
 import { EnterpriseBand, OptionalServices, Conditions } from './PricingExtras';
 import { AUDIT_URL } from '../../data/links';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // Secțiunea Prețuri: patru planuri, matricea de comparație (doar diferențele din grila aprobată),
 // Enterprise, opționale și condiții comerciale. Toate valorile vin din src/data/commercialOffer.js.
@@ -133,7 +134,7 @@ export function Matrix() {
   const groups = buildGroups(offer, c);
   return (
     <div className="cc-reveal mt-20">
-      <h3 className="cc-display text-[28px] md:text-[36px] font-extrabold tracking-tight !text-[#0B1930]">{c.matrixTitle}</h3>
+      <h3 className="cc-display text-[28px] md:text-[36px] font-extrabold tracking-tight !text-[#0B1930]">{tightEnd(c.matrixTitle)}</h3>
       <p className="mt-3 text-[17px] text-[#475569] max-w-3xl">{c.matrixText}</p>
       <div className="relative mt-8 overflow-x-auto rounded-[24px] ring-1 ring-[#E2E8F0]">
         <table className="w-full min-w-[820px] text-left">
@@ -197,7 +198,7 @@ export function Pricing() {
           <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
             <div className="lg:col-span-7">
               <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">{c.kicker}</p>
-              <h2 id="cc-pricing" className="cc-display text-[40px] md:text-[56px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{c.title}</h2>
+              <h2 id="cc-pricing" className="cc-display text-[40px] md:text-[56px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{tightEnd(c.title)}</h2>
             </div>
             <div className="lg:col-span-5">
               <p className="text-[17px] md:text-[18px] leading-relaxed text-[#475569]">{c.text}</p>

@@ -6,6 +6,7 @@ import { BrowserMock, PhoneMock, ComparisonCard } from './MarketplaceStage';
 import { SNAPSHOT_DATE } from './shopShowcase';
 import { PRODUCT_COUNT, MERCHANT_COUNT, CATEGORY_COUNT, AI_READY_COUNT, STATS_FETCHED_AT } from '../../lib/catalogStats';
 import { useT, useLocale } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // „CatyAI Shop — Agentic Commerce”: scena marketplace-ului, banda de cifre (din sursa live, la build),
 // parcursul cumpărătorului și, separat, CTA-ul pentru auditul automat (instrument B2B).
@@ -156,7 +157,7 @@ export function Shop() {
         <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-7">
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-5">CatyAI Shop — Agentic Commerce</p>
-            <h2 id="cc-shop" className="cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{c.shopTitle}</h2>
+            <h2 id="cc-shop" className="cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{tightEnd(c.shopTitle)}</h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-[17px] md:text-[18px] leading-relaxed text-[#475569]">{c.shopLead}</p>
@@ -196,7 +197,7 @@ export function AuditCta() {
       <div className="mx-auto max-w-[1440px] px-5 md:px-8 xl:px-12 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <div className="cc-reveal lg:col-span-6">
           <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">{c.auditKicker}</p>
-          <h2 id="cc-audit" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.08] !text-white">{c.auditTitle}</h2>
+          <h2 id="cc-audit" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.08] !text-white">{tightEnd(c.auditTitle)}</h2>
           <p className="mt-6 text-[17px] md:text-[18px] leading-relaxed text-white/70">{c.auditLead}</p>
           <a href="https://shop.catyai.io/audit/" target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-7 py-4 text-[16px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">{c.auditCta} <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
         </div>

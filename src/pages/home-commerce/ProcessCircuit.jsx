@@ -2,6 +2,7 @@ import { ScanSearch, Target, Wand2, Share2, Activity, ArrowDown } from 'lucide-r
 import { STEPS, STEPS_EN } from './content';
 import { useT } from '../../i18n';
 import { AuditVisual, MatrixVisual, TransformVisual, DistributionVisual, CommandVisual } from './ProcessVisuals';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // „De la catalog la performanță comercială”: cinci etape legate într-un circuit vertical.
 // Fiecare etapă: nod numerotat pe axa centrală, text scurt + „Noi facem / Tu aprobi”, interfață HTML/SVG.
@@ -51,7 +52,7 @@ function Stage({ stage, step, index }) {
     <li className="cc-reveal relative grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_88px_minmax(0,1.15fr)] gap-6 lg:gap-0 items-center">
       <div className={`min-w-0 pl-16 lg:pl-0 ${flip ? 'lg:order-3 lg:pl-10' : 'lg:pr-10'}`}>
         <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-[var(--cc-orange)] mb-2">{c.stage} {index + 1}</p>
-        <h3 className="cc-display text-2xl md:text-[28px] font-extrabold leading-tight mb-3">{title}</h3>
+        <h3 className="cc-display text-2xl md:text-[28px] font-extrabold leading-tight mb-3">{tightEnd(title)}</h3>
         <p className="text-[15.5px] text-[var(--cc-ink-soft)] leading-relaxed mb-5 max-w-md">{lead}</p>
         <dl className="max-w-md divide-y divide-[var(--cc-line)] rounded-2xl border border-[var(--cc-line)] bg-white text-[13px]">
           <div className="flex gap-3 px-4 py-2.5"><dt className="w-20 shrink-0 font-bold text-[var(--cc-navy)]">{c.us}</dt><dd className="text-[var(--cc-ink-soft)]">{step.us}</dd></div>

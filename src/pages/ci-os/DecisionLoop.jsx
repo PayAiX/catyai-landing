@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowDown, RotateCcw } from 'lucide-react';
 import { LOOP, LOOP_EN } from './data';
 import { useT } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 const COPY = {
   ro: {
@@ -51,7 +52,7 @@ export default function DecisionLoop() {
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-7">
             <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#C2410C] mb-5">{c.eyebrow}</p>
-            <h2 id="ci-loop" className="cc-display text-[36px] md:text-[52px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{c.title}</h2>
+            <h2 id="ci-loop" className="cc-display text-[36px] md:text-[52px] font-extrabold tracking-tight leading-[1.04] !text-[#0B1930]">{tightEnd(c.title)}</h2>
           </div>
           <p className="lg:col-span-5 text-[16.5px] leading-relaxed text-[#475569]">{c.lead}</p>
         </div>

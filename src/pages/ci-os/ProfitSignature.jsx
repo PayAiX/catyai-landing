@@ -1,6 +1,7 @@
 import { ArrowRight, AlertTriangle } from 'lucide-react';
 import { WATERFALL, PROVENANCE, WATERFALL_EN, PROVENANCE_EN } from './data';
 import { useLocalize, useT } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 // Secțiunea-semnătură Profit Intelligence: waterfall pe o comandă ilustrativă, cu proveniența
 // fiecărei cifre (VERIFIED / DECLARED / ESTIMATED / UNKNOWN). Cifre demonstrative, nu rezultate reale.
@@ -120,7 +121,7 @@ export default function ProfitSignature() {
       <div className="relative mx-auto max-w-[1360px] px-5 md:px-8 grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-16 items-start">
         <div className="cc-reveal">
           <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">Profit Intelligence</p>
-          <h2 id="ci-profit" className="cc-display text-[38px] md:text-[56px] font-extrabold tracking-tight leading-[1.03] !text-white">{c.title}</h2>
+          <h2 id="ci-profit" className="cc-display text-[38px] md:text-[56px] font-extrabold tracking-tight leading-[1.03] !text-white">{tightEnd(c.title)}</h2>
           <p className="mt-6 text-[17px] leading-relaxed text-white/65">{c.lead}</p>
           <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6">
             <Kpi label="ROAS" value={ROAS} note={c.roasNote} />

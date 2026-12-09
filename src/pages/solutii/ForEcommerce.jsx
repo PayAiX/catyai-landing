@@ -32,9 +32,9 @@ const T = {
     ],
     stepsTitle: 'How it works for your store',
     steps: [
-      { title: 'Install the widget in 5 minutes on any platform', desc: 'One line of code in WordPress, Shopify, or GoMag. Or use the native integration available in the dashboard.' },
+      { title: 'Install the widget in 5 minutes on any platform', desc: 'One line of code in WordPress, Shopify, or GoMag.' },
       { title: 'CatyAI answers visitors in real-time', desc: 'Product questions, stock, delivery, returns — all resolved instantly. The customer stays on-site and buys.' },
-      { title: 'Abandoned carts are recovered automatically', desc: 'Shopify/WooCommerce webhook → CatyAI sends WhatsApp message → 15-25% recovery rate.' },
+      { title: 'Abandoned carts are recovered automatically', desc: 'CatyAI can follow up abandoned carts on WhatsApp once your store sends the cart event; setup is checked per store.' },
     ],
     featuresTitle: 'Features built for e-commerce',
     features: [
@@ -42,7 +42,7 @@ const T = {
       { icon: '📦', text: 'Product and stock knowledge base — answers based on your catalog.' },
       { icon: '💬', text: 'Live chat on site + WhatsApp unified — one inbox for everything.' },
       { icon: '📊', text: "Conversion analytics in dashboard — see what's working." },
-      { icon: '🔗', text: 'Native Shopify, WooCommerce, GoMag integrations.' },
+      { icon: '🔗', text: 'Works with Shopify, WooCommerce and GoMag through the widget snippet or product feed.' },
       { icon: '🛡️', text: 'Anti-fraud protection — detects fake orders before they cost you money.' },
     ],
     finalTitle: 'More sales, less support tickets',
@@ -67,9 +67,9 @@ const T = {
     ],
     stepsTitle: 'Cum funcționează pentru magazinul tău',
     steps: [
-      { title: 'Instalezi widgetul în 5 minute, pe orice platformă.', desc: 'O linie de cod în WordPress, Shopify sau GoMag — sau integrarea nativă din dashboard.' },
+      { title: 'Instalezi widgetul în 5 minute, pe orice platformă.', desc: 'O linie de cod în WordPress, Shopify sau GoMag.' },
       { title: 'CatyAI răspunde vizitatorilor în timp real.', desc: 'Întrebări despre produse, stoc, livrare, retur — rezolvate instant. Clientul rămâne pe site și cumpără.' },
-      { title: 'Coșurile abandonate sunt urmărite automat.', desc: 'Webhook Shopify/WooCommerce → CatyAI trimite mesajul WhatsApp cu cuponul de recuperare.' },
+      { title: 'Coșurile abandonate sunt urmărite automat.', desc: 'CatyAI poate urmări coșurile abandonate pe WhatsApp după ce magazinul trimite evenimentul de coș; configurarea se verifică pentru fiecare magazin.' },
     ],
     featuresTitle: 'Funcții construite pentru e-commerce',
     features: [
@@ -77,7 +77,7 @@ const T = {
       { icon: '📦', text: 'Bază de cunoștințe cu produsele și stocul tău — răspunsuri pe catalogul real.' },
       { icon: '💬', text: 'Live chat pe site + WhatsApp unificat — o singură căsuță pentru tot.' },
       { icon: '📊', text: 'Analitice de conversie în dashboard.' },
-      { icon: '🔗', text: 'Integrări native Shopify, WooCommerce, GoMag.' },
+      { icon: '🔗', text: 'Funcționează cu Shopify, WooCommerce și GoMag, prin codul widgetului sau feedul de produse.' },
       { icon: '🛡️', text: 'Protecție anti-fraudă — detectează comenzile false înainte să te coste.' },
     ],
     finalTitle: 'Mai multe vânzări, mai puține tichete de suport.',

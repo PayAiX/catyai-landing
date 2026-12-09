@@ -4,6 +4,7 @@ import { PRODUCTS } from '../home-commerce/shopShowcase';
 import { SAMPLES, LOOKUP_DATE } from './data';
 import { WRAP } from '../profit-intel/format';
 import { useLocale } from '../../i18n';
+import { tightEnd } from '../intel-shared/tightEnd';
 
 const COPY = {
   ro: { feed: 'Feedul comerciantului', category: 'Categorie', attrs: 'Caracteristici', stock: 'În stoc', missing: ' lipsește', after: 'După', range: 'Compară fișa din feed cu fișa publicată', onlyAfter: 'Doar fișa publicată', onlyBefore: 'Doar fișa din feed', both: 'Ambele fișe', kicker: 'Diferența comercială', h2: 'Același produs. Altă șansă de a fi cumpărat.', pick: 'Alege produsul', note: (d) => `Pe ecranele mari, trage cursorul. „Înainte” = titlul exact din feedul comerciantului. „După” = fișa publică din CatyAI Shop, consultată la ${d}. Nicio caracteristică adăugată din afara informațiilor despre produs.` },
@@ -94,7 +95,7 @@ export default function BeforeAfter() {
         <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-5 lg:gap-16 items-end">
           <div>
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-4">{c.kicker}</p>
-            <h2 id="cat-ba" className="cc-display text-[32px] md:text-[44px] font-extrabold tracking-tight leading-[1.06] text-[#0B1930]">{c.h2}</h2>
+            <h2 id="cat-ba" className="cc-display text-[32px] md:text-[44px] font-extrabold tracking-tight leading-[1.06] text-[#0B1930]">{tightEnd(c.h2)}</h2>
           </div>
           <div role="group" aria-label={c.pick} className="flex flex-wrap gap-2 lg:justify-end">
             {samples.map((x) => (
