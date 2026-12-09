@@ -28,7 +28,7 @@ export const ECOSYSTEM = [
       { name: 'Google Ads', logo: `${B}/advertising/google-ads.svg`, w: 251, h: 313, size: 'h-14', note: 'Integrare activă' },
       { name: 'Google Merchant Center', logo: null, note: 'Integrare activă' },
       { name: 'Google Shopping CSS', logo: null, note: 'Integrare activă' },
-      { name: 'GoMag', logo: null, note: 'Integrare activă' },
+      { name: 'GoMag', logo: `${B}/commerce/gomag.svg`, w: 101, h: 34, size: 'h-10', note: 'Integrare activă' },
       { name: 'eMAG', logo: `${B}/marketplace/emag.svg`, w: 500, h: 133, note: 'Integrare activă' },
       { name: 'Trendyol', logo: `${B}/marketplace/trendyol.svg`, w: 111, h: 45, size: 'h-9', note: 'Integrare activă' },
     ],
@@ -62,12 +62,12 @@ export const HERO_STRIP = {
   platforms: {
     title: 'Platforme și tehnologii utilizate',
     items: [
-      { name: 'Google Shopping', logo: null },
+      { name: 'Google Shopping', logo: `${B}/advertising/google-shopping.svg`, w: 225, h: 37, size: 'h-[22px]' },
       { name: 'Google Ads', logo: `${B}/advertising/google-ads.svg`, w: 251, h: 313, size: 'h-7', label: 'Google Ads' },
       { name: 'Merchant Center', logo: null },
       { name: 'eMAG', logo: `${B}/marketplace/emag.svg`, w: 500, h: 133, size: 'h-6' },
       { name: 'Trendyol', logo: `${B}/marketplace/trendyol.svg`, w: 111, h: 45, size: 'h-7' },
-      { name: 'GoMag', logo: null },
+      { name: 'GoMag', logo: `${B}/commerce/gomag.svg`, w: 101, h: 34, size: 'h-8' },
       { name: 'ChatGPT', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, size: 'h-8', label: 'ChatGPT' },
       { name: 'Claude', logo: `${B}/ai/claude.svg`, w: 690, h: 148, size: 'h-[18px]' },
     ],
