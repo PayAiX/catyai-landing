@@ -3,11 +3,12 @@ import { ChevronDown, Menu, X, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { AUDIT_URL } from '../../data/links';
 
 // Navigația principală catyai.io (P0, 9.12.2026): logo oficial fără efecte, 76 px, container 1360 px
-// (aliniat cu secțiunile), dropdown-uri pentru Platformă și Servicii, CTA portocaliu fără glow,
+// (aliniat cu secțiunile), dropdown-uri pentru Platformă și Soluții, CTA portocaliu fără glow,
 // fundal constant la scroll (apare doar linia de separare), meniu mobil complet.
 
 const MENU = [
   {
+    id: 'platforma',
     label: 'Platformă',
     items: [
       { label: 'Commercial Intelligence OS', text: 'Sistemul care leagă produsele, cumpărătorii, concurența și profitul.', href: '/commercial-intelligence-os' },
@@ -16,7 +17,8 @@ const MENU = [
     ],
   },
   {
-    label: 'Servicii',
+    id: 'solutii',
+    label: 'Soluții',
     items: [
       { label: 'Catalog Core', text: 'Date de produs complete și corecte, pe toate canalele.', href: '/#servicii' },
       { label: 'Google Shopping CSS', text: 'Distribuție în Google Shopping prin programul CSS.', href: '/#servicii' },
@@ -33,7 +35,7 @@ const MENU = [
 const linkProps = (item) => (item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 
 function Dropdown({ group, isOpen, onToggle, onClose }) {
-  const id = `nav-${group.label.toLowerCase()}`;
+  const id = `nav-${group.id}`;
   return (
     <li className="relative" onMouseEnter={() => onToggle(true)} onMouseLeave={() => onToggle(false)}>
       <button type="button" className="site-nav-link inline-flex items-center gap-1" aria-expanded={isOpen} aria-controls={id} onClick={() => onToggle(!isOpen)}>

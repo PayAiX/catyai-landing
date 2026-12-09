@@ -45,3 +45,31 @@ export const ECOSYSTEM = [
     ],
   },
 ];
+
+// Banda de credibilitate de sub vitrina din hero (PREMIUM HERO RECONSTRUCTION, 9.12.2026).
+// A = statut confirmat de owner (aceeași bază ca ECOSYSTEM.certified); insigna Google CSS Partner
+// apare abia după verificarea dreptului de utilizare, până atunci doar text.
+// B = platforme și tehnologii folosite efectiv (fără statut de partener).
+export const HERO_STRIP = {
+  partners: {
+    title: 'Parteneriate și certificări',
+    items: [
+      { name: 'Google CSS Partner', logo: null },
+      { name: 'Anthropic', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, size: 'h-[14px]' },
+      { name: 'OpenAI', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, size: 'h-10' },
+    ],
+  },
+  platforms: {
+    title: 'Platforme și tehnologii utilizate',
+    items: [
+      { name: 'Google Shopping', logo: null },
+      { name: 'Google Ads', logo: `${B}/advertising/google-ads.svg`, w: 251, h: 313, size: 'h-7', label: 'Google Ads' },
+      { name: 'Merchant Center', logo: null },
+      { name: 'eMAG', logo: `${B}/marketplace/emag.svg`, w: 500, h: 133, size: 'h-6' },
+      { name: 'Trendyol', logo: `${B}/marketplace/trendyol.svg`, w: 111, h: 45, size: 'h-7' },
+      { name: 'GoMag', logo: null },
+      { name: 'ChatGPT', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, size: 'h-8', label: 'ChatGPT' },
+      { name: 'Claude', logo: `${B}/ai/claude.svg`, w: 690, h: 148, size: 'h-[18px]' },
+    ],
+  },
+};

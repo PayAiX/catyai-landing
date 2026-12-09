@@ -1,4 +1,3 @@
-import { fromPrice } from '../../data/commercialOffer';
 
 // Textele paginii principale CatyAI Commerce.
 // Sursa: „CatyAI Commerce — direcția de rebranding (răspuns la brief, 26.11.2026)”, secțiunile 2–8,
@@ -16,13 +15,14 @@ export const NAV = [
 ];
 
 export const HERO = {
-  kicker: 'AI-Powered eCommerce Distribution, Performance & Profitability',
-  title: 'Produsele magazinului tău, pregătite să fie găsite în Google Shopping, pe marketplace-uri și de asistenții AI (ChatGPT, Claude).',
+  kicker: 'CatyAI Commercial Intelligence OS',
+  title: 'Transformă inteligența artificială în avantajul tău comercial.',
+  pillars: 'Produse. Cumpărători. Publicitate. Profitabilitate.',
   subtitle:
-    'Pentru magazine online cu sute sau mii de produse. Punem ordine în informațiile despre produse, corectăm ce le limitează vizibilitatea și îți arătăm care merită promovate mai mult.',
-  ctaPrimary: 'Solicită analiza catalogului',
-  ctaSecondary: 'Vezi cum funcționează',
-  note: `${fromPrice()}. Fără schimbarea platformei.`,
+    'Un singur sistem inteligent care conectează datele comerciale, identifică oportunitățile și susține deciziile de creștere profitabilă.',
+  ctaPrimary: 'Solicită o analiză comercială',
+  ctaSecondary: 'Explorează platforma',
+  secondaryHref: '/commercial-intelligence-os',
 };
 
 export const PROBLEM = {
