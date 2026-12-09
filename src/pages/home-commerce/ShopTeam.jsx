@@ -1,8 +1,8 @@
 import { ExternalLink } from 'lucide-react';
 
-// „Cine livrează serviciul” (echipa, fără fotografii). Secțiunea CatyAI Shop e în MarketplaceShowcase.jsx.
+// „Cine livrează serviciul” (echipa). Secțiunea CatyAI Shop e în MarketplaceShowcase.jsx.
 
-// Fără fotografii, la cererea ownerului; inițiale în loc de portret.
+// Portretele au fost furnizate de owner (9.12.2026); monograma rămâne rezervă pentru `photo: null`.
 const TEAM = [
   {
     name: 'Adrian Vitan Lopes',
@@ -10,7 +10,7 @@ const TEAM = [
     role: 'Fondator PayAi-X · arhitectul platformei CatyAI',
     text: 'Construiește tehnologia din spatele serviciului: preluarea catalogului, feedurile pentru Google și asistenții AI, integrările cu eMAG și Trendyol și sistemul de decizie comercială.',
     linkedin: 'https://www.linkedin.com/in/adrian-vitan-lopes-35525a13',
-    photo: null,
+    photo: '/images/team/adrian-vitan-lopes',
   },
   {
     name: 'Andrei Nelepcu',
@@ -18,7 +18,7 @@ const TEAM = [
     role: 'PeakScale · strategie comercială și reclame Meta',
     text: 'Coordonează poziționarea și prezentarea serviciului CatyAI Commerce și livrează, prin PeakScale, campaniile Meta (Facebook și Instagram), contractate separat.',
     linkedin: 'https://www.linkedin.com/in/andrei-nelepcu-40622924a/',
-    photo: null,
+    photo: '/images/team/andrei-nelepcu',
   },
 ];
 
@@ -26,7 +26,10 @@ const TEAM = [
 // și profilul afișează monograma (fără fețe generate cu AI și fără fotografii stoc).
 function Portrait({ m }) {
   if (m.photo) {
-    return <img src={m.photo} alt={`Portret ${m.name}`} width="800" height="1000" loading="lazy" className="w-full h-full object-cover" />;
+    return (
+      <img src={`${m.photo}-800.webp`} srcSet={`${m.photo}-400.webp 400w, ${m.photo}-800.webp 800w`} sizes="(min-width: 1024px) 260px, (min-width: 640px) 40vw, 100vw"
+        alt={`Portret ${m.name}`} width="800" height="800" loading="lazy" className="w-full h-full object-cover object-[50%_20%]" />
+    );
   }
   return (
     <div className="relative w-full h-full bg-[#0B1930] overflow-hidden" aria-hidden="true">
