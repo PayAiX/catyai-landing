@@ -3,6 +3,7 @@
 // `size` = înălțimea de afișare, pentru fișierele oficiale cu margini interne mari.
 // `logo: null` = nu avem încă fișierul oficial; se afișează numele, fără logo improvizat.
 //
+// Grupul „Tehnologii AI utilizate” a fost scos la cererea ownerului (9.12.2026).
 // Statut: parteneriatele Anthropic și OpenAI și certificarea Google CSS Partner sunt confirmate de owner
 // (9.12.2026). Google Partner NU apare (neconfirmat). Integrările urmează statutul din ci-os/channels.js.
 // Gemini, SmartBill, FGO, AWS și Cloudflare au fișiere în bibliotecă, dar nu sunt afișate: Gemini nu apare
@@ -30,14 +31,6 @@ export const ECOSYSTEM = [
       { name: 'GoMag', logo: null, note: 'Integrare activă' },
       { name: 'eMAG', logo: `${B}/marketplace/emag.svg`, w: 500, h: 133, note: 'Integrare activă' },
       { name: 'Trendyol', logo: `${B}/marketplace/trendyol.svg`, w: 111, h: 45, size: 'h-9', note: 'Integrare activă' },
-    ],
-  },
-  {
-    id: 'ai',
-    title: 'Tehnologii AI utilizate',
-    items: [
-      { name: 'Claude', logo: `${B}/ai/claude.svg`, w: 690, h: 148, note: 'Modele Anthropic' },
-      { name: 'GPT', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, label: 'GPT', note: 'Modele OpenAI' },
     ],
   },
   {
