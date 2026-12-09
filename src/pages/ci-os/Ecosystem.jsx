@@ -23,8 +23,8 @@ const COPY = {
 // Mărcile oficiale vin din Simple Icons (CC0) și sunt afișate monocrom; pentru GoMag, eMAG, Trendyol și
 // ChatGPT nu există un SVG cu licență liberă — se folosește o iconiță neutră de categorie până la
 // obținerea logo-urilor din kiturile oficiale de brand.
-// Statut: Shopify și WooCommerce = active (owner, 9.12.2026); Meta, TikTok,
-// ChatGPT Ads = planificat. Feedul pentru asistenții AI NU este integrarea ChatGPT Ads.
+// Statut: vezi channels.js (verificat cu CTO 9.12.2026; Shopify, WooCommerce, eMAG, Meta,
+// ChatGPT Ads = la cerere; TikTok = planificat). Feedul pentru asistenții AI NU este integrarea ChatGPT Ads.
 
 function Integration({ item, muted }) {
   const s = useT(COPY).status[item.status];

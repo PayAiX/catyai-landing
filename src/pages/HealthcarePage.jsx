@@ -682,6 +682,7 @@ export default function HealthcarePage() {
       `}</style>
 
       <SEO
+        url="https://catyai.io/healthcare/"
         title="Healthcare AI — Patient Scheduling and Verified Answers | CatyAI"
         description="AI for clinics and healthcare networks: automate patient scheduling with answers grounded in your verified knowledge base and per-clinic data isolation."
       />
@@ -852,7 +853,7 @@ export default function HealthcarePage() {
             <Link to="/contact/" style={{ padding: '0.875rem 2rem', borderRadius: '12px', background: '#C8A165', color: '#010A1F', fontWeight: 700, fontSize: '0.95rem', boxShadow: '0 4px 24px rgba(200,161,101,0.35)', textDecoration: 'none', display: 'inline-block' }}>
               {t.finalBtn}
             </Link>
-            <Link to="/trust" style={{ padding: '0.875rem 2rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', fontWeight: 600, fontSize: '0.95rem', textDecoration: 'none', display: 'inline-block' }}>
+            <Link to="/trust-center/" style={{ padding: '0.875rem 2rem', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8', fontWeight: 600, fontSize: '0.95rem', textDecoration: 'none', display: 'inline-block' }}>
               {t.docsBtn}
             </Link>
           </div>

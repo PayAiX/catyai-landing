@@ -19,6 +19,8 @@ export default defineConfig({
   plugins: [react(), injectLlmsManifest()],
   // Enable SPA fallback for preview server (serves index.html for all routes)
   appType: 'spa',
+  // Anul din footer vine din build (același în HTML-ul prerandat și la hidratare).
+  define: { 'import.meta.env.VITE_BUILD_YEAR': JSON.stringify(String(new Date().getFullYear())) },
   build: {
     // Code splitting for better performance
     rollupOptions: {

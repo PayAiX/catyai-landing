@@ -246,25 +246,17 @@ async function prerenderWithPuppeteer(route, browser) {
 }
 
 function prerenderMetaOnly(route) {
-  let html = indexHtml;
-
-  if (route.title) {
-    html = html.replace(/<title>[^<]*<\/title>/, `<title>${route.title}</title>`);
-    html = html.replace(
-      /(<meta property="og:title" content=")[^"]*(")/,
-      `$1${route.title}$2`
-    );
-  }
-  if (route.description) {
-    html = html.replace(
-      /(<meta name="description" content=")[^"]*(")/,
-      `$1${route.description}$2`
-    );
-    html = html.replace(
-      /(<meta property="og:description" content=")[^"]*(")/,
-      `$1${route.description}$2`
-    );
-  }
+  // Fallback când Puppeteer nu poate randa ruta: shell-ul nu are <title>/description proprii,
+  // așa că le inserăm (cu escape), nu doar le înlocuim.
+  const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  let html = indexHtml.replace(/<title>[^<]*<\/title>/i, '').replace(/<meta (name="description"|property="og:(title|description)")[^>]*>/gi, '');
+  const tags = [
+    route.title && `<title>${esc(route.title)}</title>`,
+    route.title && `<meta property="og:title" content="${esc(route.title)}">`,
+    route.description && `<meta name="description" content="${esc(route.description)}">`,
+    route.description && `<meta property="og:description" content="${esc(route.description)}">`,
+  ].filter(Boolean).join('\n    ');
+  if (tags) html = html.replace('</head>', `    ${tags}\n  </head>`);
 
   html = slashInternalLinks(applyRouteRobots(applyRouteCanonical(html, route.path), route));
 

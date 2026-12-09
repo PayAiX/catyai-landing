@@ -1,12 +1,15 @@
 import { Helmet } from 'react-helmet-async';
-import { ID, inLanguage, organizationNode, pageId, plainText, websiteNode } from '../seo/graph';
+import { ID, inLanguage, legacyNodes, organizationNode, pageId, plainText, websiteNode } from '../seo/graph';
 import { canonicalUrl } from '../i18n';
 
 // Metadate + un singur graf JSON-LD per pagină (Organization și WebSite cu @id stabil, WebPage,
 // BreadcrumbList, FAQPage și entitățile proprii paginii). Fără meta keywords și fără ratinguri.
 
 // Imaginea de partajare (1200×630): logo CatyAI + mesajul comercial; nume nou ca să nu fie servită din cache-ul vechi.
-const OG_ALT = 'CatyAI — Commercial Intelligence OS. Inteligență comercială. Decizii mai bune. Creștere profitabilă.';
+const OG_ALT = {
+  ro: 'CatyAI — Commercial Intelligence OS. Inteligență comercială. Decizii mai bune. Creștere profitabilă.',
+  en: 'CatyAI — Commercial Intelligence OS. Commercial intelligence. Better decisions. Profitable growth.',
+};
 
 const defaultMeta = {
   title: 'CatyAI — Commercial Intelligence OS pentru magazine online',
@@ -76,6 +79,7 @@ export default function SEO({
   description,
   image,
   url,
+  canonical = null, // alias vechi pentru `url` (paginile legacy trimit canonical=)
   type = 'website',
   article = null,
   breadcrumbs = null,
@@ -95,7 +99,7 @@ export default function SEO({
     title: title ? (titleHasBrand ? title : `${title} | CatyAI`) : defaultMeta.title,
     description: description || defaultMeta.description,
     image: image || defaultMeta.image,
-    url: canonicalUrl(url || defaultMeta.url),
+    url: canonicalUrl(url || canonical || defaultMeta.url),
   };
   const pageUrl = seo.url;
 
@@ -142,6 +146,7 @@ export default function SEO({
     service ? legacyServiceNode(service, pageUrl) : null,
     product ? legacyProductNode(product, pageUrl) : null,
     ...graph,
+    ...legacyNodes(jsonLd),
   ].filter(Boolean);
 
   const structuredData = { '@context': 'https://schema.org', '@graph': nodes };
@@ -165,7 +170,7 @@ export default function SEO({
       {seo.image === defaultMeta.image && <meta property="og:image:type" content="image/png" />}
       {seo.image === defaultMeta.image && <meta property="og:image:width" content="1200" />}
       {seo.image === defaultMeta.image && <meta property="og:image:height" content="630" />}
-      <meta property="og:image:alt" content={seo.image === defaultMeta.image ? OG_ALT : seo.title} />
+      <meta property="og:image:alt" content={seo.image === defaultMeta.image ? (OG_ALT[lang] ?? OG_ALT.en) : seo.title} />
       <meta property="og:url" content={seo.url} />
       <meta property="og:site_name" content="CatyAI" />
 
@@ -174,7 +179,7 @@ export default function SEO({
       <meta name="twitter:title" content={seo.title} />
       <meta name="twitter:description" content={seo.description} />
       <meta name="twitter:image" content={seo.image} />
-      <meta name="twitter:image:alt" content={seo.image === defaultMeta.image ? OG_ALT : seo.title} />
+      <meta name="twitter:image:alt" content={seo.image === defaultMeta.image ? (OG_ALT[lang] ?? OG_ALT.en) : seo.title} />
 
       {article && (
         <>
@@ -188,7 +193,6 @@ export default function SEO({
       )}
 
       <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-      {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
     </Helmet>
   );
 }

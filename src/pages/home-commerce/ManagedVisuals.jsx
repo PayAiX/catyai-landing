@@ -31,7 +31,7 @@ const EN_TEXT = {
   'Publicitate și distribuție': 'Advertising and distribution', 'Platforme eCommerce': 'eCommerce platforms',
   'Direcții de extindere': 'Expansion directions', 'Meta: Facebook și Instagram': 'Meta: Facebook and Instagram',
   'ChatGPT Ads: raportare': 'ChatGPT Ads: reporting',
-  'Integrare activă': 'Active integration', 'Integrare parțială': 'Partial integration', Planificat: 'Planned',
+  'Integrare activă': 'Active integration', 'Disponibil la cerere': 'Available on request', 'Integrare parțială': 'Partial integration', Planificat: 'Planned',
   // Live P&L (profit-intel/data)
   'Venit net': 'Net revenue', 'Profit brut': 'Gross profit', Curier: 'Courier', 'Comisioane plată': 'Payment fees',
   Retururi: 'Returns', 'Comisioane marketplace': 'Marketplace fees', 'Contribuție': 'Contribution',

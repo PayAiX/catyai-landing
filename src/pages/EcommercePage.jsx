@@ -860,6 +860,7 @@ export default function EcommercePage() {
       `}</style>
 
       <SEO
+        url="https://catyai.io/ecommerce/"
         title="E-commerce AI — The Zero-Click Storefront | CatyAI"
         description="Transform your e-commerce into an AI-readable storefront. Sync inventory natively to ChatGPT and Gemini to capture buyers in the Zero-Click era."
       />

@@ -51,6 +51,11 @@ export default function BlogArticle() {
         image: article.cover ? `https://catyai.io${article.cover}` : 'https://catyai.io/catyai-og-20261209.png',
         type: 'article',
         article: { type: 'BlogPosting', publishedTime: article.dateIso || article.date, modifiedTime: article.dateModified, author: 'CatyAI', tags: article.keywords },
+        // Schema din conținut (FAQ etc.) intră în graful unic; Article vechi nu se repetă (BlogPosting vine din SEO).
+        jsonLd: [
+          content?.schema && content.schema['@type'] !== 'Article' ? content.schema : null,
+          content?.faqSchema?.mainEntity?.length > 0 ? content.faqSchema : null,
+        ].filter(Boolean),
         breadcrumbs: [
           { name: 'Acasă', url: 'https://catyai.io/' },
           { name: 'Blog', url: 'https://catyai.io/blog/' },
@@ -58,9 +63,6 @@ export default function BlogArticle() {
         ],
       }}
     >
-      {/* Articolul e descris o singură dată (BlogPosting, din SEO); schema veche Article din conținut nu se mai repetă. */}
-      {content?.schema && content.schema['@type'] !== 'Article' && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(content.schema) }} />}
-      {content?.faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(content.faqSchema) }} />}
 
       <header className="bg-[#F5F7FA]">
         <div className="mx-auto max-w-[920px] px-5 md:px-8 pt-32 md:pt-40 pb-10">

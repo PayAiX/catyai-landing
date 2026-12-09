@@ -45,7 +45,7 @@ const T = {
     finalTitle: 'Stop losing patients outside opening hours',
     finalSub: '2 minute setup. No developer needed. From €49/month. First widget completely free.',
     finalPrimary: 'Start free →',
-    finalSecondary: { label: 'See WhatsApp AI Secretary', to: '/whatsapp' },
+    finalSecondary: { label: 'See WhatsApp AI Secretary', to: '/features/' },
   },
   ro: {
     meta: { title: 'CatyAI pentru clinici medicale — Programări AI 24/7 | Fără recepționer dedicat', desc: 'Pacienții primesc răspuns la orice oră, iar recepția nu mai e copleșită. Programări, întrebări despre servicii și asigurări — automat, 24/7.' },
@@ -78,7 +78,7 @@ const T = {
     ],
     finalTitle: 'Nu mai pierde pacienți în afara programului.',
     finalPrimary: 'Începe gratuit →',
-    finalSecondary: { label: 'Vezi Secretara AI pe WhatsApp', to: '/whatsapp' },
+    finalSecondary: { label: 'Vezi Secretara AI pe WhatsApp', to: '/features/' },
   },
 }
 

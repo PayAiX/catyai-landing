@@ -19,7 +19,7 @@ const T = {
     heroLead: 'Reservations and menu AI — guests scan QR, get answers, and book a table. No app download, no receptionist.',
     heroSub: 'CatyAI handles inquiries about menu, allergens, and availability — then confirms reservations on WhatsApp. Works 24/7, including weekends.',
     ctaPrimary: 'Start free — 2 minute setup →',
-    ctaSecondary: { label: 'How QR-First works', to: '/no-website' },
+    ctaSecondary: { label: 'How QR-First works', to: '/features/' },
     painsTitle: 'Problems costing you reservations every week',
     painsSub: 'Common HoReCa challenges — CatyAI solves all of them.',
     pains: [
@@ -54,7 +54,7 @@ const T = {
     heroLead: 'Rezervări și meniu AI — oaspeții scanează QR-ul, primesc răspunsuri și rezervă masă. Fără descărcat aplicații, fără recepționer.',
     heroSub: 'CatyAI răspunde la întrebări despre meniu, alergeni și disponibilitate — apoi confirmă rezervările pe WhatsApp. Funcționează 24/7, inclusiv în weekend.',
     ctaPrimary: 'Începe gratuit — setup în 2 minute →',
-    ctaSecondary: { label: 'Cum funcționează QR-First', to: '/no-website' },
+    ctaSecondary: { label: 'Cum funcționează QR-First', to: '/features/' },
     painsTitle: 'Probleme care te costă rezervări săptămânal',
     pains: [
       { icon: '📞', title: 'Apeluri la ore imposibile.', desc: 'Oaspeții sună duminică la 22:00 pentru vineri. CatyAI preia cererea instant și confirmă automat.' },

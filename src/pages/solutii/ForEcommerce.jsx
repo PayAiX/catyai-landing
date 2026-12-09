@@ -21,7 +21,7 @@ const T = {
     heroLead: 'Boost conversion with AI — answer product questions instantly and recover abandoned carts on WhatsApp.',
     heroSub: 'CatyAI responds to stock, delivery, and return questions 24/7 — and automatically follows up on abandoned carts with a recovery coupon.',
     ctaPrimary: 'Start free — 2 minute setup →',
-    ctaSecondary: { label: 'Caty Widget', to: '/widget' },
+    ctaSecondary: { label: 'Caty Widget', to: '/features/' },
     platformsLabel: 'Works with', platforms: PLATFORMS,
     painsTitle: 'Problems costing you sales every day',
     painsSub: 'The most expensive friction points in e-commerce — solved by CatyAI.',
@@ -57,7 +57,7 @@ const T = {
     heroLead: 'Răspunsuri instant la întrebările despre produse — și recuperare automată a coșurilor abandonate pe WhatsApp.',
     heroSub: 'CatyAI răspunde la întrebări despre stoc, livrare și retur, 24/7 — și urmărește automat coșurile abandonate cu un cupon de recuperare.',
     ctaPrimary: 'Începe gratuit — setup în 2 minute →',
-    ctaSecondary: { label: 'Widgetul Caty', to: '/widget' },
+    ctaSecondary: { label: 'Widgetul Caty', to: '/features/' },
     platformsLabel: 'Funcționează cu', platforms: PLATFORMS,
     painsTitle: 'Probleme care te costă vânzări zilnic',
     pains: [

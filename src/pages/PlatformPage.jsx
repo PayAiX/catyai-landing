@@ -428,7 +428,7 @@ export default function PlatformPage() {
             ))}
           </div>
           <div style={{ marginTop: '2.5rem' }}>
-            <Link to="/fraud-shield" className="plat-cta-secondary" style={{ display: 'inline-block' }}>
+            <Link to="/trust-center/" className="plat-cta-secondary" style={{ display: 'inline-block' }}>
               Explore anti-fraud protection →
             </Link>
           </div>
