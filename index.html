@@ -110,6 +110,8 @@
       window.trackLead = function(d) { trackCatyConversion('lead', {event_category:'Lead',event_label:'Lead Captured',value:15}); if(typeof fbq!=='undefined')fbq('track','Lead',d||{}); };
       window.trackContact = function() { trackCatyConversion('contact', {event_category:'Contact',event_label:'Contact Form',value:5}); if(typeof fbq!=='undefined')fbq('track','Contact'); };
     </script>
+    <!-- CatyAI widget (CatyAIweb) — loader universal; în pre-render e blocat (scripts/prerender.mjs). -->
+    <script src="https://cdn.catyai.io/loader.js" data-api-key="caty_3c2c24ff40514fd6b82d1e9725a39cc0" async></script>
     <!-- Pixelul Meta <noscript> a fost scos: trimitea PageView fără consimțământ (nu poate citi alegerea). -->
 
     <!-- Banner cookie-uri. În afara #root, ca React să nu-l atingă. Afișarea o decide DOAR scriptul de mai jos,
