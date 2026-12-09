@@ -145,6 +145,7 @@ async function prerenderWithPuppeteer(route, browser) {
 
         url.includes('/cdn/loader.js') ||
         url.includes('cdn.catyai.io/loader.js') ||
+        url.includes('cdn.catyai.io/trust-gateway.js') ||
 
         url.includes('/cdn/commerce.js') ||
 
