@@ -73,7 +73,7 @@ const T = {
     heroSub: 'On 24 August 2026 ChatGPT advertising opened across 31 European markets, Romania included. Ads Manager builds campaigns directly from product feeds — the copy a shopper sees is generated from your catalog data. If that data is wrong, the ad is wrong.',
     heroCta: 'Book a partnership call',
     heroCtaAlt: 'Google Shopping feeds →',
-    heroCtaAltHref: '/google-shopping-feed',
+    heroCtaAltHref: '/google-shopping-feed/',
     stats: [
       { v: M_DOT + '+', l: 'products processed' },
       { v: N_MERCHANTS, l: 'merchants' },
@@ -146,7 +146,7 @@ const T = {
     heroSub: 'Pe 24 august 2026, reclamele ChatGPT s-au deschis în 31 de piețe europene, inclusiv România. Ads Manager construiește campaniile direct din feed-uri de produse — textul pe care îl vede cumpărătorul e generat din datele catalogului tău. Dacă datele sunt greșite, reclama e greșită.',
     heroCta: 'Programează o discuție de parteneriat',
     heroCtaAlt: 'Feed-uri Google Shopping →',
-    heroCtaAltHref: '/ro/google-shopping-feed',
+    heroCtaAltHref: '/ro/google-shopping-feed/',
     stats: [
       { v: M_COMMA + '+', l: 'produse procesate' },
       { v: N_MERCHANTS, l: 'comercianți' },
@@ -353,7 +353,7 @@ function AuditForm({ t }) {
       </select>
       <label className="flex items-start gap-2.5 sm:col-span-2 text-[12px] text-[#8b96ab] leading-relaxed">
         <input type="checkbox" name="gdpr_consent" value="on" required className="mt-0.5" />
-        <span>{t.gdpr[0]}<a href="/privacy" className="text-[#d4b07a] underline underline-offset-2">{t.gdpr[1]}</a>{t.gdpr[2]}</span>
+        <span>{t.gdpr[0]}<a href="/privacy/" className="text-[#d4b07a] underline underline-offset-2">{t.gdpr[1]}</a>{t.gdpr[2]}</span>
       </label>
       <div className="sm:col-span-2">
         <button type="submit" disabled={status === 'sending'} className="font-bold px-6 py-3 rounded-lg transition bg-[#d4b07a] text-[#0a0f1c] hover:bg-[#e7cfa3] disabled:opacity-60" style={{ boxShadow: '0 8px 30px -10px rgba(212,176,122,.5)' }}>

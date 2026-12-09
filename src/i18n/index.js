@@ -1,4 +1,7 @@
 import { useLocation } from 'react-router-dom';
+import ROUTE_PATHS from '../data/routePaths.json';
+
+const PAGES = new Set(ROUTE_PATHS);
 
 // i18n pentru site-ul CatyAI Commercial Intelligence OS (decizia ownerului, 9.12.2026):
 // româna = limba de bază, pe URL-urile existente; engleza = secundară, sub prefixul /en.
@@ -18,23 +21,40 @@ export const EN_PAGES = ['/', '/commercial-intelligence-os', '/profit-intelligen
 
 export const localeFromPath = (pathname = '/') => (pathname === '/en' || pathname.startsWith('/en/') ? 'en' : 'ro');
 
-// '/en/pricing' → '/pricing'; '/en' → '/'
-export const stripLocale = (pathname = '/') => (localeFromPath(pathname) === 'en' ? pathname.slice(3) || '/' : pathname);
+// Forma canonică a URL-urilor: slash final (S3 servește directorul /ruta/ cu 200 direct;
+// /ruta primește 302). '/pricing' → '/pricing/'; '/' rămâne '/'.
+export const withSlash = (path = '/') => (path === '' || path.endsWith('/') ? path || '/' : `${path}/`);
+const withoutSlash = (path = '/') => (path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path);
+
+// Adaugă slash final unui URL absolut catyai.io (păstrează #fragment și ?query).
+export function canonicalUrl(url) {
+  if (typeof url !== 'string' || !url.startsWith(SITE)) return url;
+  const m = url.slice(SITE.length).match(/^([^?#]*)(.*)$/);
+  return `${SITE}${withSlash(m[1] || '/')}${m[2]}`;
+}
+
+// '/en/pricing/' → '/pricing'; '/en/' → '/' (cheie internă, fără slash final)
+export const stripLocale = (pathname = '/') => {
+  const p = withoutSlash(pathname);
+  return localeFromPath(p) === 'en' ? p.slice(3) || '/' : p;
+};
 
 // Traduce un href intern în limba cerută, doar pentru paginile care au versiune EN.
+// Linkurile interne către paginile prerandate primesc slash final, în ambele limbi.
 export function localizePath(href, locale) {
-  if (locale !== 'en' || typeof href !== 'string' || !href.startsWith('/') || href.startsWith('//')) return href;
+  if (typeof href !== 'string' || !href.startsWith('/') || href.startsWith('//')) return href;
   const hashAt = href.indexOf('#');
-  const path = hashAt === -1 ? href : href.slice(0, hashAt) || '/';
+  const path = withoutSlash(hashAt === -1 ? href : href.slice(0, hashAt) || '/');
   const hash = hashAt === -1 ? '' : href.slice(hashAt);
-  if (!EN_PAGES.includes(path)) return href;
-  return `${path === '/' ? '/en' : `/en${path}`}${hash}`;
+  if (!PAGES.has(path)) return href;
+  if (locale !== 'en' || !EN_PAGES.includes(path)) return `${withSlash(path)}${hash}`;
+  return `${path === '/' ? '/en/' : `/en${path}/`}${hash}`;
 }
 
 // URL-urile absolute ale aceleiași pagini în ambele limbi (pentru canonical și hreflang).
 export function pageUrls(pathname) {
   const base = stripLocale(pathname);
-  return { ro: `${SITE}${base}`, en: `${SITE}${base === '/' ? '/en' : `/en${base}`}` };
+  return { ro: `${SITE}${withSlash(base)}`, en: `${SITE}${base === '/' ? '/en/' : `/en${base}/`}` };
 }
 
 export function useLocale() {

@@ -32,7 +32,9 @@ if (fs.existsSync(outPath)) {
   const xml = fs.readFileSync(outPath, 'utf-8');
   for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g)) previous.set(m[1], m[2]);
 }
-const lastmodFor = (route) => route.lastmod || previous.get(`${SITE}${route.path}`) || today;
+// URL-urile publice au slash final (S3 servește /ruta/ cu 200; /ruta primește 302).
+const abs = (p) => `${SITE}${p.endsWith('/') ? p : `${p}/`}`;
+const lastmodFor = (route) => route.lastmod || previous.get(abs(route.path)) || previous.get(`${SITE}${route.path}`) || today;
 
 function priorityFor(routePath) {
   if (routePath === '/') return { priority: '1.0', changefreq: 'weekly' };
@@ -52,9 +54,9 @@ function commercialAlternates(routePath) {
   const enPath = roPath === '/' ? '/en' : `/en${roPath}`;
   if (!routePaths.has(enPath) || !routePaths.has(roPath)) return null;
   return [
-    `    <xhtml:link rel="alternate" hreflang="ro" href="${SITE}${roPath}"/>`,
-    `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${enPath}"/>`,
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${roPath}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="ro" href="${abs(roPath)}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="en" href="${abs(enPath)}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(roPath)}"/>`,
   ].join('\n') + '\n';
 }
 function alternatesFor(routePath) {
@@ -65,9 +67,9 @@ function alternatesFor(routePath) {
   const roPath = isRo ? routePath : `/ro${routePath}`;
   if (!routePaths.has(enPath) || !routePaths.has(roPath)) return '';
   return [
-    `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${enPath}"/>`,
-    `    <xhtml:link rel="alternate" hreflang="ro" href="${SITE}${roPath}"/>`,
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${enPath}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="en" href="${abs(enPath)}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="ro" href="${abs(roPath)}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(enPath)}"/>`,
   ].join('\n') + '\n';
 }
 
@@ -77,7 +79,7 @@ const indexable = routes.filter((route) => !route.noindex);
 const urls = indexable.map((route) => {
   const { priority, changefreq } = priorityFor(route.path);
   return `  <url>
-    <loc>${SITE}${route.path}</loc>
+    <loc>${abs(route.path)}</loc>
 ${alternatesFor(route.path)}    <lastmod>${lastmodFor(route)}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
@@ -91,4 +93,11 @@ ${urls.join('\n')}
 `;
 
 fs.writeFileSync(outPath, sitemap, 'utf-8');
+
+// Lista căilor prerandate, folosită de client ca să pună slash final doar pe linkurile spre pagini reale.
+fs.writeFileSync(
+  path.join(__dirname, '../src/data/routePaths.json'),
+  `${JSON.stringify(routes.map((r) => r.path).sort())}\n`,
+  'utf-8'
+);
 console.log(`✓ public/sitemap.xml generated (${indexable.length} URLs, ${routes.length - indexable.length} noindex excluse; lastmod păstrat pentru paginile nemodificate)`);

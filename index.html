@@ -35,10 +35,11 @@
 
 
     <!-- Critical: Favicon + Apple Touch Icon -->
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=20261209" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261209" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261209" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261209" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261209" />
 
     <!-- SEO Meta Tags (title, description, canonical, og:*, twitter:* injected by Helmet per page) -->
     <meta name="author" content="PAYAI-X S.R.L." />
@@ -56,7 +57,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
 
     <!-- Web App Manifest -->
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="manifest" href="/site.webmanifest?v=20261209" />
     <meta name="theme-color" content="#0A1628" />
   </head>
   <body>
@@ -125,7 +126,7 @@
       @media (min-width: 640px) { #caty-consent-banner { left: 24px; right: auto; bottom: 24px; } }
     </style>
     <div id="caty-consent-banner" role="region" aria-label="Preferințe cookie-uri" style="display:none">
-      <p>Folosim cookie-uri pentru statistici (Google Analytics) și pentru măsurarea reclamelor (Google Ads, Meta), doar cu acordul tău. <a href="/gdpr">Detalii</a></p>
+      <p>Folosim cookie-uri pentru statistici (Google Analytics) și pentru măsurarea reclamelor (Google Ads, Meta), doar cu acordul tău. <a href="/gdpr/">Detalii</a></p>
       <div class="cb-actions">
         <button type="button" id="caty-consent-reject">Refuz</button>
         <button type="button" id="caty-consent-accept">Accept</button>
@@ -142,7 +143,7 @@
         // Textul în engleză pe /en/* (i18n 9 dec 2026); logica de consimțământ e aceeași.
         if (banner && /^\/en(\/|$)/.test(location.pathname)) {
           banner.setAttribute('aria-label', 'Cookie preferences');
-          banner.querySelector('p').innerHTML = 'We use cookies for statistics (Google Analytics) and ad measurement (Google Ads, Meta), only with your consent. <a href="/gdpr">Details</a>';
+          banner.querySelector('p').innerHTML = 'We use cookies for statistics (Google Analytics) and ad measurement (Google Ads, Meta), only with your consent. <a href="/gdpr/">Details</a>';
           document.getElementById('caty-consent-reject').textContent = 'Reject';
           document.getElementById('caty-consent-accept').textContent = 'Accept';
         }

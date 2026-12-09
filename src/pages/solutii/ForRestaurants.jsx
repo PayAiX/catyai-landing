@@ -7,7 +7,7 @@ const jsonLd = {
   applicationCategory: 'BusinessApplication',
   description: 'AI assistant for reservations and menu inquiries 24/7. QR at the table, no receptionist needed.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
-  availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/restaurante', serviceType: 'AI Restaurant Reservation Assistant' },
+  availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/restaurante/', serviceType: 'AI Restaurant Reservation Assistant' },
   provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
@@ -45,7 +45,7 @@ const T = {
     finalTitle: 'Your restaurant open for reservations 24/7',
     finalSub: 'One QR code replaces the night receptionist. Setup in 30 minutes.',
     finalPrimary: 'Start free →',
-    finalSecondary: { label: 'See pricing', to: '/pricing' },
+    finalSecondary: { label: 'See pricing', to: '/pricing/' },
   },
   ro: {
     meta: { title: 'CatyAI pentru restaurante — Rezervări și meniu AI 24/7 | QR-First', desc: 'Oaspeții scanează QR-ul, primesc răspunsuri și rezervă masă. Fără aplicație, fără recepționer de noapte.' },
@@ -79,7 +79,7 @@ const T = {
     finalTitle: 'Restaurantul tău deschis pentru rezervări 24/7.',
     finalSub: 'Un QR code înlocuiește recepționerul de noapte. Setup în 30 de minute.',
     finalPrimary: 'Începe gratuit →',
-    finalSecondary: { label: 'Vezi prețurile', to: '/pricing' },
+    finalSecondary: { label: 'Vezi prețurile', to: '/pricing/' },
   },
 }
 

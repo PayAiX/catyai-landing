@@ -1,13 +1,17 @@
 import { Helmet } from 'react-helmet-async';
 import { ID, inLanguage, organizationNode, pageId, plainText, websiteNode } from '../seo/graph';
+import { canonicalUrl } from '../i18n';
 
 // Metadate + un singur graf JSON-LD per pagină (Organization și WebSite cu @id stabil, WebPage,
 // BreadcrumbList, FAQPage și entitățile proprii paginii). Fără meta keywords și fără ratinguri.
 
+// Imaginea de partajare (1200×630): logo CatyAI + mesajul comercial; nume nou ca să nu fie servită din cache-ul vechi.
+const OG_ALT = 'CatyAI — Commercial Intelligence OS. Inteligență comercială. Decizii mai bune. Creștere profitabilă.';
+
 const defaultMeta = {
   title: 'CatyAI — Commercial Intelligence OS pentru magazine online',
   description: 'CatyAI pune ordine în catalogul de produse, îl distribuie în Google Shopping, pe marketplace-uri și în asistenții AI și arată ce produse și campanii aduc profit.',
-  image: 'https://catyai.io/og-image.png',
+  image: 'https://catyai.io/catyai-og-20261209.png',
   url: 'https://catyai.io/',
 };
 
@@ -91,14 +95,14 @@ export default function SEO({
     title: title ? (titleHasBrand ? title : `${title} | CatyAI`) : defaultMeta.title,
     description: description || defaultMeta.description,
     image: image || defaultMeta.image,
-    url: url || defaultMeta.url,
+    url: canonicalUrl(url || defaultMeta.url),
   };
   const pageUrl = seo.url;
 
   const breadcrumbNode = breadcrumbs ? {
     '@type': 'BreadcrumbList',
     '@id': `${pageUrl}#breadcrumb`,
-    itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: item.url })),
+    itemListElement: breadcrumbs.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, item: canonicalUrl(item.url) })),
   } : null;
 
   // Doar întrebările afișate efectiv pe pagină.
@@ -148,16 +152,20 @@ export default function SEO({
       <meta name="description" content={seo.description} />
       <link rel="canonical" href={seo.url} />
       {alternates && Object.entries(alternates).map(([hl, href]) => (
-        <link key={hl} rel="alternate" hrefLang={hl} href={href} />
+        <link key={hl} rel="alternate" hrefLang={hl} href={canonicalUrl(href)} />
       ))}
-      {alternates?.en && <link rel="alternate" hrefLang="x-default" href={alternates.en} />}
+      {alternates?.en && <link rel="alternate" hrefLang="x-default" href={canonicalUrl(alternates.en)} />}
 
       {/* Open Graph */}
       <meta property="og:type" content={type} />
       <meta property="og:title" content={seo.title} />
       <meta property="og:description" content={seo.description} />
       <meta property="og:image" content={seo.image} />
-      <meta property="og:image:alt" content={seo.title} />
+      <meta property="og:image:secure_url" content={seo.image} />
+      {seo.image === defaultMeta.image && <meta property="og:image:type" content="image/png" />}
+      {seo.image === defaultMeta.image && <meta property="og:image:width" content="1200" />}
+      {seo.image === defaultMeta.image && <meta property="og:image:height" content="630" />}
+      <meta property="og:image:alt" content={seo.image === defaultMeta.image ? OG_ALT : seo.title} />
       <meta property="og:url" content={seo.url} />
       <meta property="og:site_name" content="CatyAI" />
 
@@ -166,6 +174,7 @@ export default function SEO({
       <meta name="twitter:title" content={seo.title} />
       <meta name="twitter:description" content={seo.description} />
       <meta name="twitter:image" content={seo.image} />
+      <meta name="twitter:image:alt" content={seo.image === defaultMeta.image ? OG_ALT : seo.title} />
 
       {article && (
         <>

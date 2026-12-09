@@ -350,7 +350,7 @@ export default function TechPartnersPage() {
       <SEO
         title="Technology Partners — API & Integration Ecosystem | CatyAI"
         description="CatyAI's open API ecosystem connects your stack to enterprise integrations. Become a technology partner and integrate with the GEO infrastructure layer."
-        canonical="https://catyai.io/technology-partners"
+        canonical="https://catyai.io/technology-partners/"
       />
       <style>{CSS}</style>
       <div className="tp-page">
@@ -369,7 +369,7 @@ export default function TechPartnersPage() {
                 <p className="tp-sub">{t.sub}</p>
                 <div className="tp-cta-row">
                   <Link to="/api-docs" className="tp-btn tp-btn-primary">{t.cta1}</Link>
-                  <Link to="/contact" className="tp-btn tp-btn-ghost">{t.cta2}</Link>
+                  <Link to="/contact/" className="tp-btn tp-btn-ghost">{t.cta2}</Link>
                 </div>
               </div>
 
@@ -446,7 +446,7 @@ export default function TechPartnersPage() {
               <h2 className="tp-h2">{t.ctaTitle}</h2>
               <p className="tp-section-sub">{t.ctaSub}</p>
               <div className="tp-cta-row-final">
-                <Link to="/contact" className="tp-btn tp-btn-primary">{t.ctaBtn}</Link>
+                <Link to="/contact/" className="tp-btn tp-btn-primary">{t.ctaBtn}</Link>
                 <Link to="/api-docs" className="tp-btn tp-btn-ghost">{t.ctaSecondary}</Link>
               </div>
             </div>

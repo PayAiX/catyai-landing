@@ -217,7 +217,7 @@ export default function WhiteLabelPage() {
       <SEO
         title="White-Label Program — CatyAI"
         description="Deploy CatyAI's full neural infrastructure under your brand. 35% revenue share, 72-hour go-live, full white-label control."
-        canonical="https://catyai.io/white-label"
+        canonical="https://catyai.io/white-label/"
       />
       <style>{`
         .wl-page {
@@ -581,8 +581,8 @@ export default function WhiteLabelPage() {
               </h1>
               <p className="wl-sub">{t.sub}</p>
               <div className="wl-cta-row">
-                <Link to="/contact" className="wl-btn-primary">{t.cta1}</Link>
-                <Link to="/partners" className="wl-btn-secondary">{t.cta2}</Link>
+                <Link to="/contact/" className="wl-btn-primary">{t.cta1}</Link>
+                <Link to="/partners/" className="wl-btn-secondary">{t.cta2}</Link>
               </div>
             </div>
             <div className="wl-visual" aria-hidden="true">
@@ -668,8 +668,8 @@ export default function WhiteLabelPage() {
             <h2 className="wl-cta-title">{t.ctaTitle}</h2>
             <p className="wl-cta-sub">{t.ctaSub}</p>
             <div className="wl-cta-row-center">
-              <Link to="/contact" className="wl-btn-primary">{t.ctaBtn}</Link>
-              <Link to="/contact" className="wl-btn-secondary">{t.ctaSecondary}</Link>
+              <Link to="/contact/" className="wl-btn-primary">{t.ctaBtn}</Link>
+              <Link to="/contact/" className="wl-btn-secondary">{t.ctaSecondary}</Link>
             </div>
           </div>
         </section>

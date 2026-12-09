@@ -16,7 +16,7 @@ import { ID, offerCatalogNode, softwareNode } from '../seo/graph';
 // /pricing — pagina comercială completă. Toate valorile vin din src/data/commercialOffer.js,
 // aceeași sursă ca secțiunea Prețuri de pe homepage (grila oficială din 14.10.2026).
 
-const URL = 'https://catyai.io/pricing';
+const URL = 'https://catyai.io/pricing/';
 const FAQ_IDS = ['costuri', 'publicitate', 'contract'];
 const eurEn = eurFor('en');
 

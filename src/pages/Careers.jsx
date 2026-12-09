@@ -24,7 +24,7 @@ export default function Careers() {
       <SEO
         title="Careers — Join CatyAI | Build the AI Visibility Layer"
         description="Join a remote-first team building the AI-to-AI communication infrastructure for the next decade. Open roles in engineering, product, and GTM."
-        canonical="https://catyai.io/careers"
+        canonical="https://catyai.io/careers/"
       />
       <style>{`
         .car-page { background: #010A1F; min-height: 100vh; }

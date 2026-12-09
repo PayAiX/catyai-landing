@@ -432,7 +432,7 @@ const SOFTWARE_SCHEMA = {
   '@type': 'SoftwareApplication',
   name: 'CatyAI MCP Server',
   description: 'Extend Claude Desktop and Claude Code with 45 production tools: fraud detection, Zero-Trust commerce, semantic enrichment, and market intelligence.',
-  url: 'https://catyai.io/mcp',
+  url: 'https://catyai.io/mcp/',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'macOS, Windows, Linux',
   offers: [

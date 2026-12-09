@@ -40,12 +40,12 @@ const METRICS = [
 const ENDPOINTS = [
   {
     label: 'GEO Gateway',
-    url: '/geo-gateway',
+    url: '/geo-gateway/',
     desc: 'Be found and cited by AI assistants',
   },
   {
     label: 'Platform',
-    url: '/platform',
+    url: '/platform/',
     desc: 'Visible, verified and protected in AI',
   },
 ]
@@ -72,7 +72,7 @@ export default function ProtocolPage() {
       <SEO
         title="Verified Business Data for AI — CatyAI"
         description="CatyAI keeps your business data verified, consistent and easy for GPT, Gemini, Claude and Perplexity to find and cite."
-        canonical="https://catyai.io/protocol"
+        canonical="https://catyai.io/protocol/"
       />
       <style>{`
         .np-page { background: #010A1F; color: #f1f5f9; font-family: 'Inter', sans-serif; }
@@ -545,7 +545,7 @@ export default function ProtocolPage() {
               </p>
               <div className="np-cta-row">
                 <a href="https://app.catyai.io/register" className="np-cta-primary">Get verified</a>
-                <Link to="/platform" className="np-cta-secondary">View the Platform →</Link>
+                <Link to="/platform/" className="np-cta-secondary">View the Platform →</Link>
               </div>
             </div>
 
@@ -650,7 +650,7 @@ export default function ProtocolPage() {
           </p>
           <div className="np-cta-btns">
             <a href="https://app.catyai.io/register" className="np-cta-primary">Start Free Trial</a>
-            <Link to="/contact" className="np-cta-secondary">Talk to Sales →</Link>
+            <Link to="/contact/" className="np-cta-secondary">Talk to Sales →</Link>
           </div>
         </section>
 

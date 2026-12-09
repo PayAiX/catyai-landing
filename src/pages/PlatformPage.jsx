@@ -26,7 +26,7 @@ export default function PlatformPage() {
       <SEO
         title="Platform — Visible, Verified, Protected in AI | CatyAI"
         description="CatyAI keeps your business data verified and current in AI answers, makes you visible in AI search, and protects you from fraud in real time. Built for enterprise scale."
-        canonical="https://catyai.io/platform"
+        canonical="https://catyai.io/platform/"
       />
       <style>{`
         .plat-hero {
@@ -332,7 +332,7 @@ export default function PlatformPage() {
         </p>
         <div className="plat-cta-row">
           <a href="https://app.catyai.io/register" className="plat-cta-primary">Start Building</a>
-          <a href="/geo-gateway" className="plat-cta-secondary">See GEO Gateway →</a>
+          <a href="/geo-gateway/" className="plat-cta-secondary">See GEO Gateway →</a>
         </div>
       </section>
 

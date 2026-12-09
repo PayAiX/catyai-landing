@@ -6,37 +6,37 @@ const coreFeatures = [
     icon: '🌐',
     title: 'GEO Gateway',
     desc: 'Fă-ți afacerea vizibilă pentru motoarele AI: ChatGPT, Perplexity, Gemini. Date de business verificate, monitorizare continuă a vizibilității în AI, llms.txt dinamic.',
-    link: '/geo-gateway',
+    link: '/geo-gateway/',
   },
   {
     icon: '🛡️',
     title: 'Protecție anti-fraudă',
     desc: 'Detectează și blochează automat mesajele spam, abuzive sau manipulative înainte să ajungă la AI-ul tău.',
-    link: '/infrastructura',
+    link: '/infrastructura/',
   },
   {
     icon: '📱',
     title: 'WhatsApp AI',
     desc: 'Conectează-ți widgetul la WhatsApp. Clienții conversează cu același AI atât pe site cât și pe WhatsApp, fără nicio diferență.',
-    link: '/infrastructura',
+    link: '/infrastructura/',
   },
   {
     icon: '📊',
     title: 'Lead Capture',
     desc: 'Formulare inteligente declanșate în momentul potrivit al conversației. Captează date de contact fără a întrerupe fluxul.',
-    link: '/infrastructura',
+    link: '/infrastructura/',
   },
   {
     icon: '🛒',
     title: 'Cart Recovery',
     desc: 'Recuperează coșurile abandonate automat prin WhatsApp cu mesaje personalizate și cupoane de discount generate dinamic.',
-    link: '/infrastructura',
+    link: '/infrastructura/',
   },
   {
     icon: '📚',
     title: 'Knowledge Base',
     desc: 'Încarcă documente PDF, pagini web sau text și AI-ul tău răspunde instant bazat pe informațiile tale specifice.',
-    link: '/infrastructura',
+    link: '/infrastructura/',
   },
 ]
 
@@ -120,13 +120,13 @@ export default function FeaturesPage() {
         />
         <meta property="og:title" content="CatyAI Features — GEO Gateway, protecție anti-fraudă, WhatsApp AI | 14 Limbi" />
         <meta property="og:description" content="GEO Gateway, protecție anti-fraudă, WhatsApp AI, QR-First. Fără cod. De la €0/lună." />
-        <meta property="og:image" content="https://catyai.io/og-image.png" />
+        <meta property="og:image" content="https://catyai.io/catyai-og-20261209.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:type" content="image/png" />
-        <meta property="og:url" content="https://catyai.io/features" />
+        <meta property="og:url" content="https://catyai.io/features/" />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://catyai.io/features" />
+        <link rel="canonical" href="https://catyai.io/features/" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
@@ -229,7 +229,7 @@ export default function FeaturesPage() {
           </div>
           <div className="text-center mt-10">
             <Link
-              to="/geo-gateway"
+              to="/geo-gateway/"
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#C48D32]/10 border border-[#C48D32]/30 text-[#C48D32] rounded-xl font-semibold text-sm hover:bg-[#C48D32]/20 transition-colors"
             >
               Descoperă GEO Gateway complet →
@@ -255,7 +255,7 @@ export default function FeaturesPage() {
               Începe Gratuit
             </a>
             <Link
-              to="/pricing"
+              to="/pricing/"
               className="px-8 py-3 border border-[#1a2744] hover:border-[#C48D32]/50 rounded-xl font-semibold text-gray-300 hover:text-white transition-colors"
             >
               Vezi Prețuri

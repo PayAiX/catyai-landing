@@ -80,8 +80,18 @@ function applyRouteRobots(html, route) {
   return stripped.replace('</head>', '    <meta name="robots" content="noindex, follow">\n  </head>');
 }
 
+const withSlash = (p) => (p.endsWith('/') ? p : `${p}/`);
+
+// Plasă de siguranță pentru linkurile interne rămase fără slash final în conținutul vechi
+// (articole, pagini legale): în HTML-ul livrat, href="/ruta" devine href="/ruta/" doar pentru rutele prerandate.
+const ROUTE_SET = new Set(routes.map((r) => r.path));
+function slashInternalLinks(html) {
+  return html.replace(/href="(\/[^"#?]*)(#[^"]*)?"/g, (m, p, hash = '') =>
+    (p !== '/' && !p.endsWith('/') && ROUTE_SET.has(p) ? `href="${p}/${hash}"` : m));
+}
+
 function applyRouteCanonical(html, routePath) {
-  const canonicalUrl = `https://catyai.io${routePath === '/' ? '/' : routePath}`;
+  const canonicalUrl = `https://catyai.io${withSlash(routePath)}`;
   const stripped = html.replace(/<link rel="canonical"[^>]*>/gi, '');
   return stripped.replace(
     '</head>',
@@ -153,7 +163,9 @@ async function prerenderWithPuppeteer(route, browser) {
 
     });
 
-    await page.goto(`http://localhost:${PORT}${route.path}`, {
+    // Randăm pe forma cu slash final (cea servită cu 200 în producție), ca HTML-ul
+    // prerandat să fie identic cu ce calculează clientul la hidratare.
+    await page.goto(`http://localhost:${PORT}${withSlash(route.path)}`, {
       waitUntil: 'networkidle0',
       timeout: 30000,
     });
@@ -216,7 +228,7 @@ async function prerenderWithPuppeteer(route, browser) {
       ''
     );
 
-    html = applyRouteRobots(applyRouteCanonical(html, route.path), route);
+    html = slashInternalLinks(applyRouteRobots(applyRouteCanonical(html, route.path), route));
     html = stripInjectedTrackingScripts(html);
 
     const segments = route.path.split('/').filter(Boolean);
@@ -254,7 +266,7 @@ function prerenderMetaOnly(route) {
     );
   }
 
-  html = applyRouteRobots(applyRouteCanonical(html, route.path), route);
+  html = slashInternalLinks(applyRouteRobots(applyRouteCanonical(html, route.path), route));
 
   const segments = route.path.split('/').filter(Boolean);
   const dir = path.join(distDir, ...segments);

@@ -7,7 +7,7 @@
 export const NAV = [
   { label: 'Cum funcționează', href: '/#cum-lucram' },
   { label: 'Servicii', href: '/#servicii' },
-  { label: 'Platformă', href: '/commercial-intelligence-os' },
+  { label: 'Platformă', href: '/commercial-intelligence-os/' },
   { label: 'Marketplace', href: '/#shop' },
   { label: 'Rezultate', href: '/#dovezi' },
   { label: 'Prețuri', href: '/#preturi' },

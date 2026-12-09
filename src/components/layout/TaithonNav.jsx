@@ -33,14 +33,14 @@ export default function TaithonNav({ lang = 'RO', onLangChange }) {
         </Link>
 
         <div className="hidden md:flex items-center gap-7 text-sm text-slate-400 font-medium">
-          <Link to="/features" className="hover:text-white transition-colors">Soluții</Link>
+          <Link to="/features/" className="hover:text-white transition-colors">Soluții</Link>
           <a href="/#cum" className="hover:text-white transition-colors">Cum funcționează</a>
           <Link to="/#industrii" className="hover:text-white transition-colors">Industrii</Link>
-          <Link to="/pricing" className="hover:text-white transition-colors">Prețuri</Link>
+          <Link to="/pricing/" className="hover:text-white transition-colors">Prețuri</Link>
           <a href="/#faq" className="hover:text-white transition-colors">FAQ</a>
 
           <span className="h-4 w-px bg-white/10" />
-          <Link to="/geo-gateway" className="group flex items-center gap-1.5 text-slate-500 hover:text-gold transition-colors">
+          <Link to="/geo-gateway/" className="group flex items-center gap-1.5 text-slate-500 hover:text-gold transition-colors">
             <IconZap className="w-3.5 h-3.5" />
             <span>Enterprise</span>
             <IconArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />

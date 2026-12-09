@@ -362,7 +362,7 @@ export default function Marketplace() {
               <details><summary>{t.faq5Q}</summary><p>{t.faq5A}</p></details>
             </div>
             <div className="mk-nav" style={{ textAlign: 'left' }}>
-              <Link to="/trust-gateway" className="mk-navcard">
+              <Link to="/trust-gateway/" className="mk-navcard">
                 <div className="lbl">{t.prevLabel}</div>
                 <div className="t">← {t.prevTitle}</div>
               </Link>

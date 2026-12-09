@@ -17,7 +17,7 @@ export default function NotFound() {
           >
             Înapoi la prima pagină
           </Link>
-          <Link to="/contact" className="text-sm text-white/70 hover:text-white">
+          <Link to="/contact/" className="text-sm text-white/70 hover:text-white">
             Contactează-ne
           </Link>
         </div>

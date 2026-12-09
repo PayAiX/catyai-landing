@@ -67,7 +67,7 @@ export default function ApiReference() {
       <SEO
         title="API Reference — CatyAI Developer Documentation"
         description="Full API reference for CatyAI. REST endpoints for conversations, knowledge base, GEO Gateway, anti-fraud protection, and analytics."
-        canonical="https://catyai.io/api-reference"
+        canonical="https://catyai.io/api-reference/"
       />
       <style>{`
         .api-page { background: #010A1F; min-height: 100vh; }

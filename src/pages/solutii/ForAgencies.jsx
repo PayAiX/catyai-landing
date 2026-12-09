@@ -7,7 +7,7 @@ const jsonLd = {
   applicationCategory: 'BusinessApplication',
   description: 'White-label AI Sales Agent for your agency clients — functional in 24 hours. Multi-widget, custom branding, exportable analytics.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
-  availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/agentii-marketing', serviceType: 'AI Agency White-Label Solution' },
+  availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/agentii-marketing/', serviceType: 'AI Agency White-Label Solution' },
   provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
@@ -46,7 +46,7 @@ const T = {
     finalTitle: 'Add AI to your agency offering',
     finalSub: 'First client live in 24 hours. No upfront costs.',
     finalPrimary: 'Start free →',
-    finalSecondary: { label: 'Agency pricing', to: '/pricing' },
+    finalSecondary: { label: 'Agency pricing', to: '/pricing/' },
   },
   ro: {
     meta: { title: 'CatyAI pentru agenții de marketing — AI pentru clienții tăi, live în 24h', desc: 'Agent AI de vânzări pentru clienții agenției — live în 24 de ore. Branding personalizat, analitice exportabile, prețuri de reseller.' },
@@ -81,7 +81,7 @@ const T = {
     finalTitle: 'Adaugă AI în oferta agenției tale.',
     finalSub: 'Primul client live în 24 de ore. Fără costuri inițiale.',
     finalPrimary: 'Începe gratuit →',
-    finalSecondary: { label: 'Prețuri pentru agenții', to: '/pricing' },
+    finalSecondary: { label: 'Prețuri pentru agenții', to: '/pricing/' },
   },
 }
 

@@ -1261,7 +1261,7 @@ export default function EnterprisePage() {
             <p className="ent-hero-body">{t.heroBody}</p>
 
             <div className="ent-hero-ctas">
-              <Link to="/contact" className="ent-btn-primary">
+              <Link to="/contact/" className="ent-btn-primary">
                 {t.heroCta} →
               </Link>
               <a href="/security-whitepaper.html" className="ent-btn-secondary" target="_blank" rel="noopener noreferrer">
@@ -1373,7 +1373,7 @@ export default function EnterprisePage() {
             <h2 id="ent-final-heading" className="ent-final-title">{t.finalCta}</h2>
             <p className="ent-final-body">{t.finalBody}</p>
             <div className="ent-final-ctas">
-              <Link to="/contact" className="ent-btn-primary">
+              <Link to="/contact/" className="ent-btn-primary">
                 {t.finalBtn} →
               </Link>
               <a href="/security-whitepaper.html" className="ent-btn-secondary" target="_blank" rel="noopener noreferrer">

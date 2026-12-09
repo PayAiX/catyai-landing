@@ -133,8 +133,8 @@ export default function ExposedFooter() {
         <div className="md:col-span-2">
           <h4 className="footer-col-title">Produs</h4>
           <ul className="space-y-3 text-sm">
-            <li><FooterLink to="/geo-gateway">GEO Gateway</FooterLink></li>
-            <li><FooterLink to="/pricing">Prețuri</FooterLink></li>
+            <li><FooterLink to="/geo-gateway/">GEO Gateway</FooterLink></li>
+            <li><FooterLink to="/pricing/">Prețuri</FooterLink></li>
           </ul>
         </div>
 
@@ -142,29 +142,29 @@ export default function ExposedFooter() {
           <h4 className="footer-col-title">Resurse</h4>
           <ul className="space-y-3 text-sm">
             <li><FooterLink href="https://docs.catyai.io">Documentație</FooterLink></li>
-            <li><FooterLink to="/features">Features</FooterLink></li>
-            <li><FooterLink to="/blog">Blog</FooterLink></li>
+            <li><FooterLink to="/features/">Features</FooterLink></li>
+            <li><FooterLink to="/blog/">Blog</FooterLink></li>
             <li><FooterLink to="/analyze">Site Analyzer</FooterLink></li>
-            <li><FooterLink to="/infrastructura">Infrastructură</FooterLink></li>
+            <li><FooterLink to="/infrastructura/">Infrastructură</FooterLink></li>
           </ul>
         </div>
 
         <div className="md:col-span-2">
           <h4 className="footer-col-title">Companie</h4>
           <ul className="space-y-3 text-sm">
-            <li><FooterLink to="/contact">Despre</FooterLink></li>
-            <li><FooterLink to="/contact">Contact</FooterLink></li>
-            <li><FooterLink to="/press">Press Kit</FooterLink></li>
+            <li><FooterLink to="/contact/">Despre</FooterLink></li>
+            <li><FooterLink to="/contact/">Contact</FooterLink></li>
+            <li><FooterLink to="/press/">Press Kit</FooterLink></li>
           </ul>
         </div>
 
         <div className="md:col-span-2">
           <h4 className="footer-col-title">Legal</h4>
           <ul className="space-y-3 text-sm">
-            <li><FooterLink to="/privacy">Privacy</FooterLink></li>
-            <li><FooterLink to="/terms">Termeni</FooterLink></li>
-            <li><FooterLink to="/gdpr">GDPR</FooterLink></li>
-            <li><FooterLink to="/licensing">Licensing</FooterLink></li>
+            <li><FooterLink to="/privacy/">Privacy</FooterLink></li>
+            <li><FooterLink to="/terms/">Termeni</FooterLink></li>
+            <li><FooterLink to="/gdpr/">GDPR</FooterLink></li>
+            <li><FooterLink to="/licensing/">Licensing</FooterLink></li>
           </ul>
         </div>
       </div>

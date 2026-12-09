@@ -16,7 +16,7 @@ export const COMPANY = {
 export const LEGAL_REVIEW_PENDING = true;
 
 export const LEGAL_PAGES = [
-  { href: '/privacy', label: 'Politica de confidențialitate' },
-  { href: '/terms', label: 'Termeni și condiții' },
-  { href: '/gdpr', label: 'Politica GDPR' },
+  { href: '/privacy/', label: 'Politica de confidențialitate' },
+  { href: '/terms/', label: 'Termeni și condiții' },
+  { href: '/gdpr/', label: 'Politica GDPR' },
 ];

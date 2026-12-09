@@ -52,7 +52,7 @@ function OtherDocs({ current }) {
       <ul className="space-y-1.5">
         {LEGAL_PAGES.map((p) => (
           <li key={p.href}>
-            {p.href === current
+            {p.href.replace(/\/$/, "") === current.replace(/\/$/, "")
               ? <span aria-current="page" className="block rounded-xl bg-white px-3 py-2 text-[14.5px] font-bold text-[#0B1930] shadow-sm">{p.label}</span>
               : <a href={p.href} className="block rounded-xl px-3 py-2 text-[14.5px] text-[#475569] hover:bg-white hover:text-[#0B1930]">{p.label}</a>}
           </li>

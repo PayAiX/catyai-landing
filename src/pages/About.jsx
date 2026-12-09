@@ -178,7 +178,7 @@ export default function About() {
       <SEO
         title="About CatyAI - Our Mission & Team"
         description="Learn about CatyAI, the AI-powered chatbot platform helping businesses convert more visitors into customers. Based in Dubai, UAE."
-        url="https://catyai.io/about"
+        url="https://catyai.io/about/"
       />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
@@ -232,7 +232,7 @@ export default function About() {
         <section className="text-center">
           <h2 className="text-2xl font-bold text-white mb-4">{t.contact.title}</h2>
           <p className="text-gray-400 mb-6">{t.contact.text}</p>
-          <Link to="/contact" className="btn-primary px-8 py-3">
+          <Link to="/contact/" className="btn-primary px-8 py-3">
             {t.contact.button}
           </Link>
         </section>

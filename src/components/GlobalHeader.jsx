@@ -12,38 +12,38 @@ const NAV_ITEMS = [
   {
     label: 'Platform',
     items: [
-      { label: 'GEO Gateway', desc: 'AI-native geographic routing', href: '/geo-gateway', icon: 'globe-2' },
-      { label: 'Neural Node', desc: 'LLM visibility protocol', href: '/protocol', icon: 'cpu' },
-      { label: 'Zero-Trust AI Ads', desc: 'Cryptographic ad verification', href: '/research/zero-trust-ai-ads-en', icon: 'fingerprint' },
-      { label: 'Agentic Marketplace', desc: 'AI-to-AI verified commerce', href: '/agentic-marketplace', icon: 'store' },
-      { label: 'Google Shopping Feed', desc: 'Feed data-quality pipeline', href: '/google-shopping-feed', icon: 'search-check' },
-      { label: 'Facebook & Instagram Feed', desc: 'Meta-ready product catalogs', href: '/facebook-instagram-feed', icon: 'share-2' },
-      { label: 'ChatGPT Product Feeds', desc: 'AI-commerce catalog pipeline', href: '/chatgpt-feed', icon: 'bot' },
+      { label: 'GEO Gateway', desc: 'AI-native geographic routing', href: '/geo-gateway/', icon: 'globe-2' },
+      { label: 'Neural Node', desc: 'LLM visibility protocol', href: '/protocol/', icon: 'cpu' },
+      { label: 'Zero-Trust AI Ads', desc: 'Cryptographic ad verification', href: '/research/zero-trust-ai-ads-en/', icon: 'fingerprint' },
+      { label: 'Agentic Marketplace', desc: 'AI-to-AI verified commerce', href: '/agentic-marketplace/', icon: 'store' },
+      { label: 'Google Shopping Feed', desc: 'Feed data-quality pipeline', href: '/google-shopping-feed/', icon: 'search-check' },
+      { label: 'Facebook & Instagram Feed', desc: 'Meta-ready product catalogs', href: '/facebook-instagram-feed/', icon: 'share-2' },
+      { label: 'ChatGPT Product Feeds', desc: 'AI-commerce catalog pipeline', href: '/chatgpt-feed/', icon: 'bot' },
     ],
   },
   {
     label: 'Solutions',
     items: [
-      { label: 'Healthcare', desc: 'AI for clinics', href: '/healthcare', icon: 'heart-pulse' },
-      { label: 'Enterprise', desc: 'Enterprise-grade deployments', href: '/enterprise', icon: 'building-2' },
-      { label: 'E-commerce', desc: 'AI-powered storefront', href: '/ecommerce', icon: 'shopping-bag' },
+      { label: 'Healthcare', desc: 'AI for clinics', href: '/healthcare/', icon: 'heart-pulse' },
+      { label: 'Enterprise', desc: 'Enterprise-grade deployments', href: '/enterprise/', icon: 'building-2' },
+      { label: 'E-commerce', desc: 'AI-powered storefront', href: '/ecommerce/', icon: 'shopping-bag' },
     ],
   },
   {
     label: 'Partners',
     items: [
-      { label: 'White-Label Program', desc: 'Deploy CatyAI under your brand', href: '/white-label', icon: 'layers' },
-      { label: 'Agency Network', desc: 'Authorized reseller tiers', href: '/agency-network', icon: 'network' },
-      { label: 'Technology Partners', desc: 'API & integration ecosystem', href: '/technology-partners', icon: 'plug' },
+      { label: 'White-Label Program', desc: 'Deploy CatyAI under your brand', href: '/white-label/', icon: 'layers' },
+      { label: 'Agency Network', desc: 'Authorized reseller tiers', href: '/agency-network/', icon: 'network' },
+      { label: 'Technology Partners', desc: 'API & integration ecosystem', href: '/technology-partners/', icon: 'plug' },
     ],
   },
   {
     label: 'Company',
     items: [
-      { label: 'About', desc: 'PAYAI-X S.R.L. · București, România', href: '/company', icon: 'info' },
-      { label: 'Trust Center', desc: 'Security & privacy overview', href: '/trust-center', icon: 'lock' },
-      { label: 'Investor Relations', desc: 'C-Corp structure & deck', href: '/investor-relations', icon: 'bar-chart-2' },
-      { label: 'Legal', desc: 'Terms, privacy & licensing', href: '/licensing', icon: 'file-text' },
+      { label: 'About', desc: 'PAYAI-X S.R.L. · București, România', href: '/company/', icon: 'info' },
+      { label: 'Trust Center', desc: 'Security & privacy overview', href: '/trust-center/', icon: 'lock' },
+      { label: 'Investor Relations', desc: 'C-Corp structure & deck', href: '/investor-relations/', icon: 'bar-chart-2' },
+      { label: 'Legal', desc: 'Terms, privacy & licensing', href: '/licensing/', icon: 'file-text' },
     ],
   },
 ];
@@ -583,14 +583,14 @@ export default function GlobalHeader({ lang, setLang }) {
                 <DropdownMenu items={item.items} visible={activeMenu === item.label} />
               </div>
             ))}
-            <a href="/pricing" className="gh-nav-link">Pricing</a>
+            <a href="/pricing/" className="gh-nav-link">Pricing</a>
           </nav>
 
           {/* Actions */}
           <div className="gh-actions">
             <LangSelector lang={lang} setLang={setLang} />
             <a href="https://app.catyai.io/login" className="gh-login">Log in</a>
-            <a href="/check" className="gh-cta" onClick={(e) => { const heroInput = document.querySelector('#hero input'); if (heroInput) { e.preventDefault(); heroInput.focus(); } }}>
+            <a href="/check/" className="gh-cta" onClick={(e) => { const heroInput = document.querySelector('#hero input'); if (heroInput) { e.preventDefault(); heroInput.focus(); } }}>
               <i data-lucide="scan-search" className="w-4 h-4" />
               Run Diagnostics
             </a>
@@ -633,10 +633,10 @@ export default function GlobalHeader({ lang, setLang }) {
               </div>
             </div>
           ))}
-          <a href="/pricing" className="gh-mobile-pricing" onClick={() => setMobileOpen(false)}>Pricing</a>
+          <a href="/pricing/" className="gh-mobile-pricing" onClick={() => setMobileOpen(false)}>Pricing</a>
 
           <div className="gh-mobile-bottom">
-            <a href="/check" className="gh-mobile-cta" onClick={(e) => { const heroInput = document.querySelector('#hero input'); setMobileOpen(false); if (heroInput) { e.preventDefault(); setTimeout(() => heroInput.focus(), 300); } }}>
+            <a href="/check/" className="gh-mobile-cta" onClick={(e) => { const heroInput = document.querySelector('#hero input'); setMobileOpen(false); if (heroInput) { e.preventDefault(); setTimeout(() => heroInput.focus(), 300); } }}>
               <i data-lucide="scan-search" className="w-5 h-5" />
               Run Diagnostics
             </a>

@@ -7,7 +7,7 @@ const jsonLd = {
   applicationCategory: 'BusinessApplication',
   description: 'AI agent that qualifies leads and schedules property viewings automatically. 24/7 on WhatsApp and web.',
   offers: { '@type': 'Offer', price: '49', priceCurrency: 'EUR' },
-  availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/agentii-imobiliare', serviceType: 'AI Real Estate Lead Qualification' },
+  availableChannel: { '@type': 'ServiceChannel', serviceUrl: 'https://catyai.io/solutii/agentii-imobiliare/', serviceType: 'AI Real Estate Lead Qualification' },
   provider: { '@type': 'Organization', name: 'PAYAI-X S.R.L.', url: 'https://catyai.io' },
 }
 
@@ -19,7 +19,7 @@ const T = {
     heroLead: 'Qualify leads automatically — budget, property type, preferred area — and receive only viewing-ready prospects.',
     heroSub: 'AI agent that handles inquiries on WhatsApp and your website 24/7. You focus on closing deals, not chasing unqualified calls.',
     ctaPrimary: 'Start free — 2 minute setup →',
-    ctaSecondary: { label: 'See pricing', to: '/pricing' },
+    ctaSecondary: { label: 'See pricing', to: '/pricing/' },
     painsTitle: 'Problems costing you deals every week',
     painsSub: 'Sound familiar? CatyAI handles all of these automatically.',
     pains: [
@@ -45,7 +45,7 @@ const T = {
     finalTitle: 'More viewings, less phone tag',
     finalSub: 'CatyAI works 24/7 — you focus on closing deals.',
     finalPrimary: 'Start free →',
-    finalSecondary: { label: 'See all features', to: '/features' },
+    finalSecondary: { label: 'See all features', to: '/features/' },
   },
   ro: {
     meta: { title: 'CatyAI pentru agenții imobiliare — Calificare automată a leadurilor 24/7 | WhatsApp + Web', desc: 'Califică automat leadurile — buget, tip proprietate, zonă — și primește doar prospecți pregătiți de vizionare.' },
@@ -54,7 +54,7 @@ const T = {
     heroLead: 'Califică leadurile automat — buget, tip de proprietate, zonă preferată — și primește doar prospecții pregătite de vizionare.',
     heroSub: 'Agent AI care preia cererile pe WhatsApp și pe site 24/7. Tu te concentrezi pe închis tranzacții, nu pe alergat după apeluri necalificate.',
     ctaPrimary: 'Începe gratuit — setup în 2 minute →',
-    ctaSecondary: { label: 'Vezi prețurile', to: '/pricing' },
+    ctaSecondary: { label: 'Vezi prețurile', to: '/pricing/' },
     painsTitle: 'Probleme care te costă tranzacții săptămânal',
     pains: [
       { icon: '🕐', title: 'Ore pierdute cu leaduri necalificate.', desc: 'Agenții își petrec jumătate din zi în apeluri cu cumpărători care nu au buget sau nu sunt pregătiți.' },
@@ -78,7 +78,7 @@ const T = {
     ],
     finalTitle: 'Mai multe vizionări, mai puțin telefon după telefon.',
     finalPrimary: 'Începe gratuit →',
-    finalSecondary: { label: 'Vezi toate funcțiile', to: '/features' },
+    finalSecondary: { label: 'Vezi toate funcțiile', to: '/features/' },
   },
 }
 

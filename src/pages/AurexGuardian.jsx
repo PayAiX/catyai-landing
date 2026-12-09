@@ -246,7 +246,7 @@ export default function AurexGuardian() {
           </Link>
           <div className="flex items-center gap-4">
             <a
-              href="/contact"
+              href="/contact/"
               className="px-4 py-2 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-semibold rounded-lg text-sm hover:opacity-90 transition-all"
             >
               {t.heroCta}
@@ -291,7 +291,7 @@ export default function AurexGuardian() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
             <a
-              href="/contact"
+              href="/contact/"
               className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-bold text-lg rounded-2xl hover:opacity-90 transition-all shadow-lg shadow-purple-500/25"
             >
               {t.heroCta}
@@ -404,7 +404,7 @@ export default function AurexGuardian() {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{t.ctaTitle}</h2>
           <p className="text-gray-400 text-lg mb-8">{t.ctaSubtitle}</p>
           <a
-            href="/contact"
+            href="/contact/"
             className="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-bold text-xl rounded-2xl hover:opacity-90 transition-all shadow-lg shadow-purple-500/25"
           >
             {t.ctaButton}

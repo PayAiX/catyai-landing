@@ -78,7 +78,7 @@ export default function TrustCenter() {
       <SEO
         title="Trust Center — Security & Privacy | CatyAI"
         description="Enterprise-grade security is not an add-on. Security practices aligned with industry standards — CatyAI's security and data protection overview."
-        canonical="https://catyai.io/trust-center"
+        canonical="https://catyai.io/trust-center/"
       />
       <style>{`
         .tc-page { background: #010A1F; color: #f1f5f9; font-family: 'Inter', sans-serif; }
@@ -579,7 +579,7 @@ export default function TrustCenter() {
           </p>
           <div className="tc-cta-btns">
             <a href="mailto:security@catyai.io" className="tc-cta-primary">Request Security Whitepaper</a>
-            <Link to="/contact" className="tc-cta-secondary">Talk to our Security Team →</Link>
+            <Link to="/contact/" className="tc-cta-secondary">Talk to our Security Team →</Link>
           </div>
         </section>
 
