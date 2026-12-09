@@ -1,15 +1,9 @@
-import { Cpu, FileCheck2, Network, ShoppingBag } from 'lucide-react';
-import { PARTNER_MARKS } from './partnerMarks';
+import { Cpu, FileCheck2, Network } from 'lucide-react';
+import { ECOSYSTEM } from './brandEcosystem';
 
-// Technology & Partner Ecosystem (mandat 9.12.2026). CatyAI apare întâi ca tehnologie proprie;
-// parteneriatele vin după, separat vizual.
-//
-// Parteneriatele Anthropic și OpenAI sunt confirmate de owner (9.12.2026). Se afișează marca oficială a
-// companiei + statutul; dacă ownerul trimite insigna oficială de partener, se pune în `badge` și o înlocuiește.
-const PARTNERS = [
-  { id: 'anthropic', name: 'Anthropic', models: 'Modelele Claude', badge: null },
-  { id: 'openai', name: 'OpenAI', models: 'Modelele GPT', badge: null },
-];
+// „Ecosistemul tehnologic CatyAI” (mandat OFFICIAL BRAND ASSETS, 9.12.2026). Întâi tehnologia proprie,
+// apoi cele patru grupuri, separate vizual. Logo-urile sunt fișiere locale (fără hotlinking), în culorile
+// originale, fără efecte; proporțiile se păstrează (înălțime fixă, lățime automată).
 
 const OWN_TECH = [
   { icon: Cpu, name: 'Commercial Intelligence OS', line: 'Platforma proprie care leagă catalogul, cumpărătorii, canalele și economia comenzilor.' },
@@ -17,19 +11,32 @@ const OWN_TECH = [
   { icon: Network, name: 'GEO Gateway', line: 'Catalogul, pregătit pentru căutarea din asistenții AI.' },
 ];
 
-function Partners() {
+const DOT = { 'Integrare activă': 'bg-[#10B981]', 'Integrare parțială': 'bg-[#F59E0B]', Planificat: 'bg-[#CBD5E1]' };
+
+function Logo({ item }) {
+  if (!item.logo) return <span className="text-[17px] font-extrabold tracking-tight text-[#0B1930] text-center leading-tight">{item.name}</span>;
+  const square = item.w / item.h < 1.6;
   return (
-    <div>
-      <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/45">Parteneriate oficiale</p>
-      <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 gap-4">
-        {PARTNERS.map((p) => (
-          <li key={p.id} className="flex items-center gap-4 rounded-2xl bg-white/[0.04] ring-1 ring-white/10 px-5 py-4">
-            {p.badge
-              ? <img src={p.badge.src} width={p.badge.width} height={p.badge.height} alt={`${p.name} — insignă de partener`} loading="lazy" className="h-12 w-auto" />
-              : <svg viewBox="0 0 24 24" className="w-9 h-9 shrink-0" fill="#FFFFFF" role="img" aria-label={`Logo ${p.name}`}><path d={PARTNER_MARKS[p.id]} /></svg>}
-            <span>
-              <span className="block text-[18px] font-bold tracking-tight">{p.name}</span>
-              <span className="block text-[13.5px] text-white/65">Partener · {p.models} în motoarele CatyAI</span>
+    <span className="flex items-center gap-2.5">
+      <img src={item.logo} width={item.w} height={item.h} alt={item.label ? '' : item.name} loading="lazy" className={`${item.size || (square ? 'h-10' : 'h-7')} w-auto max-w-[150px] object-contain`} />
+      {item.label && <span className="text-[18px] font-bold tracking-tight text-[#0B1930]">{item.label}</span>}
+    </span>
+  );
+}
+
+function Group({ group, index }) {
+  return (
+    <div className="border-t border-[#E2E8F0] pt-6">
+      <h3 className="flex items-baseline gap-3 text-[15px] font-bold text-[#0B1930]"><span className="font-mono text-[12px] text-[#C2410C]">0{index + 1}</span>{group.title}</h3>
+      <ul className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {group.items.map((item) => (
+          <li key={item.name} className="flex flex-col rounded-2xl bg-white ring-1 ring-[#E2E8F0]">
+            <span className="flex-1 grid place-items-center min-h-[92px] px-4 py-4">
+              <Logo item={item} />
+            </span>
+            <span className="flex items-center gap-1.5 border-t border-[#F1F5F9] px-4 py-2 text-[12.5px] text-[#475569]">
+              {DOT[item.note] && <span className={`w-1.5 h-1.5 rounded-full ${DOT[item.note]}`} aria-hidden="true" />}
+              {item.logo && !item.label ? <span><span className="sr-only">{item.name}: </span>{item.note}</span> : item.note}
             </span>
           </li>
         ))}
@@ -40,35 +47,27 @@ function Partners() {
 
 export default function TechEcosystem() {
   return (
-    <section aria-labelledby="tech-eco" className="bg-[#071222] text-white py-16 md:py-20">
-      <div className="mx-auto max-w-[1360px] px-5 md:px-8">
-        <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16">
-          <div>
-            <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-4">Technology &amp; Partner Ecosystem</p>
-            <h2 id="tech-eco" className="cc-display text-[28px] md:text-[34px] font-extrabold tracking-tight leading-[1.1] !text-white">Tehnologie proprie. Integrată în ecosistemul comercial.</h2>
-          </div>
-          <div className="space-y-10">
-            <ul className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-3 gap-px rounded-2xl overflow-hidden bg-white/10 ring-1 ring-white/10">
-              {OWN_TECH.map((t) => {
-                const Icon = t.icon;
-                return (
-                  <li key={t.name} className="bg-[#0B1930] p-6">
-                    <Icon className="w-6 h-6 text-[#FF7900]" strokeWidth={1.75} aria-hidden="true" />
-                    <p className="mt-4 text-[16px] font-bold">{t.name}</p>
-                    <p className="mt-1 text-[14px] leading-relaxed text-white/65">{t.line}</p>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 border-t border-white/10 pt-8">
-              <span className="grid place-items-center w-12 h-12 rounded-xl bg-white/[0.06]"><ShoppingBag className="w-6 h-6 text-white" strokeWidth={1.75} aria-hidden="true" /></span>
-              <div>
-                <p className="text-[16px] font-bold">Comparison Shopping Service (CSS) în Google Shopping</p>
-                <p className="text-[14px] text-white/65">CatyAI listează produsele în Google Shopping ca serviciu de comparare a prețurilor.</p>
-              </div>
-            </div>
-            <Partners />
-          </div>
+    <section aria-labelledby="tech-eco" className="bg-[#F5F7FA] py-20 md:py-28">
+      <div className="mx-auto max-w-[1360px] px-5 md:px-8 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-12 lg:gap-16">
+        <div>
+          <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#C2410C] mb-4">Technology &amp; Partner Ecosystem</p>
+          <h2 id="tech-eco" className="cc-display text-[32px] md:text-[40px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">Ecosistemul tehnologic CatyAI</h2>
+          <p className="mt-5 text-[16px] leading-relaxed text-[#475569]">Tehnologie proprie, conectată la platformele pe care se vinde și la modelele AI pe care le folosește.</p>
+          <ul className="mt-8 space-y-px rounded-2xl overflow-hidden bg-white/10 ring-1 ring-[#0B1930]">
+            {OWN_TECH.map((t) => {
+              const Icon = t.icon;
+              return (
+                <li key={t.name} className="bg-[#0B1930] p-5 text-white">
+                  <p className="flex items-center gap-2.5 text-[15.5px] font-bold"><Icon className="w-5 h-5 text-[#FF7900]" strokeWidth={1.75} aria-hidden="true" />{t.name}</p>
+                  <p className="mt-1 text-[14px] leading-relaxed text-white/65">{t.line}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="space-y-10">
+          {ECOSYSTEM.map((g, i) => <Group key={g.id} group={g} index={i} />)}
+          <p className="text-[12.5px] text-[#64748B]">Mărcile și logo-urile aparțin proprietarilor lor.</p>
         </div>
       </div>
     </section>
