@@ -86,3 +86,28 @@ export const HERO_RECORD = {
     ['GTIN', false],
   ],
 };
+
+// Fashion — fișa reală Anna Fellini Gerda (lookup public, 9.12.2026; verified_at 8.12.2026; semnătură EdDSA,
+// kid catyai-akl-v2-2026-05-05). Atributele vin din description_raw al fișei; gtin = null în feed.
+export const FASHION_RECORD = {
+  image: 'gerda',
+  feedTitle: 'Geanta dama piele -  Gerda - bej - 26x12x20 cm',
+  brand: 'Anna Fellini',
+  model: 'Gerda',
+  category: ['Genți'],
+  price: '493,00 lei',
+  merchant: 'fashiondays.ro',
+  inStock: true,
+  verifiedAt: '8.12.2026',
+  features: ['Piele naturală', 'Culoare: bej', 'Model de umăr', 'Stil elegant', 'Închidere cu fermoar', '26 × 12 × 20 cm'],
+  quality: [
+    ['Brand', true],
+    ['Categorie', true],
+    ['Preț', true],
+    ['Disponibilitate', true],
+    ['Imagine', true],
+    ['Descriere', true],
+    ['GTIN / cod de bare', false],
+  ],
+  signature: 'EdDSA',
+};

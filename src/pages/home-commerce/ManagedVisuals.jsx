@@ -1,6 +1,6 @@
 import { ArrowRight, Check, ShieldCheck, TrendingDown, X } from 'lucide-react';
 import { PRODUCTS, COMPARISON, SNAPSHOT_DATE } from './shopShowcase';
-import { PRODUCT_RECORD as R, BUYER_SEARCH as B, LOOKUP_DATE } from '../ci-os/commercialData';
+import { FASHION_RECORD as R, BUYER_SEARCH as B, LOOKUP_DATE } from '../ci-os/commercialData';
 import { GROUPS, STATUS } from '../ci-os/channels';
 import ChannelMark from '../ci-os/ChannelMark';
 import { ACC_ROWS, SCENARIO } from '../profit-intel/data';
