@@ -21,7 +21,7 @@ const T = {
     heroBody: 'ChatGPT, Gemini, Perplexity, and Claude are answering your customers\' questions right now — without mentioning you. GEO Gateway changes that.',
     heroCta: 'Get GEO Ready',
     heroCtaAlt: 'How It Works',
-    metrics: ['9 AI Crawlers', 'Verified Data', '300ms Response', '0% Hallucination'],
+    metrics: ['9 AI Crawlers', 'Verified Data', 'Fast Responses', 'Continuous Monitoring'],
     layersTitle: 'GEO Gateway Layers',
     layersSubtitle: 'A complete 6-layer system for AI-to-AI communication',
     layers: [
@@ -69,7 +69,7 @@ const T = {
     heroBody: 'ChatGPT, Gemini, Perplexity și Claude răspund acum la întrebările clienților tăi — fără să te menționeze. GEO Gateway schimbă asta.',
     heroCta: 'Devino GEO Ready',
     heroCtaAlt: 'Cum Funcționează',
-    metrics: ['9 Crawlere AI', 'Date verificate', 'Răspuns 300ms', '0% Halucinare'],
+    metrics: ['9 Crawlere AI', 'Date verificate', 'Răspuns rapid', 'Monitorizare continuă'],
     layersTitle: 'Straturile GEO Gateway',
     layersSubtitle: 'Un sistem complet cu 6 straturi pentru comunicarea AI-la-AI',
     layers: [
@@ -117,7 +117,7 @@ const T = {
     heroBody: "ChatGPT, Gemini, Perplexity et Claude répondent aux questions de vos clients en ce moment — sans vous mentionner. GEO Gateway change cela.",
     heroCta: 'Devenez GEO Ready',
     heroCtaAlt: 'Comment ça marche',
-    metrics: ['9 Crawlers IA', 'Données vérifiées', 'Réponse 300ms', '0% Hallucination'],
+    metrics: ['9 Crawlers IA', 'Données vérifiées', 'Réponse rapide', 'Suivi continu'],
     layersTitle: 'Couches GEO Gateway',
     layersSubtitle: 'Un système complet à 6 couches pour la communication IA-à-IA',
     layers: [
@@ -165,7 +165,7 @@ const T = {
     heroBody: 'ChatGPT, Gemini, Perplexity und Claude beantworten gerade die Fragen Ihrer Kunden — ohne Sie zu erwähnen. GEO Gateway ändert das.',
     heroCta: 'GEO Ready werden',
     heroCtaAlt: 'Wie es funktioniert',
-    metrics: ['9 KI-Crawler', 'Verifizierte Daten', '300ms Antwort', '0% Halluzination'],
+    metrics: ['9 KI-Crawler', 'Verifizierte Daten', 'Schnelle Antwort', 'Laufendes Monitoring'],
     layersTitle: 'GEO Gateway Schichten',
     layersSubtitle: 'Ein vollständiges 6-Schichten-System für KI-zu-KI-Kommunikation',
     layers: [
@@ -213,7 +213,7 @@ const T = {
     heroBody: 'ChatGPT, Gemini, Perplexity y Claude están respondiendo las preguntas de tus clientes ahora mismo — sin mencionarte. GEO Gateway cambia eso.',
     heroCta: 'Hazte GEO Ready',
     heroCtaAlt: 'Cómo funciona',
-    metrics: ['9 Rastreadores IA', 'Datos verificados', 'Respuesta 300ms', '0% Alucinación'],
+    metrics: ['9 Rastreadores IA', 'Datos verificados', 'Respuesta rápida', 'Monitoreo continuo'],
     layersTitle: 'Capas GEO Gateway',
     layersSubtitle: 'Un sistema completo de 6 capas para la comunicación IA-a-IA',
     layers: [

@@ -35,7 +35,6 @@ const METRICS = [
   { value: '9', label: 'AI Crawlers Supported' },
   { value: '<15m', label: 'Update Time' },
   { value: '24/7', label: 'Always Current' },
-  { value: '99.97%', label: 'Uptime SLA' },
 ]
 
 const ENDPOINTS = [
@@ -283,7 +282,7 @@ export default function ProtocolPage() {
           max-width: 1000px;
           margin: 0 auto;
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(3, 1fr);
           gap: 2rem;
           text-align: center;
         }
@@ -647,7 +646,7 @@ export default function ProtocolPage() {
           <div className="np-section-label" style={{ marginBottom: '1.2rem' }}>Get Started</div>
           <h2 className="np-cta-title">Your business,<br />native to every AI.</h2>
           <p className="np-cta-sub">
-            Join 3,000+ businesses already verified with CatyAI. 14-day free trial, no credit card required.
+            Get your business verified with CatyAI. 14-day free trial, no credit card required.
           </p>
           <div className="np-cta-btns">
             <a href="https://app.catyai.io/register" className="np-cta-primary">Start Free Trial</a>

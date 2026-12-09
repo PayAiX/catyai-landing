@@ -3,8 +3,6 @@ import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
 import SEO from './components/SEO'
 import FooterComponent from './components/Footer'
 import Testimonials from './components/Testimonials'
-import PartnersPress from './components/PartnersPress'
-import AurexPromo from './components/AurexPromo'
 import CaseStudies from './components/CaseStudies'
 import ROICalculator from './components/ROICalculator'
 import ComparisonTable from './components/ComparisonTable'
@@ -225,7 +223,7 @@ const translations = {
       enterprise: {
         name: 'ENTERPRISE',
         price: '€499',
-        features: ['Unlimited sessions', 'Unlimited widgets', 'Unlimited KB docs', 'White-label branding', 'SSO / SAML', 'Dedicated support', 'SLA guarantee', 'Custom development']
+        features: ['Unlimited sessions', 'Unlimited widgets', 'Unlimited KB docs', 'White-label branding', 'SSO / SAML', 'Dedicated support', 'SLA defined by contract', 'Custom development']
       }
     },
     faq: {
@@ -241,7 +239,7 @@ const translations = {
       q4: 'What if CatyAI can\'t answer a question?',
       a4: 'It forwards the conversation to you with full context. You take over seamlessly.',
       q5: 'Is my data safe?',
-      a5: 'GDPR compliant. AWS Ireland servers. You own your data. We never share or sell it.',
+      a5: 'You own your data. We never share or sell it. Details in our privacy policy (/privacy) and GDPR page (/gdpr).',
       q6: 'Does it work in Romanian?',
       a6: 'Fluently! Also English, Spanish, Portuguese, French, and Arabic with auto-detection.'
     },
@@ -308,7 +306,7 @@ const translations = {
         tagline: 'Anti-scam protection',
         price: 'FREE',
         period: 'forever',
-        features: ['Scam detection', 'Blocks phishing', 'Real-time alert', 'Zero false positives'],
+        features: ['Scam detection', 'Blocks phishing', 'Real-time alert'],
         cta: 'Activate Free'
       },
       geoGateway: {
@@ -365,12 +363,12 @@ const translations = {
       leaveReview: 'Leave a review',
       seeAllReviews: 'See all reviews on Google',
       companies: [
-        { company: 'INOTOOLS', industry: 'DIY E-commerce', quote: 'CatyAI instantly answers customer questions about products and availability. We reduced response time from hours to seconds.', metric: '+35%', metricLabel: 'conversions' },
+        { company: 'INOTOOLS', industry: 'DIY E-commerce', quote: 'CatyAI instantly answers customer questions about products and availability. We reduced response time from hours to seconds.', metric: '✓', metricLabel: 'conversions' },
         { company: 'Simple Smile', industry: 'Dentistry', quote: 'Patients can schedule consultations 24/7 via chatbot. It freed up our time for what matters - patient treatment.', metric: '24/7', metricLabel: 'appointments' },
-        { company: 'D&S GAZ Services', industry: 'Gas Installation', quote: 'Clients get instant information about our services and can request quotes. Team efficiency increased significantly.', metric: '+50%', metricLabel: 'leads' },
-        { company: 'AiuDance', industry: 'Dance School', quote: 'Students quickly find course schedule info and can register directly. Less time on phone, more time for dancing!', metric: '3x', metricLabel: 'online signups' },
-        { company: 'Digital Romania', industry: 'IT Consulting', quote: 'CatyAI helps us qualify leads automatically. We know exactly what each client is looking for before we talk to them.', metric: '+40%', metricLabel: 'qualified leads' },
-        { company: 'VendX', industry: 'SaaS Platform', quote: 'Integration was simple and results came quickly. Our clients get instant support for product configuration.', metric: '-60%', metricLabel: 'support tickets' }
+        { company: 'D&S GAZ Services', industry: 'Gas Installation', quote: 'Clients get instant information about our services and can request quotes. Team efficiency increased significantly.', metric: '✓', metricLabel: 'leads' },
+        { company: 'AiuDance', industry: 'Dance School', quote: 'Students quickly find course schedule info and can register directly. Less time on phone, more time for dancing!', metric: '✓', metricLabel: 'online signups' },
+        { company: 'Digital Romania', industry: 'IT Consulting', quote: 'CatyAI helps us qualify leads automatically. We know exactly what each client is looking for before we talk to them.', metric: '✓', metricLabel: 'qualified leads' },
+        { company: 'VendX', industry: 'SaaS Platform', quote: 'Integration was simple and results came quickly. Our clients get instant support for product configuration.', metric: '✓', metricLabel: 'support tickets' }
       ]
     }
   },
@@ -518,7 +516,7 @@ const translations = {
       enterprise: {
         name: 'ENTERPRISE',
         price: '€499',
-        features: ['Sesiuni nelimitate', 'Widget-uri nelimitate', 'KB docs nelimitate', 'White-label branding', 'SSO / SAML', 'Suport dedicat', 'Garanție SLA', 'Dezvoltare custom']
+        features: ['Sesiuni nelimitate', 'Widget-uri nelimitate', 'KB docs nelimitate', 'White-label branding', 'SSO / SAML', 'Suport dedicat', 'SLA stabilit prin contract', 'Dezvoltare custom']
       }
     },
     faq: {
@@ -534,7 +532,7 @@ const translations = {
       q4: 'Ce se întâmplă dacă CatyAI nu poate răspunde?',
       a4: 'Îți redirecționează conversația cu tot contextul. Preiei controlul fără probleme.',
       q5: 'Datele mele sunt în siguranță?',
-      a5: 'Conform GDPR. Servere AWS Irlanda. Tu ești proprietarul datelor. Nu le împărtășim sau vindem.',
+      a5: 'Tu ești proprietarul datelor. Nu le împărtășim și nu le vindem. Prelucrăm datele cu respectarea drepturilor tale; detalii în politica de confidențialitate (/privacy) și pagina GDPR (/gdpr).',
       q6: 'Funcționează în română?',
       a6: 'Fluent! De asemenea engleză, spaniolă, portugheză, franceză și arabă cu auto-detecție.'
     },
@@ -601,7 +599,7 @@ const translations = {
         tagline: 'Protecție anti-escrocherii',
         price: 'GRATUIT',
         period: 'pentru totdeauna',
-        features: ['Detecție escrocherii', 'Blochează phishing', 'Alertă în timp real', 'Zero false positive'],
+        features: ['Detecție escrocherii', 'Blochează phishing', 'Alertă în timp real'],
         cta: 'Activează Gratuit'
       },
       geoGateway: {
@@ -658,12 +656,12 @@ const translations = {
       leaveReview: 'Lasă o recenzie',
       seeAllReviews: 'Vezi toate recenziile pe Google',
       companies: [
-        { company: 'INOTOOLS', industry: 'E-commerce Bricolaj', quote: 'CatyAI răspunde instant la întrebările clienților despre produse și disponibilitate. Am redus timpul de răspuns de la ore la secunde.', metric: '+35%', metricLabel: 'conversii' },
+        { company: 'INOTOOLS', industry: 'E-commerce Bricolaj', quote: 'CatyAI răspunde instant la întrebările clienților despre produse și disponibilitate. Am redus timpul de răspuns de la ore la secunde.', metric: '✓', metricLabel: 'conversii' },
         { company: 'Simple Smile', industry: 'Stomatologie', quote: 'Pacienții pot programa consultații 24/7 prin chatbot. Ne-a eliberat timpul pentru ceea ce contează - tratamentul pacienților.', metric: '24/7', metricLabel: 'programări' },
-        { company: 'D&S GAZ Services', industry: 'Instalații Gaz', quote: 'Clienții primesc instant informații despre serviciile noastre și pot solicita oferte. Eficiența echipei a crescut semnificativ.', metric: '+50%', metricLabel: 'lead-uri' },
-        { company: 'AiuDance', industry: 'Școală de Dans', quote: 'Cursanții găsesc rapid informații despre orarul cursurilor și se pot înscrie direct. Mai puțin timp la telefon, mai mult timp pentru dans!', metric: '3x', metricLabel: 'înscrieri online' },
-        { company: 'Digital Romania', industry: 'Consultanță IT', quote: 'CatyAI ne ajută să calificăm lead-urile automat. Știm exact ce caută fiecare client înainte să vorbim cu el.', metric: '+40%', metricLabel: 'lead-uri calificate' },
-        { company: 'VendX', industry: 'Platformă SaaS', quote: 'Integrarea a fost simplă, iar rezultatele au venit rapid. Clienții noștri primesc suport instant pentru configurarea produselor.', metric: '-60%', metricLabel: 'tichete suport' }
+        { company: 'D&S GAZ Services', industry: 'Instalații Gaz', quote: 'Clienții primesc instant informații despre serviciile noastre și pot solicita oferte. Eficiența echipei a crescut semnificativ.', metric: '✓', metricLabel: 'lead-uri' },
+        { company: 'AiuDance', industry: 'Școală de Dans', quote: 'Cursanții găsesc rapid informații despre orarul cursurilor și se pot înscrie direct. Mai puțin timp la telefon, mai mult timp pentru dans!', metric: '✓', metricLabel: 'înscrieri online' },
+        { company: 'Digital Romania', industry: 'Consultanță IT', quote: 'CatyAI ne ajută să calificăm lead-urile automat. Știm exact ce caută fiecare client înainte să vorbim cu el.', metric: '✓', metricLabel: 'lead-uri calificate' },
+        { company: 'VendX', industry: 'Platformă SaaS', quote: 'Integrarea a fost simplă, iar rezultatele au venit rapid. Clienții noștri primesc suport instant pentru configurarea produselor.', metric: '✓', metricLabel: 'tichete suport' }
       ]
     }
   },
@@ -811,7 +809,7 @@ const translations = {
       enterprise: {
         name: 'ENTERPRISE',
         price: '€499',
-        features: ['Sesiones ilimitadas', 'Widgets ilimitados', 'KB docs ilimitados', 'White-label branding', 'SSO / SAML', 'Soporte dedicado', 'Garantía SLA', 'Desarrollo custom']
+        features: ['Sesiones ilimitadas', 'Widgets ilimitados', 'KB docs ilimitados', 'White-label branding', 'SSO / SAML', 'Soporte dedicado', 'SLA definido por contrato', 'Desarrollo custom']
       }
     },
     faq: {
@@ -827,7 +825,7 @@ const translations = {
       q4: '¿Qué pasa si CatyAI no puede responder?',
       a4: 'Te reenvía la conversación con todo el contexto. Tomas el control sin problemas.',
       q5: '¿Mis datos están seguros?',
-      a5: 'Cumple con el RGPD. Servidores AWS Irlanda. Tú eres dueño de tus datos. Nunca los compartimos ni vendemos.',
+      a5: 'Tú eres dueño de tus datos. Nunca los compartimos ni vendemos. Detalles en nuestra política de privacidad (/privacy) y la página RGPD (/gdpr).',
       q6: '¿Funciona en español?',
       a6: '¡Con fluidez! También inglés, rumano, portugués, francés y árabe con auto-detección.'
     },
@@ -894,7 +892,7 @@ const translations = {
         tagline: 'Protección anti-estafas',
         price: 'GRATIS',
         period: 'para siempre',
-        features: ['Detección de estafas', 'Bloquea phishing', 'Alerta en tiempo real', 'Cero falsos positivos'],
+        features: ['Detección de estafas', 'Bloquea phishing', 'Alerta en tiempo real'],
         cta: 'Activar Gratis'
       },
       geoGateway: {
@@ -951,12 +949,12 @@ const translations = {
       leaveReview: 'Dejar una reseña',
       seeAllReviews: 'Ver todas las reseñas en Google',
       companies: [
-        { company: 'INOTOOLS', industry: 'E-commerce Bricolaje', quote: 'CatyAI responde instantáneamente a las preguntas de los clientes sobre productos y disponibilidad. Redujimos el tiempo de respuesta de horas a segundos.', metric: '+35%', metricLabel: 'conversiones' },
+        { company: 'INOTOOLS', industry: 'E-commerce Bricolaje', quote: 'CatyAI responde instantáneamente a las preguntas de los clientes sobre productos y disponibilidad. Redujimos el tiempo de respuesta de horas a segundos.', metric: '✓', metricLabel: 'conversiones' },
         { company: 'Simple Smile', industry: 'Odontología', quote: 'Los pacientes pueden programar consultas 24/7 mediante chatbot. Nos liberó tiempo para lo que importa - el tratamiento de pacientes.', metric: '24/7', metricLabel: 'citas' },
-        { company: 'D&S GAZ Services', industry: 'Instalaciones de Gas', quote: 'Los clientes obtienen información instantánea sobre nuestros servicios y pueden solicitar presupuestos. La eficiencia del equipo aumentó significativamente.', metric: '+50%', metricLabel: 'leads' },
-        { company: 'AiuDance', industry: 'Escuela de Baile', quote: 'Los estudiantes encuentran rápidamente información sobre horarios y pueden inscribirse directamente. ¡Menos tiempo al teléfono, más tiempo para bailar!', metric: '3x', metricLabel: 'inscripciones online' },
-        { company: 'Digital Romania', industry: 'Consultoría IT', quote: 'CatyAI nos ayuda a calificar leads automáticamente. Sabemos exactamente qué busca cada cliente antes de hablar con él.', metric: '+40%', metricLabel: 'leads cualificados' },
-        { company: 'VendX', industry: 'Plataforma SaaS', quote: 'La integración fue simple y los resultados llegaron rápido. Nuestros clientes reciben soporte instantáneo para configurar productos.', metric: '-60%', metricLabel: 'tickets de soporte' }
+        { company: 'D&S GAZ Services', industry: 'Instalaciones de Gas', quote: 'Los clientes obtienen información instantánea sobre nuestros servicios y pueden solicitar presupuestos. La eficiencia del equipo aumentó significativamente.', metric: '✓', metricLabel: 'leads' },
+        { company: 'AiuDance', industry: 'Escuela de Baile', quote: 'Los estudiantes encuentran rápidamente información sobre horarios y pueden inscribirse directamente. ¡Menos tiempo al teléfono, más tiempo para bailar!', metric: '✓', metricLabel: 'inscripciones online' },
+        { company: 'Digital Romania', industry: 'Consultoría IT', quote: 'CatyAI nos ayuda a calificar leads automáticamente. Sabemos exactamente qué busca cada cliente antes de hablar con él.', metric: '✓', metricLabel: 'leads cualificados' },
+        { company: 'VendX', industry: 'Plataforma SaaS', quote: 'La integración fue simple y los resultados llegaron rápido. Nuestros clientes reciben soporte instantáneo para configurar productos.', metric: '✓', metricLabel: 'tickets de soporte' }
       ]
     }
   },
@@ -1104,7 +1102,7 @@ const translations = {
       enterprise: {
         name: 'ENTERPRISE',
         price: '€499',
-        features: ['Sessões ilimitadas', 'Widgets ilimitados', 'KB docs ilimitados', 'White-label branding', 'SSO / SAML', 'Suporte dedicado', 'Garantia SLA', 'Desenvolvimento custom']
+        features: ['Sessões ilimitadas', 'Widgets ilimitados', 'KB docs ilimitados', 'White-label branding', 'SSO / SAML', 'Suporte dedicado', 'SLA definido por contrato', 'Desenvolvimento custom']
       }
     },
     faq: {
@@ -1120,7 +1118,7 @@ const translations = {
       q4: 'E se CatyAI não puder responder?',
       a4: 'Ela encaminha a conversa para você com todo o contexto. Você assume sem problemas.',
       q5: 'Meus dados estão seguros?',
-      a5: 'Em conformidade com LGPD/GDPR. Servidores AWS Irlanda. Você é dono dos seus dados. Nunca compartilhamos ou vendemos.',
+      a5: 'Você é dono dos seus dados. Nunca compartilhamos ou vendemos. Detalhes na nossa política de privacidade (/privacy) e na página GDPR (/gdpr).',
       q6: 'Funciona em português?',
       a6: 'Com fluência! Também inglês, espanhol, romeno, francês e árabe com auto-detecção.'
     },
@@ -1187,7 +1185,7 @@ const translations = {
         tagline: 'Proteção anti-fraudes',
         price: 'GRÁTIS',
         period: 'para sempre',
-        features: ['Detecção de golpes', 'Bloqueia phishing', 'Alerta em tempo real', 'Zero falsos positivos'],
+        features: ['Detecção de golpes', 'Bloqueia phishing', 'Alerta em tempo real'],
         cta: 'Ativar Grátis'
       },
       geoGateway: {
@@ -1244,12 +1242,12 @@ const translations = {
       leaveReview: 'Deixar uma avaliação',
       seeAllReviews: 'Ver todas as avaliações no Google',
       companies: [
-        { company: 'INOTOOLS', industry: 'E-commerce Bricolagem', quote: 'CatyAI responde instantaneamente às perguntas dos clientes sobre produtos e disponibilidade. Reduzimos o tempo de resposta de horas para segundos.', metric: '+35%', metricLabel: 'conversões' },
+        { company: 'INOTOOLS', industry: 'E-commerce Bricolagem', quote: 'CatyAI responde instantaneamente às perguntas dos clientes sobre produtos e disponibilidade. Reduzimos o tempo de resposta de horas para segundos.', metric: '✓', metricLabel: 'conversões' },
         { company: 'Simple Smile', industry: 'Odontologia', quote: 'Pacientes podem agendar consultas 24/7 via chatbot. Liberou nosso tempo para o que importa - tratamento de pacientes.', metric: '24/7', metricLabel: 'agendamentos' },
-        { company: 'D&S GAZ Services', industry: 'Instalações de Gás', quote: 'Clientes obtêm informações instantâneas sobre nossos serviços e podem solicitar orçamentos. A eficiência da equipe aumentou significativamente.', metric: '+50%', metricLabel: 'leads' },
-        { company: 'AiuDance', industry: 'Escola de Dança', quote: 'Alunos encontram rapidamente informações sobre horários e podem se inscrever diretamente. Menos tempo no telefone, mais tempo para dançar!', metric: '3x', metricLabel: 'inscrições online' },
-        { company: 'Digital Romania', industry: 'Consultoria TI', quote: 'CatyAI nos ajuda a qualificar leads automaticamente. Sabemos exatamente o que cada cliente busca antes de falar com ele.', metric: '+40%', metricLabel: 'leads qualificados' },
-        { company: 'VendX', industry: 'Plataforma SaaS', quote: 'A integração foi simples e os resultados vieram rápido. Nossos clientes recebem suporte instantâneo para configurar produtos.', metric: '-60%', metricLabel: 'tickets de suporte' }
+        { company: 'D&S GAZ Services', industry: 'Instalações de Gás', quote: 'Clientes obtêm informações instantâneas sobre nossos serviços e podem solicitar orçamentos. A eficiência da equipe aumentou significativamente.', metric: '✓', metricLabel: 'leads' },
+        { company: 'AiuDance', industry: 'Escola de Dança', quote: 'Alunos encontram rapidamente informações sobre horários e podem se inscrever diretamente. Menos tempo no telefone, mais tempo para dançar!', metric: '✓', metricLabel: 'inscrições online' },
+        { company: 'Digital Romania', industry: 'Consultoria TI', quote: 'CatyAI nos ajuda a qualificar leads automaticamente. Sabemos exatamente o que cada cliente busca antes de falar com ele.', metric: '✓', metricLabel: 'leads qualificados' },
+        { company: 'VendX', industry: 'Plataforma SaaS', quote: 'A integração foi simples e os resultados vieram rápido. Nossos clientes recebem suporte instantâneo para configurar produtos.', metric: '✓', metricLabel: 'tickets de suporte' }
       ]
     }
   },
@@ -1397,7 +1395,7 @@ const translations = {
       enterprise: {
         name: 'ENTERPRISE',
         price: '€499',
-        features: ['Sessions illimitées', 'Widgets illimités', 'KB docs illimités', 'White-label branding', 'SSO / SAML', 'Support dédié', 'Garantie SLA', 'Développement custom']
+        features: ['Sessions illimitées', 'Widgets illimités', 'KB docs illimités', 'White-label branding', 'SSO / SAML', 'Support dédié', 'SLA défini par contrat', 'Développement custom']
       }
     },
     faq: {
@@ -1413,7 +1411,7 @@ const translations = {
       q4: 'Que se passe-t-il si CatyAI ne peut pas répondre?',
       a4: 'Elle vous transfère la conversation avec tout le contexte. Vous prenez le relais sans problème.',
       q5: 'Mes données sont-elles sécurisées?',
-      a5: 'Conforme au RGPD. Serveurs AWS Irlande. Vous êtes propriétaire de vos données. Nous ne les partageons ni ne les vendons jamais.',
+      a5: 'Vous êtes propriétaire de vos données. Nous ne les partageons ni ne les vendons jamais. Détails dans notre politique de confidentialité (/privacy) et la page RGPD (/gdpr).',
       q6: 'Fonctionne-t-il en français?',
       a6: 'Couramment! Aussi anglais, espagnol, roumain, portugais et arabe avec auto-détection.'
     },
@@ -1480,7 +1478,7 @@ const translations = {
         tagline: 'Protection anti-arnaques',
         price: 'GRATUIT',
         period: 'pour toujours',
-        features: ['Détection des arnaques', 'Bloque le phishing', 'Alerte en temps réel', 'Zéro faux positifs'],
+        features: ['Détection des arnaques', 'Bloque le phishing', 'Alerte en temps réel'],
         cta: 'Activer Gratuit'
       },
       geoGateway: {
@@ -1529,12 +1527,12 @@ const translations = {
       leaveReview: 'Laisser un avis',
       seeAllReviews: 'Voir tous les avis sur Google',
       companies: [
-        { company: 'INOTOOLS', industry: 'E-commerce Bricolage', quote: 'CatyAI répond instantanément aux questions des clients sur les produits et la disponibilité. Nous avons réduit le temps de réponse de plusieurs heures à quelques secondes.', metric: '+35%', metricLabel: 'conversions', color: 'from-orange-500 to-red-500' },
+        { company: 'INOTOOLS', industry: 'E-commerce Bricolage', quote: 'CatyAI répond instantanément aux questions des clients sur les produits et la disponibilité. Nous avons réduit le temps de réponse de plusieurs heures à quelques secondes.', metric: '✓', metricLabel: 'conversions', color: 'from-orange-500 to-red-500' },
         { company: 'Simple Smile', industry: 'Dentisterie', quote: 'Les patients peuvent prendre rendez-vous 24h/24 via le chatbot. Cela nous a libéré du temps pour ce qui compte vraiment — le traitement des patients.', metric: '24/7', metricLabel: 'rendez-vous', color: 'from-blue-500 to-cyan-500' },
-        { company: 'D&S GAZ Services', industry: 'Installations Gaz', quote: 'Les clients obtiennent instantanément des informations sur nos services et peuvent demander des devis. L\'efficacité de l\'équipe a considérablement augmenté.', metric: '+50%', metricLabel: 'leads', color: 'from-yellow-500 to-orange-500' },
-        { company: 'AiuDance', industry: 'École de Danse', quote: 'Les élèves trouvent rapidement les infos sur les horaires et peuvent s\'inscrire directement. Moins de temps au téléphone, plus de temps pour la danse!', metric: '3x', metricLabel: 'inscriptions en ligne', color: 'from-pink-500 to-purple-500' },
-        { company: 'Digital Romania', industry: 'Conseil IT', quote: 'CatyAI nous aide à qualifier les leads automatiquement. Nous savons exactement ce que recherche chaque client avant de lui parler.', metric: '+40%', metricLabel: 'leads qualifiés', color: 'from-indigo-500 to-blue-500' },
-        { company: 'VendX', industry: 'Plateforme SaaS', quote: 'L\'intégration a été simple et les résultats sont arrivés rapidement. Nos clients reçoivent un support instantané pour la configuration des produits.', metric: '-60%', metricLabel: 'tickets support', color: 'from-gold to-[#D4B57A]' }
+        { company: 'D&S GAZ Services', industry: 'Installations Gaz', quote: 'Les clients obtiennent instantanément des informations sur nos services et peuvent demander des devis. L\'efficacité de l\'équipe a considérablement augmenté.', metric: '✓', metricLabel: 'leads', color: 'from-yellow-500 to-orange-500' },
+        { company: 'AiuDance', industry: 'École de Danse', quote: 'Les élèves trouvent rapidement les infos sur les horaires et peuvent s\'inscrire directement. Moins de temps au téléphone, plus de temps pour la danse!', metric: '✓', metricLabel: 'inscriptions en ligne', color: 'from-pink-500 to-purple-500' },
+        { company: 'Digital Romania', industry: 'Conseil IT', quote: 'CatyAI nous aide à qualifier les leads automatiquement. Nous savons exactement ce que recherche chaque client avant de lui parler.', metric: '✓', metricLabel: 'leads qualifiés', color: 'from-indigo-500 to-blue-500' },
+        { company: 'VendX', industry: 'Plateforme SaaS', quote: 'L\'intégration a été simple et les résultats sont arrivés rapidement. Nos clients reçoivent un support instantané pour la configuration des produits.', metric: '✓', metricLabel: 'tickets support', color: 'from-gold to-[#D4B57A]' }
       ]
     },
     ctaFinal: {
@@ -3236,7 +3234,9 @@ function AppContent() {
   // Pages with their own layout (no shared Header/Footer)
   const standalonePages = ['/', '/privacy', '/terms', '/gdpr', '/analiza-catalogului', '/commercial-intelligence-os', '/profit-intelligence', '/catalog-intelligence', '/traffic-intelligence', '/geo-gateway', '/ecommerce', '/healthcare', '/enterprise', '/platform', '/solutions', '/partners', '/company', '/investor-relations', '/protocol', '/nap', '/trust-center', '/white-label', '/agency-network', '/technology-partners', '/careers', '/api-reference', '/licensing', '/pricing', '/contact', '/press', '/research/zero-trust-ai-ads-en', '/check', '/mcp', '/agentic-marketplace', '/trust-gateway', '/marketplace', '/google-shopping-feed', '/facebook-instagram-feed', '/chatgpt-feed', '/campanii', '/audit-gratuit', '/pentru-vanzatori-marketplace',
     // versiunile RO (6 oct 2026) — listă explicită, ca /ro/<altceva> să ajungă la NotFound
-    '/ro/chatgpt-feed', '/ro/google-shopping-feed', '/ro/facebook-instagram-feed', '/ro/mcp', '/ro/geo-gateway', '/ro/trust-gateway', '/ro/campanii', '/ro/pentru-vanzatori-marketplace']
+    '/ro/chatgpt-feed', '/ro/google-shopping-feed', '/ro/facebook-instagram-feed', '/ro/mcp', '/ro/geo-gateway', '/ro/trust-gateway', '/ro/campanii', '/ro/pentru-vanzatori-marketplace',
+    // versiunile EN ale site-ului comercial (i18n 9 dec 2026: româna e baza, engleza sub /en)
+    '/en', '/en/commercial-intelligence-os', '/en/profit-intelligence', '/en/catalog-intelligence', '/en/traffic-intelligence', '/en/pricing']
   // S3 website hosting redirecționează /pagina → /pagina/ (index.html din folder),
   // iar potrivirea exactă pe '/pagina/' pică: paginile noi (chatgpt-feed, mcp,
   // geo-gateway, google-shopping-feed, facebook-instagram-feed, trust-gateway)
@@ -3280,6 +3280,12 @@ function AppContent() {
             <Route path="/profit-intelligence" element={<ProfitIntelligence />} />
             <Route path="/catalog-intelligence" element={<CatalogIntelligence />} />
             <Route path="/traffic-intelligence" element={<TrafficIntelligence />} />
+            <Route path="/en" element={<HomePage />} />
+            <Route path="/en/commercial-intelligence-os" element={<CommercialIntelligenceOS />} />
+            <Route path="/en/profit-intelligence" element={<ProfitIntelligence />} />
+            <Route path="/en/catalog-intelligence" element={<CatalogIntelligence />} />
+            <Route path="/en/traffic-intelligence" element={<TrafficIntelligence />} />
+            <Route path="/en/pricing" element={<PricingPage />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="/gdpr" element={<GDPRPolicy />} />
@@ -3387,7 +3393,7 @@ function AppContent() {
           </Routes>
         </Suspense>
       </main>
-      <PoweredBy />
+      {/* PoweredBy (AUREX) scos de pe site-ul de comerț (decizia ownerului, 9.12.2026); materialele rămân pentru un mandat separat. */}
       <Footer />
 
       {/* WhatsApp Direct Button - Left Side */}

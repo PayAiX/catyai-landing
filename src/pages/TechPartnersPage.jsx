@@ -25,7 +25,7 @@ const T = {
       { icon: '📄', t: 'OpenAPI 3.1 Specification', d: 'Full machine-readable API spec. Generate SDKs in any language in minutes.' },
       { icon: '🔔', t: 'Webhook Event System', d: 'Real-time events for every verified business data sync, fraud detection, and routing decision.' },
       { icon: '🔑', t: 'OAuth 2.0 + API Keys', d: 'Enterprise-grade auth. Scoped permissions, key rotation, and audit logs.' },
-      { icon: '🛠', t: 'Dedicated Integration Team', d: 'Named integration engineer for Technology Partners. 48h response SLA.' },
+      { icon: '🛠', t: 'Dedicated Integration Team', d: 'Named integration engineer for Technology Partners. Response times defined by contract.' },
       { icon: '🧪', t: 'Sandbox Environment', d: 'Full production-mirror sandbox. Test without affecting live data.' },
       { icon: '📈', t: 'Co-Marketing Program', d: 'Joint case studies, marketplace listing, and co-sell opportunities.' },
     ],
@@ -54,7 +54,7 @@ const T = {
       { icon: '📄', t: 'Specificație OpenAPI 3.1', d: 'Spec API complet citibil de mașini. Generează SDK-uri în orice limbaj în câteva minute.' },
       { icon: '🔔', t: 'Sistem de Evenimente Webhook', d: 'Evenimente în timp real pentru fiecare sincronizare a datelor de business verificate, detecție fraudă și decizie de rutare.' },
       { icon: '🔑', t: 'OAuth 2.0 + Chei API', d: 'Autentificare enterprise. Permisiuni cu scope, rotație chei și log-uri de audit.' },
-      { icon: '🛠', t: 'Echipă Dedicată de Integrare', d: 'Inginer dedicat pentru Partenerii Tehnologici. SLA răspuns 48h.' },
+      { icon: '🛠', t: 'Echipă Dedicată de Integrare', d: 'Inginer dedicat pentru Partenerii Tehnologici. Timpi de răspuns stabiliți prin contract.' },
       { icon: '🧪', t: 'Mediu Sandbox', d: 'Sandbox complet care oglindește producția. Testează fără să afectezi datele live.' },
       { icon: '📈', t: 'Program Co-Marketing', d: 'Studii de caz comune, listare în marketplace și oportunități de co-vânzare.' },
     ],
@@ -83,7 +83,7 @@ const T = {
       { icon: '📄', t: 'Spécification OpenAPI 3.1', d: 'Spec API complet lisible par machine. Générez des SDK dans n\'importe quel langage en minutes.' },
       { icon: '🔔', t: 'Système d\'Événements Webhook', d: 'Événements en temps réel pour chaque synchronisation des données d\'entreprise vérifiées, détection de fraude et décision de routage.' },
       { icon: '🔑', t: 'OAuth 2.0 + Clés API', d: 'Auth de qualité enterprise. Permissions scopées, rotation de clés et logs d\'audit.' },
-      { icon: '🛠', t: 'Équipe d\'Intégration Dédiée', d: 'Ingénieur d\'intégration nommé pour les Partenaires Tech. SLA de réponse 48h.' },
+      { icon: '🛠', t: 'Équipe d\'Intégration Dédiée', d: 'Ingénieur d\'intégration nommé pour les Partenaires Tech. Délais de réponse définis par contrat.' },
       { icon: '🧪', t: 'Environnement Sandbox', d: 'Sandbox miroir de production complet. Testez sans affecter les données live.' },
       { icon: '📈', t: 'Programme Co-Marketing', d: 'Études de cas conjointes, listing marketplace et opportunités de co-vente.' },
     ],
@@ -112,7 +112,7 @@ const T = {
       { icon: '📄', t: 'OpenAPI 3.1-Spezifikation', d: 'Vollständige maschinenlesbare API-Spec. Generieren Sie SDKs in jeder Sprache in Minuten.' },
       { icon: '🔔', t: 'Webhook-Event-System', d: 'Echtzeit-Events für jede Synchronisation verifizierter Unternehmensdaten, Betrugserkennung und Routing-Entscheidung.' },
       { icon: '🔑', t: 'OAuth 2.0 + API-Schlüssel', d: 'Enterprise-Auth. Scoped Permissions, Schlüsselrotation und Audit-Logs.' },
-      { icon: '🛠', t: 'Dediziertes Integrationsteam', d: 'Benannter Integrationsingenieur für Technologiepartner. 48h Antwort-SLA.' },
+      { icon: '🛠', t: 'Dediziertes Integrationsteam', d: 'Benannter Integrationsingenieur für Technologiepartner. Reaktionszeiten per Vertrag.' },
       { icon: '🧪', t: 'Sandbox-Umgebung', d: 'Vollständiger Produktions-Spiegel-Sandbox. Testen ohne Live-Daten zu beeinflussen.' },
       { icon: '📈', t: 'Co-Marketing-Programm', d: 'Gemeinsame Case Studies, Marketplace-Listing und Co-Sell-Möglichkeiten.' },
     ],
@@ -141,7 +141,7 @@ const T = {
       { icon: '📄', t: 'Especificación OpenAPI 3.1', d: 'Spec API completa legible por máquina. Genera SDKs en cualquier lenguaje en minutos.' },
       { icon: '🔔', t: 'Sistema de Eventos Webhook', d: 'Eventos en tiempo real para cada sincronización de datos empresariales verificados, detección de fraude y decisión de enrutamiento.' },
       { icon: '🔑', t: 'OAuth 2.0 + Claves API', d: 'Auth de grado empresarial. Permisos con scope, rotación de claves y logs de auditoría.' },
-      { icon: '🛠', t: 'Equipo de Integración Dedicado', d: 'Ingeniero de integración nombrado para Socios Tecnológicos. SLA de respuesta 48h.' },
+      { icon: '🛠', t: 'Equipo de Integración Dedicado', d: 'Ingeniero de integración nombrado para Socios Tecnológicos. Tiempos de respuesta definidos por contrato.' },
       { icon: '🧪', t: 'Entorno Sandbox', d: 'Sandbox espejo de producción completo. Prueba sin afectar datos en vivo.' },
       { icon: '📈', t: 'Programa Co-Marketing', d: 'Casos de estudio conjuntos, listado en marketplace y oportunidades de co-venta.' },
     ],
@@ -349,7 +349,7 @@ export default function TechPartnersPage() {
     <>
       <SEO
         title="Technology Partners — API & Integration Ecosystem | CatyAI"
-        description="CatyAI's open API ecosystem connects your stack to 40+ enterprise integrations. Become a technology partner and integrate with the GEO infrastructure layer."
+        description="CatyAI's open API ecosystem connects your stack to enterprise integrations. Become a technology partner and integrate with the GEO infrastructure layer."
         canonical="https://catyai.io/technology-partners"
       />
       <style>{CSS}</style>

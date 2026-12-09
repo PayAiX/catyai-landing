@@ -3,6 +3,7 @@
 // magazinul GoTrendy (fotografie originală, client CatyAI). Cererea și eligibilitatea economică sunt
 // DEMONSTRATIVE (aceeași logică de verdict ca pe Profit Intelligence) și sunt marcate ca atare în interfață.
 import { PRODUCTS, SNAPSHOT_DATE } from './shopShowcase';
+import { enMoney } from '../../i18n';
 
 export const HERO_COPY = {
   kicker: 'CatyAI Commercial Intelligence OS',
@@ -58,5 +59,38 @@ export const SIGNATURE_PRODUCTS = [
     verdict: { label: 'Cost de achiziție necesar', tone: 'warn' },
   },
 ];
+
+// ── English (i18n, 9.12.2026). Prețul rămâne aceeași valoare (lei → RON), magazinele rămân neschimbate. ──
+export const HERO_COPY_EN = {
+  kicker: 'CatyAI Commercial Intelligence OS',
+  title: 'Intelligent commerce starts with better decisions.',
+  promise: 'More visibility. Less waste. More profit.',
+  text: 'CatyAI connects your products, buyers, demand and advertising to the real economics of your business, to uncover commercial opportunities and support profitable growth decisions.',
+  ctaPrimary: 'Discover your business potential',
+  ctaSecondary: 'Explore the technology',
+  secondaryHref: '/commercial-intelligence-os',
+};
+
+export const SOURCE_NOTE_EN = `Price and availability: public catalog, ${SNAPSHOT_DATE}. Demand and eligibility: demo data.`;
+
+const VERDICT_EN = { Eligibil: 'Eligible', 'Eligibil provizoriu': 'Provisionally eligible', 'Cost de achiziție necesar': 'Purchase cost required' };
+const DEMAND_EN = { 'În creștere': 'Growing', Stabilă: 'Stable', Ridicată: 'High' };
+const TEXT_EN = {
+  hermes: { category: 'Fragrances', name: "Jour d'Hermès, eau de parfum 85 ml", alt: "Hermès Jour d'Hermès eau de parfum 85 ml" },
+  ferragamo: { category: 'Fragrances', name: 'Signorina Eleganza, 100 ml', alt: 'Salvatore Ferragamo Signorina Eleganza eau de parfum 100 ml' },
+  gerda: { category: 'Bags', name: 'Gerda, genuine leather, beige', alt: 'Anna Fellini Gerda bag in genuine leather, beige' },
+  furla: { category: 'Fragrances', name: 'Preziosa, eau de parfum 100 ml', alt: 'Furla Preziosa eau de parfum 100 ml with box, original GoTrendy.ro photo', priceNote: 'gotrendy.ro · reduced from 350,90 RON' },
+  tissot: { category: 'Watches', name: 'T086 automatic, steel', alt: 'Tissot T086.407.11.051.00 automatic watch, black dial' },
+  lancome: { category: 'Fragrances', name: 'La Vie Est Belle, 100 ml', alt: 'Lancôme La Vie Est Belle eau de parfum 100 ml' },
+};
+
+export const SIGNATURE_PRODUCTS_EN = SIGNATURE_PRODUCTS.map((p) => ({
+  ...p,
+  ...TEXT_EN[p.id],
+  price: enMoney(p.price),
+  stock: p.stock ? 'In stock' : null,
+  demand: DEMAND_EN[p.demand] ?? p.demand,
+  verdict: { ...p.verdict, label: VERDICT_EN[p.verdict.label] ?? p.verdict.label },
+}));
 
 export const TONE_DOT = { good: 'bg-[#34D399]', info: 'bg-[#60A5FA]', warn: 'bg-[#FBBF24]', bad: 'bg-[#F87171]' };

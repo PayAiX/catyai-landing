@@ -59,22 +59,6 @@ export default function Testimonials() {
           </div>
         </div>
 
-        {/* Metrics Row */}
-        <div className="flex flex-wrap justify-center gap-8 mb-12">
-          <div className="text-center">
-            <div className="text-3xl font-bold text-gold">+32%</div>
-            <div className="text-gray-400 text-sm mt-1">{t.testimonials.metric1}</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-gold">+18%</div>
-            <div className="text-gray-400 text-sm mt-1">{t.testimonials.metric2}</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-gold">50%</div>
-            <div className="text-gray-400 text-sm mt-1">{t.testimonials.metric3}</div>
-          </div>
-        </div>
-
         {/* Testimonials Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {t.testimonials.companies.map((testimonial, index) => (
@@ -202,7 +186,7 @@ export default function Testimonials() {
                     </div>
                   </div>
                 </div>
-                <p className="text-white text-sm leading-relaxed">"Outstanding AI chatbot! Easy integration and immediate results. Our conversion rate increased by 35% in the first month. Highly recommended!"</p>
+                <p className="text-white text-sm leading-relaxed">"Outstanding AI chatbot! Easy integration and quick to set up. Highly recommended!"</p>
                 <p className="text-gray-500 text-xs mt-3">2 weeks ago</p>
               </div>
 
@@ -247,7 +231,7 @@ export default function Testimonials() {
                     </div>
                   </div>
                 </div>
-                <p className="text-white text-sm leading-relaxed">"Increíble plataforma de IA! Nuestros clientes reciben respuestas instantáneas y hemos reducido los tickets de soporte en un 60%."</p>
+                <p className="text-white text-sm leading-relaxed">"Increíble plataforma de IA! Nuestros clientes reciben respuestas instantáneas y hemos reducido los tickets de soporte."</p>
                 <p className="text-gray-500 text-xs mt-3">hace 2 semanas</p>
               </div>
 
@@ -292,7 +276,7 @@ export default function Testimonials() {
                     </div>
                   </div>
                 </div>
-                <p className="text-white text-sm leading-relaxed">"Am redus cu 60% ticketele de suport dupa implementarea CatyAI. Clientii primesc raspunsuri instant si suntem mult mai eficienti."</p>
+                <p className="text-white text-sm leading-relaxed">"Am redus ticketele de suport dupa implementarea CatyAI. Clientii primesc raspunsuri instant si suntem mult mai eficienti."</p>
                 <p className="text-gray-500 text-xs mt-3">acum 2 luni</p>
               </div>
 

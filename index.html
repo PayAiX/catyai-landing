@@ -142,14 +142,12 @@
         "https://substack.com/@adrianvitan",
         "https://substack.com/@adrianvitan/p-190292949",
         "https://substack.com/@adrianvitan/p-190392689",
-        "https://ahauros.io",
         "https://payai-x.com",
         "https://www.g2.com/products/catyai/reviews",
         "https://www.g2.com/products/catyai/discuss",
         "https://www.producthunt.com/products/ai-sales-assistant-that-never-sleeps",
         "https://www.prlog.org/13135632-catyai-launches-fraudai-shield-romanias-first-ai-sales-platform-with-integrated-anti-fraud-protect.html",
         "https://medium.com/@adrianvitan/titlu-revolu%C8%9Bia-siguran%C8%9Bei-%C3%AEn-ai-fraudai-shield-de-ce-catyai-este-singura-platform%C4%83-din-rom%C3%A2nia-6a3aa608543f",
-        "https://medium.com/aws-in-plain-english/ahauros-aeos-catyai-inteligența-artificială-economică-pentru-românia-digitală-89108e433672",
         "https://medium.com/aws-in-plain-english/why-most-ai-chatbots-fail-at-sales-and-what-we-built-instead-b5e140b84f34",
         "https://medium.com/codetodeploy/i-left-gold-mines-in-guinea-to-build-a-free-ai-for-small-businesses-heres-why-41080385c46e",
         "https://medium.com/codetodeploy/am-construit-un-ai-care-vinde-non-stop-4f558f7bb9af",
@@ -273,6 +271,13 @@
         var banner = document.getElementById('caty-consent-banner');
         var match = document.cookie.match(/(?:^|; )caty_consent=([^;]*)/);
         var stored = match ? match[1] : null;
+        // Textul în engleză pe /en/* (i18n 9 dec 2026); logica de consimțământ e aceeași.
+        if (banner && /^\/en(\/|$)/.test(location.pathname)) {
+          banner.setAttribute('aria-label', 'Cookie preferences');
+          banner.querySelector('p').innerHTML = 'We use cookies for statistics (Google Analytics) and ad measurement (Google Ads, Meta), only with your consent. <a href="/gdpr">Details</a>';
+          document.getElementById('caty-consent-reject').textContent = 'Reject';
+          document.getElementById('caty-consent-accept').textContent = 'Accept';
+        }
         if (banner) banner.style.display = stored === 'granted' || stored === 'denied' ? 'none' : 'block';
 
         function applyConsent(granted) {

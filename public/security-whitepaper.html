@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>CatyAI — Security &amp; Trust Whitepaper</title>
-<meta name="description" content="CatyAI Security & Trust Whitepaper — verifiable AI infrastructure built by PayAi-X FZE. Verifiable AI responses, GDPR and EU AI Act readiness, and security practices aligned with industry standards." />
+<meta name="description" content="CatyAI Security & Trust Whitepaper — verifiable AI infrastructure built by PayAi-X FZE. Verifiable AI responses, privacy by design, and security practices aligned with industry standards." />
 <link rel="preconnect" href="https://rsms.me/" />
 <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -303,7 +303,7 @@
     <h1 class="title">Verifiable AI for<br/>Regulated Businesses</h1>
     <p class="lede">
       How CatyAI delivers verifiable AI responses, tenant-isolated data, and security practices
-      aligned with industry standards, GDPR, and the EU AI Act.
+      aligned with industry standards.
     </p>
 
     <dl class="doc-meta">
@@ -340,7 +340,7 @@
     <h2 class="section-title">A trust layer for enterprise AI</h2>
     <p>
       <strong>CatyAI</strong> is the AI infrastructure layer built by <strong>PayAi-X FZE</strong>,
-      a Dubai-based company providing verifiable, compliant, and high-performance AI for businesses
+      a Dubai-based company providing verifiable, high-performance AI for businesses
       operating across the EU, MENA, and global regulated markets.
     </p>
     <p>
@@ -354,14 +354,6 @@
       <span class="badge">
         <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
         Industry-aligned security practices
-      </span>
-      <span class="badge">
-        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-        GDPR (EU 2016/679)
-      </span>
-      <span class="badge">
-        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-        EU AI Act aligned
       </span>
       <span class="badge">
         <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z"/></svg>
@@ -396,9 +388,8 @@
     <span class="section-num">03 &mdash; Data Protection</span>
     <h2 class="section-title">Privacy by design</h2>
     <p>
-      Customer data is processed on <strong>secured infrastructure in the European Union</strong>. EU customer payloads do
-      not leave the European Economic Area for processing. Cross-border transfers, where unavoidable,
-      use Standard Contractual Clauses and are documented in the customer Data Processing Addendum.
+      Customer data is processed on <strong>secured infrastructure</strong>. Data transfers, where applicable,
+      are documented in the customer Data Processing Addendum. Details in our privacy policy.
     </p>
 
     <ul class="checks">
@@ -432,8 +423,8 @@
     <h3>EU AI Act &mdash; Regulation (EU) 2024/1689</h3>
     <p>
       CatyAI is delivered as a general-purpose AI infrastructure layer. Deployment-time risk
-      classification is the customer&rsquo;s responsibility; the platform provides the technical
-      affordances required for compliance:
+      classification is the customer&rsquo;s responsibility; the platform provides technical
+      features that support customers&rsquo; own obligations:
     </p>
     <ul class="checks">
       <li>Transparency &mdash; signed responses with model and provider metadata.</li>
@@ -446,9 +437,8 @@
   <!-- ============ 5. INFRASTRUCTURE ============ -->
   <section id="infra">
     <span class="section-num">05 &mdash; Infrastructure</span>
-    <h2 class="section-title">EU-hosted, infrastructure as code</h2>
+    <h2 class="section-title">Infrastructure as code</h2>
     <table class="kv">
-      <tr><th>Region</th><td>European Union &mdash; primary</td></tr>
       <tr><th>Compute</th><td>Containerized workloads with pinned, reviewed images</td></tr>
       <tr><th>Edge</th><td>Web application firewall and CDN in front of all public surfaces</td></tr>
       <tr><th>Secrets</th><td>Managed secret store; never shipped in images or source code</td></tr>
@@ -483,9 +473,8 @@
     </p>
     <table class="kv">
       <tr><th>Detection</th><td>Metric and log-based alarms; signature verification failures alerted</td></tr>
-      <tr><th>Triage SLO</th><td>SEV-1 acknowledged within 15 minutes, 24/7</td></tr>
       <tr><th>Communication</th><td>Status page; direct email to designated security contacts</td></tr>
-      <tr><th>Post-incident</th><td>RCA published to affected customers within 10 business days</td></tr>
+      <tr><th>Post-incident</th><td>Root-cause analysis shared with affected customers</td></tr>
     </table>
   </section>
 

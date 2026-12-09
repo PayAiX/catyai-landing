@@ -72,7 +72,7 @@ const T = {
     plans: [
       { name: 'Agency', price: '€299', features: ['50,000 calls/month', 'All 45 tools', 'Claude Desktop + Code', 'Email support'], cta: 'Start Agency' },
       { name: 'Studio', price: '€599', features: ['200,000 calls/month', 'All 45 tools', 'Priority support', 'Usage analytics'], cta: 'Start Studio', popular: true },
-      { name: 'Enterprise', price: '€1,499', features: ['Unlimited calls', 'All 45 tools', 'SLA 99.9%', 'Dedicated support', 'Custom integrations'], cta: 'Contact Sales' },
+      { name: 'Enterprise', price: '€1,499', features: ['Unlimited calls', 'All 45 tools', 'SLA defined by contract', 'Dedicated support', 'Custom integrations'], cta: 'Contact Sales' },
     ],
     liveLabel: 'Live',
     liveMeta: '45 tools active · Verified data',
@@ -141,7 +141,7 @@ const T = {
     plans: [
       { name: 'Agency', price: '€299', features: ['50.000 apeluri/lună', 'Toate cele 45 unelte', 'Claude Desktop + Code', 'Suport email'], cta: 'Start Agency' },
       { name: 'Studio', price: '€599', features: ['200.000 apeluri/lună', 'Toate cele 45 unelte', 'Suport prioritar', 'Analiză utilizare'], cta: 'Start Studio', popular: true },
-      { name: 'Enterprise', price: '€1.499', features: ['Apeluri nelimitate', 'Toate cele 45 unelte', 'SLA 99.9%', 'Suport dedicat', 'Integrări custom'], cta: 'Contactează Vânzări' },
+      { name: 'Enterprise', price: '€1.499', features: ['Apeluri nelimitate', 'Toate cele 45 unelte', 'SLA stabilit prin contract', 'Suport dedicat', 'Integrări custom'], cta: 'Contactează Vânzări' },
     ],
     liveLabel: 'Live',
     liveMeta: '45 unelte active · Date verificate',
@@ -205,7 +205,7 @@ const T = {
     plans: [
       { name: 'Agency', price: '€299', features: ['50 000 appels/mois', 'Tous les 45 outils', 'Claude Desktop + Code', 'Support email'], cta: 'Démarrer Agency' },
       { name: 'Studio', price: '€599', features: ['200 000 appels/mois', 'Tous les 45 outils', 'Support prioritaire', 'Analytique usage'], cta: 'Démarrer Studio', popular: true },
-      { name: 'Enterprise', price: '€1 499', features: ['Appels illimités', 'Tous les 45 outils', 'SLA 99.9%', 'Support dédié', 'Intégrations custom'], cta: 'Contacter Ventes' },
+      { name: 'Enterprise', price: '€1 499', features: ['Appels illimités', 'Tous les 45 outils', 'SLA défini par contrat', 'Support dédié', 'Intégrations custom'], cta: 'Contacter Ventes' },
     ],
     liveLabel: 'Live',
     liveMeta: '45 outils actifs · Données vérifiées',
@@ -269,7 +269,7 @@ const T = {
     plans: [
       { name: 'Agency', price: '€299', features: ['50.000 llamadas/mes', 'Las 45 herramientas', 'Claude Desktop + Code', 'Soporte email'], cta: 'Empezar Agency' },
       { name: 'Studio', price: '€599', features: ['200.000 llamadas/mes', 'Las 45 herramientas', 'Soporte prioritario', 'Analítica de uso'], cta: 'Empezar Studio', popular: true },
-      { name: 'Enterprise', price: '€1.499', features: ['Llamadas ilimitadas', 'Las 45 herramientas', 'SLA 99.9%', 'Soporte dedicado', 'Integraciones custom'], cta: 'Contactar Ventas' },
+      { name: 'Enterprise', price: '€1.499', features: ['Llamadas ilimitadas', 'Las 45 herramientas', 'SLA definido por contrato', 'Soporte dedicado', 'Integraciones custom'], cta: 'Contactar Ventas' },
     ],
     liveLabel: 'Live',
     liveMeta: '45 herramientas activas · Datos verificados',
@@ -333,7 +333,7 @@ const T = {
     plans: [
       { name: 'Agency', price: '€299', features: ['50.000 Aufrufe/Monat', 'Alle 45 Tools', 'Claude Desktop + Code', 'E-Mail-Support'], cta: 'Agency starten' },
       { name: 'Studio', price: '€599', features: ['200.000 Aufrufe/Monat', 'Alle 45 Tools', 'Priority-Support', 'Nutzungsanalyse'], cta: 'Studio starten', popular: true },
-      { name: 'Enterprise', price: '€1.499', features: ['Unbegrenzte Aufrufe', 'Alle 45 Tools', 'SLA 99.9%', 'Dedizierter Support', 'Custom-Integrationen'], cta: 'Vertrieb kontaktieren' },
+      { name: 'Enterprise', price: '€1.499', features: ['Unbegrenzte Aufrufe', 'Alle 45 Tools', 'SLA laut Vertrag', 'Dedizierter Support', 'Custom-Integrationen'], cta: 'Vertrieb kontaktieren' },
     ],
     liveLabel: 'Live',
     liveMeta: '45 Tools aktiv · Verifizierte Daten',
@@ -397,7 +397,7 @@ const T = {
     plans: [
       { name: 'Agency', price: '€299', features: ['50.000 chamadas/mês', 'Todas as 45 ferramentas', 'Claude Desktop + Code', 'Suporte email'], cta: 'Iniciar Agency' },
       { name: 'Studio', price: '€599', features: ['200.000 chamadas/mês', 'Todas as 45 ferramentas', 'Suporte prioritário', 'Analítica de uso'], cta: 'Iniciar Studio', popular: true },
-      { name: 'Enterprise', price: '€1.499', features: ['Chamadas ilimitadas', 'Todas as 45 ferramentas', 'SLA 99.9%', 'Suporte dedicado', 'Integrações custom'], cta: 'Contactar Vendas' },
+      { name: 'Enterprise', price: '€1.499', features: ['Chamadas ilimitadas', 'Todas as 45 ferramentas', 'SLA definido por contrato', 'Suporte dedicado', 'Integrações custom'], cta: 'Contactar Vendas' },
     ],
     liveLabel: 'Live',
     liveMeta: '45 ferramentas ativas · Dados verificados',

@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import SEO from '../../components/SEO';
 import { CommerceHeader } from './HeaderHero';
 import FooterV9 from '../../components/FooterV9';
+import { localeFromPath, pageUrls } from '../../i18n';
 import './commerce.css';
 
 // Cadrul comun al paginilor CatyAI Commerce: SEO, fonturi, iconițe noi, header, footer,
@@ -33,16 +35,26 @@ function useWhiteBody() {
   }, []);
 }
 
-export default function CommerceShell({ url, title, description, seo = {}, children }) {
+// `url` rămâne pentru compatibilitate; canonical și hreflang se calculează din URL-ul curent:
+// fiecare limbă e canonică pentru ea însăși, iar x-default = româna (limba de bază).
+export default function CommerceShell({ title, description, seo = {}, children }) {
   useReveal();
   useWhiteBody();
+  const { pathname } = useLocation();
+  const locale = localeFromPath(pathname);
+  const urls = pageUrls(pathname);
+  const canonical = urls[locale];
+  const skip = locale === 'en' ? 'Skip to content' : 'Sari la conținut';
   return (
     <>
-      <SEO url={url} title={title} description={description} image="https://catyai.io/og-image.png" lang="ro" {...seo} />
+      <SEO url={canonical} title={title} description={description} image="https://catyai.io/og-image.png" lang={locale} {...seo} />
       <Helmet>
-        <html lang="ro" />
+        <html lang={locale} />
         <title>{title}</title>
-        <link rel="canonical" href={url} />
+        <link rel="alternate" hrefLang="ro" href={urls.ro} />
+        <link rel="alternate" hrefLang="en" href={urls.en} />
+        <link rel="alternate" hrefLang="x-default" href={urls.ro} />
+        <meta property="og:locale" content={locale === 'en' ? 'en_GB' : 'ro_RO'} />
         <meta name="theme-color" content="#ffffff" />
         <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png" />
@@ -51,7 +63,7 @@ export default function CommerceShell({ url, title, description, seo = {}, child
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
       </Helmet>
       <div className="cc min-h-screen">
-        <a href="#continut" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-white px-4 py-2 rounded-lg font-semibold">Sari la conținut</a>
+        <a href="#continut" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-white px-4 py-2 rounded-lg font-semibold">{skip}</a>
         <CommerceHeader />
         <main id="continut">{children}</main>
       </div>

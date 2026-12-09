@@ -13,15 +13,15 @@ const translations = {
     heroCta: 'Get Protected Now',
     heroCtaSecondary: 'See How It Works',
     trustBadge1: 'Included FREE in all plans',
-    trustBadge2: '99.2% accuracy',
-    trustBadge3: '<1 second analysis',
+    trustBadge2: 'Quarantine log you can review',
+    trustBadge3: 'Real-time analysis',
 
     problemTitle: 'WhatsApp Scams Are',
     problemHighlight: 'Everywhere.',
     problemStats: [
-      { value: '3.4B', label: 'scam messages sent daily on WhatsApp worldwide' },
-      { value: '67%', label: 'of small businesses received a scam attempt this year' },
-      { value: '€12,000', label: 'average loss per successful business scam' }
+      { value: 'Phishing', label: 'fake links that imitate banks, couriers and payment services' },
+      { value: 'Impersonation', label: 'messages pretending to be a bank, a courier or your own team' },
+      { value: 'Pressure', label: '"urgent transfer" and "last chance" tactics aimed at businesses' }
     ],
     problemSolution: 'CatyAI protection stops them before you even see them.',
 
@@ -29,29 +29,29 @@ const translations = {
     howSubtitle: 'Real-time AI analysis of every incoming message',
     howSteps: [
       { title: 'Message Arrives', desc: 'A new WhatsApp message reaches your business number.', icon: '01' },
-      { title: 'Message Checked', desc: 'CatyAI checks for phishing, urgency tactics, impersonation, suspicious links, and more — in under 1 second.', icon: '02' },
+      { title: 'Message Checked', desc: 'CatyAI checks for phishing, urgency tactics, impersonation, suspicious links, and more — in real time.', icon: '02' },
       { title: 'Threat Blocked or Delivered', desc: 'Dangerous messages are quarantined. Safe messages reach you instantly.', icon: '03' }
     ],
 
     modulesTitle: 'What It Protects You From',
     modulesSubtitle: 'Protection against the most common types of threats',
     modules: [
-      { icon: '🔗', title: 'Phishing Links', desc: 'Detects fake URLs mimicking banks, PayPal, Google, and other trusted services.', stats: '12,000+ phishing domains blocked' },
-      { icon: '💸', title: 'Financial Scams', desc: 'Blocks "urgent transfer", "crypto opportunity", "guaranteed investment" and other money schemes.', stats: '98.7% detection rate' },
-      { icon: '🎭', title: 'Impersonation Attacks', desc: 'Identifies when someone pretends to be a bank, courier, government agency, or even your own team members.', stats: 'Protects against 50+ impersonation types' },
+      { icon: '🔗', title: 'Phishing Links', desc: 'Detects fake URLs mimicking banks, PayPal, Google, and other trusted services.', stats: 'Fake links blocked' },
+      { icon: '💸', title: 'Financial Scams', desc: 'Blocks "urgent transfer", "crypto opportunity", "guaranteed investment" and other money schemes.', stats: 'Money schemes flagged' },
+      { icon: '🎭', title: 'Impersonation Attacks', desc: 'Identifies when someone pretends to be a bank, courier, government agency, or even your own team members.', stats: 'Impersonation attempts flagged' },
       { icon: '⏰', title: 'Fake Urgency', desc: 'Detects artificial pressure tactics: "respond in 5 minutes", "last chance", "today only", "your account will be closed".', stats: 'Pressure tactics stopped' },
       { icon: '📱', title: 'Spam & Mass Messages', desc: 'Blocks contacts sending identical messages repeatedly, chain forwards, and mass broadcast spam.', stats: 'Inbox kept clean' },
       { icon: '🌍', title: 'Suspicious Numbers', desc: 'Alerts for unknown international numbers with aggressive first-message behavior.', stats: 'Alerts in real time' },
-      { icon: '📎', title: 'Malicious Attachments', desc: 'Scans PDFs, documents, and files for malware, ransomware, and hidden executable code.', stats: 'Zero malware delivered' },
+      { icon: '📎', title: 'Malicious Attachments', desc: 'Scans PDFs, documents, and files for malware, ransomware, and hidden executable code.', stats: 'Risky files flagged' },
       { icon: '🔐', title: 'Data Harvesting', desc: 'Blocks attempts to extract passwords, SSN, credit cards, or other sensitive information through social engineering.', stats: 'Protects all personal data types' }
     ],
 
-    statsTitle: 'Protection Stats',
+    statsTitle: 'What You Get',
     stats: [
       { value: '24/7', label: 'Active Protection' },
-      { value: '<1s', label: 'Analysis Time' },
-      { value: '99.2%', label: 'Accuracy' },
-      { value: '0', label: 'False Positives/day' }
+      { value: 'Real time', label: 'Message Analysis' },
+      { value: '✓', label: 'Quarantine Log' },
+      { value: '✓', label: 'Sender Whitelist' }
     ],
 
     comparisonTitle: 'Protected vs. Unprotected',
@@ -63,7 +63,7 @@ const translations = {
       { feature: 'Scam message handling', without: 'You deal with it', with: 'Auto-quarantined' },
       { feature: 'Learning', without: 'None', with: 'Improves daily' },
       { feature: 'Coverage', without: 'When you\'re available', with: '24/7 protection' },
-      { feature: 'Cost at competitors', without: '€50-200/month add-on', with: 'FREE with CatyAI' }
+      { feature: 'Cost at competitors', without: 'Often a paid add-on', with: 'FREE with CatyAI' }
     ],
 
     useCasesTitle: 'Who Needs Anti-Fraud Protection',
@@ -78,16 +78,16 @@ const translations = {
 
     testimonialsTitle: 'What Users Say',
     testimonials: [
-      { quote: 'CatyAI protection blocked 23 scam attempts in my first month. I had no idea how many dangerous messages I was receiving.', author: 'Elena', role: 'Dental Clinic Owner' },
+      { quote: 'CatyAI protection blocks scam attempts before I see them. I had no idea how many dangerous messages I was receiving.', author: 'Elena', role: 'Dental Clinic Owner' },
       { quote: 'A fake "bank" message got blocked automatically. The link looked so real — CatyAI protection saved me from clicking it.', author: 'Mihai', role: 'Restaurant Manager' },
-      { quote: 'I used to waste 30 minutes daily on spam. Now I only see real customer messages.', author: 'Ana', role: 'Freelance Designer' }
+      { quote: 'I used to waste time every day on spam. Now I mostly see real customer messages.', author: 'Ana', role: 'Freelance Designer' }
     ],
 
     faqTitle: 'Questions About Anti-Fraud Protection',
     faqs: [
       { q: 'Is it really free?', a: 'Yes. Anti-fraud protection is included free in all CatyAI plans, including the free tier with 500 conversations/month.' },
-      { q: 'Will it block legitimate messages?', a: 'Our 99.2% accuracy means virtually zero false positives. If a legitimate message is ever flagged, you can whitelist the sender instantly.' },
-      { q: 'How fast is the analysis?', a: 'Under 1 second. Messages are analyzed in real-time — you won\'t notice any delay.' },
+      { q: 'Will it block legitimate messages?', a: 'If a legitimate message is ever flagged, you can find it in the quarantine log and whitelist the sender instantly.' },
+      { q: 'How fast is the analysis?', a: 'Messages are analyzed in real time, as they arrive.' },
       { q: 'Does it work for all languages?', a: 'Yes. CatyAI protection detects scam patterns in Romanian, English, Spanish, Portuguese, French, Arabic, and more.' },
       { q: 'Can I see what was blocked?', a: 'Yes. Your dashboard shows a quarantine log with all blocked messages and why they were flagged.' },
       { q: 'What if a new scam type appears?', a: 'CatyAI protection learns continuously. It is updated daily against new threats.' }
@@ -105,15 +105,15 @@ const translations = {
     heroCta: 'Protejează-te Acum',
     heroCtaSecondary: 'Vezi Cum Funcționează',
     trustBadge1: 'Inclus GRATUIT în toate planurile',
-    trustBadge2: '99.2% acuratețe',
-    trustBadge3: '<1 secundă analiză',
+    trustBadge2: 'Jurnal de carantină verificabil',
+    trustBadge3: 'Analiză în timp real',
 
     problemTitle: 'Escrocheriile WhatsApp Sunt',
     problemHighlight: 'Peste Tot.',
     problemStats: [
-      { value: '3.4B', label: 'mesaje de fraudă trimise zilnic pe WhatsApp global' },
-      { value: '67%', label: 'din afacerile mici au primit tentative de fraudă anul acesta' },
-      { value: '€12,000', label: 'pierdere medie per fraudă reușită asupra unei afaceri' }
+      { value: 'Phishing', label: 'link-uri false care imită bănci, curieri și servicii de plată' },
+      { value: 'Impersonare', label: 'mesaje care pretind că vin de la bancă, curier sau chiar echipa ta' },
+      { value: 'Presiune', label: 'tactici de tip „transfer urgent” și „ultima șansă” îndreptate spre afaceri' }
     ],
     problemSolution: 'Protecția anti-fraudă le oprește înainte să le vezi.',
 
@@ -121,29 +121,29 @@ const translations = {
     howSubtitle: 'Analiză AI în timp real pentru fiecare mesaj primit',
     howSteps: [
       { title: 'Mesaj Primit', desc: 'Un nou mesaj WhatsApp ajunge la numărul tău de business.', icon: '01' },
-      { title: 'Mesaj Verificat', desc: 'CatyAI verifică phishing, tactici de urgență, impersonare, link-uri suspecte — în sub 1 secundă.', icon: '02' },
+      { title: 'Mesaj Verificat', desc: 'CatyAI verifică phishing, tactici de urgență, impersonare, link-uri suspecte — în timp real.', icon: '02' },
       { title: 'Amenințare Blocată sau Livrat', desc: 'Mesajele periculoase sunt puse în carantină. Mesajele sigure ajung la tine instant.', icon: '03' }
     ],
 
     modulesTitle: 'De Ce Te Protejează',
     modulesSubtitle: 'Protecție împotriva celor mai frecvente tipuri de amenințări',
     modules: [
-      { icon: '🔗', title: 'Link-uri Phishing', desc: 'Detectează URL-uri false care imită bănci, PayPal, Google și alte servicii de încredere.', stats: '12,000+ domenii phishing blocate' },
-      { icon: '💸', title: 'Fraude Financiare', desc: 'Blochează "transfer urgent", "oportunitate crypto", "investiție garantată" și alte scheme.', stats: '98.7% rată de detecție' },
-      { icon: '🎭', title: 'Atacuri de Impersonare', desc: 'Identifică când cineva pretinde că e bancă, curier, agenție guvernamentală sau membri ai echipei.', stats: 'Protejează împotriva a 50+ tipuri' },
+      { icon: '🔗', title: 'Link-uri Phishing', desc: 'Detectează URL-uri false care imită bănci, PayPal, Google și alte servicii de încredere.', stats: 'Link-uri false blocate' },
+      { icon: '💸', title: 'Fraude Financiare', desc: 'Blochează "transfer urgent", "oportunitate crypto", "investiție garantată" și alte scheme.', stats: 'Scheme financiare semnalate' },
+      { icon: '🎭', title: 'Atacuri de Impersonare', desc: 'Identifică când cineva pretinde că e bancă, curier, agenție guvernamentală sau membri ai echipei.', stats: 'Tentative de impersonare semnalate' },
       { icon: '⏰', title: 'Urgență Falsă', desc: 'Detectează tactici de presiune artificială: "răspunde în 5 minute", "ultima șansă", "doar azi".', stats: 'Presiunile false oprite' },
       { icon: '📱', title: 'Spam & Mesaje în Masă', desc: 'Blochează contacte care trimit mesaje identice repetat, forward în lanț și spam broadcast.', stats: 'Inbox curat' },
       { icon: '🌍', title: 'Numere Suspecte', desc: 'Alertă pentru numere internaționale necunoscute cu comportament agresiv din primul mesaj.', stats: 'Alerte în timp real' },
-      { icon: '📎', title: 'Atașamente Malițioase', desc: 'Scanează PDF-uri, documente și fișiere pentru malware, ransomware și cod executabil ascuns.', stats: 'Zero malware livrat' },
+      { icon: '📎', title: 'Atașamente Malițioase', desc: 'Scanează PDF-uri, documente și fișiere pentru malware, ransomware și cod executabil ascuns.', stats: 'Fișiere riscante semnalate' },
       { icon: '🔐', title: 'Recoltare de Date', desc: 'Blochează încercări de extragere parole, CNP, carduri de credit prin inginerie socială.', stats: 'Protejează toate datele' }
     ],
 
-    statsTitle: 'Statistici Protecție',
+    statsTitle: 'Ce Primești',
     stats: [
       { value: '24/7', label: 'Protecție Activă' },
-      { value: '<1s', label: 'Timp Analiză' },
-      { value: '99.2%', label: 'Acuratețe' },
-      { value: '0', label: 'False Pozitive/zi' }
+      { value: 'Timp real', label: 'Analiza Mesajelor' },
+      { value: '✓', label: 'Jurnal de Carantină' },
+      { value: '✓', label: 'Whitelist Expeditori' }
     ],
 
     comparisonTitle: 'Cu Protecție vs. Fără Protecție',
@@ -155,7 +155,7 @@ const translations = {
       { feature: 'Gestionare mesaje fraudă', without: 'Te ocupi tu', with: 'Auto-carantină' },
       { feature: 'Învățare', without: 'Niciuna', with: 'Se îmbunătățește zilnic' },
       { feature: 'Acoperire', without: 'Când ești disponibil', with: 'Protecție 24/7' },
-      { feature: 'Cost la competitori', without: '€50-200/lună add-on', with: 'GRATUIT cu CatyAI' }
+      { feature: 'Cost la competitori', without: 'Adesea un add-on plătit', with: 'GRATUIT cu CatyAI' }
     ],
 
     useCasesTitle: 'Cine Are Nevoie de Protecție Anti-Fraudă',
@@ -170,16 +170,16 @@ const translations = {
 
     testimonialsTitle: 'Ce Spun Utilizatorii',
     testimonials: [
-      { quote: 'Protecția CatyAI a blocat 23 de tentative de fraudă în prima lună. Nu aveam idee câte mesaje periculoase primeam.', author: 'Elena', role: 'Proprietar Cabinet Stomatologic' },
+      { quote: 'Protecția CatyAI blochează tentativele de fraudă înainte să le văd. Nu aveam idee câte mesaje periculoase primeam.', author: 'Elena', role: 'Proprietar Cabinet Stomatologic' },
       { quote: 'Un mesaj fals de la "bancă" a fost blocat automat. Link-ul părea atât de real — protecția CatyAI m-a salvat.', author: 'Mihai', role: 'Manager Restaurant' },
-      { quote: 'Pierdeam 30 de minute zilnic pe spam. Acum văd doar mesaje reale de la clienți.', author: 'Ana', role: 'Designer Freelance' }
+      { quote: 'Pierdeam timp zilnic cu spam-ul. Acum văd în mare parte mesaje reale de la clienți.', author: 'Ana', role: 'Designer Freelance' }
     ],
 
     faqTitle: 'Întrebări Despre Protecția Anti-Fraudă',
     faqs: [
       { q: 'Protecția este chiar gratuită?', a: 'Da. Protecția anti-fraudă este inclusă gratuit în toate planurile CatyAI, inclusiv cel gratuit cu 500 conversații/lună.' },
-      { q: 'Va bloca mesaje legitime?', a: 'Acuratețea de 99.2% înseamnă practic zero false pozitive. Dacă un mesaj este vreodată marcat, poți pune expeditorul pe whitelist instant.' },
-      { q: 'Cât de rapidă este analiza?', a: 'Sub 1 secundă. Mesajele sunt analizate în timp real — nu vei observa nicio întârziere.' },
+      { q: 'Va bloca mesaje legitime?', a: 'Dacă un mesaj legitim este vreodată marcat, îl găsești în jurnalul de carantină și poți pune expeditorul pe whitelist instant.' },
+      { q: 'Cât de rapidă este analiza?', a: 'Mesajele sunt analizate în timp real, pe măsură ce sosesc.' },
       { q: 'Funcționează pentru toate limbile?', a: 'Da. Protecția CatyAI detectează fraudele în română, engleză, spaniolă, portugheză, franceză, arabă și altele.' },
       { q: 'Pot vedea ce a fost blocat?', a: 'Da. Dashboard-ul tău arată un jurnal de carantină cu toate mesajele blocate și de ce au fost marcate.' },
       { q: 'Ce se întâmplă când apare un tip nou de fraudă?', a: 'Protecția CatyAI învață continuu. Se actualizează zilnic împotriva amenințărilor noi.' }
@@ -197,15 +197,15 @@ const translations = {
     heroCta: 'Protégete Ahora',
     heroCtaSecondary: 'Ver Cómo Funciona',
     trustBadge1: 'Incluido GRATIS en todos los planes',
-    trustBadge2: '99.2% precisión',
-    trustBadge3: '<1 segundo análisis',
+    trustBadge2: 'Registro de cuarentena revisable',
+    trustBadge3: 'Análisis en tiempo real',
 
     problemTitle: 'Las Estafas de WhatsApp Están',
     problemHighlight: 'En Todas Partes.',
     problemStats: [
-      { value: '3.4B', label: 'mensajes de estafa enviados diariamente en WhatsApp' },
-      { value: '67%', label: 'de pequeños negocios recibieron intento de estafa este año' },
-      { value: '€12,000', label: 'pérdida promedio por estafa exitosa a negocio' }
+      { value: 'Phishing', label: 'links falsos que imitan bancos, mensajerías y servicios de pago' },
+      { value: 'Suplantación', label: 'mensajes que fingen venir de un banco, una mensajería o tu propio equipo' },
+      { value: 'Presión', label: 'tácticas de "transferencia urgente" y "última oportunidad" dirigidas a negocios' }
     ],
     problemSolution: 'La protección antifraude los detiene antes de que los veas.',
 
@@ -213,29 +213,29 @@ const translations = {
     howSubtitle: 'Análisis AI en tiempo real de cada mensaje entrante',
     howSteps: [
       { title: 'Mensaje Llega', desc: 'Un nuevo mensaje de WhatsApp llega a tu número de negocio.', icon: '01' },
-      { title: 'Mensaje Revisado', desc: 'CatyAI revisa phishing, tácticas de urgencia, suplantación, links sospechosos — en menos de 1 segundo.', icon: '02' },
+      { title: 'Mensaje Revisado', desc: 'CatyAI revisa phishing, tácticas de urgencia, suplantación, links sospechosos — en tiempo real.', icon: '02' },
       { title: 'Amenaza Bloqueada o Entregada', desc: 'Mensajes peligrosos van a cuarentena. Mensajes seguros te llegan al instante.', icon: '03' }
     ],
 
     modulesTitle: 'De Qué Te Protege',
     modulesSubtitle: 'Protección contra los tipos de amenazas más comunes',
     modules: [
-      { icon: '🔗', title: 'Links Phishing', desc: 'Detecta URLs falsas que imitan bancos, PayPal, Google y otros servicios confiables.', stats: '12,000+ dominios phishing bloqueados' },
-      { icon: '💸', title: 'Estafas Financieras', desc: 'Bloquea "transferencia urgente", "oportunidad crypto", "inversión garantizada".', stats: '98.7% tasa de detección' },
-      { icon: '🎭', title: 'Ataques de Suplantación', desc: 'Identifica cuando alguien se hace pasar por banco, mensajería, o agencia gubernamental.', stats: 'Protege contra 50+ tipos' },
+      { icon: '🔗', title: 'Links Phishing', desc: 'Detecta URLs falsas que imitan bancos, PayPal, Google y otros servicios confiables.', stats: 'Links falsos bloqueados' },
+      { icon: '💸', title: 'Estafas Financieras', desc: 'Bloquea "transferencia urgente", "oportunidad crypto", "inversión garantizada".', stats: 'Esquemas financieros señalados' },
+      { icon: '🎭', title: 'Ataques de Suplantación', desc: 'Identifica cuando alguien se hace pasar por banco, mensajería, o agencia gubernamental.', stats: 'Suplantaciones señaladas' },
       { icon: '⏰', title: 'Urgencia Falsa', desc: 'Detecta tácticas de presión: "responde en 5 minutos", "última oportunidad", "solo hoy".', stats: 'Presiones falsas detenidas' },
       { icon: '📱', title: 'Spam Masivo', desc: 'Bloquea contactos enviando mensajes idénticos repetidamente y spam broadcast.', stats: 'Bandeja limpia' },
       { icon: '🌍', title: 'Números Sospechosos', desc: 'Alerta para números internacionales desconocidos con comportamiento agresivo.', stats: 'Alertas en tiempo real' },
-      { icon: '📎', title: 'Archivos Maliciosos', desc: 'Escanea PDFs, documentos y archivos para malware y código oculto.', stats: 'Zero malware entregado' },
+      { icon: '📎', title: 'Archivos Maliciosos', desc: 'Escanea PDFs, documentos y archivos para malware y código oculto.', stats: 'Archivos riesgosos señalados' },
       { icon: '🔐', title: 'Robo de Datos', desc: 'Bloquea intentos de extraer contraseñas, tarjetas y datos sensibles.', stats: 'Protege todos los datos' }
     ],
 
-    statsTitle: 'Estadísticas de Protección',
+    statsTitle: 'Lo Que Obtienes',
     stats: [
       { value: '24/7', label: 'Protección Activa' },
-      { value: '<1s', label: 'Tiempo Análisis' },
-      { value: '99.2%', label: 'Precisión' },
-      { value: '0', label: 'Falsos Positivos/día' }
+      { value: 'Tiempo real', label: 'Análisis de Mensajes' },
+      { value: '✓', label: 'Registro de Cuarentena' },
+      { value: '✓', label: 'Lista Blanca de Remitentes' }
     ],
 
     comparisonTitle: 'Con Protección vs. Sin Protección',
@@ -247,7 +247,7 @@ const translations = {
       { feature: 'Manejo estafas', without: 'Tú te encargas', with: 'Auto-cuarentena' },
       { feature: 'Aprendizaje', without: 'Ninguno', with: 'Mejora diariamente' },
       { feature: 'Cobertura', without: 'Cuando estás disponible', with: 'Protección 24/7' },
-      { feature: 'Costo en competidores', without: '€50-200/mes add-on', with: 'GRATIS con CatyAI' }
+      { feature: 'Costo en competidores', without: 'A menudo un add-on de pago', with: 'GRATIS con CatyAI' }
     ],
 
     useCasesTitle: 'Quién Necesita Protección Antifraude',
@@ -262,16 +262,16 @@ const translations = {
 
     testimonialsTitle: 'Lo Que Dicen Los Usuarios',
     testimonials: [
-      { quote: 'La protección CatyAI bloqueó 23 intentos de estafa en mi primer mes. No tenía idea de cuántos mensajes peligrosos recibía.', author: 'Elena', role: 'Dueña Clínica Dental' },
+      { quote: 'La protección CatyAI bloquea los intentos de estafa antes de que los vea. No tenía idea de cuántos mensajes peligrosos recibía.', author: 'Elena', role: 'Dueña Clínica Dental' },
       { quote: 'Un mensaje falso del "banco" fue bloqueado automáticamente. El link se veía tan real — la protección CatyAI me salvó.', author: 'Miguel', role: 'Gerente Restaurante' },
-      { quote: 'Perdía 30 minutos diarios en spam. Ahora solo veo mensajes reales de clientes.', author: 'Ana', role: 'Diseñadora Freelance' }
+      { quote: 'Perdía tiempo cada día con el spam. Ahora veo sobre todo mensajes reales de clientes.', author: 'Ana', role: 'Diseñadora Freelance' }
     ],
 
     faqTitle: 'Preguntas Sobre la Protección Antifraude',
     faqs: [
       { q: '¿Es realmente gratis?', a: 'Sí. La protección antifraude está incluida gratis en todos los planes CatyAI.' },
-      { q: '¿Bloqueará mensajes legítimos?', a: 'Nuestra precisión de 99.2% significa prácticamente cero falsos positivos.' },
-      { q: '¿Qué tan rápido es el análisis?', a: 'Menos de 1 segundo. Los mensajes se analizan en tiempo real.' },
+      { q: '¿Bloqueará mensajes legítimos?', a: 'Si un mensaje legítimo se marca alguna vez, lo encuentras en el registro de cuarentena y puedes añadir el remitente a la lista blanca al instante.' },
+      { q: '¿Qué tan rápido es el análisis?', a: 'Los mensajes se analizan en tiempo real, a medida que llegan.' },
       { q: '¿Funciona para todos los idiomas?', a: 'Sí. La protección CatyAI detecta estafas en español, inglés, rumano, portugués, francés, árabe y más.' },
       { q: '¿Puedo ver qué fue bloqueado?', a: 'Sí. Tu panel muestra un registro de cuarentena con todos los mensajes bloqueados.' },
       { q: '¿Qué pasa cuando aparece un nuevo tipo de estafa?', a: 'La protección CatyAI aprende continuamente y se actualiza diariamente.' }

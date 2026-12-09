@@ -18,7 +18,7 @@ const translations = {
     ctaSecondary: 'Book Demo Call',
     trust: '500 conversations/month FREE. No credit card.',
     demoNumber: 'Send "demo" to +40 750 195 048',
-    testimonial: '"Caty handles 80% of my customer inquiries. I just review bookings in the morning."',
+    testimonial: '"Caty handles most of my customer inquiries. I just review bookings in the morning."',
     testimonialAuthor: '— Dr. Ion, Dental Clinic'
   },
   ro: {
@@ -38,7 +38,7 @@ const translations = {
     ctaSecondary: 'Programează Demo',
     trust: '500 conversații/lună GRATUIT. Fără card bancar.',
     demoNumber: 'Trimite "demo" la +40 750 195 048',
-    testimonial: '"Caty gestionează 80% din solicitările clienților mei. Doar verific programările dimineața."',
+    testimonial: '"Caty gestionează majoritatea solicitărilor clienților mei. Doar verific programările dimineața."',
     testimonialAuthor: '— Dr. Ion, Clinică Dentară'
   },
   es: {
@@ -58,7 +58,7 @@ const translations = {
     ctaSecondary: 'Reservar Demo',
     trust: '500 conversaciones/mes GRATIS. Sin tarjeta de crédito.',
     demoNumber: 'Envía "demo" al +40 750 195 048',
-    testimonial: '"Caty gestiona el 80% de las consultas de mis clientes. Solo reviso las citas por la mañana."',
+    testimonial: '"Caty gestiona la mayoría de las consultas de mis clientes. Solo reviso las citas por la mañana."',
     testimonialAuthor: '— Dr. Ion, Clínica Dental'
   },
   pt: {
@@ -78,7 +78,7 @@ const translations = {
     ctaSecondary: 'Agendar Demo',
     trust: '500 conversas/mês GRÁTIS. Sem cartão de crédito.',
     demoNumber: 'Envie "demo" para +40 750 195 048',
-    testimonial: '"Caty gerencia 80% das consultas dos meus clientes. Só verifico os agendamentos de manhã."',
+    testimonial: '"Caty gerencia a maioria das consultas dos meus clientes. Só verifico os agendamentos de manhã."',
     testimonialAuthor: '— Dr. Ion, Clínica Odontológica'
   },
   fr: {
@@ -98,7 +98,7 @@ const translations = {
     ctaSecondary: 'Réserver une Démo',
     trust: '500 conversations/mois GRATUIT. Sans carte bancaire.',
     demoNumber: 'Envoyez "demo" au +40 750 195 048',
-    testimonial: '"Caty gère 80% des demandes de mes clients. Je vérifie juste les rendez-vous le matin."',
+    testimonial: '"Caty gère la plupart des demandes de mes clients. Je vérifie juste les rendez-vous le matin."',
     testimonialAuthor: '— Dr. Ion, Cabinet Dentaire'
   }
 }

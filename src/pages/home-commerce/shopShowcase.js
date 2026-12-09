@@ -23,9 +23,34 @@ const RAW_PRODUCTS = {
   dell: { brand: "Dell", name: "Pro WL5024, ANC, wireless", category: "Electronice", title: "Casti Stereo DELL Pro WL5024, Microfon, ANC, Wireless (Negru)", price: "1.199,99 lei", merchant: "evomag.ro", inStock: true, url: "https://shop.catyai.io/aff/6a55575d066033e4606d66e1", sourceImg: "https://static2.evomag.ro/img?extend=white&file=products%2F4164%2F4164733%2Foverlay_763ffeb61664c5683e163540be5d153a.jpeg&type=auto&width=500&sign=kE1qJ0t4LEmxIDQFeJy_-ga-TapVYnfjUcZLFNsae_A" },
 };
 
+// Versiunea în engleză a textelor de afișare (i18n, 9.12.2026). `title` (titlul exact din feedul
+// comerciantului), prețul și magazinul rămân neschimbate: sunt date reale, nu text de interfață.
+const EN = {
+  lancome: { brand: 'Lancôme', name: 'La Vie Est Belle, eau de parfum 100 ml', category: 'Fragrances' },
+  hermes: { brand: 'Hermès', name: "Jour d'Hermès, eau de parfum 85 ml", category: 'Fragrances' },
+  ferragamo: { brand: 'Salvatore Ferragamo', name: 'Signorina Eleganza, eau de parfum 100 ml', category: 'Fragrances' },
+  geanta: { brand: 'Crossbody bag', name: 'Genuine leather, brown, 20 × 17 × 9 cm', category: 'Bags & accessories' },
+  tissot: { brand: 'Tissot', name: 'T086.407.11.051.00, automatic', category: 'Watches' },
+  sonyozone: { brand: 'Sony', name: 'WH-1000XM5, silver', category: 'Electronics' },
+  sonyitg: { brand: 'Sony', name: 'WH-1000XM5S', category: 'Electronics' },
+  sonyevo: { brand: 'Sony', name: 'WH-1000XM5S, silver', category: 'Electronics' },
+  roborock: { brand: 'Roborock', name: 'QR 598, robot vacuum with dock', category: 'Smart Home' },
+  hue: { brand: 'Philips Hue', name: 'Smart bulb 7 W, E27, G93', category: 'Smart Home' },
+  lampa: { brand: 'Opviq', name: 'Table lamp, beige-gold fabric, metal frame', category: 'Home' },
+  logivibe: { brand: 'Logitech', name: 'Zone Vibe 100, Bluetooth', category: 'Electronics' },
+  logizone2: { brand: 'Logitech', name: 'Zone Wireless 2 ES', category: 'Electronics' },
+  gerda: { brand: 'Anna Fellini', name: 'Gerda, genuine leather bag, beige', category: 'Bags' },
+  dell: { brand: 'Dell', name: 'Pro WL5024, ANC, wireless', category: 'Electronics' },
+};
+
+// Produsul cu textele de afișare în limba cerută (ro = neschimbat).
+export const localProduct = (p, locale) => (locale === 'en' && EN[p.id] ? { ...p, ...EN[p.id], price: enMoney(p.price) } : p);
+
 // Imaginile sunt găzduite pe catyai.io (public/images/shop, WebP 320/640 px), convertite din
 // imaginea din feedul comerciantului fără modificări de conținut; `sourceImg` păstrează URL-ul sursă.
 // Drepturile: imagini din feedurile de afiliere ale comercianților — termenii rețelelor de confirmat.
+import { enMoney } from '../../i18n';
+
 export const PRODUCTS = Object.fromEntries(Object.entries(RAW_PRODUCTS).map(([id, p]) => [id, {
   ...p,
   id,

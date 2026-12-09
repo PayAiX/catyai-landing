@@ -1,12 +1,116 @@
 import {
   Check, X, Search, ShieldCheck, Fingerprint, MapPin, PackageX, Sparkles, Globe, ArrowUpRight, ArrowDownRight, RefreshCw,
 } from 'lucide-react';
+import { useT } from '../../i18n';
 
 // Vizualurile componentelor din „CatyAI Commerce Ecosystem”. Produsele sunt fotografii originale din catalogul
 // GoTrendy.ro (partener); prețurile, stocul și codurile GTIN sunt cele din feedul public al magazinului la 8.12.2026.
 // Scorurile, comisioanele și graficele sunt demonstrative și marcate ca atare.
 
 const IMG = (n) => `/brand/img/cases/gt-${n}.webp`;
+
+// Textele de interfață pe limbă (i18n, 9.12.2026). Numele produselor GoTrendy sunt traduse doar ca text de
+// afișare; prețurile, GTIN-urile și magazinele rămân aceleași (lei → RON în engleză).
+const COPY = {
+  ro: {
+    cur: 'lei', amount: '3.108,68', demo: 'Date demonstrative', inStock: 'În stoc', quality: 'Calitatea datelor',
+    catalog: {
+      names: ['Furla Preziosa EDP 100 ml', 'Maserati Traguardo 45 mm', 'Ruj CTZN Code Red Kirmizi', 'Colier Emma & Chloé Havana'],
+      alt: 'Apă de parfum Furla Preziosa, fotografie originală GoTrendy.ro',
+      note: 'Preț, stoc și GTIN din feedul GoTrendy.ro (8.12.2026); scorul de calitate e demonstrativ.',
+    },
+    trust: {
+      checks: [['Identitate produs', 'GTIN lipsă în feed'], ['Proveniență', 'gotrendy.ro · feed GoMag'], ['Disponibilitate', 'Stoc epuizat · confirmat'], ['Semnătură Ed25519', 'Răspuns semnat']],
+      alt: 'Ceas damă Eterna KonTiki Lady, fotografie originală GoTrendy.ro',
+      blocked: 'Nu se recomandă: indisponibil',
+      note: 'Stoc și GTIN reale din feed (8.12.2026); exemplu de verificare.',
+    },
+    intel: {
+      decisions: [
+        { name: 'Ajmal Gold III, 100 ml', action: 'Promovează', why: 'Cerere în creștere, preț sub media pieței, contribuție pozitivă după reclame.' },
+        { name: 'Colier Havana, aventurin', action: 'Testează', why: 'Cerere mică dar constantă; marjă bună. Buget limitat, 14 zile.' },
+        { name: 'Viita HRV Classic 40 mm', action: 'Revizuiește prețul', why: 'Preț peste ofertele similare; clicuri fără comenzi.' },
+      ],
+      chart: 'Cerere, venit și contribuție · 12 săptămâni', legend: ['Cerere', 'Venit', 'Contribuție'],
+      kpis: ['Cumpărători noi', 'Cost reclame / venit', 'Produse cu cost cunoscut'],
+      note: 'Grafic și indicatori demonstrativi.', why: 'De ce: ',
+    },
+    shop: {
+      names: ['Ajmal Evoke Her EDP 75 ml', 'Ajmal Evoke for Him EDP 90 ml', 'Cercei Emma & Chloé Helga', 'JETTE Dream EDP 30 ml'],
+      query: 'parfum oriental floral femei', tab: 'Cumpărături', sponsored: 'Sponsorizat', labels: 'Etichete de campanie:',
+      pills: ['bestseller', 'sezon: sărbători', 'reducere activă', 'fără vânzări 30 zile'],
+    },
+    market: {
+      rows: [['Site gotrendy.ro', '—', 'Referință'], ['Trendyol', 'comision categorie', 'Cel mai bun preț'], ['eMAG', 'comision categorie', '+7% față de ofertă']],
+      alt: 'Lumânare parfumată Scullys White Coconut & Musk Roses, fotografie originală GoTrendy.ro',
+      name: 'Lumânare parfumată Scullys White Coconut & Musk Roses, 150 g', sync: 'Sincronizare preț și stoc la 15 minute',
+      head: ['Canal', 'Preț', 'Stoc', 'Cost canal', 'Competitivitate'],
+      note: 'Prețul de pe site e real (feed, 8.12.2026); valorile pe canale sunt demonstrative.',
+    },
+    geo: {
+      question: 'Caut un cadou relaxant, sub 150 de lei.',
+      answer: 'Un set cu lavandă e o alegere sigură: spray de cameră, săpun și cremă, într-o cutie cadou.',
+      alt: 'Set cadou Scullys Trio Lavandă, fotografie originală GoTrendy.ro', name: 'Set cadou Scullys Trio Lavandă', source: 'Sursă',
+      note: 'Exemplu de conversație. Pregătirea catalogului nu garantează o recomandare.',
+    },
+    seo: {
+      alt: 'Parfum JETTE Dream, fotografie originală GoTrendy.ro', name: 'Parfum Damă JETTE Dream, Eau de Parfum, 30 ml',
+      pills: ['Date structurate valide', 'Indexat'], query: 'cercei argint onix', crumb: 'gotrendy.ro › bijuterii › cercei',
+      result: 'Cercei Emma&Chloé Lyra, Argintiu, Onix Negru', delivery: 'Livrare în 24 h',
+      note: 'Pagini reale GoTrendy.ro; indicatorii tehnici sunt demonstrativi.',
+    },
+  },
+  en: {
+    cur: 'RON', amount: '3,108.68', demo: 'Demo data', inStock: 'In stock', quality: 'Data quality',
+    catalog: {
+      names: ['Furla Preziosa EDP 100 ml', 'Maserati Traguardo 45 mm', 'CTZN Code Red Kirmizi lipstick', 'Emma & Chloé Havana necklace'],
+      alt: 'Furla Preziosa eau de parfum, original GoTrendy.ro photo',
+      note: 'Price, stock and GTIN from the GoTrendy.ro feed (8.12.2026); the quality score is demo data.',
+    },
+    trust: {
+      checks: [['Product identity', 'GTIN missing from feed'], ['Provenance', 'gotrendy.ro · GoMag feed'], ['Availability', 'Out of stock · confirmed'], ['Ed25519 signature', 'Signed response']],
+      alt: 'Eterna KonTiki Lady women’s watch, original GoTrendy.ro photo',
+      blocked: 'Not recommended: unavailable',
+      note: 'Real stock and GTIN from the feed (8.12.2026); an example check.',
+    },
+    intel: {
+      decisions: [
+        { name: 'Ajmal Gold III, 100 ml', action: 'Promote', why: 'Growing demand, price below the market average, positive contribution after ads.' },
+        { name: 'Havana necklace, aventurine', action: 'Test', why: 'Low but steady demand; good margin. Limited budget, 14 days.' },
+        { name: 'Viita HRV Classic 40 mm', action: 'Review price', why: 'Priced above similar offers; clicks without orders.' },
+      ],
+      chart: 'Demand, revenue and contribution · 12 weeks', legend: ['Demand', 'Revenue', 'Contribution'],
+      kpis: ['New buyers', 'Ad cost / revenue', 'Products with known cost'],
+      note: 'Demo chart and indicators.', why: 'Why: ',
+    },
+    shop: {
+      names: ['Ajmal Evoke Her EDP 75 ml', 'Ajmal Evoke for Him EDP 90 ml', 'Emma & Chloé Helga earrings', 'JETTE Dream EDP 30 ml'],
+      query: 'oriental floral perfume for women', tab: 'Shopping', sponsored: 'Sponsored', labels: 'Campaign labels:',
+      pills: ['bestseller', 'season: holidays', 'active discount', 'no sales in 30 days'],
+    },
+    market: {
+      rows: [['gotrendy.ro site', '—', 'Reference'], ['Trendyol', 'category commission', 'Best price'], ['eMAG', 'category commission', '+7% vs. offer']],
+      alt: 'Scullys White Coconut & Musk Roses scented candle, original GoTrendy.ro photo',
+      name: 'Scullys White Coconut & Musk Roses scented candle, 150 g', sync: 'Price and stock sync every 15 minutes',
+      head: ['Channel', 'Price', 'Stock', 'Channel cost', 'Competitiveness'],
+      note: 'The site price is real (feed, 8.12.2026); channel values are demo data.',
+    },
+    geo: {
+      question: 'I’m looking for a relaxing gift under 150 RON.',
+      answer: 'A lavender set is a safe choice: room spray, soap and cream, in a gift box.',
+      alt: 'Scullys Lavender Trio gift set, original GoTrendy.ro photo', name: 'Scullys Lavender Trio gift set', source: 'Source',
+      note: 'Example conversation. Preparing the catalog does not guarantee a recommendation.',
+    },
+    seo: {
+      alt: 'JETTE Dream perfume, original GoTrendy.ro photo', name: 'JETTE Dream Women’s Perfume, Eau de Parfum, 30 ml',
+      pills: ['Valid structured data', 'Indexed'], query: 'silver onyx earrings', crumb: 'gotrendy.ro › jewellery › earrings',
+      result: 'Emma&Chloé Lyra Earrings, Silver, Black Onyx', delivery: 'Delivery in 24 h',
+      note: 'Real GoTrendy.ro pages; technical indicators are demo data.',
+    },
+  },
+};
+
+const money = (v, cur) => v.replace(' lei', ` ${cur}`);
 const INK = '#0B1930';
 
 function Shot({ name, alt = '', className = '' }) {
@@ -24,8 +128,9 @@ function Pill({ tone = 'ok', children }) {
   return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${t}`}>{children}</span>;
 }
 
-export function DemoNote({ children = 'Date demonstrative', dark = false }) {
-  return <span className={`text-[11px] font-medium ${dark ? 'text-white/50' : 'text-[#64748B]'}`}>{children}</span>;
+export function DemoNote({ children, dark = false }) {
+  const { demo } = useT(COPY);
+  return <span className={`text-[11px] font-medium ${dark ? 'text-white/50' : 'text-[#64748B]'}`}>{children ?? demo}</span>;
 }
 
 /* ── Catalog Core: produsul domină; sub el, datele care îl fac vandabil. ── */
@@ -37,16 +142,18 @@ const CATALOG = [
 ];
 
 export function CatalogVisual() {
-  const [hero, ...rest] = CATALOG;
+  const c = useT(COPY);
+  const t = c.catalog;
+  const [hero, ...rest] = CATALOG.map((p, i) => ({ ...p, name: t.names[i], price: money(p.price, c.cur), old: p.old && money(p.old, c.cur) }));
   return (
     <div className="grid sm:grid-cols-[1.15fr_1fr] gap-4">
       <article className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden">
-        <Shot name={hero.img} alt="Apă de parfum Furla Preziosa, fotografie originală GoTrendy.ro" className="w-full aspect-square p-6" />
+        <Shot name={hero.img} alt={t.alt} className="w-full aspect-square p-6" />
         <div className="p-4 border-t border-[#E2E8F0]">
           <p className="text-[15px] font-bold" style={{ color: INK }}>{hero.name}</p>
           <div className="mt-1 flex items-baseline gap-2"><span className="text-[18px] font-extrabold" style={{ color: INK }}>{hero.price}</span><span className="text-[12px] text-[#94A3B8] line-through">{hero.old}</span></div>
-          <div className="mt-3 flex flex-wrap gap-1.5"><Pill><Check className="w-3 h-3" strokeWidth={2.5} />În stoc</Pill><Pill tone="mute">GTIN {hero.gtin}</Pill></div>
-          <div className="mt-3"><div className="flex justify-between text-[11.5px] text-[#64748B] mb-1"><span>Calitatea datelor</span><span className="font-bold text-[#157347]">{hero.q}%</span></div><div className="h-1.5 rounded-full bg-[#EEF2F6]"><div className="cc-bar h-full rounded-full bg-[#157347]" style={{ width: `${hero.q}%` }} /></div></div>
+          <div className="mt-3 flex flex-wrap gap-1.5"><Pill><Check className="w-3 h-3" strokeWidth={2.5} />{c.inStock}</Pill><Pill tone="mute">GTIN {hero.gtin}</Pill></div>
+          <div className="mt-3"><div className="flex justify-between text-[11.5px] text-[#64748B] mb-1"><span>{c.quality}</span><span className="font-bold text-[#157347]">{hero.q}%</span></div><div className="h-1.5 rounded-full bg-[#EEF2F6]"><div className="cc-bar h-full rounded-full bg-[#157347]" style={{ width: `${hero.q}%` }} /></div></div>
         </div>
       </article>
       <ul className="grid gap-3">
@@ -61,28 +168,32 @@ export function CatalogVisual() {
             </div>
           </li>
         ))}
-        <li className="px-1"><DemoNote>Preț, stoc și GTIN din feedul GoTrendy.ro (8.12.2026); scorul de calitate e demonstrativ.</DemoNote></li>
+        <li className="px-1"><DemoNote>{t.note}</DemoNote></li>
       </ul>
     </div>
   );
 }
 
 /* ── Trust Gateway: verificarea înainte ca datele să plece spre un asistent AI. ── */
+const TRUST_CHECKS = [
+  { icon: Fingerprint, tone: 'warn' },
+  { icon: MapPin, tone: 'ok' },
+  { icon: PackageX, tone: 'bad' },
+  { icon: ShieldCheck, tone: 'ok' },
+];
+
 export function TrustVisual() {
-  const checks = [
-    { icon: Fingerprint, k: 'Identitate produs', v: 'GTIN lipsă în feed', tone: 'warn' },
-    { icon: MapPin, k: 'Proveniență', v: 'gotrendy.ro · feed GoMag', tone: 'ok' },
-    { icon: PackageX, k: 'Disponibilitate', v: 'Stoc epuizat · confirmat', tone: 'bad' },
-    { icon: ShieldCheck, k: 'Semnătură Ed25519', v: 'Răspuns semnat', tone: 'ok' },
-  ];
+  const c = useT(COPY);
+  const t = c.trust;
+  const checks = TRUST_CHECKS.map((x, i) => ({ ...x, k: t.checks[i][0], v: t.checks[i][1] }));
   return (
     <div className="rounded-2xl bg-[#0B1930] text-white p-5">
       <div className="flex gap-4 items-center">
-        <Shot name="eterna" alt="Ceas damă Eterna KonTiki Lady, fotografie originală GoTrendy.ro" className="w-24 h-24 rounded-2xl p-2 shrink-0" />
+        <Shot name="eterna" alt={t.alt} className="w-24 h-24 rounded-2xl p-2 shrink-0" />
         <div className="min-w-0">
           <p className="text-[14px] font-bold leading-snug">Eterna KonTiki Lady Automatic</p>
-          <p className="text-[13px] text-white/60">3.108,68 lei · gotrendy.ro</p>
-          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#FF7900]/15 px-2.5 py-1 text-[11px] font-bold text-[#FF9A3D]"><X className="w-3 h-3" strokeWidth={2.5} />Nu se recomandă: indisponibil</span>
+          <p className="text-[13px] text-white/60">{c.amount} {c.cur} · gotrendy.ro</p>
+          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#FF7900]/15 px-2.5 py-1 text-[11px] font-bold text-[#FF9A3D]"><X className="w-3 h-3" strokeWidth={2.5} />{t.blocked}</span>
         </div>
       </div>
       <ul className="mt-5 space-y-2">
@@ -94,27 +205,30 @@ export function TrustVisual() {
           </li>
         ))}
       </ul>
-      <p className="mt-3"><DemoNote dark>Stoc și GTIN reale din feed (8.12.2026); exemplu de verificare.</DemoNote></p>
+      <p className="mt-3"><DemoNote dark>{t.note}</DemoNote></p>
     </div>
   );
 }
 
 /* ── Commerce Intelligence: cerere, preț, contribuție → decizie explicată. ── */
+const DECISIONS = [
+  { img: 'ajmal', tone: 'ok', Icon: ArrowUpRight },
+  { img: 'aventurin', tone: 'warn', Icon: RefreshCw },
+  { img: 'viita', tone: 'bad', Icon: ArrowDownRight },
+];
+
 export function IntelligenceVisual() {
-  const decisions = [
-    { img: 'ajmal', name: 'Ajmal Gold III, 100 ml', action: 'Promovează', tone: 'ok', Icon: ArrowUpRight, why: 'Cerere în creștere, preț sub media pieței, contribuție pozitivă după reclame.' },
-    { img: 'aventurin', name: 'Colier Havana, aventurin', action: 'Testează', tone: 'warn', Icon: RefreshCw, why: 'Cerere mică dar constantă; marjă bună. Buget limitat, 14 zile.' },
-    { img: 'viita', name: 'Viita HRV Classic 40 mm', action: 'Revizuiește prețul', tone: 'bad', Icon: ArrowDownRight, why: 'Preț peste ofertele similare; clicuri fără comenzi.' },
-  ];
+  const t = useT(COPY).intel;
+  const decisions = DECISIONS.map((d, i) => ({ ...d, ...t.decisions[i] }));
   return (
     <div className="grid lg:grid-cols-[1.2fr_1fr] gap-5">
       <div className="rounded-2xl bg-white border border-[#E2E8F0] p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <p className="text-[14px] font-bold" style={{ color: INK }}>Cerere, venit și contribuție · 12 săptămâni</p>
+          <p className="text-[14px] font-bold" style={{ color: INK }}>{t.chart}</p>
           <div className="flex gap-3 text-[11.5px] text-[#64748B]">
-            <span className="flex items-center gap-1.5"><i className="w-3 h-1 rounded bg-[#0B1930]" />Cerere</span>
-            <span className="flex items-center gap-1.5"><i className="w-3 h-1 rounded bg-[#94A3B8]" />Venit</span>
-            <span className="flex items-center gap-1.5"><i className="w-3 h-1 rounded bg-[#FF7900]" />Contribuție</span>
+            <span className="flex items-center gap-1.5"><i className="w-3 h-1 rounded bg-[#0B1930]" />{t.legend[0]}</span>
+            <span className="flex items-center gap-1.5"><i className="w-3 h-1 rounded bg-[#94A3B8]" />{t.legend[1]}</span>
+            <span className="flex items-center gap-1.5"><i className="w-3 h-1 rounded bg-[#FF7900]" />{t.legend[2]}</span>
           </div>
         </div>
         <svg viewBox="0 0 520 220" className="w-full h-auto" aria-hidden="true">
@@ -129,11 +243,11 @@ export function IntelligenceVisual() {
           <circle cx="494" cy="120" r="5" fill="#FF7900" /><circle cx="494" cy="58" r="5" fill="#0B1930" />
         </svg>
         <div className="mt-2 grid grid-cols-3 gap-2">
-          {[['Cumpărători noi', '62%'], ['Cost reclame / venit', '18%'], ['Produse cu cost cunoscut', '84%']].map(([k, v]) => (
+          {[[t.kpis[0], '62%'], [t.kpis[1], '18%'], [t.kpis[2], '84%']].map(([k, v]) => (
             <div key={k} className="rounded-xl bg-[#F5F7FA] px-3 py-2"><p className="text-[11px] text-[#64748B]">{k}</p><p className="text-[18px] font-extrabold" style={{ color: INK }}>{v}</p></div>
           ))}
         </div>
-        <p className="mt-2"><DemoNote>Grafic și indicatori demonstrativi.</DemoNote></p>
+        <p className="mt-2"><DemoNote>{t.note}</DemoNote></p>
       </div>
       <ul className="space-y-3">
         {decisions.map((d) => (
@@ -142,7 +256,7 @@ export function IntelligenceVisual() {
               <Shot name={d.img} className="w-14 h-14 rounded-xl border border-[#EEF2F6] p-1 shrink-0" />
               <div className="min-w-0 flex-1"><p className="text-[14px] font-bold truncate" style={{ color: INK }}>{d.name}</p><Pill tone={d.tone}><d.Icon className="w-3 h-3" strokeWidth={2.5} />{d.action}</Pill></div>
             </div>
-            <p className="mt-2.5 text-[13px] text-[#64748B] leading-snug"><span className="font-semibold text-[#0B1930]">De ce: </span>{d.why}</p>
+            <p className="mt-2.5 text-[13px] text-[#64748B] leading-snug"><span className="font-semibold text-[#0B1930]">{t.why}</span>{d.why}</p>
           </li>
         ))}
       </ul>
@@ -159,17 +273,20 @@ const SHOP = [
 ];
 
 export function ShoppingVisual() {
+  const c = useT(COPY);
+  const t = c.shop;
+  const items = SHOP.map((p, i) => ({ ...p, name: t.names[i], price: money(p.price, c.cur), old: p.old && money(p.old, c.cur) }));
   return (
     <div className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden">
       <div className="flex items-center gap-3 px-4 py-3 border-b border-[#E2E8F0]">
-        <span className="flex-1 flex items-center gap-2 rounded-full bg-[#F5F7FA] px-4 py-2 text-[13px] text-[#475569]"><Search className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />parfum oriental floral femei</span>
-        <span className="hidden sm:inline text-[12px] font-semibold text-[#64748B]">Cumpărături</span>
+        <span className="flex-1 flex items-center gap-2 rounded-full bg-[#F5F7FA] px-4 py-2 text-[13px] text-[#475569]"><Search className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />{t.query}</span>
+        <span className="hidden sm:inline text-[12px] font-semibold text-[#64748B]">{t.tab}</span>
       </div>
       <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {SHOP.map((p) => (
+        {items.map((p) => (
           <div key={p.img} className="rounded-xl border border-[#EEF2F6] p-2.5">
             <Shot name={p.img} className="w-full aspect-square rounded-lg p-1" />
-            {p.ad && <p className="mt-2 text-[10px] font-bold uppercase tracking-wide text-[#64748B]">Sponsorizat</p>}
+            {p.ad && <p className="mt-2 text-[10px] font-bold uppercase tracking-wide text-[#64748B]">{t.sponsored}</p>}
             <p className={`${p.ad ? '' : 'mt-2'} text-[12.5px] font-semibold leading-snug line-clamp-2`} style={{ color: INK }}>{p.name}</p>
             <p className="mt-1 text-[14px] font-extrabold" style={{ color: INK }}>{p.price}{p.old && <span className="ml-1.5 text-[11px] font-medium text-[#94A3B8] line-through">{p.old}</span>}</p>
             <p className="text-[11.5px] text-[#64748B]">gotrendy.ro</p>
@@ -177,32 +294,36 @@ export function ShoppingVisual() {
         ))}
       </div>
       <div className="px-4 pb-4 flex flex-wrap items-center gap-2">
-        <span className="text-[12px] font-semibold text-[#64748B] mr-1">Etichete de campanie:</span>
-        <Pill tone="navy">bestseller</Pill><Pill tone="mute">sezon: sărbători</Pill><Pill tone="mute">reducere activă</Pill><Pill tone="warn">fără vânzări 30 zile</Pill>
+        <span className="text-[12px] font-semibold text-[#64748B] mr-1">{t.labels}</span>
+        <Pill tone="navy">{t.pills[0]}</Pill><Pill tone="mute">{t.pills[1]}</Pill><Pill tone="mute">{t.pills[2]}</Pill><Pill tone="warn">{t.pills[3]}</Pill>
       </div>
     </div>
   );
 }
 
 /* ── Marketplace Intelligence: același produs pe mai multe canale. ── */
+const MARKET_ROWS = [
+  { price: '42,76 lei', stock: '12', tone: 'mute' },
+  { price: '42,76 lei', stock: '12', tone: 'ok' },
+  { price: '45,90 lei', stock: '12', tone: 'warn' },
+];
+
 export function MarketplaceVisual() {
-  const rows = [
-    { ch: 'Site gotrendy.ro', price: '42,76 lei', stock: '12', fee: '—', pos: 'Referință', tone: 'mute' },
-    { ch: 'Trendyol', price: '42,76 lei', stock: '12', fee: 'comision categorie', pos: 'Cel mai bun preț', tone: 'ok' },
-    { ch: 'eMAG', price: '45,90 lei', stock: '12', fee: 'comision categorie', pos: '+7% față de ofertă', tone: 'warn' },
-  ];
+  const c = useT(COPY);
+  const t = c.market;
+  const rows = MARKET_ROWS.map((r, i) => ({ ...r, price: money(r.price, c.cur), ch: t.rows[i][0], fee: t.rows[i][1], pos: t.rows[i][2] }));
   return (
     <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4">
       <div className="flex items-center gap-4 mb-4">
-        <Shot name="lumanare" alt="Lumânare parfumată Scullys White Coconut & Musk Roses, fotografie originală GoTrendy.ro" className="w-24 h-24 rounded-2xl border border-[#EEF2F6] p-1.5 shrink-0" />
+        <Shot name="lumanare" alt={t.alt} className="w-24 h-24 rounded-2xl border border-[#EEF2F6] p-1.5 shrink-0" />
         <div className="min-w-0">
-          <p className="text-[15px] font-bold leading-snug" style={{ color: INK }}>Lumânare parfumată Scullys White Coconut & Musk Roses, 150 g</p>
-          <p className="mt-1 flex items-center gap-1.5 text-[12px] text-[#64748B]"><RefreshCw className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />Sincronizare preț și stoc la 15 minute</p>
+          <p className="text-[15px] font-bold leading-snug" style={{ color: INK }}>{t.name}</p>
+          <p className="mt-1 flex items-center gap-1.5 text-[12px] text-[#64748B]"><RefreshCw className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />{t.sync}</p>
         </div>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-[12.5px] sm:min-w-[420px]">
-          <thead><tr className="text-left text-[11px] uppercase tracking-[0.06em] text-[#64748B]"><th className="pb-2 font-semibold">Canal</th><th className="pb-2 font-semibold">Preț</th><th className="hidden sm:table-cell pb-2 font-semibold">Stoc</th><th className="hidden sm:table-cell pb-2 font-semibold">Cost canal</th><th className="pb-2 font-semibold text-right">Competitivitate</th></tr></thead>
+          <thead><tr className="text-left text-[11px] uppercase tracking-[0.06em] text-[#64748B]"><th className="pb-2 font-semibold">{t.head[0]}</th><th className="pb-2 font-semibold">{t.head[1]}</th><th className="hidden sm:table-cell pb-2 font-semibold">{t.head[2]}</th><th className="hidden sm:table-cell pb-2 font-semibold">{t.head[3]}</th><th className="pb-2 font-semibold text-right">{t.head[4]}</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.ch} className="border-t border-[#EEF2F6]">
@@ -213,36 +334,40 @@ export function MarketplaceVisual() {
           </tbody>
         </table>
       </div>
-      <p className="mt-2"><DemoNote>Prețul de pe site e real (feed, 8.12.2026); valorile pe canale sunt demonstrative.</DemoNote></p>
+      <p className="mt-2"><DemoNote>{t.note}</DemoNote></p>
     </div>
   );
 }
 
 /* ── GEO Gateway: cumpărătorul întreabă un asistent AI. ── */
 export function GeoVisual() {
+  const c = useT(COPY);
+  const t = c.geo;
   return (
     <div className="rounded-2xl bg-white border border-[#E2E8F0] p-4 flex flex-col gap-3">
-      <p className="ml-auto max-w-[88%] rounded-2xl rounded-br-md bg-[#F5F7FA] px-4 py-2.5 text-[14px]" style={{ color: INK }}>Caut un cadou relaxant, sub 150 de lei.</p>
+      <p className="ml-auto max-w-[88%] rounded-2xl rounded-br-md bg-[#F5F7FA] px-4 py-2.5 text-[14px]" style={{ color: INK }}>{t.question}</p>
       <div className="flex gap-2.5">
         <span className="grid place-items-center w-8 h-8 shrink-0 rounded-full bg-[#0B1930]" aria-hidden="true"><Sparkles className="w-4 h-4 text-white" strokeWidth={1.75} /></span>
         <div className="min-w-0 flex-1 text-[14px] leading-relaxed" style={{ color: INK }}>
-          <p>Un set cu lavandă e o alegere sigură: spray de cameră, săpun și cremă, într-o cutie cadou.</p>
+          <p>{t.answer}</p>
           <div className="mt-3 rounded-2xl border border-[#E2E8F0] overflow-hidden">
             <div className="flex gap-3 p-3">
-              <Shot name="trio" alt="Set cadou Scullys Trio Lavandă, fotografie originală GoTrendy.ro" className="w-20 h-20 rounded-xl border border-[#EEF2F6] p-1 shrink-0" />
-              <div className="min-w-0"><p className="text-[13.5px] font-bold leading-snug">Set cadou Scullys Trio Lavandă</p><p className="text-[15px] font-extrabold">120,00 lei</p><p className="text-[12px] text-[#157347] font-semibold">În stoc</p></div>
+              <Shot name="trio" alt={t.alt} className="w-20 h-20 rounded-xl border border-[#EEF2F6] p-1 shrink-0" />
+              <div className="min-w-0"><p className="text-[13.5px] font-bold leading-snug">{t.name}</p><p className="text-[15px] font-extrabold">120,00 {c.cur}</p><p className="text-[12px] text-[#157347] font-semibold">{c.inStock}</p></div>
             </div>
-            <p className="flex items-center gap-1.5 border-t border-[#EEF2F6] px-3 py-2 text-[12px] text-[#64748B]"><Globe className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />Sursă: gotrendy.ro<ArrowUpRight className="w-3.5 h-3.5 ml-auto" strokeWidth={1.75} aria-hidden="true" /></p>
+            <p className="flex items-center gap-1.5 border-t border-[#EEF2F6] px-3 py-2 text-[12px] text-[#64748B]"><Globe className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />{t.source}: gotrendy.ro<ArrowUpRight className="w-3.5 h-3.5 ml-auto" strokeWidth={1.75} aria-hidden="true" /></p>
           </div>
         </div>
       </div>
-      <DemoNote>Exemplu de conversație. Pregătirea catalogului nu garantează o recomandare.</DemoNote>
+      <DemoNote>{t.note}</DemoNote>
     </div>
   );
 }
 
 /* ── Site & SEO: pagina de produs pe desktop + rezultatul organic pe telefon. ── */
 export function SeoVisual() {
+  const c = useT(COPY);
+  const t = c.seo;
   return (
     <div className="relative sm:pr-28">
       <div className="rounded-2xl bg-white border border-[#E2E8F0] overflow-hidden">
@@ -251,26 +376,26 @@ export function SeoVisual() {
           <span className="ml-2 flex-1 rounded-md bg-white border border-[#E2E8F0] px-3 py-1 text-[11.5px] text-[#64748B] truncate">gotrendy.ro/parfumuri/jette-dream-eau-de-parfum-30-ml</span>
         </div>
         <div className="grid grid-cols-[0.9fr_1.1fr] gap-4 p-4">
-          <Shot name="jette" alt="Parfum JETTE Dream, fotografie originală GoTrendy.ro" className="w-full aspect-square rounded-xl border border-[#EEF2F6] p-3" />
+          <Shot name="jette" alt={t.alt} className="w-full aspect-square rounded-xl border border-[#EEF2F6] p-3" />
           <div className="min-w-0">
             <p className="text-[11px] font-bold uppercase tracking-wide text-[#64748B]">Jette Joop</p>
-            <p className="text-[15px] font-bold leading-snug" style={{ color: INK }}>Parfum Damă JETTE Dream, Eau de Parfum, 30 ml</p>
-            <p className="mt-1 text-[17px] font-extrabold" style={{ color: INK }}>151,03 lei</p>
-            <div className="mt-3 flex flex-wrap gap-1.5"><Pill>Date structurate valide</Pill><Pill>Indexat</Pill><Pill tone="mute">LCP 1,9 s</Pill></div>
+            <p className="text-[15px] font-bold leading-snug" style={{ color: INK }}>{t.name}</p>
+            <p className="mt-1 text-[17px] font-extrabold" style={{ color: INK }}>151,03 {c.cur}</p>
+            <div className="mt-3 flex flex-wrap gap-1.5"><Pill>{t.pills[0]}</Pill><Pill>{t.pills[1]}</Pill><Pill tone="mute">LCP 1,9 s</Pill></div>
             <div className="mt-3 space-y-1.5">{[90, 75, 82].map((w, i) => <div key={i} className="h-1.5 rounded-full bg-[#EEF2F6]" style={{ width: `${w}%` }} />)}</div>
           </div>
         </div>
       </div>
       <div className="relative mx-auto mt-5 sm:mt-0 sm:absolute sm:right-0 sm:-bottom-4 w-[168px] rounded-[26px] border-[6px] border-[#0B1930] bg-white p-3 shadow-[0_30px_60px_-30px_rgba(11,25,48,0.8)]" aria-hidden="true">
-        <p className="flex items-center gap-1 rounded-full bg-[#F5F7FA] px-2 py-1 text-[10px] text-[#64748B]"><Search className="w-3 h-3" strokeWidth={1.75} />cercei argint onix</p>
-        <p className="mt-2 text-[9.5px] text-[#64748B] truncate">gotrendy.ro › bijuterii › cercei</p>
-        <p className="text-[11.5px] font-semibold text-[#1d4ed8] leading-snug">Cercei Emma&Chloé Lyra, Argintiu, Onix Negru</p>
+        <p className="flex items-center gap-1 rounded-full bg-[#F5F7FA] px-2 py-1 text-[10px] text-[#64748B]"><Search className="w-3 h-3" strokeWidth={1.75} />{t.query}</p>
+        <p className="mt-2 text-[9.5px] text-[#64748B] truncate">{t.crumb}</p>
+        <p className="text-[11.5px] font-semibold text-[#1d4ed8] leading-snug">{t.result}</p>
         <div className="mt-1.5 flex gap-2">
           <Shot name="lyra" className="w-12 h-12 rounded-lg border border-[#EEF2F6] p-1" />
-          <div><p className="text-[11px] font-bold" style={{ color: INK }}>56,23 lei</p><p className="text-[10px] text-[#157347] font-semibold">În stoc</p><p className="text-[9.5px] text-[#64748B]">Livrare în 24 h</p></div>
+          <div><p className="text-[11px] font-bold" style={{ color: INK }}>56,23 {c.cur}</p><p className="text-[10px] text-[#157347] font-semibold">{c.inStock}</p><p className="text-[9.5px] text-[#64748B]">{t.delivery}</p></div>
         </div>
       </div>
-      <p className="mt-3 sm:mt-6"><DemoNote>Pagini reale GoTrendy.ro; indicatorii tehnici sunt demonstrativi.</DemoNote></p>
+      <p className="mt-3 sm:mt-6"><DemoNote>{t.note}</DemoNote></p>
     </div>
   );
 }

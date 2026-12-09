@@ -170,7 +170,7 @@ const doc = {
         { h: 'Evaluări ale impactului transferului' },
         { p: 'Efectuăm evaluări ale impactului transferului (TIA) pentru transferurile către țări terțe, pentru a evalua cadrul juridic din țara destinatarului și pentru a implementa garanții suplimentare acolo unde este necesar. Copii ale clauzelor contractuale standard și ale evaluărilor TIA sunt disponibile la cerere.' },
         { h: 'Stocarea datelor în UE' },
-        { p: 'Pentru clienții care au nevoie ca datele să fie stocate în UE, oferim opțiunea de a stoca și prelucra datele exclusiv în centre de date situate în UE. Pentru mai multe informații despre opțiunile de găzduire exclusiv în UE, ne puteți contacta la [enterprise@payai-x.com](mailto:enterprise@payai-x.com).' },
+        { p: 'Pentru clienții care au cerințe privind locul stocării datelor, ne puteți contacta la [enterprise@payai-x.com](mailto:enterprise@payai-x.com) pentru a discuta opțiunile de găzduire disponibile.' },
       ],
     },
     {

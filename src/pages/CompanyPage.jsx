@@ -6,17 +6,17 @@ import GlobalHeader from '../components/GlobalHeader'
 
 const COMPLIANCE = [
   { icon: '🛡️', title: 'Security practices aligned with industry standards', desc: 'Enterprise-grade access controls and strict audit logging across all CatyAI production systems.', tag: 'Enterprise Security' },
-  { icon: '🇪🇺', title: 'GDPR Compliant', desc: 'Absolute EU data residency and rigorous processing standards. DPA available for enterprise clients.', tag: 'EU Data Residency' },
-  { icon: '🤖', title: 'EU AI Act Ready', desc: 'Built from the ground up to comply with upcoming AI transparency regulations and high-risk AI requirements.', tag: 'AI Transparency' },
+  { icon: '🇪🇺', title: 'Data Protection', desc: 'We process data with respect for your rights. Details in our privacy policy; DPA available for enterprise clients.', tag: 'Privacy' },
+  { icon: '🤖', title: 'AI Transparency', desc: 'Built with transparency of AI-generated answers in mind.', tag: 'AI Transparency' },
 ]
 
 const DATA_ISOLATION = [
   { label: 'Private, isolated data environment per tenant', icon: '🗄️' },
-  { label: 'Zero cross-tenant data access', icon: '🚫' },
+  { label: 'Tenant data kept separate', icon: '🚫' },
   { label: 'Data never used to train public LLMs', icon: '🔒' },
   { label: 'Encryption at rest (AES-256) and in transit (TLS 1.3)', icon: '🔐' },
-  { label: 'Audit logs retained 90 days, exportable on request', icon: '📋' },
-  { label: 'Right to erasure processed within 72 hours', icon: '✅' },
+  { label: 'Audit logs exportable on request', icon: '📋' },
+  { label: 'Right to erasure on request', icon: '✅' },
 ]
 
 const ARCH_LAYERS = [
@@ -42,7 +42,7 @@ export default function CompanyPage() {
     <>
       <SEO
         title="Company — Engineered for Absolute Trust | CatyAI"
-        description="Built by PayAi-X FZE in Dubai, CatyAI is the enterprise AI infrastructure engineered for absolute trust. Security practices aligned with industry standards, GDPR and EU AI Act ready from day one."
+        description="Built by PayAi-X FZE in Dubai, CatyAI is the enterprise AI infrastructure engineered for absolute trust. Security practices aligned with industry standards and privacy by design."
         url="https://catyai.io/company"
       />
       <style>{`
@@ -329,10 +329,10 @@ export default function CompanyPage() {
                 <span className="co-ring-badge">SECURE</span>
               </div>
               <div className="co-hex-ring co-hex-ring-2">
-                <span className="co-ring-badge">GDPR</span>
+                <span className="co-ring-badge">PRIVACY</span>
               </div>
               <div className="co-hex-ring co-hex-ring-3">
-                <span className="co-ring-badge">EU AI Act</span>
+                <span className="co-ring-badge">TRANSPARENT</span>
               </div>
 
               {/* 3D Hexagonal Prism
@@ -417,7 +417,7 @@ export default function CompanyPage() {
 
                 {/* Crypto texture — extremely faint */}
                 <text x="58" y="162" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">SHA·256·HMAC·AES·256·GCM</text>
-                <text x="58" y="177" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">TLS·1.3·GDPR·Art6</text>
+                <text x="58" y="177" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">TLS·1.3·PRIVACY</text>
                 <text x="58" y="192" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">EU·AI·ACT·RSA·4096·ECDH</text>
                 <text x="58" y="207" fill="rgba(200,161,101,0.055)" fontSize="5" fontFamily="Courier New, monospace" letterSpacing="0.8" clipPath="url(#hex-front-clip)">0xC8A165·VERIFIED·TRUST</text>
 
@@ -517,7 +517,7 @@ export default function CompanyPage() {
               <div className="co-vision-block">
                 <h3>PayAi-X FZE</h3>
                 <p>
-                  CatyAI is a product of PayAi-X FZE, registered in the Dubai Silicon Oasis Free Zone (UAE). Our contracts and enterprise agreements operate under UAE commercial law with full GDPR compliance for all EU data subjects.
+                  CatyAI is a product of PayAi-X FZE, registered in the Dubai Silicon Oasis Free Zone (UAE). Our contracts and enterprise agreements operate under UAE commercial law. Details on how we process EU personal data are in our privacy policy.
                 </p>
               </div>
             </div>

@@ -1,13 +1,15 @@
 import { ArrowRight, Mail, Plus } from 'lucide-react';
 import { WRAP } from '../profit-intel/format';
+import { useLocale } from '../../i18n';
 
 // Finalul comun al paginilor Catalog / Traffic Intelligence: întrebări frecvente și CTA.
 
 export function Faq({ id, items }) {
+  const title = useLocale() === 'en' ? 'Frequently asked questions' : 'Întrebări frecvente';
   return (
     <section aria-labelledby={id} className="bg-white py-16 md:py-20">
       <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-10 lg:gap-16`}>
-        <h2 id={id} className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">Întrebări frecvente</h2>
+        <h2 id={id} className="cc-display text-[32px] md:text-[42px] font-extrabold tracking-tight leading-[1.08] text-[#0B1930]">{title}</h2>
         <div className="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
           {items.map((f) => (
             <details key={f.q} className="group">
@@ -43,10 +45,11 @@ export function FinalCta({ id, title, text, cta, href }) {
 
 // Fir de navigare vizibil (BreadcrumbList JSON-LD îl emite SEO prin prop-ul `breadcrumbs`).
 export function Breadcrumbs({ items, dark = false }) {
+  const label = useLocale() === 'en' ? 'Breadcrumb' : 'Fir de navigare';
   const muted = dark ? 'text-white/55 hover:text-white' : 'text-[#64748B] hover:text-[#0B1930]';
   const current = dark ? 'text-white' : 'text-[#0B1930]';
   return (
-    <nav aria-label="Fir de navigare" className="text-[13px]">
+    <nav aria-label={label} className="text-[13px]">
       <ol className="flex flex-wrap items-center gap-1.5">
         {items.map((b, i) => (
           <li key={b.url} className="flex items-center gap-1.5">

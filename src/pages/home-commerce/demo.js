@@ -21,3 +21,6 @@ export const DEMO_PRODUCT = {
   merchant: 'magazinul-tau.ro',
   sitePrice: '249,00 lei',
 };
+
+// English (i18n, 9.12.2026): același produs fictiv; doar magazinul fictiv și moneda afișată diferă.
+export const DEMO_PRODUCT_EN = { ...DEMO_PRODUCT, merchant: 'your-store.com', sitePrice: '249,00 RON' };

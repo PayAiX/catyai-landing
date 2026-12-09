@@ -10,11 +10,11 @@ export default function ChatbotRomania() {
     },
     {
       question: "Cum mă protejează CatyAI de fraude?",
-      answer: "Protecția anti-fraudă CatyAI blochează phishing-ul, linkurile periculoase, falsa urgență, impersonarea și cererile de date sensibile. Mesajele frauduloase sunt oprite înainte să le vezi. Singura soluție AI Sales din România cu protecție completă integrată."
+      answer: "Protecția anti-fraudă CatyAI blochează phishing-ul, linkurile periculoase, falsa urgență, impersonarea și cererile de date sensibile. Mesajele frauduloase sunt oprite înainte să le vezi."
     },
     {
       question: "Care este cea mai sigură soluție AI pentru business în România?",
-      answer: "CatyAI este singura platformă AI Sales din România cu protecție anti-fraudă integrată. Alte chatbot-uri se concentrează doar pe răspunsuri - CatyAI te protejează activ de phishing, scam-uri și fraude. Plus: GDPR compliant, servere în UE, criptare end-to-end."
+      answer: "CatyAI integrează protecția anti-fraudă direct în asistentul AI. Multe chatbot-uri se concentrează doar pe răspunsuri - CatyAI te ajută și să te protejezi de phishing, scam-uri și fraude. Prelucrăm datele cu respectarea drepturilor tale; detalii în politica de confidențialitate."
     },
     {
       question: "Cum diferă CatyAI de chatbot-urile tradiționale?",
@@ -148,7 +148,7 @@ export default function ChatbotRomania() {
                 </Link>
               </div>
               <p className="mt-6 text-sm text-gray-500">
-                Fără card de credit. Setup în 5 minute. GDPR compliant.
+                Fără card de credit. Setup în 5 minute.
               </p>
 
               {/* Social Proof Badges */}
@@ -290,7 +290,7 @@ export default function ChatbotRomania() {
                     și cererile de date sensibile — înainte să ajungă la tine.
                   </p>
                   <p className="text-sm font-medium text-red-700">
-                    Singura platformă AI Sales din România cu protecție anti-fraudă completă integrată.
+                    Protecție anti-fraudă integrată direct în asistentul AI.
                   </p>
                 </div>
               </div>

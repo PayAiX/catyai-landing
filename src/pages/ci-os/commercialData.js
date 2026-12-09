@@ -1,3 +1,4 @@
+import { enMoney } from '../../i18n';
 // Date reale pentru experiențele comerciale ale paginii CI OS.
 // Sursa: fișele publice ale produselor din CatyAI Shop, consultate la 9.12.2026.
 // feedTitle = titlul exact din feedul comerciantului; categoria și atributele sunt cele afișate public,
@@ -108,4 +109,91 @@ export const FASHION_RECORD = {
     ['GTIN / cod de bare', false],
   ],
   signature: 'EdDSA',
+};
+
+// ── English (i18n, 9.12.2026) ──
+// Aceleași fișe, cu textele de afișare în engleză. `feedTitle` rămâne exact cum e în feedul comerciantului
+// (citat din date reale); prețul rămâne aceeași valoare, cu moneda „RON”.
+
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// '9.12.2026' → '9 Dec 2026' (formatul datei pentru pagina în engleză).
+export const enDate = (d) => {
+  const [day, month, year] = String(d).split('.');
+  return MONTHS_EN[Number(month) - 1] ? `${day} ${MONTHS_EN[Number(month) - 1]} ${year}` : d;
+};
+const ron = (price) => enMoney(price);
+
+export const LOOKUP_DATE_EN = enDate(LOOKUP_DATE);
+
+export const PRODUCT_RECORD_EN = {
+  ...PRODUCT_RECORD,
+  category: ['Watches', 'Wristwatches', 'Automatic watches'],
+  price: ron(PRODUCT_RECORD.price),
+  verifiedAt: enDate(PRODUCT_RECORD.verifiedAt),
+  features: [
+    'Automatic movement',
+    'Stainless steel case',
+    'Sapphire crystal',
+    'Accuracy of approximately +4 seconds per day',
+  ],
+  intents: ['Looking for a reliable automatic watch', 'Looking for an elegant gift'],
+  quality: [
+    ['Brand', true],
+    ['Category', true],
+    ['Price', true],
+    ['Availability', true],
+    ['Image', true],
+    ['Description', true],
+    ['GTIN / barcode', false],
+  ],
+};
+
+export const BUYER_SEARCH_EN = {
+  ...BUYER_SEARCH,
+  query: 'wireless noise-cancelling headphones for the office',
+  budget: 'up to 1,200 RON',
+  results: [
+    {
+      ...BUYER_SEARCH.results[0],
+      detail: 'Microphone, Bluetooth 5.2, noise-canceling, white',
+      price: ron(BUYER_SEARCH.results[0].price),
+      category: 'Electronics › Audio › Headphones and microphones',
+      matches: ['Bluetooth 5.2', 'Noise-canceling', 'Dual microphone', '20-hour battery life'],
+      intent: 'Buying headphones for clear calls at the office',
+    },
+    {
+      ...BUYER_SEARCH.results[1],
+      detail: 'Microphone, ANC, wireless, black',
+      price: ron(BUYER_SEARCH.results[1].price),
+      category: 'Electronics › Audio › Headphones',
+      matches: ['Active noise cancellation', 'Wireless USB and Bluetooth', 'Unidirectional microphone', '50-hour battery life'],
+      intent: 'Buying wireless headphones for the office',
+    },
+  ],
+};
+
+export const HERO_RECORD_EN = {
+  ...HERO_RECORD,
+  name: 'Lancôme La vie est belle, eau de parfum 100 ml',
+  category: ['Fragrances', "Women's fragrances", 'Eau de parfum'],
+  price: ron(HERO_RECORD.price),
+  verifiedAt: enDate(HERO_RECORD.verifiedAt),
+  quality: [
+    ['Brand', true],
+    ['Category', true],
+    ['Price', true],
+    ['Stock', true],
+    ['Image', true],
+    ['Description', true],
+    ['GTIN', false],
+  ],
+};
+
+export const FASHION_RECORD_EN = {
+  ...FASHION_RECORD,
+  category: ['Bags'],
+  price: ron(FASHION_RECORD.price),
+  verifiedAt: enDate(FASHION_RECORD.verifiedAt),
+  features: ['Genuine leather', 'Color: beige', 'Shoulder bag', 'Elegant style', 'Zip closure', '26 × 12 × 20 cm'],
+  quality: PRODUCT_RECORD_EN.quality,
 };

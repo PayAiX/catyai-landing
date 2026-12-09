@@ -16,8 +16,8 @@ const T = {
     metrics: [
       { v: '35%', l: 'Revenue Share' },
       { v: '72h', l: 'Go-Live' },
-      { v: '3,000+', l: 'Active Deployments' },
-      { v: '99.99%', l: 'White-Label SLA' }
+      { v: '✓', l: 'Your Brand & Domain' },
+      { v: 'SLA', l: 'Defined by Contract' }
     ],
     featTitle: 'Everything White-Label',
     featSub: 'Full stack deployment under your brand. From dashboard to API responses, your identity is everywhere.',
@@ -54,8 +54,8 @@ const T = {
     metrics: [
       { v: '35%', l: 'Cotă din Venituri' },
       { v: '72h', l: 'Lansare' },
-      { v: '3.000+', l: 'Implementări Active' },
-      { v: '99,99%', l: 'SLA White-Label' }
+      { v: '✓', l: 'Brandul și Domeniul Tău' },
+      { v: 'SLA', l: 'Stabilit prin Contract' }
     ],
     featTitle: 'Totul White-Label',
     featSub: 'Implementare full-stack sub brandul tău. De la dashboard la răspunsuri API, identitatea ta este peste tot.',
@@ -92,8 +92,8 @@ const T = {
     metrics: [
       { v: '35%', l: 'Part de Revenus' },
       { v: '72h', l: 'Mise en Ligne' },
-      { v: '3 000+', l: 'Déploiements Actifs' },
-      { v: '99,99%', l: 'SLA White-Label' }
+      { v: '✓', l: 'Votre Marque et Domaine' },
+      { v: 'SLA', l: 'Défini par Contrat' }
     ],
     featTitle: 'Tout en White-Label',
     featSub: 'Déploiement full-stack sous votre marque. Du tableau de bord aux réponses API, votre identité est partout.',
@@ -130,8 +130,8 @@ const T = {
     metrics: [
       { v: '35%', l: 'Umsatzbeteiligung' },
       { v: '72h', l: 'Go-Live' },
-      { v: '3.000+', l: 'Aktive Bereitstellungen' },
-      { v: '99,99%', l: 'White-Label SLA' }
+      { v: '✓', l: 'Ihre Marke & Domain' },
+      { v: 'SLA', l: 'Per Vertrag' }
     ],
     featTitle: 'Alles White-Label',
     featSub: 'Full-Stack-Bereitstellung unter Ihrer Marke. Vom Dashboard bis zu API-Antworten, Ihre Identität ist überall.',
@@ -168,8 +168,8 @@ const T = {
     metrics: [
       { v: '35%', l: 'Participación de Ingresos' },
       { v: '72h', l: 'Puesta en Marcha' },
-      { v: '3.000+', l: 'Despliegues Activos' },
-      { v: '99,99%', l: 'SLA White-Label' }
+      { v: '✓', l: 'Tu Marca y Dominio' },
+      { v: 'SLA', l: 'Definido por Contrato' }
     ],
     featTitle: 'Todo White-Label',
     featSub: 'Despliegue full-stack bajo tu marca. Desde el panel hasta las respuestas API, tu identidad está en todas partes.',

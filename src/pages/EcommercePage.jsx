@@ -74,7 +74,7 @@ const T = {
     ],
     statsTitle: 'The Zero-Click Reality',
     stats: [
-      { value: '33%', label: 'of Google traffic gone in 2025' },
+      { value: 'Less', label: 'traffic reaches sites from classic search' },
       { value: '0 clicks', label: 'buyers ask AI and buy directly' },
       { value: '€0', label: 'ad spend for AI-discovered sales' },
     ],
@@ -176,7 +176,7 @@ const T = {
     ],
     statsTitle: 'Realitatea Zero-Click',
     stats: [
-      { value: '33%', label: 'din traficul Google dispărut în 2025' },
+      { value: 'Mai puțin', label: 'trafic ajunge pe site-uri din căutarea clasică' },
       { value: '0 clickuri', label: 'cumpărătorii întreabă AI și cumpără direct' },
       { value: '€0', label: 'cheltuieli publicitare pentru vânzări descoperite AI' },
     ],
@@ -278,7 +278,7 @@ const T = {
     ],
     statsTitle: 'La Réalité Zéro-Clic',
     stats: [
-      { value: '33%', label: 'du trafic Google disparu en 2025' },
+      { value: 'Moins', label: 'de trafic arrive sur les sites via la recherche classique' },
       { value: '0 clic', label: "les acheteurs demandent à l'IA et achètent directement" },
       { value: '€0', label: 'dépense pub pour les ventes découvertes par IA' },
     ],
@@ -380,7 +380,7 @@ const T = {
     ],
     statsTitle: 'Die Zero-Click-Realität',
     stats: [
-      { value: '33%', label: 'des Google-Traffics verschwunden in 2025' },
+      { value: 'Weniger', label: 'Traffic erreicht Websites über die klassische Suche' },
       { value: '0 Klicks', label: 'Käufer fragen KI und kaufen direkt' },
       { value: '€0', label: 'Werbeausgaben für KI-entdeckte Verkäufe' },
     ],
@@ -482,7 +482,7 @@ const T = {
     ],
     statsTitle: 'La Realidad Cero-Clics',
     stats: [
-      { value: '33%', label: 'del tráfico de Google desaparecido en 2025' },
+      { value: 'Menos', label: 'tráfico llega a los sitios desde la búsqueda clásica' },
       { value: '0 clics', label: 'los compradores preguntan a IA y compran directamente' },
       { value: '€0', label: 'gasto publicitario para ventas descubiertas por IA' },
     ],

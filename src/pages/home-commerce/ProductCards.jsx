@@ -1,7 +1,25 @@
 import { Truck, PackageCheck, AlertTriangle, Sparkles, Search, Store, ShoppingCart, ChevronRight, Heart, Send, RotateCcw } from 'lucide-react';
-import { PROBLEM } from './content';
+import { PROBLEM, PROBLEM_EN } from './content';
 import { DemoBadge, ChannelMark } from './ui';
-import { DEMO_PRODUCT as P } from './demo';
+import { DEMO_PRODUCT, DEMO_PRODUCT_EN } from './demo';
+import { useT } from '../../i18n';
+
+const COPY = {
+  ro: {
+    problem: PROBLEM, product: DEMO_PRODUCT, cur: 'lei', photo: 'fotografie de produs',
+    shopping: { label: 'Rezultat de cumpărături', query: 'parfum ambră 100 ml', issue: 'Prețul din anunț (269 lei) diferă de site (249 lei), iar codul GTIN lipsește: produsul riscă respingerea.', filters: ['Sub 300 lei', 'Unisex', 'Livrare gratuită'], sponsored: 'Sponsorizat', delivery: 'Livrare gratuită · În stoc' },
+    market: { label: 'Pagină de produs', crumbs: ['Frumusețe', 'Parfumuri', 'Unisex'], issue: 'Stocul afișat e cel de ieri: 12 bucăți. În magazin mai sunt 3, deci comenzile peste stoc se anulează.', code: 'Cod produs', stock: 'În stoc: 12 bucăți', delivery: 'Livrare estimată: mâine', seller: 'Vândut și livrat de', cart: 'Adaugă în coș' },
+    ai: { label: 'Recomandare în conversație', chat: 'Conversație nouă', issue: 'Descrierea nu spune concentrația și notele: asistentul nu le poate confirma și recomandă cu rezerve.', question: 'Caut un parfum cald, de seară, sub 300 de lei. Ce îmi recomanzi?', answerA: 'O variantă potrivită pentru seară este', answerB: ', cu note de ambră. Nu am găsit concentrația în descrierea magazinului.', view: 'Vezi în magazin', ask: 'Întreabă orice' },
+    note: 'Produs, magazin și prețuri fictive. Ecranele reproduc tipul de afișare din fiecare canal, nu capturi reale; numele platformelor sunt folosite doar ca referință și nu sugerează un parteneriat.',
+  },
+  en: {
+    problem: PROBLEM_EN, product: DEMO_PRODUCT_EN, cur: 'RON', photo: 'product photo',
+    shopping: { label: 'Shopping result', query: 'amber perfume 100 ml', issue: 'The ad price (269 RON) differs from the site (249 RON) and the GTIN is missing: the product risks disapproval.', filters: ['Under 300 RON', 'Unisex', 'Free delivery'], sponsored: 'Sponsored', delivery: 'Free delivery · In stock' },
+    market: { label: 'Product page', crumbs: ['Beauty', 'Fragrances', 'Unisex'], issue: 'The stock shown is yesterday’s: 12 units. The store has only 3 left, so orders above stock get cancelled.', code: 'Product code', stock: 'In stock: 12 units', delivery: 'Estimated delivery: tomorrow', seller: 'Sold and shipped by', cart: 'Add to cart' },
+    ai: { label: 'Recommendation in a conversation', chat: 'New chat', issue: 'The description doesn’t state the concentration or the notes: the assistant can’t confirm them and recommends with reservations.', question: 'I’m looking for a warm evening fragrance under 300 RON. What would you recommend?', answerA: 'A good choice for the evening is', answerB: ', with amber notes. I couldn’t find the concentration in the store’s description.', view: 'View in store', ask: 'Ask anything' },
+    note: 'Fictional product, store and prices. The screens reproduce each channel’s display format, not real screenshots; platform names are used for reference only and do not imply a partnership.',
+  },
+};
 
 // „Același produs, trei versiuni diferite”: trei ecrane construite în HTML/CSS cu același produs
 // demonstrativ. Structura urmează tipul de afișare din fiecare canal, fără elemente grafice ale
@@ -35,32 +53,34 @@ function Screen({ channel, label, bar, children, issue }) {
 }
 
 function ProductShot({ className = '' }) {
+  const { product: P, photo } = useT(COPY);
   return (
     <div className={`rounded-xl bg-[#f3f1ed] overflow-hidden ${className}`}>
-      <img src={P.photo} alt={`${P.title}, fotografie de produs`} width="600" height="600" loading="lazy" className="w-full h-full object-cover" />
+      <img src={P.photo} alt={`${P.title}, ${photo}`} width="600" height="600" loading="lazy" className="w-full h-full object-cover" />
     </div>
   );
 }
 
 /* 1. Rezultat de cumpărături: căutare, filtre, cardul produsului. */
 function ShoppingCard() {
+  const { product: P, cur, shopping: t } = useT(COPY);
   return (
     <Screen
-      channel="google" label="Rezultat de cumpărături"
-      bar={<span className="flex-1 flex items-center gap-2 rounded-full bg-white border border-[var(--cc-line)] px-3 py-1 text-[12px] text-[var(--cc-ink-soft)]"><Search className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />parfum ambră 100 ml</span>}
-      issue="Prețul din anunț (269 lei) diferă de site (249 lei), iar codul GTIN lipsește: produsul riscă respingerea."
+      channel="google" label={t.label}
+      bar={<span className="flex-1 flex items-center gap-2 rounded-full bg-white border border-[var(--cc-line)] px-3 py-1 text-[12px] text-[var(--cc-ink-soft)]"><Search className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />{t.query}</span>}
+      issue={t.issue}
     >
       <div className="px-4 pt-3 flex flex-wrap gap-2 text-[11px] font-semibold" aria-hidden="true">
-        {['Sub 300 lei', 'Unisex', 'Livrare gratuită'].map((f, i) => <span key={f} className={`rounded-full border px-2.5 py-1 ${i === 0 ? 'border-[var(--cc-navy)] text-[var(--cc-navy)]' : 'border-[var(--cc-line)] text-[var(--cc-ink-soft)]'}`}>{f}</span>)}
+        {t.filters.map((f, i) => <span key={f} className={`rounded-full border px-2.5 py-1 ${i === 0 ? 'border-[var(--cc-navy)] text-[var(--cc-navy)]' : 'border-[var(--cc-line)] text-[var(--cc-ink-soft)]'}`}>{f}</span>)}
       </div>
       <div className="p-4">
         <div className="rounded-2xl border border-[var(--cc-line)] p-3">
           <ProductShot className="aspect-square" />
-          <p className="mt-3 text-[10px] font-bold uppercase tracking-wide text-[var(--cc-ink-mute)]">Sponsorizat</p>
+          <p className="mt-3 text-[10px] font-bold uppercase tracking-wide text-[var(--cc-ink-mute)]">{t.sponsored}</p>
           <p className="mt-0.5 text-[14px] leading-snug font-semibold line-clamp-2">{P.title}</p>
-          <p className="mt-1.5 text-[17px] font-extrabold">269,00 lei</p>
+          <p className="mt-1.5 text-[17px] font-extrabold">269,00 {cur}</p>
           <p className="mt-1 flex items-center gap-1.5 text-[12px] text-[var(--cc-ink-soft)]"><span className="w-4 h-4 rounded-full bg-[var(--cc-navy)] text-white text-[9px] font-bold grid place-items-center" aria-hidden="true">M</span>{P.merchant}</p>
-          <p className="mt-1 text-[12px] text-[var(--cc-ok)] font-semibold">Livrare gratuită · În stoc</p>
+          <p className="mt-1 text-[12px] text-[var(--cc-ok)] font-semibold">{t.delivery}</p>
         </div>
       </div>
     </Screen>
@@ -69,11 +89,12 @@ function ShoppingCard() {
 
 /* 2. Pagină de produs pe marketplace: galerie, preț, stoc, coș, vânzător. */
 function MarketplaceCard() {
+  const { product: P, cur, market: t } = useT(COPY);
   return (
     <Screen
-      channel="emag" label="Pagină de produs"
-      bar={<span className="flex items-center gap-1 text-[11px] text-[var(--cc-ink-mute)]">Frumusețe <ChevronRight className="w-3 h-3" aria-hidden="true" /> Parfumuri <ChevronRight className="w-3 h-3" aria-hidden="true" /> Unisex</span>}
-      issue="Stocul afișat e cel de ieri: 12 bucăți. În magazin mai sunt 3, deci comenzile peste stoc se anulează."
+      channel="emag" label={t.label}
+      bar={<span className="flex items-center gap-1 text-[11px] text-[var(--cc-ink-mute)]">{t.crumbs[0]} <ChevronRight className="w-3 h-3" aria-hidden="true" /> {t.crumbs[1]} <ChevronRight className="w-3 h-3" aria-hidden="true" /> {t.crumbs[2]}</span>}
+      issue={t.issue}
     >
       <div className="p-4">
         <div className="grid grid-cols-[1fr_44px] gap-2">
@@ -84,19 +105,19 @@ function MarketplaceCard() {
         </div>
         <p className="mt-3 text-[11px] font-bold uppercase tracking-wide text-[var(--cc-ink-mute)]">{P.brand}</p>
         <p className="text-[14px] font-semibold leading-snug">{P.title}</p>
-        <p className="mt-0.5 text-[11px] text-[var(--cc-ink-mute)]">Cod produs: AL-AD-100</p>
+        <p className="mt-0.5 text-[11px] text-[var(--cc-ink-mute)]">{t.code}: AL-AD-100</p>
         <div className="mt-3 flex items-end gap-2">
-          <p className="text-[22px] font-extrabold leading-none">249<sup className="text-[11px] align-top">,00</sup> <span className="text-[13px]">lei</span></p>
-          <p className="text-[12px] text-[var(--cc-ink-mute)] line-through mb-0.5">299,00 lei</p>
+          <p className="text-[22px] font-extrabold leading-none">249<sup className="text-[11px] align-top">,00</sup> <span className="text-[13px]">{cur}</span></p>
+          <p className="text-[12px] text-[var(--cc-ink-mute)] line-through mb-0.5">299,00 {cur}</p>
           <span className="mb-0.5 rounded-md bg-[#c2410c] px-1.5 py-0.5 text-[10px] font-bold text-white">-17%</span>
         </div>
         <ul className="mt-3 space-y-1.5 text-[12px]">
-          <li className="flex items-center gap-2 font-semibold text-[var(--cc-ok)]"><PackageCheck className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />În stoc: 12 bucăți</li>
-          <li className="flex items-center gap-2"><Truck className="w-4 h-4 text-[var(--cc-navy-2)]" strokeWidth={1.75} aria-hidden="true" />Livrare estimată: mâine</li>
-          <li className="flex items-center gap-2 text-[var(--cc-ink-soft)]"><Store className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />Vândut și livrat de {P.merchant}</li>
+          <li className="flex items-center gap-2 font-semibold text-[var(--cc-ok)]"><PackageCheck className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />{t.stock}</li>
+          <li className="flex items-center gap-2"><Truck className="w-4 h-4 text-[var(--cc-navy-2)]" strokeWidth={1.75} aria-hidden="true" />{t.delivery}</li>
+          <li className="flex items-center gap-2 text-[var(--cc-ink-soft)]"><Store className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />{t.seller} {P.merchant}</li>
         </ul>
         <div className="mt-4 flex gap-2" aria-hidden="true">
-          <span className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-[var(--cc-navy)] py-2.5 text-[13px] font-bold text-white"><ShoppingCart className="w-4 h-4" strokeWidth={1.75} />Adaugă în coș</span>
+          <span className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-[var(--cc-navy)] py-2.5 text-[13px] font-bold text-white"><ShoppingCart className="w-4 h-4" strokeWidth={1.75} />{t.cart}</span>
           <span className="grid place-items-center w-10 rounded-xl border border-[var(--cc-line)]"><Heart className="w-4 h-4 text-[var(--cc-ink-soft)]" strokeWidth={1.75} /></span>
         </div>
       </div>
@@ -106,33 +127,34 @@ function MarketplaceCard() {
 
 /* 3. Conversație cu un asistent AI: întrebare, răspuns, cardul produsului recomandat. */
 function AiCard() {
+  const { product: P, cur, ai: t } = useT(COPY);
   return (
     <Screen
-      channel="chatgpt" label="Recomandare în conversație"
-      bar={<span className="text-[12px] font-semibold text-[var(--cc-ink-soft)]">Conversație nouă</span>}
-      issue="Descrierea nu spune concentrația și notele: asistentul nu le poate confirma și recomandă cu rezerve."
+      channel="chatgpt" label={t.label}
+      bar={<span className="text-[12px] font-semibold text-[var(--cc-ink-soft)]">{t.chat}</span>}
+      issue={t.issue}
     >
       <div className="p-4 flex flex-col gap-3 flex-1">
-        <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#f0ede8] px-3.5 py-2.5 text-[13.5px]">Caut un parfum cald, de seară, sub 300 de lei. Ce îmi recomanzi?</p>
+        <p className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#f0ede8] px-3.5 py-2.5 text-[13.5px]">{t.question}</p>
         <div className="flex gap-2.5">
           <span className="w-7 h-7 shrink-0 rounded-full bg-[var(--cc-navy)] grid place-items-center" aria-hidden="true"><Sparkles className="w-3.5 h-3.5 text-white" strokeWidth={1.75} /></span>
           <div className="min-w-0 text-[13.5px] leading-relaxed">
-            <p>O variantă potrivită pentru seară este <strong>{P.brand} {P.model}</strong>, cu note de ambră. Nu am găsit concentrația în descrierea magazinului.</p>
+            <p>{t.answerA} <strong>{P.brand} {P.model}</strong>{t.answerB}</p>
             <div className="mt-3 rounded-2xl border border-[var(--cc-line)] overflow-hidden">
               <div className="flex gap-3 p-2.5">
                 <ProductShot className="w-20 h-20 shrink-0" />
                 <div className="min-w-0">
                   <p className="text-[13px] font-semibold leading-snug line-clamp-2">{P.brand} {P.model}, 100 ml</p>
-                  <p className="mt-1 text-[14px] font-extrabold">249 lei</p>
+                  <p className="mt-1 text-[14px] font-extrabold">249 {cur}</p>
                   <p className="text-[11.5px] text-[var(--cc-ink-mute)]">{P.merchant}</p>
                 </div>
               </div>
-              <p className="border-t border-[var(--cc-line)] px-3 py-2 text-[12px] font-bold text-[var(--cc-navy)] flex items-center justify-between">Vezi în magazin <ChevronRight className="w-4 h-4" aria-hidden="true" /></p>
+              <p className="border-t border-[var(--cc-line)] px-3 py-2 text-[12px] font-bold text-[var(--cc-navy)] flex items-center justify-between">{t.view} <ChevronRight className="w-4 h-4" aria-hidden="true" /></p>
             </div>
           </div>
         </div>
         <div className="mt-auto flex items-center gap-2 rounded-full border border-[var(--cc-line)] px-3.5 py-2 text-[12px] text-[var(--cc-ink-mute)]" aria-hidden="true">
-          <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} /><span className="flex-1">Întreabă orice</span><Send className="w-3.5 h-3.5" strokeWidth={1.75} />
+          <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} /><span className="flex-1">{t.ask}</span><Send className="w-3.5 h-3.5" strokeWidth={1.75} />
         </div>
       </div>
     </Screen>
@@ -140,13 +162,14 @@ function AiCard() {
 }
 
 export function Problem() {
+  const { problem, note } = useT(COPY);
   return (
     <section className="cc-section cc-cream" aria-labelledby="cc-problem">
       <div className="cc-wrap">
         <div className="cc-reveal max-w-3xl mb-12">
-          <p className="cc-kicker mb-4">{PROBLEM.kicker}</p>
-          <h2 id="cc-problem" className="cc-h2 mb-5">{PROBLEM.title}</h2>
-          <p className="cc-lead">{PROBLEM.body}</p>
+          <p className="cc-kicker mb-4">{problem.kicker}</p>
+          <h2 id="cc-problem" className="cc-h2 mb-5">{problem.title}</h2>
+          <p className="cc-lead">{problem.body}</p>
         </div>
         <div className="grid md:grid-cols-3 gap-6 items-stretch">
           <ShoppingCard />
@@ -155,7 +178,7 @@ export function Problem() {
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <DemoBadge />
-          <p className="text-xs text-[var(--cc-ink-mute)]">Produs, magazin și prețuri fictive. Ecranele reproduc tipul de afișare din fiecare canal, nu capturi reale; numele platformelor sunt folosite doar ca referință și nu sugerează un parteneriat.</p>
+          <p className="text-xs text-[var(--cc-ink-mute)]">{note}</p>
         </div>
       </div>
     </section>

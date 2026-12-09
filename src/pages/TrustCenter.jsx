@@ -13,28 +13,21 @@ const COMPLIANCE = [
     icon: '🛡',
   },
   {
-    badge: 'GDPR',
-    title: 'EU Data Residency',
-    desc: 'All EU client data processed and stored exclusively in Frankfurt, DE. DPA agreements available. Right to erasure enforced at infrastructure level.',
-    status: 'EU Residency Guaranteed',
+    badge: 'Privacy',
+    title: 'Data Protection',
+    desc: 'How we process personal data and how you can exercise your rights is described in our privacy policy (/privacy) and on our GDPR page (/gdpr). A DPA is available on request.',
+    status: 'Details in our privacy policy',
     icon: '🇪🇺',
-  },
-  {
-    badge: 'EU AI Act',
-    title: 'Article 52 Compliant',
-    desc: 'Transparency obligations met for all AI-generated outputs. Human oversight mechanisms active. Risk classification documented for each AI system.',
-    status: 'Article 52 Compliant',
-    icon: '⚖',
   },
 ]
 
 const ISOLATION = [
-  { icon: '⬡', title: 'Private Data Environments', desc: 'Dedicated, isolated environment per Enterprise client — zero cross-tenant data access, guaranteed.' },
+  { icon: '⬡', title: 'Private Data Environments', desc: 'Dedicated, isolated environment per Enterprise client.' },
   { icon: '🔑', title: 'Customer-Managed Keys', desc: 'Bring your own KMS (AWS KMS, GCP CMEK, Azure Key Vault). We never hold your encryption keys.' },
   { icon: '🌐', title: 'VPC-Isolated Deployment', desc: 'Optional private network deployment with no public internet egress for data processing pipelines.' },
   { icon: '📋', title: 'Full Audit Trail', desc: 'Immutable, cryptographically signed logs of all data access, modifications, and AI sync events.' },
   { icon: '🚫', title: 'No LLM Training', desc: 'Your proprietary data is never used to train public or shared AI models. Zero-retention policy enforced.' },
-  { icon: '⚡', title: 'Sub-100ms Latency', desc: 'Private, dedicated resources eliminate shared-resource contention. P99 latency guaranteed under SLA.' },
+  { icon: '⚡', title: 'Dedicated Resources', desc: 'Private, dedicated resources avoid shared-resource contention. Performance targets are defined by contract.' },
 ]
 
 const STACK = [
@@ -49,7 +42,7 @@ const STACK = [
 const FAQS = [
   {
     q: 'Where is my data stored?',
-    a: 'EU clients: Frankfurt, Germany. US clients: Virginia, USA. Data never leaves the designated region without explicit client authorization.',
+    a: 'Details on how and where data is processed, including the subprocessors we use, are in our privacy policy (/privacy) and on our GDPR page (/gdpr).',
   },
   {
     q: 'Is my business data used to train AI models?',
@@ -61,7 +54,7 @@ const FAQS = [
   },
   {
     q: 'What happens to my data if I cancel?',
-    a: 'Upon account termination, all data is purged from active systems within 24 hours and from all backups within 30 days. A cryptographic deletion certificate is issued upon request.',
+    a: 'Upon account termination, data is deleted according to the retention periods described in our privacy policy (/privacy).',
   },
 ]
 
@@ -83,8 +76,8 @@ export default function TrustCenter() {
   return (
     <>
       <SEO
-        title="Trust Center — Security & Compliance | CatyAI"
-        description="Enterprise-grade security is not an add-on. GDPR, EU AI Act Article 52, and security practices aligned with industry standards — CatyAI's security and compliance overview."
+        title="Trust Center — Security & Privacy | CatyAI"
+        description="Enterprise-grade security is not an add-on. Security practices aligned with industry standards — CatyAI's security and data protection overview."
         canonical="https://catyai.io/trust-center"
       />
       <style>{`
@@ -467,7 +460,7 @@ export default function TrustCenter() {
         {/* Hero */}
         <section className="tc-hero">
           <div className="tc-hero-inner">
-            <div className="tc-badge">🔒 Security &amp; Compliance</div>
+            <div className="tc-badge">🔒 Security &amp; Privacy</div>
             <h1 className="tc-hero-title">
               Engineered for<br />
               <span>Absolute Trust.</span>
@@ -488,8 +481,8 @@ export default function TrustCenter() {
         {/* Compliance */}
         <section className="tc-section-alt">
           <div className="tc-container">
-            <div className="tc-section-label">Compliance</div>
-            <h2 className="tc-section-title">Compliance by Design</h2>
+            <div className="tc-section-label">Security</div>
+            <h2 className="tc-section-title">Security &amp; Privacy by Design</h2>
             <p className="tc-section-sub">
               Security and privacy are built into the platform from day one, with continuous monitoring.
             </p>
@@ -515,7 +508,7 @@ export default function TrustCenter() {
             <div className="tc-section-label">Data Protection</div>
             <h2 className="tc-section-title">Absolute Data Isolation</h2>
             <p className="tc-section-sub">
-              Your proprietary business data is never shared, never pooled, and never used to train public LLMs. Zero leakage is an architectural guarantee — not a policy.
+              Your proprietary business data is never shared, never pooled, and never used to train public LLMs.
             </p>
             <div className="tc-isolation-grid">
               {ISOLATION.map((item) => (

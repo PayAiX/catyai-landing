@@ -21,9 +21,9 @@ const translations = {
     problemTitle: 'Your Customers Message You.',
     problemHighlight: 'Nobody Answers.',
     problemStats: [
-      { value: '40%', label: 'of customers message after hours' },
-      { value: '67%', label: 'switch to competitor if no reply in 1h' },
-      { value: '€1,500', label: 'monthly cost of a human receptionist' }
+      { value: 'After hours', label: 'many customers write when you are closed' },
+      { value: 'No reply', label: 'often means the customer asks a competitor' },
+      { value: 'Staffing', label: 'a full-time receptionist is a significant monthly cost' }
     ],
     problemSolution: 'CatyAI responds instantly, 24/7, for €0.',
 
@@ -112,7 +112,7 @@ const translations = {
       { q: 'Will customers know it\'s AI?', a: 'Only if you want them to. Caty responds as your business, with your name and style.' },
       { q: 'What if Caty can\'t answer?', a: 'It forwards the conversation to you with full context. You take over seamlessly anytime.' },
       { q: 'Can I use it on multiple devices?', a: 'Yes. Caty works alongside your phone. You can see and respond to any conversation.' },
-      { q: 'Is my data safe?', a: 'GDPR compliant. AWS Ireland servers. End-to-end encryption. You own your data.' }
+      { q: 'Is my data safe?', a: 'We process your data with respect for your rights — details in our privacy policy (/privacy) and on our GDPR page (/gdpr). You own your data.' }
     ],
 
     ctaTitle: 'Ready to Never Miss a Customer Again?',
@@ -143,9 +143,9 @@ const translations = {
     problemTitle: 'Clienții îți scriu pe WhatsApp.',
     problemHighlight: 'Nimeni nu răspunde.',
     problemStats: [
-      { value: '40%', label: 'din clienți scriu după program' },
-      { value: '67%', label: 'aleg competitorul dacă nu primesc răspuns în 1h' },
-      { value: '€1.500', label: 'costul lunar al unei recepționere' }
+      { value: 'După program', label: 'mulți clienți scriu când ești închis' },
+      { value: 'Fără răspuns', label: 'de multe ori clientul întreabă la concurență' },
+      { value: 'Personal', label: 'o recepționeră full-time este un cost lunar important' }
     ],
     problemSolution: 'CatyAI răspunde instant, 24/7, pentru €0.',
 
@@ -234,7 +234,7 @@ const translations = {
       { q: 'Vor ști clienții că e AI?', a: 'Doar dacă vrei tu. Caty răspunde ca afacerea ta, cu numele și stilul tău.' },
       { q: 'Ce se întâmplă dacă Caty nu poate răspunde?', a: 'Îți redirecționează conversația cu tot contextul. Preiei tu oricând, fără întrerupere.' },
       { q: 'Pot să-l folosesc pe mai multe dispozitive?', a: 'Da. Caty funcționează în paralel cu telefonul tău. Poți vedea și răspunde la orice conversație.' },
-      { q: 'Datele mele sunt în siguranță?', a: 'Conform GDPR. Servere AWS Irlanda. Criptare end-to-end. Datele tale rămân ale tale.' }
+      { q: 'Datele mele sunt în siguranță?', a: 'Prelucrăm datele cu respectarea drepturilor tale; detalii în politica de confidențialitate (/privacy) și pe pagina GDPR (/gdpr). Datele tale rămân ale tale.' }
     ],
 
     ctaTitle: 'Gata să Nu Mai Pierzi Niciun Client?',
@@ -265,9 +265,9 @@ const translations = {
     problemTitle: 'Tus Clientes Te Escriben.',
     problemHighlight: 'Nadie Responde.',
     problemStats: [
-      { value: '40%', label: 'de clientes escriben fuera de horario' },
-      { value: '67%', label: 'cambian a la competencia si no hay respuesta en 1h' },
-      { value: '€1.500', label: 'costo mensual de una recepcionista' }
+      { value: 'Fuera de horario', label: 'muchos clientes escriben cuando estás cerrado' },
+      { value: 'Sin respuesta', label: 'a menudo el cliente pregunta a la competencia' },
+      { value: 'Personal', label: 'una recepcionista a tiempo completo es un coste mensual importante' }
     ],
     problemSolution: 'CatyAI responde al instante, 24/7, por €0.',
 
@@ -356,7 +356,7 @@ const translations = {
       { q: '¿Sabrán los clientes que es IA?', a: 'Solo si tú quieres. Caty responde como tu negocio, con tu nombre y estilo.' },
       { q: '¿Qué pasa si Caty no puede responder?', a: 'Te reenvía la conversación con todo el contexto. Tú tomas el control en cualquier momento.' },
       { q: '¿Puedo usarlo en múltiples dispositivos?', a: 'Sí. Caty funciona junto con tu teléfono. Puedes ver y responder cualquier conversación.' },
-      { q: '¿Mis datos están seguros?', a: 'Cumplimiento GDPR. Servidores AWS Irlanda. Cifrado de extremo a extremo. Tú eres dueño de tus datos.' }
+      { q: '¿Mis datos están seguros?', a: 'Tratamos tus datos respetando tus derechos; detalles en nuestra política de privacidad (/privacy) y en nuestra página RGPD (/gdpr). Tú eres dueño de tus datos.' }
     ],
 
     ctaTitle: '¿Listo Para No Perder Más Clientes?',
@@ -387,9 +387,9 @@ const translations = {
     problemTitle: 'Seus Clientes Te Enviam Mensagem.',
     problemHighlight: 'Ninguém Responde.',
     problemStats: [
-      { value: '40%', label: 'dos clientes escrevem fora do horário' },
-      { value: '67%', label: 'mudam para o concorrente se não houver resposta em 1h' },
-      { value: '€1.500', label: 'custo mensal de uma recepcionista' }
+      { value: 'Fora do horário', label: 'muitos clientes escrevem quando você está fechado' },
+      { value: 'Sem resposta', label: 'muitas vezes o cliente pergunta ao concorrente' },
+      { value: 'Pessoal', label: 'uma recepcionista em tempo integral é um custo mensal importante' }
     ],
     problemSolution: 'CatyAI responde instantaneamente, 24/7, por €0.',
 
@@ -478,7 +478,7 @@ const translations = {
       { q: 'Os clientes vão saber que é IA?', a: 'Só se você quiser. Caty responde como seu negócio, com seu nome e estilo.' },
       { q: 'O que acontece se Caty não puder responder?', a: 'Encaminha a conversa para você com todo o contexto. Você assume a qualquer momento.' },
       { q: 'Posso usar em múltiplos dispositivos?', a: 'Sim. Caty funciona junto com seu celular. Você pode ver e responder qualquer conversa.' },
-      { q: 'Meus dados estão seguros?', a: 'Conformidade GDPR. Servidores AWS Irlanda. Criptografia ponta a ponta. Você é dono dos seus dados.' }
+      { q: 'Meus dados estão seguros?', a: 'Tratamos seus dados respeitando seus direitos; detalhes na nossa política de privacidade (/privacy) e na nossa página RGPD (/gdpr). Você é dono dos seus dados.' }
     ],
 
     ctaTitle: 'Pronto Para Não Perder Mais Clientes?',
@@ -509,9 +509,9 @@ const translations = {
     problemTitle: 'Vos Clients Vous Écrivent.',
     problemHighlight: 'Personne Ne Répond.',
     problemStats: [
-      { value: '40%', label: 'des clients écrivent en dehors des heures' },
-      { value: '67%', label: 'changent de concurrent sans réponse en 1h' },
-      { value: '€1.500', label: 'coût mensuel d\'une réceptionniste' }
+      { value: 'Hors horaires', label: 'beaucoup de clients écrivent quand vous êtes fermé' },
+      { value: 'Sans réponse', label: 'le client se tourne souvent vers un concurrent' },
+      { value: 'Personnel', label: 'une réceptionniste à temps plein représente un coût mensuel important' }
     ],
     problemSolution: 'CatyAI répond instantanément, 24/7, pour €0.',
 
@@ -600,7 +600,7 @@ const translations = {
       { q: 'Les clients sauront-ils que c\'est une IA ?', a: 'Seulement si vous le souhaitez. Caty répond comme votre entreprise, avec votre nom et votre style.' },
       { q: 'Que se passe-t-il si Caty ne peut pas répondre ?', a: 'Elle vous transfère la conversation avec tout le contexte. Vous reprenez la main à tout moment.' },
       { q: 'Puis-je l\'utiliser sur plusieurs appareils ?', a: 'Oui. Caty fonctionne en parallèle avec votre téléphone. Vous pouvez voir et répondre à n\'importe quelle conversation.' },
-      { q: 'Mes données sont-elles sécurisées ?', a: 'Conforme RGPD. Serveurs AWS Irlande. Chiffrement de bout en bout. Vos données vous appartiennent.' }
+      { q: 'Mes données sont-elles sécurisées ?', a: 'Nous traitons vos données dans le respect de vos droits ; détails dans notre politique de confidentialité (/privacy) et sur notre page RGPD (/gdpr). Vos données vous appartiennent.' }
     ],
 
     ctaTitle: 'Prêt à Ne Plus Perdre de Clients ?',

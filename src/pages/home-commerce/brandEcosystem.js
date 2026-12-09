@@ -82,3 +82,40 @@ export const HERO_STRIP = {
     ],
   },
 };
+
+// ── English (i18n, 9.12.2026): doar textele; logo-urile, dimensiunile și statutul rămân aceleași. ──
+// `status` rămâne cheia în română (culoarea punctului); eticheta afișată e `statusLabel`.
+const GROUP_EN = {
+  certified: { title: 'Google program', note: 'Distribution in Google Shopping through the Comparison Shopping Service program' },
+  used: { title: 'Platforms and technologies used', note: 'Operational integrations and AI models used by the platform' },
+  next: { title: 'Integrations in development', note: 'Confirmed technical status' },
+};
+const STATUS_EN = { 'Certificare Google': 'Google certification', Planificat: 'Planned', Partener: 'Partner' };
+const SCOPE_EN = {
+  Meta: 'Facebook and Instagram, through the CatyAI Meta app',
+  'ChatGPT Ads': 'Campaign reporting (read-only)',
+};
+
+export const ECOSYSTEM_EN = ECOSYSTEM.map((g) => ({
+  ...g,
+  ...GROUP_EN[g.id],
+  items: g.items.map((item) => ({
+    ...item,
+    ...(item.status ? { statusLabel: STATUS_EN[item.status] ?? item.status } : {}),
+    ...(SCOPE_EN[item.name] ? { scope: SCOPE_EN[item.name] } : {}),
+  })),
+}));
+
+const STRIP_TEXT_EN = {
+  'Google CSS Partner': { badge: 'Google CSS program', text: 'Our clients’ products reach Google Shopping through the Comparison Shopping Service program.' },
+  Anthropic: { badge: 'Technology used', text: 'Claude models power the platform’s analyses and commercial assistants.' },
+  OpenAI: { badge: 'Technology used', text: 'OpenAI models are used in the CatyAI platform.' },
+};
+
+export const HERO_STRIP_EN = {
+  partners: {
+    title: 'Google program and AI technologies used',
+    items: HERO_STRIP.partners.items.map((item) => ({ ...item, ...STRIP_TEXT_EN[item.name] })),
+  },
+  platforms: { ...HERO_STRIP.platforms, title: 'Platforms and technologies used' },
+};

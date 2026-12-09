@@ -24,7 +24,7 @@ const NAV_ITEMS = [
   {
     label: 'Solutions',
     items: [
-      { label: 'Healthcare', desc: 'GDPR-compliant AI for clinics', href: '/healthcare', icon: 'heart-pulse' },
+      { label: 'Healthcare', desc: 'AI for clinics', href: '/healthcare', icon: 'heart-pulse' },
       { label: 'Enterprise', desc: 'Enterprise-grade deployments', href: '/enterprise', icon: 'building-2' },
       { label: 'E-commerce', desc: 'AI-powered storefront', href: '/ecommerce', icon: 'shopping-bag' },
     ],
@@ -33,7 +33,7 @@ const NAV_ITEMS = [
     label: 'Partners',
     items: [
       { label: 'White-Label Program', desc: 'Deploy CatyAI under your brand', href: '/white-label', icon: 'layers' },
-      { label: 'Agency Network', desc: 'Certified reseller tiers', href: '/agency-network', icon: 'network' },
+      { label: 'Agency Network', desc: 'Authorized reseller tiers', href: '/agency-network', icon: 'network' },
       { label: 'Technology Partners', desc: 'API & integration ecosystem', href: '/technology-partners', icon: 'plug' },
     ],
   },
@@ -41,7 +41,7 @@ const NAV_ITEMS = [
     label: 'Company',
     items: [
       { label: 'About', desc: 'PayAi-X FZE · Dubai, UAE', href: '/company', icon: 'info' },
-      { label: 'Trust Center', desc: 'Security, SLA & compliance docs', href: '/trust-center', icon: 'lock' },
+      { label: 'Trust Center', desc: 'Security & privacy overview', href: '/trust-center', icon: 'lock' },
       { label: 'Investor Relations', desc: 'C-Corp structure & deck', href: '/investor-relations', icon: 'bar-chart-2' },
       { label: 'Legal', desc: 'Terms, privacy & licensing', href: '/licensing', icon: 'file-text' },
     ],

@@ -40,7 +40,7 @@ const featuredArticles = [
     logo: 'AI',
     color: '#8b5cf6',
     subject: 'PayAi-X FZE Launches CatyAI v3.0, Offering Cryptographically Verifiable AI Data Infrastructure for Enterprise Governance.',
-    impact: 'Recunoaștere internațională a arhitecturii Zero-Trust și a alinierii la EU AI Act.',
+    impact: 'Acoperire internațională a lansării CatyAI v3.0.',
     href: 'https://aithority.com/natural-language/chatgpt/payai-x-fze-launches-catyai-v3-0-offering-cryptographically-verifiable-ai-data-infrastructure-for-enterprise-governance/',
     cta: 'Citește pe AIthority.com',
   },

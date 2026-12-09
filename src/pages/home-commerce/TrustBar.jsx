@@ -1,5 +1,11 @@
 import { BadgeCheck, Cpu } from 'lucide-react';
-import { HERO_STRIP } from './brandEcosystem';
+import { HERO_STRIP, HERO_STRIP_EN } from './brandEcosystem';
+import { useT } from '../../i18n';
+
+const COPY = {
+  ro: { strip: HERO_STRIP, note: 'Mărcile și logo-urile aparțin proprietarilor lor. Tehnologiile și platformele menționate sunt utilizate de CatyAI; utilizarea lor nu implică un parteneriat oficial.' },
+  en: { strip: HERO_STRIP_EN, note: 'Trademarks and logos belong to their respective owners. The technologies and platforms listed are used by CatyAI; their use does not imply an official partnership.' },
+};
 
 // Trust Bar imediat după HERO (mandat SIGNATURE HERO REDESIGN, 9.12.2026), pe alb.
 // 01 = parteneriate și certificări (carduri, logo oficial, descriere); 02 = platforme utilizate (bandă).
@@ -20,7 +26,8 @@ function Index({ n }) {
 }
 
 export default function TrustBar() {
-  const { partners, platforms } = HERO_STRIP;
+  const c = useT(COPY);
+  const { partners, platforms } = c.strip;
   return (
     <section aria-labelledby="trust-partners" className="bg-white py-16 md:py-20 border-b border-[#E2E8F0]">
       <div className="mx-auto max-w-[1440px] px-5 md:px-8">
@@ -46,7 +53,7 @@ export default function TrustBar() {
             {platforms.items.map((item) => <li key={item.name} className="flex items-center"><Logo item={item} /></li>)}
           </ul>
         </div>
-        <p className="mt-6 text-[12px] text-[#94A3B8]">Mărcile și logo-urile aparțin proprietarilor lor. Tehnologiile și platformele menționate sunt utilizate de CatyAI; utilizarea lor nu implică un parteneriat oficial.</p>
+        <p className="mt-6 text-[12px] text-[#94A3B8]">{c.note}</p>
       </div>
     </section>
   );

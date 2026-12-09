@@ -388,7 +388,7 @@ export default function PlatformPage() {
                 <li>Native connectors for Shopify, HubSpot, Salesforce, and Google Business</li>
                 <li>Zapier & Make automations for no-code workflows</li>
                 <li>Custom enterprise integrations on request</li>
-                <li>SLA-backed uptime with 99.9% API availability guarantee</li>
+                <li>SLA defined by contract for enterprise plans</li>
               </ul>
             </div>
             <div className="plat-code-block">
@@ -418,8 +418,7 @@ export default function PlatformPage() {
           </p>
           <div className="plat-fraud-grid">
             {[
-              { num: '99.3%', label: 'Fraud detection accuracy' },
-              { num: '<120ms', label: 'Average threat response time' },
+              { num: 'Real-time', label: 'Threat detection' },
                             { num: '24/7', label: 'Always-on threat intelligence' },
             ].map((s) => (
               <div key={s.label} className="plat-fraud-stat">

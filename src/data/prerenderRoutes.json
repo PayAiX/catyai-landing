@@ -7,6 +7,13 @@
     "lastmod": "2026-12-09"
   },
   {
+    "path": "/en",
+    "name": "Homepage EN",
+    "title": "CatyAI Commerce — an accurate catalog in Google Shopping, marketplaces and AI",
+    "description": "For online stores with hundreds or thousands of products. We bring order to product information, fix what limits visibility and show which products deserve more promotion, with CatyAI Commercial Intelligence OS.",
+    "lastmod": "2026-12-09"
+  },
+  {
     "path": "/blog",
     "name": "Blog",
     "title": "Blog CatyAI · Comerț agentic, GEO și e-commerce",
@@ -52,7 +59,7 @@
     "path": "/blog/best-customer-service-ai-romania-2026",
     "name": "Blog: Best Customer Service AI România 2026",
     "title": "Best Customer Service AI în România 2026 — Ghid Complet — CatyAI Blog",
-    "description": "Comparație completă a celor mai bune soluții AI pentru customer service în România. CatyAI: protecție anti-fraudă inclusă, 14 limbi, și cost de 18x mai mic decât un angajat.",
+    "description": "Comparație completă a celor mai bune soluții AI pentru customer service în România. CatyAI: protecție anti-fraudă inclusă, 14 limbi și cost lunar fix.",
     "lastmod": "2026-12-09"
   },
   {
@@ -506,7 +513,7 @@
     "path": "/blog/asistent-ai-clinici-medicale",
     "name": "Blog: Asistent AI clinici medicale",
     "title": "Asistent AI pentru clinici medicale — programări automate — CatyAI Blog",
-    "description": "Asistent AI pentru clinici medicale: programări automate, triaj inițial, răspunsuri pacienți. Conform GDPR, integrare calendar. Gratuit."
+    "description": "Asistent AI pentru clinici medicale: programări automate, triaj inițial, răspunsuri pacienți. Integrare calendar. Gratuit."
   },
   {
     "path": "/blog/chatbot-restaurant",
@@ -554,6 +561,13 @@
     "name": "Prețuri CatyAI",
     "title": "Prețuri CatyAI Commerce · De la 550 €/lună · grila 14.10.2026",
     "description": "Patru planuri după mărimea catalogului, setup o singură dată între 1.100 € și 6.500 €, comision de 5% din vânzările aduse. Prețuri fără TVA. Enterprise peste 50.000 de produse.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/en/pricing",
+    "name": "Pricing EN",
+    "title": "CatyAI Pricing | Commercial Intelligence OS plans",
+    "description": "Plans and commercial terms for CatyAI Commercial Intelligence OS.",
     "lastmod": "2026-12-09"
   },
   {
@@ -616,14 +630,14 @@
     "path": "/white-label",
     "name": "White-Label Program — CatyAI",
     "title": "CatyAI White-Label — Deploy AI sub Brandul Tău | Revenue Share 35%",
-    "description": "Lansează un produs AI complet sub brandul tău în 72h. Revenue share 35%, SLA garantat, onboarding dedicat. Program White-Label CatyAI.",
+    "description": "Lansează un produs AI complet sub brandul tău în 72h. Revenue share 35%, SLA stabilit prin contract, onboarding dedicat. Program White-Label CatyAI.",
     "lastmod": "2026-12-09"
   },
   {
     "path": "/agency-network",
     "name": "Agency Network — CatyAI Reseller Tiers",
     "title": "CatyAI Agency Network — Program Reseller Silver/Gold/Platinum | Comision 30%",
-    "description": "Devino reseller certificat CatyAI. 3 niveluri: Silver 20%, Gold 25%, Platinum 30% comision. Certificare în 3 pași, suport dedicat.",
+    "description": "Devino partener autorizat CatyAI. 3 niveluri: Silver 20%, Gold 25%, Platinum 30% comision. Program de pregătire în 3 pași, suport dedicat.",
     "lastmod": "2026-12-09"
   },
   {
@@ -698,7 +712,7 @@
     "path": "/company",
     "name": "Company",
     "title": "Company — Engineered for Absolute Trust | CatyAI",
-    "description": "Built by PayAi-X FZE in Dubai, CatyAI is the enterprise AI infrastructure engineered for absolute trust. GDPR-ready, with security practices aligned with industry standards.",
+    "description": "Built by PayAi-X FZE in Dubai, CatyAI is the enterprise AI infrastructure built for trust, with security practices aligned with industry standards. Privacy details in our privacy policy.",
     "lastmod": "2026-12-09"
   },
   {
@@ -718,8 +732,8 @@
   {
     "path": "/healthcare",
     "name": "Healthcare",
-    "title": "Healthcare AI — GDPR-Compliant Neural Infrastructure | CatyAI",
-    "description": "Deploy GDPR-compliant Neural Infrastructure for healthcare. Automate patient scheduling with our Zero-Hallucination SLA and absolute data isolation.",
+    "title": "Healthcare AI — Patient Scheduling Automation | CatyAI",
+    "description": "AI infrastructure for healthcare. Automate patient scheduling with answers grounded in your clinic's own data. Privacy details in our privacy policy.",
     "lastmod": "2026-12-09"
   },
   {
@@ -747,7 +761,7 @@
     "path": "/solutions",
     "name": "Solutions",
     "title": "Solutions — Built for Your Industry | CatyAI",
-    "description": "AI infrastructure tailored for Healthcare, Enterprise SaaS, and E-commerce. GDPR-compliant, with security practices aligned with industry standards, and built for scale.",
+    "description": "AI infrastructure tailored for Healthcare, Enterprise SaaS, and E-commerce, with security practices aligned with industry standards, and built for scale.",
     "lastmod": "2026-12-09"
   },
   {
@@ -875,10 +889,24 @@
     "lastmod": "2026-12-09"
   },
   {
+    "path": "/en/commercial-intelligence-os",
+    "name": "Commercial Intelligence OS EN",
+    "title": "CatyAI Commercial Intelligence OS | Commercial decisions based on profit",
+    "description": "One commercial view across catalog, traffic, prices and profit, so you know which products to promote, fix or stop.",
+    "lastmod": "2026-12-09"
+  },
+  {
     "path": "/profit-intelligence",
     "name": "Profit Intelligence",
     "title": "CatyAI Profit Intelligence | AI pentru profit în e-commerce",
     "description": "Analizează profitul comenzilor, costurile produselor și performanța publicității cu CatyAI Commercial Intelligence OS.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/en/profit-intelligence",
+    "name": "Profit Intelligence EN",
+    "title": "CatyAI Profit Intelligence | See what actually makes you money",
+    "description": "Understand which products, categories and campaigns bring real profit, not just revenue.",
     "lastmod": "2026-12-09"
   },
   {
@@ -889,10 +917,24 @@
     "lastmod": "2026-12-09"
   },
   {
+    "path": "/en/catalog-intelligence",
+    "name": "Catalog Intelligence EN",
+    "title": "CatyAI Catalog Intelligence | Turn your catalog into a commercial advantage",
+    "description": "Products that are better understood, easier to discover and ready for commercial distribution.",
+    "lastmod": "2026-12-09"
+  },
+  {
     "path": "/traffic-intelligence",
     "name": "Traffic Intelligence",
     "title": "CatyAI Traffic Intelligence | Cererea există. Identifică oportunitățile care contează",
     "description": "Mai puțin trafic inutil, mai multe oportunități comerciale relevante. CatyAI îți arată unde există cerere reală pentru produsele tale.",
+    "lastmod": "2026-12-09"
+  },
+  {
+    "path": "/en/traffic-intelligence",
+    "name": "Traffic Intelligence EN",
+    "title": "CatyAI Traffic Intelligence | The demand is there. Find the opportunities that matter",
+    "description": "Less wasted traffic, more relevant commercial opportunities. CatyAI shows you where there is real demand for your products.",
     "lastmod": "2026-12-09"
   }
 ]

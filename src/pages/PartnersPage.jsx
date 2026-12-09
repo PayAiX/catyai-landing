@@ -27,7 +27,7 @@ const PARTNER_TIERS = [
       'Custom domain & branding',
       'Full white-label client dashboard',
       'Dedicated onboarding engineer',
-      'Priority SLA support',
+      'Priority support, SLA defined by contract',
     ],
     highlighted: true,
   },
@@ -35,7 +35,7 @@ const PARTNER_TIERS = [
     name: 'Technology Partner',
     icon: '🔌',
     margin: 'Custom',
-    desc: 'Build native integrations into CatyAI\'s API and list your product in our marketplace. Reach 3,000+ active CatyAI businesses.',
+    desc: 'Build native integrations into CatyAI\'s API and list your product in our marketplace. Reach businesses using CatyAI.',
     features: [
       'API sandbox & developer docs',
       'Marketplace listing & promotion',
@@ -401,8 +401,8 @@ export default function PartnersPage() {
               </p>
               <div className="par-revenue-grid">
                 <div className="par-revenue-card">
-                  <div className="par-revenue-num">3,000+</div>
-                  <div className="par-revenue-label">Active businesses on platform</div>
+                  <div className="par-revenue-num">1</div>
+                  <div className="par-revenue-label">Dashboard for all your clients</div>
                 </div>
                 <div className="par-revenue-card">
                   <div className="par-revenue-num">35%</div>
@@ -414,7 +414,7 @@ export default function PartnersPage() {
                 </div>
                 <div className="par-revenue-card">
                   <div className="par-revenue-num">24/7</div>
-                  <div className="par-revenue-label">Partner support SLA</div>
+                  <div className="par-revenue-label">Partner support</div>
                 </div>
               </div>
             </div>

@@ -44,3 +44,15 @@ export const GROUPS = [
     ],
   },
 ];
+
+// ── English (i18n, 9.12.2026): aceleași canale și statusuri, etichetele în engleză ──
+const STATUS_LABEL_EN = { active: 'Active integration', partial: 'Partial integration', planned: 'Planned' };
+export const STATUS_EN = Object.fromEntries(Object.entries(STATUS).map(([k, s]) => [k, { ...s, label: STATUS_LABEL_EN[k] }]));
+
+const GROUP_TITLE_EN = ['Advertising and distribution', 'eCommerce platforms', 'Marketplace Intelligence', 'Expansion roadmap'];
+const ITEM_NAME_EN = { 'Meta: Facebook și Instagram': 'Meta: Facebook and Instagram', 'ChatGPT Ads: raportare': 'ChatGPT Ads: reporting' };
+export const GROUPS_EN = GROUPS.map((g, i) => ({
+  ...g,
+  title: GROUP_TITLE_EN[i],
+  items: g.items.map((item) => ({ ...item, name: ITEM_NAME_EN[item.name] ?? item.name })),
+}));

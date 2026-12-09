@@ -3,12 +3,10 @@ import GlobalHeader from '../components/GlobalHeader'
 import FooterV9 from '../components/FooterV9'
 
 const METRICS = [
-  { label: 'AI Session Response Time', value: '< 300ms', desc: 'p95 latency across all AI integrations', icon: '⚡' },
-  { label: 'Anti-fraud Detection Accuracy', value: '99.2%', desc: 'Measured on live traffic', icon: '🛡️' },
-  { label: 'GEO Audit Completion', value: '< 4s', desc: 'Full 9-crawler GEO score in under 4 seconds', icon: '🔍' },
-  { label: 'llms.txt Serve Time', value: '< 50ms', desc: 'CDN-edge served, globally distributed', icon: '📄' },
-  { label: 'Schema.org Injection', value: '< 10ms', desc: 'Dynamic injection at request time', icon: '🏗️' },
-  { label: 'Uptime (30-day rolling)', value: '99.97%', desc: 'Across all API endpoints', icon: '📡' },
+  { label: 'AI Session Responses', value: 'Real-time', desc: 'Designed for live conversations across AI integrations', icon: '⚡' },
+  { label: 'GEO Audit', value: 'Fast', desc: 'A full GEO check across 9 AI crawlers', icon: '🔍' },
+  { label: 'llms.txt Delivery', value: 'Edge', desc: 'Served from a globally distributed CDN', icon: '📄' },
+  { label: 'Schema.org Injection', value: 'Dynamic', desc: 'Injected at request time', icon: '🏗️' },
 ]
 
 const CRAWLERS = [
@@ -28,7 +26,7 @@ export default function Benchmarks() {
     <>
       <SEO
         title="Benchmarks — CatyAI Performance Metrics"
-        description="CatyAI performance benchmarks: response times, detection accuracy, uptime, and AI crawler coverage across the full infrastructure stack."
+        description="CatyAI performance overview: real-time responses, edge delivery and AI crawler coverage across the platform."
         canonical="https://catyai.io/benchmarks"
       />
       <style>{`
@@ -160,13 +158,13 @@ export default function Benchmarks() {
           <div className="bench-badge">Performance Data</div>
           <h1 className="bench-hero-title">Infrastructure <span>Benchmarks</span></h1>
           <p className="bench-hero-sub">
-            Real performance numbers across CatyAI's full stack — measured on live production traffic.
+            How CatyAI is built to perform across the platform.
           </p>
         </section>
 
         <div className="bench-section">
           <h2 className="bench-section-title">Performance Metrics</h2>
-          <p className="bench-section-sub">30-day rolling averages, updated weekly.</p>
+          <p className="bench-section-sub">Design goals of the CatyAI platform.</p>
           <div className="bench-metrics">
             {METRICS.map((m) => (
               <div key={m.label} className="bench-metric">
@@ -201,7 +199,7 @@ export default function Benchmarks() {
         </div>
 
         <p className="bench-note">
-          Benchmarks are measured on production infrastructure. Individual results may vary by plan, region, and integration complexity.
+          Actual performance may vary by plan, region, and integration complexity.
         </p>
 
         <FooterV9 />

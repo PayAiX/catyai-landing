@@ -1,18 +1,39 @@
 import { Search, Lock, Store, Check, ArrowUpRight, Sparkles, BadgeCheck } from 'lucide-react';
-import { PRODUCTS, GRID, COMPARISON, CONVERSATION, SNAPSHOT_DATE } from './shopShowcase';
+import { PRODUCTS, GRID, COMPARISON, CONVERSATION, SNAPSHOT_DATE, localProduct } from './shopShowcase';
+import { useT, useLocale } from '../../i18n';
 
 // Scena vizuală a secțiunii CatyAI Shop: browser desktop cu vitrina, telefon cu căutare în limbaj
 // natural și card de comparație. Interfața e reconstruită pe site (nu captură), dar fiecare produs,
 // preț, stoc și magazin vine din catalogul real (vezi shopShowcase.js).
 
-const CHIPS = ['Parfumuri', 'Ceasuri & Bijuterii', 'Îmbrăcăminte', 'Electronice', 'Casă & Grădină', 'Beauty & Îngrijire', 'Sport'];
+// Textele interfeței pe limbă (i18n, 9.12.2026). Eticheta comparației și cererea vin din shopShowcase.js
+// (în română); pentru engleză sunt traduse aici. Titlurile din feedul magazinelor rămân neschimbate.
+const COPY = {
+  ro: {
+    chips: ['Parfumuri', 'Ceasuri & Bijuterii', 'Îmbrăcăminte', 'Electronice', 'Casă & Grădină', 'Beauty & Îngrijire', 'Sport'],
+    inStock: 'În stoc', outOfStock: 'Stoc epuizat', placeholder: 'Descrie ce cauți, ex: „ceva pentru durere de spate la birou”', search: 'Caută',
+    categories: 'Categorii', today: 'Din catalog, astăzi', asOf: 'Prețuri și stoc la', natural: 'Căutare în limbaj natural',
+    query: CONVERSATION.query, matches: (n) => `${n} produse potrivite · prețul și stocul de la magazin`,
+    compare: 'Comparație de oferte', label: COMPARISON.label, sameModel: (n) => `${n} magazine · același model`, best: 'Cel mai bun preț',
+    titlesNote: 'Titlurile sunt cele din feedul fiecărui magazin; potrivire pe model și culoare.', viewAt: 'Vezi oferta la',
+  },
+  en: {
+    chips: ['Fragrances', 'Watches & Jewellery', 'Clothing', 'Electronics', 'Home & Garden', 'Beauty & Care', 'Sport'],
+    inStock: 'In stock', outOfStock: 'Out of stock', placeholder: 'Describe what you need, e.g. “something for back pain at the office”', search: 'Search',
+    categories: 'Categories', today: 'From the catalog, today', asOf: 'Prices and stock as of', natural: 'Natural-language search',
+    query: 'Wireless noise-cancelling headphones for the office, under 1,200 RON', matches: (n) => `${n} matching products · price and stock from the store`,
+    compare: 'Offer comparison', label: 'Sony WH-1000XM5, silver', sameModel: (n) => `${n} stores · same model`, best: 'Best price',
+    titlesNote: 'Titles are taken from each store’s feed; matched on model and colour.', viewAt: 'View the offer at',
+  },
+};
 const EXT = { target: '_blank', rel: 'noopener noreferrer' };
 
 function Stock({ inStock, small }) {
+  const c = useT(COPY);
   return (
     <span className={`inline-flex items-center gap-1 whitespace-nowrap font-semibold ${small ? 'text-[11px]' : 'text-[12px]'} ${inStock ? 'text-[#157347]' : 'text-[#B45309]'}`}>
       <i className={`w-1.5 h-1.5 rounded-full ${inStock ? 'bg-[#22A06B]' : 'bg-[#F59E0B]'}`} aria-hidden="true" />
-      {inStock ? 'În stoc' : 'Stoc epuizat'}
+      {inStock ? c.inStock : c.outOfStock}
     </span>
   );
 }
@@ -44,6 +65,8 @@ function ProductCard({ p }) {
 }
 
 export function BrowserMock() {
+  const c = useT(COPY);
+  const locale = useLocale();
   return (
     <div className="min-w-0 rounded-[22px] bg-white shadow-[0_60px_120px_-50px_rgba(0,0,0,0.75)] ring-1 ring-black/5 overflow-hidden">
       <div className="flex items-center gap-3 px-4 py-3 bg-[#F1F4F8] border-b border-[#E2E8F0]">
@@ -57,19 +80,19 @@ export function BrowserMock() {
           <span className="hidden md:block text-[11px] font-bold uppercase tracking-[0.16em] text-[#94A3B8]">Shop</span>
           <div className="flex-1 min-w-0 flex items-center gap-2 rounded-full border-2 border-[#0B1930] pl-4 pr-1.5 py-1.5">
             <Search className="w-4 h-4 text-[#64748B] shrink-0" strokeWidth={2} aria-hidden="true" />
-            <span className="flex-1 truncate text-[13.5px] text-[#64748B]">Descrie ce cauți, ex: „ceva pentru durere de spate la birou”</span>
-            <span className="rounded-full bg-[#FF7900] px-4 py-1.5 text-[12.5px] font-bold text-white">Caută</span>
+            <span className="flex-1 truncate text-[13.5px] text-[#64748B]">{c.placeholder}</span>
+            <span className="rounded-full bg-[#FF7900] px-4 py-1.5 text-[12.5px] font-bold text-white">{c.search}</span>
           </div>
         </div>
-        <ul className="mt-4 flex gap-2 overflow-hidden" aria-label="Categorii">
-          {CHIPS.map((c, i) => <li key={c} className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-semibold ${i === 0 ? 'bg-[#0B1930] text-white' : 'bg-[#F1F4F8] text-[#334155]'}`}>{c}</li>)}
+        <ul className="mt-4 flex gap-2 overflow-hidden" aria-label={c.categories}>
+          {c.chips.map((c, i) => <li key={c} className={`shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-semibold ${i === 0 ? 'bg-[#0B1930] text-white' : 'bg-[#F1F4F8] text-[#334155]'}`}>{c}</li>)}
         </ul>
         <div className="mt-6 mb-4 flex items-end justify-between gap-4">
-          <p className="cc-display text-[20px] font-extrabold tracking-tight text-[#0B1930]">Din catalog, astăzi</p>
-          <p className="text-[12px] text-[#94A3B8]">Prețuri și stoc la {SNAPSHOT_DATE}</p>
+          <p className="cc-display text-[20px] font-extrabold tracking-tight text-[#0B1930]">{c.today}</p>
+          <p className="text-[12px] text-[#94A3B8]">{c.asOf} {SNAPSHOT_DATE}</p>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-          {GRID.map((k, i) => <div key={k} className={i > 3 ? 'hidden lg:block h-full' : 'h-full'}><ProductCard p={PRODUCTS[k]} /></div>)}
+          {GRID.map((k, i) => <div key={k} className={i > 3 ? 'hidden lg:block h-full' : 'h-full'}><ProductCard p={localProduct(PRODUCTS[k], locale)} /></div>)}
         </div>
       </div>
     </div>
@@ -77,17 +100,19 @@ export function BrowserMock() {
 }
 
 export function PhoneMock() {
+  const c = useT(COPY);
+  const locale = useLocale();
   return (
     <div className="w-[300px] max-w-full rounded-[44px] bg-[#0B1930] p-[10px] shadow-[0_50px_100px_-40px_rgba(0,0,0,0.85)] ring-1 ring-white/10">
       <div className="rounded-[36px] bg-white overflow-hidden">
         <div className="flex justify-center pt-2.5 pb-1"><i className="w-24 h-6 rounded-full bg-[#0B1930]" aria-hidden="true" /></div>
         <div className="px-4 pb-5">
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#FF7900]"><Sparkles className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />Căutare în limbaj natural</p>
-          <p className="mt-2.5 rounded-2xl rounded-tr-md bg-[#0B1930] px-3.5 py-2.5 text-[13px] leading-snug text-white">{CONVERSATION.query}</p>
-          <p className="mt-3 text-[11.5px] text-[#64748B]">3 produse potrivite · prețul și stocul de la magazin</p>
+          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#FF7900]"><Sparkles className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />{c.natural}</p>
+          <p className="mt-2.5 rounded-2xl rounded-tr-md bg-[#0B1930] px-3.5 py-2.5 text-[13px] leading-snug text-white">{c.query}</p>
+          <p className="mt-3 text-[11.5px] text-[#64748B]">{c.matches(CONVERSATION.results.length)}</p>
           <ul className="mt-2 space-y-2">
             {CONVERSATION.results.map((k) => {
-              const p = PRODUCTS[k];
+              const p = localProduct(PRODUCTS[k], locale);
               return (
                 <li key={k}>
                   <a href={p.url} {...EXT} className="flex gap-3 rounded-2xl border border-[#E8EDF3] p-2.5 hover:border-[#0B1930]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF7900]">
@@ -109,22 +134,24 @@ export function PhoneMock() {
 }
 
 export function ComparisonCard() {
-  const offers = COMPARISON.offers.map((k) => PRODUCTS[k]);
+  const c = useT(COPY);
+  const locale = useLocale();
+  const offers = COMPARISON.offers.map((k) => localProduct(PRODUCTS[k], locale));
   const lead = offers[0];
-  const pic = PRODUCTS[COMPARISON.image] || lead;
+  const pic = PRODUCTS[COMPARISON.image] ? localProduct(PRODUCTS[COMPARISON.image], locale) : lead;
   return (
     <div className="w-full max-w-[340px] rounded-[24px] bg-white p-5 shadow-[0_50px_100px_-40px_rgba(0,0,0,0.8)] ring-1 ring-black/5">
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#FF7900]">Comparație de oferte</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#FF7900]">{c.compare}</p>
       <div className="mt-3 flex items-center gap-3">
         <span className="grid place-items-center w-14 h-14 shrink-0 rounded-xl bg-[#F8FAFC] p-1.5"><ProductImage p={pic} className="w-full h-full" /></span>
-        <div className="min-w-0"><p className="text-[14.5px] font-bold leading-snug text-[#0B1930]">{COMPARISON.label}</p><p className="text-[12px] text-[#64748B]">{offers.length} magazine · același model</p></div>
+        <div className="min-w-0"><p className="text-[14.5px] font-bold leading-snug text-[#0B1930]">{c.label}</p><p className="text-[12px] text-[#64748B]">{c.sameModel(offers.length)}</p></div>
       </div>
       <ul className="mt-4 space-y-2">
         {offers.map((p, i) => (
           <li key={p.merchant}>
             <a href={p.url} {...EXT} title={p.title} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 border focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF7900] ${i === 0 ? 'border-[#22A06B]/40 bg-[#F0FBF5]' : 'border-[#E8EDF3] hover:border-[#0B1930]/25'}`}>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-1.5 text-[13px] font-bold text-[#0B1930]">{p.merchant}{i === 0 && <span className="inline-flex items-center gap-1 rounded-full bg-[#157347] px-2 py-0.5 text-[10px] font-bold text-white"><BadgeCheck className="w-3 h-3" strokeWidth={2.25} aria-hidden="true" />Cel mai bun preț</span>}</span>
+                <span className="flex items-center gap-1.5 text-[13px] font-bold text-[#0B1930]">{p.merchant}{i === 0 && <span className="inline-flex items-center gap-1 rounded-full bg-[#157347] px-2 py-0.5 text-[10px] font-bold text-white"><BadgeCheck className="w-3 h-3" strokeWidth={2.25} aria-hidden="true" />{c.best}</span>}</span>
                 <span className="block truncate text-[11px] text-[#64748B]">{p.title}</span>
               </span>
               <span className="text-right shrink-0"><span className="block text-[14px] font-extrabold text-[#0B1930]">{p.price}</span><Stock inStock={p.inStock} small /></span>
@@ -132,8 +159,8 @@ export function ComparisonCard() {
           </li>
         ))}
       </ul>
-      <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-snug text-[#64748B]"><Check className="w-3.5 h-3.5 shrink-0 mt-px text-[#157347]" strokeWidth={2.25} aria-hidden="true" />Titlurile sunt cele din feedul fiecărui magazin; potrivire pe model și culoare.</p>
-      <a href={lead.url} {...EXT} className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-[#0B1930] py-2.5 text-[13px] font-bold text-white hover:bg-[#13284a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7900]">Vezi oferta la {lead.merchant}<ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
+      <p className="mt-3 flex items-start gap-1.5 text-[11px] leading-snug text-[#64748B]"><Check className="w-3.5 h-3.5 shrink-0 mt-px text-[#157347]" strokeWidth={2.25} aria-hidden="true" />{c.titlesNote}</p>
+      <a href={lead.url} {...EXT} className="mt-4 flex items-center justify-center gap-1.5 rounded-xl bg-[#0B1930] py-2.5 text-[13px] font-bold text-white hover:bg-[#13284a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7900]">{c.viewAt} {lead.merchant}<ArrowUpRight className="w-4 h-4" aria-hidden="true" /></a>
     </div>
   );
 }

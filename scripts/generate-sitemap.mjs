@@ -45,7 +45,21 @@ function priorityFor(routePath) {
 // primesc xhtml:link hreflang (en, ro, x-default=en) ca să nu fie tratate
 // drept duplicate.
 const routePaths = new Set(routes.map((r) => r.path));
+// Site-ul comercial (9 dec 2026): româna e baza pe /<slug>, engleza pe /en/<slug>; x-default = ro.
+function commercialAlternates(routePath) {
+  const isEn = routePath === '/en' || routePath.startsWith('/en/');
+  const roPath = isEn ? routePath.slice(3) || '/' : routePath;
+  const enPath = roPath === '/' ? '/en' : `/en${roPath}`;
+  if (!routePaths.has(enPath) || !routePaths.has(roPath)) return null;
+  return [
+    `    <xhtml:link rel="alternate" hreflang="ro" href="${SITE}${roPath}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${enPath}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${roPath}"/>`,
+  ].join('\n') + '\n';
+}
 function alternatesFor(routePath) {
+  const commercial = commercialAlternates(routePath);
+  if (commercial) return commercial;
   const isRo = routePath.startsWith('/ro/');
   const enPath = isRo ? routePath.slice(3) : routePath;
   const roPath = isRo ? routePath : `/ro${routePath}`;

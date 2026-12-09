@@ -50,7 +50,7 @@ const translations = {
     f2T: 'Verificare publică', f2P: 'Oricine poate verifica independent autenticitatea, fără autentificare.',
     f3T: 'Revocare în milisecunde', f3P: 'Cheie compromisă? O revoci instant, iar răspunsurile semnate cu ea devin invalide pe loc.',
     f4T: 'Blocare la manipulare', f4P: 'Prompt injection, date modificate, impersonare — sistemul refuză automat orice nu e semnat corect.',
-    f5T: 'EU AI Act ready', f5P: 'Trasabilitate și origine verificabilă a datelor — exact ce cer reglementările europene pentru AI comercial.',
+    f5T: 'Trasabilitate', f5P: 'Origine verificabilă a datelor pentru răspunsurile AI comerciale.',
     f6T: 'Audit trail complet', f6P: 'Fiecare citare, semnătură și verificare e înregistrată și auditabilă. Nu e nevoie să ne crezi — poți demonstra.',
     // terminal
     termTag: 'Dovada, nu promisiunea',
@@ -70,8 +70,8 @@ const translations = {
     faq3A: 'Semnătura nu se mai potrivește, iar sistemul blochează automat răspunsul. AI-ul nu poate cita date nesemnate sau alterate — le refuză înainte să ajungă la client.',
     faq4Q: 'Am nevoie de cunoștințe tehnice?',
     faq4A: 'Nu. Semnarea și verificarea sunt automate, parte din infrastructura CatyAI. Tu îți administrezi catalogul ca de obicei — noi ne ocupăm de criptografie.',
-    faq5Q: 'Cum mă ajută cu EU AI Act?',
-    faq5A: 'Reglementarea europeană cere trasabilitate și transparență pentru sistemele AI comerciale. Trust Gateway oferă exact asta: origine verificabilă a datelor, audit trail și dovada că AI-ul nu halucinează.',
+    faq5Q: 'Cum ajută la transparența AI?',
+    faq5A: 'Trust Gateway oferă origine verificabilă a datelor și un istoric al răspunsurilor, ca să poți arăta de unde provine fiecare informație. Evaluarea conformității cu reglementările rămâne în responsabilitatea fiecărei companii.',
     // final cta
     finalH2: 'Vezi dovada, nu promisiunea.',
     finalSub: 'Verifică o semnătură live sau citește briefingul tehnic Zero-Trust.',
@@ -109,7 +109,7 @@ const translations = {
     f2T: 'Public verification', f2P: 'Anyone can independently verify authenticity, no authentication needed.',
     f3T: 'Millisecond revocation', f3P: 'Compromised key? Revoke it instantly and every answer signed with it becomes invalid on the spot.',
     f4T: 'Tamper blocking', f4P: 'Prompt injection, altered data, impersonation — the system automatically rejects anything not correctly signed.',
-    f5T: 'EU AI Act ready', f5P: 'Traceability and verifiable data provenance — exactly what European AI commerce regulation demands.',
+    f5T: 'Traceability', f5P: 'Verifiable data provenance for commercial AI answers.',
     f6T: 'Full audit trail', f6P: 'Every citation, signature and verification is logged and auditable. No need to trust us — you can prove it.',
     termTag: 'Proof, not promises',
     termH2: 'Verify it yourself, now.',
@@ -126,8 +126,8 @@ const translations = {
     faq3A: 'The signature no longer matches, and the system automatically blocks the answer. AI cannot cite unsigned or altered data — it rejects it before it ever reaches the customer.',
     faq4Q: 'Do I need technical skills?',
     faq4A: 'No. Signing and verification are automatic, built into the CatyAI infrastructure. You manage your catalog as usual — we handle the cryptography.',
-    faq5Q: 'How does this help with the EU AI Act?',
-    faq5A: 'European regulation requires traceability and transparency for commercial AI systems. Trust Gateway provides exactly that: verifiable data provenance, audit trail, and proof that AI does not hallucinate.',
+    faq5Q: 'How does this help with AI transparency?',
+    faq5A: 'Trust Gateway provides verifiable data provenance and a history of answers, so you can show where each piece of information comes from. Assessing regulatory compliance remains each company\'s responsibility.',
     finalH2: 'See the proof, not the promise.',
     finalSub: 'Verify a live signature or read the Zero-Trust technical briefing.',
     finalCta: 'Verify a live signature',
@@ -345,7 +345,7 @@ export default function TrustGateway({ locale }) {
 <span className="k">signature</span> ......... <span className="ok">valid ✓</span><br />
 <span className="k">record_exists</span> ..... <span className="ok">yes ✓</span><br />
 <span className="k">temporal_valid</span> .... <span className="ok">yes ✓</span><br />
-<span className="k">jurisdiction</span> ...... <span className="ok">EU · GDPR ✓</span>
+<span className="k">jurisdiction</span> ...... <span className="ok">EU</span>
               </div>
             </div>
           </div>

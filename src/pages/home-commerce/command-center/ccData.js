@@ -7,6 +7,11 @@ import { PRODUCTS } from '../shopShowcase';
 
 export const VAT = 0.21;
 export const PERIOD = '30 de zile';
+export const PERIOD_EN = '30 days';
+
+// i18n (9.12.2026): textele în engleză stau lângă cele românești, în câmpuri `<cheie>_en`.
+// tr(obj, 'label', locale) → obj.label_en în engleză (dacă există), altfel obj.label.
+export const tr = (obj, key, locale) => (locale === 'en' && obj[`${key}_en`] != null ? obj[`${key}_en`] : obj[key]);
 export const MONTHLY_CAP = 24000; // bugetul lunar aprobat de comerciant în scenariu (fictiv)
 
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -23,6 +28,8 @@ const RAW = [
 
 export const QUALITY_MAX = 8;
 export const ATTRIBUTES = ['Titlu', 'Brand', 'GTIN', 'Categorie Google', 'Imagine', 'Preț', 'Stoc', 'Descriere extinsă'];
+// Eticheta în engleză a fiecărui atribut (cheia rămâne textul românesc, folosit și în `missing`).
+export const ATTRIBUTE_EN = { Titlu: 'Title', Brand: 'Brand', GTIN: 'GTIN', 'Categorie Google': 'Google category', Imagine: 'Image', Preț: 'Price', Stoc: 'Stock', 'Descriere extinsă': 'Extended description' };
 
 export const ITEMS = RAW.map((r) => {
   const p = PRODUCTS[r.id];
@@ -47,10 +54,10 @@ export const item = (id) => byId[id];
 
 // ── Advertising: recomandările scenariului, scrise ca date fictive (nu derivă din vreo regulă reală) ──
 const VERDICTS = {
-  up: { key: 'up', label: 'Crește bugetul', tone: 'good' },
-  hold: { key: 'hold', label: 'Menține', tone: 'info' },
-  down: { key: 'down', label: 'Reduce bugetul', tone: 'warn' },
-  block: { key: 'block', label: 'Cost necunoscut', tone: 'bad' },
+  up: { key: 'up', label: 'Crește bugetul', label_en: 'Increase budget', tone: 'good' },
+  hold: { key: 'hold', label: 'Menține', label_en: 'Maintain', tone: 'info' },
+  down: { key: 'down', label: 'Reduce bugetul', label_en: 'Reduce budget', tone: 'warn' },
+  block: { key: 'block', label: 'Cost necunoscut', label_en: 'Unknown cost', tone: 'bad' },
 };
 const PLAN = { hermes: ['up', 8200], tissot: ['hold', 7000], ferragamo: ['down', 3600], lancome: ['down', 2900], gerda: ['block', 0] };
 export const adVerdict = (i) => VERDICTS[PLAN[i.id][0]];
@@ -72,21 +79,22 @@ export const PNL = (() => {
 
 // ── Buyer: intenție de cumpărare (index de cerere 0–100, 12 săptămâni, simulat) ──
 export const INTENTS = [
-  { id: 'gift', query: 'parfum de damă cadou', match: ['hermes', 'lancome', 'ferragamo'], color: '#FF7900', series: [38, 41, 44, 47, 52, 58, 63, 70, 78, 86, 94, 100] },
-  { id: 'watch', query: 'ceas automatic bărbați', match: ['tissot'], color: '#60A5FA', series: [52, 50, 53, 55, 54, 57, 60, 61, 64, 68, 71, 74] },
-  { id: 'bag', query: 'geantă piele naturală', match: ['gerda'], color: '#A7F3D0', series: [61, 60, 58, 59, 57, 55, 56, 54, 53, 55, 54, 52] },
+  { id: 'gift', query: 'parfum de damă cadou', query_en: "women's perfume as a gift", match: ['hermes', 'lancome', 'ferragamo'], color: '#FF7900', series: [38, 41, 44, 47, 52, 58, 63, 70, 78, 86, 94, 100] },
+  { id: 'watch', query: 'ceas automatic bărbați', query_en: "men's automatic watch", match: ['tissot'], color: '#60A5FA', series: [52, 50, 53, 55, 54, 57, 60, 61, 64, 68, 71, 74] },
+  { id: 'bag', query: 'geantă piele naturală', query_en: 'genuine leather bag', match: ['gerda'], color: '#A7F3D0', series: [61, 60, 58, 59, 57, 55, 56, 54, 53, 55, 54, 52] },
 ];
 export const growth = (s) => Math.round(((s[s.length - 1] - s[0]) / s[0]) * 100);
 
 // ── Marketplace: același model la trei magazine (prețuri REALE, 8.12.2026) + poziția ta (simulată) ──
 export const MARKET = {
   product: 'Sony WH-1000XM5, argintiu',
+  product_en: 'Sony WH-1000XM5, silver',
   photo: PRODUCTS.sonyevo,
   offers: [
     { name: 'ozone.ro', price: 1099.99, real: true },
     { name: 'itgalaxy.ro', price: 1175.99, real: true },
     { name: 'evomag.ro', price: 1229.99, real: true },
-    { name: 'Magazinul tău', price: 1149.99, real: false, you: true },
+    { name: 'Magazinul tău', name_en: 'Your store', price: 1149.99, real: false, you: true },
   ],
 };
 
@@ -94,11 +102,18 @@ export const MARKET = {
 export const DECISIONS = ALLOCATION.filter((a) => a.recommended !== a.current).map((a, n) => {
   const i = item(a.id);
   const delta = a.recommended - a.current;
+  const roas = String(i.roas).replace('.', ',');
+  const breakEven = String(i.breakEven).replace('.', ',');
   const evidence = i.breakEven == null
     ? 'Costul de achiziție lipsește: pragul de rentabilitate nu se poate calcula.'
-    : `ROAS ${String(i.roas).replace('.', ',')} față de pragul ${String(i.breakEven).replace('.', ',')}.`;
+    : `ROAS ${roas} față de pragul ${breakEven}.`;
+  const evidenceEn = i.breakEven == null
+    ? 'The purchase cost is missing: the break-even point cannot be calculated.'
+    : `ROAS ${roas} vs. a break-even of ${breakEven}.`;
+  const blocked = a.verdict.key === 'block';
   return {
-    id: `D-${210 + n}`, brand: i.brand, delta, from: a.current, to: a.recommended, evidence, tone: a.verdict.tone,
-    status: a.verdict.key === 'block' ? 'Necesită costul produsului' : 'Așteaptă aprobare',
+    id: `D-${210 + n}`, brand: i.brand, delta, from: a.current, to: a.recommended, evidence, evidence_en: evidenceEn, tone: a.verdict.tone,
+    status: blocked ? 'Necesită costul produsului' : 'Așteaptă aprobare',
+    status_en: blocked ? 'Product cost required' : 'Awaiting approval',
   };
 });

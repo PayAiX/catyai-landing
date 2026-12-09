@@ -256,7 +256,7 @@ const DEFAULT_T = {
     cta: 'Verifică acum',
     resultTitle: 'Audit complet',
     resultSub: 'Raport generat cu succes. 3 probleme detectate.',
-    trust: '300+ companii folosesc CatyAI · ZF IT Generation 2025 · Gratuit, fără card',
+    trust: 'ZF IT Generation 2025 · Gratuit, fără card',
   },
   marquee: ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Gemini', 'Bingbot'],
   products: {
@@ -264,7 +264,7 @@ const DEFAULT_T = {
     h2: 'Trei produse, o singură platformă AI',
     items: [
       { icon: '💬', tag: 'Widget Chat', name: 'AI Sales Agent', desc: 'Bot AI integrat în site. Vânzări, suport și programări într-un singur loc.', href: '/widget', cta: 'Află mai mult' },
-      { icon: '📱', tag: 'WhatsApp AI', name: 'Secretar WhatsApp', desc: 'AI nativ pe WhatsApp. Zero BSP cost. Răspuns < 3 secunde, programări + facturi auto.', href: '/whatsapp', cta: 'Află mai mult' },
+      { icon: '📱', tag: 'WhatsApp AI', name: 'Secretar WhatsApp', desc: 'AI nativ pe WhatsApp. Răspunsuri rapide, programări + facturi auto.', href: '/whatsapp', cta: 'Află mai mult' },
       { icon: '🛡️', tag: 'Protecție anti-fraudă', name: 'Protecție Anti-Fraudă', desc: 'Protecție anti-fraudă completă. Anti-phishing în timp real.', href: '/fraud', cta: 'Află mai mult' },
     ],
   },
@@ -297,10 +297,10 @@ const DEFAULT_T = {
     tag: 'Ce spun clienții',
     items: [
       '"CatyAI ne-a transformat modul în care interacționăm cu clienții." — Mihai D.',
-      '"Hemos reducido los tickets un 60%." — Laura M.',
+      '"Hemos reducido los tickets de soporte." — Laura M.',
       '"O chatbot atende clientes 24h." — Paulo S.',
       '"CatyAI a transformé notre service client." — Marie L.',
-      '"Am redus 60% ticketele de suport." — Ionuț T.',
+      '"Am redus ticketele de suport." — Ionuț T.',
     ],
   },
   industries: {
@@ -322,7 +322,7 @@ const DEFAULT_T = {
     h2: 'Tot ce vrei să știi',
     items: [
       { q: 'Cât durează setup-ul?', a: '2-5 minute. Conectezi WhatsApp Business sau adaugi widget-ul cu un script tag pe site.' },
-      { q: 'Ce se întâmplă cu datele clienților mei?', a: 'GDPR-compliant. Datele sunt în AWS eu-west-1 (Irlanda), criptate at-rest cu AWS KMS.' },
+      { q: 'Ce se întâmplă cu datele clienților mei?', a: 'Prelucrăm datele cu respectarea drepturilor tale; detalii în politica de confidențialitate (/privacy) și pagina GDPR (/gdpr).' },
       { q: 'Pot integra cu CRM-ul existent?', a: 'Da. Integrări native: HubSpot, Pipedrive, Salesforce, Zoho.' },
       { q: 'Există plan gratuit?', a: 'Da — 100 sesiuni/lună gratuit, fără card. Starter €49, Growth €99, Business €199.' },
     ],

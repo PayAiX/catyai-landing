@@ -1,6 +1,12 @@
 import { FlaskConical } from 'lucide-react';
+import { useT } from '../../i18n';
 
 // Primitivele vizuale ale paginii Profit Intelligence.
+
+const COPY = {
+  ro: { demo: 'Date demonstrative', unknown: 'Necunoscut' },
+  en: { demo: 'Demo data', unknown: 'Unknown' },
+};
 
 
 export function Kicker({ children, dark = false }) {
@@ -17,16 +23,18 @@ export function WindowBar({ title, children }) {
   );
 }
 
-export function DemoBadge({ children = 'Date demonstrative' }) {
+export function DemoBadge({ children }) {
+  const c = useT(COPY);
   return (
     <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FFF4EA] px-2.5 py-1 text-[11.5px] font-bold text-[#9A3412] ring-1 ring-[#FED7AA]">
-      <FlaskConical className="w-3 h-3" aria-hidden="true" />{children}
+      <FlaskConical className="w-3 h-3" aria-hidden="true" />{children ?? c.demo}
     </span>
   );
 }
 
 export function Unknown() {
-  return <span className="inline-flex rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[11.5px] font-bold tracking-wide uppercase text-[#64748B]">Necunoscut</span>;
+  const c = useT(COPY);
+  return <span className="inline-flex rounded-md bg-[#F1F5F9] px-2 py-0.5 text-[11.5px] font-bold tracking-wide uppercase text-[#64748B]">{c.unknown}</span>;
 }
 
 const TONES = {

@@ -7,25 +7,39 @@ import { FAQ } from './catalog-intel/data';
 import { Faq, FinalCta } from './intel-shared/PageEnd';
 import { crumbs } from './intel-shared/crumbs';
 import { AUDIT_URL } from '../data/links';
+import { useLocale } from '../i18n';
 
-// Pagina /catalog-intelligence (mandat Catalog & Traffic Intelligence + corecție senior, PR #150).
+// Pagina /catalog-intelligence (română) și /en/catalog-intelligence (engleză), PR #150.
 // Regula P0: pagina vinde rezultatul, nu tehnologia. Afirmațiile funcționale se validează cu CTO înainte de publicare.
 
 const PATH = '/catalog-intelligence';
-const URL = `https://catyai.io${PATH}`;
-const TITLE = 'CatyAI Catalog Intelligence | Catalogul tău, avantaj comercial';
-const DESCRIPTION = 'Produse mai bine înțelese, mai ușor de descoperit și pregătite pentru distribuție comercială în magazin, Google Shopping, marketplace-uri și asistenți AI.';
-const CRUMBS = crumbs('Catalog Intelligence', PATH);
+
+const META = {
+  ro: {
+    title: 'CatyAI Catalog Intelligence | Catalogul tău, avantaj comercial',
+    description: 'Produse mai bine înțelese, mai ușor de descoperit și pregătite pentru distribuție comercială în magazin, Google Shopping, marketplace-uri și asistenți AI.',
+    cta: { title: 'Află ce împiedică produsele tale să fie găsite.', text: 'Pornim de la catalogul tău actual: ce e complet, ce lipsește și ce merită corectat întâi.', label: 'Solicită analiza catalogului' },
+  },
+  en: {
+    title: 'CatyAI Catalog Intelligence | Your catalog as a commercial advantage',
+    description: 'Products that are better understood, easier to discover and ready for commercial distribution in your store, Google Shopping, marketplaces and AI assistants.',
+    cta: { title: 'Find out what keeps your products from being found.', text: 'We start from your current catalog: what is complete, what is missing and what is worth fixing first.', label: 'Request a catalog analysis' },
+  },
+};
 
 export default function CatalogIntelligence() {
+  const locale = useLocale();
+  const m = META[locale];
+  const items = crumbs('Catalog Intelligence', PATH, locale);
+  const faq = FAQ[locale];
   return (
-    <CommerceShell url={URL} title={TITLE} description={DESCRIPTION} seo={{ breadcrumbs: CRUMBS, faq: FAQ.map((f) => ({ question: f.q, answer: f.a })) }}>
-      <Hero crumbs={CRUMBS} />
+    <CommerceShell title={m.title} description={m.description} seo={{ breadcrumbs: items, faq: faq.map((f) => ({ question: f.q, answer: f.a })) }}>
+      <Hero crumbs={items} />
       <BeforeAfter />
       <Distribution />
       <Outcomes />
-      <Faq id="cat-faq" items={FAQ} />
-      <FinalCta id="cat-cta" title="Află ce împiedică produsele tale să fie găsite." text="Pornim de la catalogul tău actual: ce e complet, ce lipsește și ce merită corectat întâi." cta="Solicită analiza catalogului" href={AUDIT_URL} />
+      <Faq id="cat-faq" items={faq} />
+      <FinalCta id="cat-cta" title={m.cta.title} text={m.cta.text} cta={m.cta.label} href={AUDIT_URL} />
     </CommerceShell>
   );
 }

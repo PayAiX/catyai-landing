@@ -62,9 +62,9 @@ export default function DsPreview() {
             { icon: SVG.msg2, title: 'Multi-language', body: '14 limbi auto-detect.', bullets: ['RO/EN/ES/FR', 'Auto-translate', 'Persistent per session'] },
           ],
           useCases: [
-            { kpi: '60%', title: 'Tickete reduse', body: 'AI răspunde la întrebările frecvente.' },
-            { kpi: '3x', title: 'Conversii', body: 'Vizitatori activați 24/7.' },
-            { kpi: '< 3s', title: 'Răspuns', body: 'Latență sub 3 secunde end-to-end.' },
+            { kpi: 'FAQ', title: 'Mai puține tichete', body: 'AI răspunde la întrebările frecvente.' },
+            { kpi: '24/7', title: 'Conversii', body: 'Vizitatori activați non-stop.' },
+            { kpi: 'Rapid', title: 'Răspuns', body: 'Răspunsuri în timp real.' },
           ],
           faqs: [
             { q: 'Cum integrez widget-ul?', a: 'Adaugi un singur script tag în head.' },
@@ -109,7 +109,7 @@ export default function DsPreview() {
           ],
           cta: {
             title: 'Vrei demo Enterprise?',
-            body: 'White-label, SLA 99.95%, volume pricing.',
+            body: 'White-label, SLA stabilit prin contract, volume pricing.',
             button: { label: 'Contactează vânzări', href: 'mailto:enterprise@catyai.io' },
           },
         }}
@@ -149,9 +149,9 @@ export default function DsPreview() {
     view = (
       <LegalPageTemplate data={{ title: 'Privacy Policy', lastUpdated: '2026-04-15' }}>
         <h2>1. Date colectate</h2>
-        <p>CatyAI colectează doar datele necesare. Toate datele sunt criptate at-rest cu AWS KMS.</p>
+        <p>CatyAI colectează doar datele necesare. Datele sunt criptate at-rest.</p>
         <h2>2. Stocare</h2>
-        <p>Datele sunt stocate în AWS eu-west-1 (Irlanda).</p>
+        <p>Detalii despre stocarea datelor în politica de confidențialitate.</p>
       </LegalPageTemplate>
     );
   }

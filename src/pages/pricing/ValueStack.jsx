@@ -1,11 +1,25 @@
-import { COMPONENTS, STATUS } from './pricingContent';
+import { pricingContent } from './pricingContent';
+import { useLocale } from '../../i18n';
 
 // „Mai mult decât un abonament”: cele șase componente CatyAI. Fiecare rând spune explicit ce e inclus
 // contractual, ce e opțional și ce e doar capabilitate a platformei (fără promisiuni neconfirmate).
 
-function Legend() {
+const COPY = {
+  ro: {
+    legend: 'Legendă',
+    title: 'Mai mult decât un abonament. O infrastructură comercială administrată.',
+    text: 'Șase componente lucrează împreună. Mai jos vezi, pentru fiecare, ce primești prin contract și ce rămâne capabilitate a platformei.',
+  },
+  en: {
+    legend: 'Legend',
+    title: 'More than a subscription. A managed commercial infrastructure.',
+    text: 'Six components work together. Below, for each one, you can see what the contract includes and what remains a platform capability.',
+  },
+};
+
+function Legend({ c, STATUS }) {
   return (
-    <ul className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Legendă">
+    <ul className="flex flex-wrap gap-x-6 gap-y-2" aria-label={c.legend}>
       {Object.values(STATUS).map((s) => (
         <li key={s.label} className="flex items-center gap-2 text-[14px] text-white/75"><span className={`w-2 h-2 rounded-full ${s.dot}`} aria-hidden="true" />{s.label}</li>
       ))}
@@ -14,17 +28,20 @@ function Legend() {
 }
 
 export default function ValueStack() {
+  const locale = useLocale();
+  const c = COPY[locale];
+  const { COMPONENTS, STATUS } = pricingContent(locale);
   return (
     <section aria-labelledby="pv-value" className="bg-[#0B1930] text-white">
       <div className="mx-auto max-w-[1360px] px-5 md:px-8 py-20 md:py-28">
         <div className="grid lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7">
             <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">Commercial Intelligence OS</p>
-            <h2 id="pv-value" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white">Mai mult decât un abonament. O infrastructură comercială administrată.</h2>
+            <h2 id="pv-value" className="cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white">{c.title}</h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-[17px] leading-relaxed text-white/70">Șase componente lucrează împreună. Mai jos vezi, pentru fiecare, ce primești prin contract și ce rămâne capabilitate a platformei.</p>
-            <div className="mt-5"><Legend /></div>
+            <p className="text-[17px] leading-relaxed text-white/70">{c.text}</p>
+            <div className="mt-5"><Legend c={c} STATUS={STATUS} /></div>
           </div>
         </div>
         <ol className="mt-12 grid md:grid-cols-2 xl:grid-cols-3 gap-px overflow-hidden rounded-[28px] bg-white/10 ring-1 ring-white/10">

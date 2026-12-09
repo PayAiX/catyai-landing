@@ -1,13 +1,23 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { AUDIT_URL } from '../../data/links';
-import { HERO_COPY as C, SIGNATURE_PRODUCTS as PRODUCTS, SOURCE_NOTE, TONE_DOT } from './heroSignatureData';
+import {
+  HERO_COPY, HERO_COPY_EN, SIGNATURE_PRODUCTS, SIGNATURE_PRODUCTS_EN, SOURCE_NOTE, SOURCE_NOTE_EN, TONE_DOT,
+} from './heroSignatureData';
+import { useT, useLocalize } from '../../i18n';
+
+const COPY = {
+  ro: { hero: HERO_COPY, products: SIGNATURE_PRODUCTS, source: SOURCE_NOTE, demand: 'Cerere', price: 'Preț', stock: 'Disponibilitate', eligibility: 'Eligibilitate economică', pick: 'Alege produsul' },
+  en: { hero: HERO_COPY_EN, products: SIGNATURE_PRODUCTS_EN, source: SOURCE_NOTE_EN, demand: 'Demand', price: 'Price', stock: 'Availability', eligibility: 'Economic eligibility', pick: 'Choose a product' },
+};
 
 // HERO „Signature” (mandat SIGNATURE HERO REDESIGN, 9.12.2026): asimetric 42 / 58, Navy #0B1930.
 // Varianta aleasă de owner: B „Produsul în lumină” (A a fost scoasă, 9.12.2026).
 // Fotografii reale de produs (ambalaj și identitate păstrate); informațiile comerciale sunt discrete.
 
 function HeroText() {
+  const C = useT(COPY).hero;
+  const localize = useLocalize();
   return (
     <div className="max-w-[620px]">
       <p className="text-[12px] md:text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">{C.kicker}</p>
@@ -18,7 +28,7 @@ function HeroText() {
         <a href={AUDIT_URL} className="cc-btn justify-center whitespace-nowrap !px-6 text-[15px] bg-[#FF7900] text-[#0B1930] hover:bg-[#FF8F2B] focus-visible:!outline-white">
           {C.ctaPrimary} <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" />
         </a>
-        <a href={C.secondaryHref} className="cc-btn justify-center whitespace-nowrap !px-5 text-[15px] text-white ring-1 ring-inset ring-white/35 sm:ring-0 hover:bg-white/10 focus-visible:!outline-white">{C.ctaSecondary} <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
+        <a href={localize(C.secondaryHref)} className="cc-btn justify-center whitespace-nowrap !px-5 text-[15px] text-white ring-1 ring-inset ring-white/35 sm:ring-0 hover:bg-white/10 focus-visible:!outline-white">{C.ctaSecondary} <ArrowRight className="cc-arrow w-4 h-4" aria-hidden="true" /></a>
       </div>
     </div>
   );
@@ -55,12 +65,14 @@ function Verdict({ v }) {
 /* ── Varianta B: „Produsul în lumină” — un produs pe scenă, patru alternative selectabile ── */
 
 export function HeroSpotlight() {
+  const c = useT(COPY);
+  const PRODUCTS = c.products;
   const [activeId, setActiveId] = useState(PRODUCTS[0].id);
   const p = PRODUCTS.find((x) => x.id === activeId);
   const facts = [
-    ['Cerere', p.demand],
-    ['Preț', p.price, p.priceNote],
-    ...(p.stock ? [['Disponibilitate', p.stock]] : []),
+    [c.demand, p.demand],
+    [c.price, p.price, p.priceNote],
+    ...(p.stock ? [[c.stock, p.stock]] : []),
   ];
   return (
     <Shell>
@@ -81,13 +93,13 @@ export function HeroSpotlight() {
                 </div>
               ))}
               <div className="py-3">
-                <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#94A3B8]">Eligibilitate economică</dt>
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#94A3B8]">{c.eligibility}</dt>
                 <dd className="mt-1"><Verdict v={p.verdict} /></dd>
               </div>
             </dl>
           </div>
         </div>
-        <ul className="mt-4 grid grid-cols-3 sm:grid-cols-6 gap-2 md:gap-3" aria-label="Alege produsul">
+        <ul className="mt-4 grid grid-cols-3 sm:grid-cols-6 gap-2 md:gap-3" aria-label={c.pick}>
           {PRODUCTS.map((x) => (
             <li key={x.id}>
               <button type="button" onClick={() => setActiveId(x.id)} aria-pressed={x.id === activeId} aria-label={`${x.brand} ${x.name}`}
@@ -98,7 +110,7 @@ export function HeroSpotlight() {
             </li>
           ))}
         </ul>
-        <figcaption className="mt-3 text-[12px] text-white/50">{SOURCE_NOTE}</figcaption>
+        <figcaption className="mt-3 text-[12px] text-white/50">{c.source}</figcaption>
       </figure>
     </Shell>
   );

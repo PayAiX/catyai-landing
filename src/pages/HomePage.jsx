@@ -13,19 +13,30 @@ import { OsTeaser } from './home-commerce/OsSignature';
 import { Faq, FinalCta } from './home-commerce/BusinessFaq';
 import { Team } from './home-commerce/ShopTeam';
 import { Shop, AuditCta } from './home-commerce/MarketplaceShowcase';
+import { useT } from '../i18n';
 
 // Pagina principală CatyAI Commerce (rebranding 08.12.2026, fundal alb/crem, logo nou).
 // Ordinea secțiunilor urmează brieful „ajustări” și răspunsul din 26.11.2026 (secțiunea 5);
 // secțiunea OsTeaser leagă serviciul de platforma Commercial Intelligence OS.
 // Versiunea anterioară (întunecată, RO/EN) e în istoricul git.
 
-const SEO_TITLE = 'CatyAI Commerce — catalog corect în Google Shopping, pe marketplace-uri și în AI';
-const SEO_DESCRIPTION =
-  'Pentru magazine online cu sute sau mii de produse. Punem ordine în informațiile despre produse, corectăm ce le limitează vizibilitatea și arătăm care merită promovate mai mult, cu tehnologia CatyAI Commercial Intelligence OS.';
+const SEO = {
+  ro: {
+    title: 'CatyAI Commerce — catalog corect în Google Shopping, pe marketplace-uri și în AI',
+    description:
+      'Pentru magazine online cu sute sau mii de produse. Punem ordine în informațiile despre produse, corectăm ce le limitează vizibilitatea și arătăm care merită promovate mai mult, cu tehnologia CatyAI Commercial Intelligence OS.',
+  },
+  en: {
+    title: 'CatyAI Commerce — an accurate catalog in Google Shopping, on marketplaces and in AI',
+    description:
+      'For online stores with hundreds or thousands of products. We bring order to your product data, fix what limits its visibility and show which products deserve more promotion, powered by CatyAI Commercial Intelligence OS.',
+  },
+};
 
 export default function HomePage() {
+  const seo = useT(SEO);
   return (
-    <CommerceShell url="https://catyai.io/" title={SEO_TITLE} description={SEO_DESCRIPTION}>
+    <CommerceShell title={seo.title} description={seo.description}>
       <Hero />
       <TrustBar />
       <Problem />

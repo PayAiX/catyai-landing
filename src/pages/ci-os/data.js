@@ -34,3 +34,35 @@ export const PROVENANCE = {
   ESTIMATED: { label: 'Estimated', ro: 'estimat, cu ipoteze explicite', color: '#F59E0B' },
   UNKNOWN: { label: 'Unknown', ro: 'lipsă — semnalat, nu inventat', color: '#94A3B8' },
 };
+
+// ── English (i18n, 9.12.2026): aceleași structuri, textele în engleză ──
+
+export const LOOP_EN = [
+  { id: 'signals', name: 'Data', ro: 'Products, orders, demand', out: 'A complete view of your catalog and sales, with the source of every figure.' },
+  { id: 'intel', name: 'Context', ro: 'Product and market', out: 'You know which products are in demand and where you are competitive.' },
+  { id: 'econ', name: 'Economics', ro: 'Real profit', out: 'See what is left after cost of goods, delivery, returns and advertising.' },
+  { id: 'decision', name: 'Recommendation', ro: 'What to do next', out: 'An explained recommendation: where to invest and what to stop.' },
+  { id: 'guard', name: 'GUARD', ro: 'Protection', out: 'No budget change without your approval.' },
+  { id: 'exec', name: 'Execution', ro: 'Approved actions only', out: 'Only approved actions reach your channels, with a complete history.' },
+  { id: 'measure', name: 'Measurement', ro: 'Verified outcome', out: 'The real outcome becomes the starting point for the next decision.' },
+];
+
+export const PANEL_MODULES_EN = ['Overview', 'Profit and loss', 'Orders', 'Advertising Intelligence', 'Product Intelligence', 'Buyer Intelligence', 'Marketplace Intelligence', 'GEO', 'Recommendations and approvals', 'Budget protection'];
+
+// Aceleași valori și proveniențe ca WATERFALL; doar etichetele și notele sunt traduse.
+const WATERFALL_TEXT_EN = [
+  ['Net revenue (excl. VAT)', 'invoice issued'],
+  ['Cost of goods', 'purchase cost from the ERP'],
+  ['Attributable operating costs', 'shipping, packaging, payment fees'],
+  ['Advertising cost', 'spend from the ad account'],
+  ['Returns', 'historical rate for the category'],
+  ['Economic contribution', 'derived from the rows above'],
+];
+export const WATERFALL_EN = WATERFALL.map((r, i) => ({ ...r, label: WATERFALL_TEXT_EN[i][0], note: WATERFALL_TEXT_EN[i][1] }));
+
+export const PROVENANCE_EN = {
+  VERIFIED: { ...PROVENANCE.VERIFIED, ro: 'confirmed by documents' },
+  DECLARED: { ...PROVENANCE.DECLARED, ro: 'declared by the merchant' },
+  ESTIMATED: { ...PROVENANCE.ESTIMATED, ro: 'estimated, with explicit assumptions' },
+  UNKNOWN: { ...PROVENANCE.UNKNOWN, ro: 'missing — flagged, not invented' },
+};

@@ -5,11 +5,11 @@ const translations = {
     badge: 'Active Protection 24/7',
     title: 'Anti-Fraud Protection',
     subtitle: 'Blocks scams before you see them',
-    desc: '8 detection modules analyze every message in real-time. You only receive legitimate conversations — the rest are blocked automatically.',
-    modules: 'Detection Modules',
-    analysisTime: 'Analysis Time',
-    accuracy: 'Accuracy',
-    falsePositives: 'False Positives/day',
+    desc: 'CatyAI analyzes every message in real time. You mostly receive legitimate conversations — the rest are blocked automatically.',
+    modules: 'Scam Detection',
+    analysisTime: 'Message Analysis',
+    accuracy: 'Active Protection',
+    falsePositives: 'Quarantine Log',
     footer: 'Included free in all CatyAI plans. At competitors: doesn\'t exist or separate add-on.',
     includedFree: 'Included free',
     threats: [
@@ -25,11 +25,11 @@ const translations = {
     badge: 'Protecție Activă 24/7',
     title: 'Protecție Anti-Fraudă',
     subtitle: 'Blochează escrocheriile înainte să le vezi',
-    desc: '8 module de detecție analizează fiecare mesaj în timp real. Tu primești doar conversațiile legitime — restul sunt blocate automat.',
-    modules: 'Module Detecție',
-    analysisTime: 'Timp Analiză',
-    accuracy: 'Acuratețe',
-    falsePositives: 'False Pozitive/zi',
+    desc: 'CatyAI analizează fiecare mesaj în timp real. Tu primești în principal conversațiile legitime — restul sunt blocate automat.',
+    modules: 'Detecție Fraude',
+    analysisTime: 'Analiza Mesajelor',
+    accuracy: 'Protecție Activă',
+    falsePositives: 'Jurnal de Carantină',
     footer: 'Inclus gratuit în toate planurile CatyAI. La competitori: nu există sau add-on separat.',
     includedFree: 'Inclus gratuit',
     threats: [
@@ -45,11 +45,11 @@ const translations = {
     badge: 'Protección Activa 24/7',
     title: 'Protección Antifraude',
     subtitle: 'Bloquea estafas antes de que las veas',
-    desc: '8 módulos de detección analizan cada mensaje en tiempo real. Solo recibes conversaciones legítimas — el resto se bloquean automáticamente.',
-    modules: 'Módulos Detección',
-    analysisTime: 'Tiempo Análisis',
-    accuracy: 'Precisión',
-    falsePositives: 'Falsos Positivos/día',
+    desc: 'CatyAI analiza cada mensaje en tiempo real. Recibes sobre todo conversaciones legítimas — el resto se bloquean automáticamente.',
+    modules: 'Detección de Estafas',
+    analysisTime: 'Análisis de Mensajes',
+    accuracy: 'Protección Activa',
+    falsePositives: 'Registro de Cuarentena',
     footer: 'Incluido gratis en todos los planes CatyAI. En competidores: no existe o add-on separado.',
     includedFree: 'Incluido gratis',
     threats: [
@@ -137,19 +137,19 @@ export default function FraudShield() {
         <div className={`bg-gradient-to-r from-red-500/10 via-orange-500/10 to-red-500/10 rounded-2xl p-8 border border-red-500/20 transition-all duration-700 delay-500 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-red-400">8</div>
+              <div className="text-3xl md:text-4xl font-bold text-red-400">✓</div>
               <div className="text-gray-400 text-sm mt-1">{t.modules}</div>
             </div>
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-orange-400">&lt;1s</div>
+              <div className="text-3xl md:text-4xl font-bold text-orange-400">Live</div>
               <div className="text-gray-400 text-sm mt-1">{t.analysisTime}</div>
             </div>
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-yellow-400">99.2%</div>
+              <div className="text-3xl md:text-4xl font-bold text-yellow-400">24/7</div>
               <div className="text-gray-400 text-sm mt-1">{t.accuracy}</div>
             </div>
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-green-400">0</div>
+              <div className="text-3xl md:text-4xl font-bold text-green-400">✓</div>
               <div className="text-gray-400 text-sm mt-1">{t.falsePositives}</div>
             </div>
           </div>

@@ -1,4 +1,7 @@
 import { CHANNELS } from './demo';
+import { useT } from '../../i18n';
+
+const DEMO_LABEL = { ro: 'Exemplu demonstrativ', en: 'Demo example' };
 
 // Primitive vizuale comune: fotografii responsive (WebP + srcset), plăcuțe de iconițe,
 // etichete „Exemplu demonstrativ” / „Concept” și marcajul canalelor externe.
@@ -40,10 +43,11 @@ export function IconTile({ icon, tone = 'navy', size = 'md' }) {
   );
 }
 
-export function DemoBadge({ children = 'Exemplu demonstrativ' }) {
+export function DemoBadge({ children }) {
+  const label = useT(DEMO_LABEL);
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[var(--cc-ink-mute)] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--cc-ink-mute)]">
-      {children}
+      {children ?? label}
     </span>
   );
 }

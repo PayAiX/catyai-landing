@@ -109,3 +109,88 @@ export const FAQ = [
   { q: 'Pe ce perioadă e contractul?', a: '6 luni, cu reînnoire automată și preaviz de 30 de zile.' },
   { q: 'Există perioadă de probă?', a: 'Nu. Există în schimb analiza catalogului, gratuită, înainte de orice contract.' },
 ];
+
+// ── English (i18n, 9.12.2026): aceleași structuri, aceleași cifre, perioade și surse. ──
+
+export const PROBLEM_EN = {
+  kicker: 'The problem',
+  title: 'One product, three different versions.',
+  body:
+    'On your site it has one price and one description. In Google it shows up without a barcode. On the marketplace the stock is yesterday’s. Every mismatch has a cost: a disapproved product, an order you can’t fulfil, or an ad paid for a product that doesn’t sell.',
+  exampleNote: 'A constructed example, not a real client product.',
+  consequences: [
+    { channel: 'Google Shopping', effect: 'Product disapproved: GTIN missing.' },
+    { channel: 'Marketplace', effect: 'Order placed on stock that doesn’t exist: cancellation and penalty.' },
+    { channel: 'Ads', effect: 'Budget spent on an outdated price, with a low conversion rate.' },
+  ],
+};
+
+export const SERVICES_EN = [
+  { id: 'catalog-core', name: 'Catalog Core', line: 'Brings order to your product data: titles, descriptions, codes, categories, images.', now: 'Audit, title and description fixes, barcode validation, daily feed.', next: 'Continuous quality monitoring, with an alert on every deviation.' },
+  { id: 'site-seo', name: 'Site & SEO', line: 'Makes product pages easy to read for people and for search engines.', now: 'Product page optimisation, structured data, speed checks.' },
+  { id: 'google-shopping', name: 'Google Shopping CSS & Google Ads', line: 'Takes your products into Google Shopping and supports their promotion.', now: 'Merchant Center feed, CSS listing, product labels for campaigns.' },
+  { id: 'marketplace', name: 'Marketplaces', line: 'Keeps price, stock and orders aligned between your store and the marketplace.', now: 'eMAG and Trendyol: price, stock, orders, invoicing.', next: 'Other marketplaces, on request.' },
+  { id: 'geo-gateway', name: 'GEO Gateway', line: 'Prepares your product data for AI assistants.', now: 'Product feed for AI assistants.', next: 'Measuring presence in AI answers.' },
+  { id: 'trust-gateway', name: 'Trust Gateway', line: 'Verifies store and product data before it goes out to any channel.', now: 'Data verification before publishing.' },
+  { id: 'commerce-intelligence', name: 'Commerce Intelligence', line: 'Shows which products to fix or promote first.', now: 'Price comparison against the market and product labelling for promotion.', next: 'Profit-based decisions and retention automation.' },
+];
+
+export const STEPS_EN = [
+  { name: 'Audit', us: 'We read your catalog and channels and list the issues.', you: 'You give us read access.' },
+  { name: 'Prioritisation', us: 'We rank the issues by what each one costs.', you: 'You confirm the order.' },
+  { name: 'Catalog fixes', us: 'We fix product pages and data.', you: 'You approve copy and changes before publishing.' },
+  { name: 'Channel activation', us: 'We connect your channels and send products out.', you: 'You approve channels and ad budgets.' },
+  { name: 'Reporting and adjustments', us: 'Regular reporting and continuous fixes.', you: 'You decide what comes next, based on the report.' },
+];
+
+export const PROOF_EN = {
+  kicker: 'Results',
+  title: 'Three stores, results measured on the catalog.',
+  body:
+    'Real cases, with a period and a source. The figures come from Google Merchant Center, Search Console, Lighthouse and the stores’ admin panels. We do not publish sales figures without measured attribution.',
+  cases: [
+    {
+      id: 'cosmetice',
+      store: 'GoTrendy.ro',
+      sector: 'Cosmetics, fragrances, jewellery and watches',
+      meta: 'GoMag + Trendyol · 185 active products at the start',
+      period: '13 – 31 October 2026',
+      headline: { before: '0', after: '255', unit: 'products approved in Google Merchant Center' },
+      before: ['0 of 185 products approved in Merchant Center', 'Stock overwritten every night by the invoicing system', 'No product feed for ChatGPT'],
+      work: ['EAN/GTIN code and GS1 prefix checks on 185 products', 'Daily feed with Google categories and labels', 'Linking Trendyol products to the GoMag catalog'],
+      after: ['255 of 255 products approved (31 Oct), 265 by 8 Nov', 'Store quality in Merchant Center: “Excellent”', '185 of 185 products with verified barcodes (11 Oct)'],
+      source: 'Google Merchant Center, readings from 13.10, 29.10, 31.10, 6.11 and 8.11.2026',
+    },
+    {
+      id: 'electrocasnice',
+      sector: 'Small appliances, personal care and kitchen',
+      meta: 'New store on GoMag · 76 products',
+      period: '30 September – 24 October 2026',
+      headline: { before: '0', after: '48 / 49', unit: 'products eligible for Google Shopping Ads' },
+      before: ['Home page with no title, no meta description, no H1', 'Barcode on 1 of 76 products; brand spelled 5 different ways', 'No Merchant Center account and no Search Console'],
+      work: ['Meta descriptions and full descriptions on 76 of 76 products, 28 fully rewritten', '19 proprietary GS1 EAN codes, Google category on 52 of 52', 'Merchant Center, GA4 and Search Console set up'],
+      after: ['48 of 49 products eligible for Shopping Ads (24 Oct), up from 0 (19 Oct)', 'Feed with 53 products, 53 of 53 categorised', '6 risky products removed from the feed before disapproval'],
+      source: 'Audit report of 6.10.2026; Merchant Center, 19 and 24.10.2026',
+    },
+    {
+      id: 'incuietori',
+      sector: 'Smart locks and home accessories',
+      meta: 'GoMag · private label · 61 active products',
+      period: '7 October – 22 November 2026',
+      headline: { before: '0', after: '61', unit: 'products approved in Merchant Center, out of 61 limited' },
+      before: ['0 products approved, 61 “limited” in Merchant Center (21 Oct)', 'Lighthouse mobile score 33–45, layout shift (CLS) 0.49–0.63', '73 of 73 products not selected for Shopping (11 Oct)'],
+      work: ['Moving products to the private label, with GS1 codes and GPSR safety data', 'Daily feed for Google and a feed for ChatGPT (61 products, 58 valid GTINs)', '28 short descriptions and 28 product names; speed fixes'],
+      after: ['61 of 61 products approved (12 Nov)', 'Lighthouse 60–64 and CLS 0 (22 Nov)', '46 of 61 site orders in November attributed by channel (75%)'],
+      source: 'Merchant Center 21.10 and 12.11.2026; Lighthouse 20–22.11.2026; GoMag admin panel, November 2026',
+    },
+  ],
+};
+
+export const FAQ_EN = [
+  { q: 'Do I have to change platforms?', a: 'No. We work with your store as it is and connect to it. Anything that depends on your platform, we tell you during the audit, before any contract.' },
+  { q: 'Who controls the published data?', a: 'You do. The catalog stays yours, and copy and price changes are published only after your approval.' },
+  { q: 'What can GEO Gateway do, and what can’t it do?', a: 'It can prepare and send your product data in the format AI assistants require. It cannot guarantee that an assistant will recommend your products: each platform decides that for itself.' },
+  { q: 'How is the commission calculated?', a: '5% of the sales generated by the channels we manage. For eMAG and your own site, only growth above the average of the last 3 months counts. Cancellations and returns are not commissioned.' },
+  { q: 'How long is the contract?', a: '6 months, with automatic renewal and 30 days’ notice.' },
+  { q: 'Is there a trial period?', a: 'No. Instead, there is a free catalog analysis before any contract.' },
+];

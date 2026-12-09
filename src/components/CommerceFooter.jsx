@@ -1,5 +1,7 @@
 import { ArrowUpRight, Mail, Globe } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { AUDIT_URL } from '../data/links';
+import { localeFromPath, localizePath } from '../i18n';
 import '../pages/home-commerce/commerce.css';
 
 // Footer unic catyai.io (cerut de owner 9.12.2026, folosit pe toate paginile prin FooterV9).
@@ -7,54 +9,27 @@ import '../pages/home-commerce/commerce.css';
 // (fiecare pagină își are CTA-ul final) și fără wordmark supradimensionat.
 // Fără formular de newsletter fals și fără „All systems operational” / cifre live neverificate.
 
-const COLUMNS = [
-  {
-    title: 'Servicii',
-    links: [
-      ['Catalog Core', '/#servicii'],
-      ['Google Shopping CSS', '/#servicii'],
-      ['Marketplace-uri', '/#servicii'],
-      ['GEO Gateway', '/#servicii'],
-      ['Commerce Intelligence', '/#servicii'],
-    ],
-  },
-  {
-    title: 'Platformă',
-    links: [
-      ['Commercial Intelligence OS', '/commercial-intelligence-os'],
-      ['Profit Intelligence', '/profit-intelligence'],
-      ['Catalog Intelligence', '/catalog-intelligence'],
-      ['Traffic Intelligence', '/traffic-intelligence'],
-      ['CatyAI Shop · Agentic Marketplace', 'https://shop.catyai.io/'],
-      ['Audit automat gratuit', AUDIT_URL],
-    ],
-  },
-  {
-    title: 'Companie',
-    links: [
-      ['Cum funcționează', '/#cum-lucram'],
-      ['Rezultate', '/#dovezi'],
-      ['Prețuri', '/pricing'],
-      ['Despre noi', '/about'],
-      ['Contact', 'mailto:contact@catyai.io'],
-    ],
-  },
-  {
-    title: 'Resurse',
-    links: [
-      ['Blog', '/blog'],
-      ['Documentație', 'https://docs.catyai.io'],
-    ],
-  },
-  {
-    title: 'Legal',
-    links: [
-      ['Confidențialitate', '/privacy'],
-      ['Termeni', '/terms'],
-      ['GDPR', '/gdpr'],
-    ],
-  },
-];
+const COLUMNS = {
+  ro: [
+    { title: 'Servicii', links: [['Catalog Core', '/#servicii'], ['Google Shopping CSS', '/#servicii'], ['Marketplace-uri', '/#servicii'], ['GEO Gateway', '/#servicii'], ['Commerce Intelligence', '/#servicii']] },
+    { title: 'Platformă', links: [['Commercial Intelligence OS', '/commercial-intelligence-os'], ['Profit Intelligence', '/profit-intelligence'], ['Catalog Intelligence', '/catalog-intelligence'], ['Traffic Intelligence', '/traffic-intelligence'], ['CatyAI Shop · Agentic Marketplace', 'https://shop.catyai.io/'], ['Audit automat gratuit', AUDIT_URL]] },
+    { title: 'Companie', links: [['Cum funcționează', '/#cum-lucram'], ['Rezultate', '/#dovezi'], ['Prețuri', '/pricing'], ['Despre noi', '/about'], ['Contact', 'mailto:contact@catyai.io']] },
+    { title: 'Resurse', links: [['Blog', '/blog'], ['Documentație', 'https://docs.catyai.io']] },
+    { title: 'Legal', links: [['Confidențialitate', '/privacy'], ['Termeni', '/terms'], ['GDPR', '/gdpr']] },
+  ],
+  en: [
+    { title: 'Services', links: [['Catalog Core', '/#servicii'], ['Google Shopping CSS', '/#servicii'], ['Marketplaces', '/#servicii'], ['GEO Gateway', '/#servicii'], ['Commerce Intelligence', '/#servicii']] },
+    { title: 'Platform', links: [['Commercial Intelligence OS', '/commercial-intelligence-os'], ['Profit Intelligence', '/profit-intelligence'], ['Catalog Intelligence', '/catalog-intelligence'], ['Traffic Intelligence', '/traffic-intelligence'], ['CatyAI Shop · Agentic Marketplace', 'https://shop.catyai.io/'], ['Free automated audit', AUDIT_URL]] },
+    { title: 'Company', links: [['How it works', '/#cum-lucram'], ['Results', '/#dovezi'], ['Pricing', '/pricing'], ['About us', '/about'], ['Contact', 'mailto:contact@catyai.io']] },
+    { title: 'Resources', links: [['Blog', '/blog'], ['Documentation', 'https://docs.catyai.io']] },
+    { title: 'Legal', links: [['Privacy', '/privacy'], ['Terms', '/terms'], ['GDPR', '/gdpr']] },
+  ],
+};
+
+const TEXT = {
+  ro: { footer: 'Subsol CatyAI', about: 'Serviciu administrat de catalog și distribuție pentru magazine online cu sute sau mii de produse.', email: 'E-mail', country: 'România · RO' },
+  en: { footer: 'CatyAI footer', about: 'A managed catalog and distribution service for online stores with hundreds or thousands of products.', email: 'Email', country: 'Romania' },
+};
 
 const SOCIAL = [
   {
@@ -75,15 +50,17 @@ const isExternal = (href) => href.startsWith('http');
 // astfel încât footerul arată identic și pe paginile care nu folosesc CommerceShell.
 
 export default function CommerceFooter() {
+  const locale = localeFromPath(useLocation().pathname);
+  const t = TEXT[locale];
   return (
     <div className="cc">
-    <footer className="cc-footer" aria-label="Subsol CatyAI">
+    <footer className="cc-footer" aria-label={t.footer}>
       {/* Coloane */}
       <div className="cc-wrap py-14 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.6fr_repeat(5,1fr)] gap-10">
         <div className="col-span-2 md:col-span-3 lg:col-span-1">
           <img src="/brand/catyai-logo-on-navy.png" alt="CatyAI — Commercial Intelligence OS" width="896" height="200" loading="lazy" className="h-11 w-auto mb-5" />
           <p className="text-sm leading-relaxed text-[var(--cc-footer-ink)] max-w-xs mb-6">
-            Serviciu administrat de catalog și distribuție pentru magazine online cu sute sau mii de produse.
+            {t.about}
           </p>
           <div className="flex items-center gap-3">
             {SOCIAL.map((s) => (
@@ -91,18 +68,18 @@ export default function CommerceFooter() {
                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d={s.path} /></svg>
               </a>
             ))}
-            <a href="mailto:contact@catyai.io" className="cc-footer-social" aria-label="E-mail">
+            <a href="mailto:contact@catyai.io" className="cc-footer-social" aria-label={t.email}>
               <Mail className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </div>
-        {COLUMNS.map((col) => (
+        {COLUMNS[locale].map((col) => (
           <nav key={col.title} aria-label={col.title} >
             <h3 className="cc-footer-col-title">{col.title}</h3>
             <ul className="space-y-3 text-sm">
               {col.links.map(([label, href]) => (
                 <li key={label}>
-                  <a href={href} className="cc-footer-link" {...(isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  <a href={localizePath(href, locale)} className="cc-footer-link" {...(isExternal(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                     {label}{isExternal(href) && <ArrowUpRight className="w-3 h-3" aria-hidden="true" />}
                   </a>
                 </li>
@@ -116,7 +93,7 @@ export default function CommerceFooter() {
       <div className="border-t cc-footer-sep bg-[var(--cc-footer-bg-2)]">
         <div className="cc-wrap py-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-[var(--cc-footer-mute)]">
           <span>© {new Date().getFullYear()} PayAi-X S.R.L. · CatyAI Commerce · contact@catyai.io</span>
-          <span className="flex items-center gap-1.5"><Globe className="w-3 h-3" aria-hidden="true" /> România · RO</span>
+          <span className="flex items-center gap-1.5"><Globe className="w-3 h-3" aria-hidden="true" /> {t.country}</span>
         </div>
       </div>
     </footer>
