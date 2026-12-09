@@ -3,7 +3,7 @@ import { FacebookAd, InstagramPost, TikTokVideo } from './SocialMockups';
 
 // „Social Commerce Intelligence” (mandat SOCIAL COMMERCE PREMIUM REDESIGN, 9.12.2026). Secțiune dedicată, scoasă din
 // bento-ul „CatyAI Commerce Ecosystem”. Logo-urile platformelor = fișiere locale în culorile oficiale (BRAND-ASSETS.md).
-// Disponibilitate: Facebook și Instagram prin partener, contract separat; TikTok în dezvoltare; fără integrare nativă
+// Disponibilitate: Facebook și Instagram prin PeakScale, partener contractual, inclus în serviciu (owner, 9.12.2026); TikTok în dezvoltare; fără integrare nativă
 // Meta Ads / TikTok Ads în CatyAI. Capabilitățile sunt descrise, nu declarate operaționale (validare KIMI în curs).
 
 const B = '/images/brands/advertising';
@@ -75,7 +75,7 @@ export default function SocialCommerce() {
           })}
         </ul>
 
-        <p className="mt-6 text-[13px] leading-relaxed text-[#64748B]">Facebook și Instagram: prin partenerul nostru, contract separat. TikTok: în dezvoltare. CatyAI nu are integrare nativă Meta Ads sau TikTok Ads. Interfețele sunt reconstituiri, nu capturi; produsele și prețurile sunt din catalogul GoTrendy.ro (8.12.2026). Mărcile aparțin proprietarilor lor.</p>
+        <p className="mt-6 text-[13px] leading-relaxed text-[#64748B]">Facebook și Instagram: campanii livrate prin PeakScale, partener contractual al CatyAI, ca parte a serviciului. TikTok: în dezvoltare. CatyAI nu are integrare nativă Meta Ads sau TikTok Ads. Interfețele sunt reconstituiri, nu capturi; produsele și prețurile sunt din catalogul GoTrendy.ro (8.12.2026). Mărcile aparțin proprietarilor lor.</p>
       </div>
     </section>
   );

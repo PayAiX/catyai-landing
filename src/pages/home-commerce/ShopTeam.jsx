@@ -16,7 +16,7 @@ const TEAM = [
     name: 'Andrei Nelepcu',
     initials: 'AN',
     role: 'PeakScale · strategie comercială și reclame Meta',
-    text: 'Coordonează poziționarea și prezentarea serviciului CatyAI Commerce și livrează, prin PeakScale, campaniile Meta (Facebook și Instagram), contractate separat.',
+    text: 'Conduce strategia comercială și poziționarea CatyAI Commerce. Prin PeakScale, partener contractual al CatyAI, coordonează campaniile Meta (Facebook și Instagram), parte integrantă a serviciului administrat.',
     linkedin: 'https://www.linkedin.com/in/andrei-nelepcu-40622924a/',
     photo: '/images/team/andrei-nelepcu',
   },
