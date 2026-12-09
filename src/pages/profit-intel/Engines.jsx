@@ -73,7 +73,7 @@ const SPANS = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7
 
 export default function Engines() {
   return (
-    <section aria-labelledby="pi-engines" className="bg-[#071222] text-white py-20 md:py-28">
+    <section aria-labelledby="pi-engines" className="bg-[#0B1930] text-white py-20 md:py-28">
       <div className={WRAP}>
         <div className="max-w-3xl mb-12">
           <Kicker dark>Commercial Intelligence Engines</Kicker>
@@ -85,7 +85,7 @@ export default function Engines() {
             const Icon = ICONS[g.id];
             const Fragment = FRAGMENTS[g.id];
             return (
-              <li key={g.id} className={`${SPANS[i]} rounded-[22px] bg-[#0B1930] ring-1 ring-white/10 p-6 md:p-8 flex flex-col`}>
+              <li key={g.id} className={`${SPANS[i]} rounded-[22px] bg-[#12264A] ring-1 ring-white/10 p-6 md:p-8 flex flex-col`}>
                 <div className="flex items-center gap-3">
                   <span className="grid place-items-center w-10 h-10 rounded-xl bg-[#FF7900]/15 text-[#FF7900]"><Icon className="w-5 h-5" aria-hidden="true" /></span>
                   <h3 className="text-[20px] font-extrabold tracking-tight !text-white">{g.title}</h3>

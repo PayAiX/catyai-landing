@@ -8,8 +8,7 @@ const CONDITION_ICONS = { commission: Percent, setup: Wrench, ads: Wallet, vat: 
 
 export function EnterpriseBand() {
   return (
-    <div className="relative bg-[#071222] text-white overflow-hidden">
-      <div className="pointer-events-none absolute -right-40 -top-40 w-[720px] h-[720px] rounded-full bg-[#FF7900]/[0.14] blur-[120px]" aria-hidden="true" />
+    <div className="relative bg-[#0B1930] text-white overflow-hidden">
       <div className="relative mx-auto max-w-[1360px] px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12 items-center">
         <div className="cc-reveal lg:col-span-7">
           <p className="flex items-center gap-2 text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5"><Building2 className="w-4 h-4" strokeWidth={2} aria-hidden="true" />{ENTERPRISE.name}</p>

@@ -7,7 +7,7 @@ import { topicLabel } from './blogData';
 const ICONS = { agentic: Sparkles, ecommerce: ShoppingBag, comparatii: Scale, asistenti: MessagesSquare };
 const TONES = [
   ['#0B1930', '#FF7900'],
-  ['#071222', '#FF9A3D'],
+  ['#0B1930', '#FF9A3D'],
   ['#13284A', '#FF7900'],
 ];
 

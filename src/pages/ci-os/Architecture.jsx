@@ -24,7 +24,7 @@ function Engine({ e, tone }) {
 function Layer({ l, last }) {
   return (
     <li className="cc-reveal relative pl-12 md:pl-20">
-      <span className="absolute left-[15px] md:left-[31px] top-8 grid place-items-center w-4 h-4 -translate-x-1/2 rounded-full border-2" style={{ borderColor: l.tone, background: '#071222' }} aria-hidden="true">
+      <span className="absolute left-[15px] md:left-[31px] top-8 grid place-items-center w-4 h-4 -translate-x-1/2 rounded-full border-2" style={{ borderColor: l.tone, background: '#0B1930' }} aria-hidden="true">
         <span className="ci-pulse w-1.5 h-1.5 rounded-full" style={{ background: l.tone }} />
       </span>
       {!last && <span className="absolute left-[15px] md:left-[31px] top-12 bottom-[-28px] w-px -translate-x-1/2" style={{ background: `linear-gradient(${l.tone}, rgba(255,255,255,0.08))` }} aria-hidden="true" />}
@@ -38,7 +38,7 @@ function Layer({ l, last }) {
         <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-5 content-start">
           {l.engines.map((e) => <Engine key={e.name} e={e} tone={l.tone} />)}
         </ul>
-        <div className="rounded-2xl bg-[#0B1930] border border-white/8 p-4 self-start" aria-hidden="true">
+        <div className="rounded-2xl bg-[#12264A] border border-white/8 p-4 self-start" aria-hidden="true">
           <LayerVisual id={l.id} />
         </div>
       </article>
@@ -66,7 +66,7 @@ export default function Architecture() {
           </span>
           <ChevronDown className="w-7 h-7 shrink-0 text-[#0B1930] transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
-      <div className="mt-6 rounded-[28px] bg-[#071222] text-white px-5 md:px-10 pt-12 pb-14">
+      <div className="mt-6 rounded-[28px] bg-[#0B1930] text-white px-5 md:px-10 pt-12 pb-14">
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-14 md:mb-16">
           <div className="lg:col-span-7">
             <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">Commercial Intelligence Architecture</p>

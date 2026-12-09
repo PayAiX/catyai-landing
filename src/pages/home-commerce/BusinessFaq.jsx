@@ -47,8 +47,7 @@ export function Faq() {
 
 export function FinalCta() {
   return (
-    <section id="analiza" className="relative bg-[#071222] text-white overflow-hidden" aria-labelledby="cc-final">
-      <div className="pointer-events-none absolute left-1/2 -top-60 -translate-x-1/2 w-[1100px] h-[600px] rounded-full bg-[#FF7900]/[0.18] blur-[140px]" aria-hidden="true" />
+    <section id="analiza" className="relative bg-[#0B1930] text-white overflow-hidden" aria-labelledby="cc-final">
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-8 py-24 md:py-36 text-center">
         <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-6">CatyAI Commerce</p>
         <h2 id="cc-final" className="mx-auto max-w-5xl cc-display text-[40px] md:text-[56px] lg:text-[64px] font-extrabold tracking-tight leading-[1.04] !text-white">Următoarea etapă a afacerii tale începe cu inteligența comercială.</h2>

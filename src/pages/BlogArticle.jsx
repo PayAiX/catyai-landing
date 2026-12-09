@@ -86,7 +86,7 @@ export default function BlogArticle() {
 
       <section className="bg-white pb-20">
         <div className="mx-auto max-w-[1120px] px-5 md:px-8">
-          <div className="rounded-[32px] bg-[#071222] p-8 md:p-12 grid md:grid-cols-12 gap-6 items-center">
+          <div className="rounded-[32px] bg-[#0B1930] p-8 md:p-12 grid md:grid-cols-12 gap-6 items-center">
             <div className="md:col-span-8">
               <h2 className="cc-display text-[26px] md:text-[34px] font-extrabold tracking-tight leading-tight !text-white">Vrei să vezi cum arată catalogul tău pentru Google și pentru asistenții AI?</h2>
               <p className="mt-3 text-[16.5px] leading-relaxed text-white/70">Solicită o analiză a catalogului: îți arătăm ce produse pierd vizibilitate și de ce.</p>

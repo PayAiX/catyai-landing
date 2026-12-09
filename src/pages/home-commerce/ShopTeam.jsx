@@ -30,7 +30,6 @@ function Portrait({ m }) {
   }
   return (
     <div className="relative w-full h-full bg-[#0B1930] overflow-hidden" aria-hidden="true">
-      <div className="absolute -right-20 -bottom-24 w-[320px] h-[320px] rounded-full bg-[#FF7900]/25 blur-[70px]" />
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice"><path d="M10 0V125M30 0V125M50 0V125M70 0V125M90 0V125" stroke="#fff" strokeOpacity="0.05" strokeWidth="0.4" /></svg>
       <span className="absolute left-7 bottom-5 cc-display text-[88px] xl:text-[104px] font-extrabold leading-none tracking-tight text-white/90">{m.initials}</span>
     </div>

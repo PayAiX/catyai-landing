@@ -51,7 +51,7 @@ export function CommandCenter() {
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="ci-final" className="relative overflow-hidden bg-[#071222] text-white">
+    <section aria-labelledby="ci-final" className="relative overflow-hidden bg-[#0B1930] text-white">
       <div className="ci-grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-8 py-24 md:py-36 text-center">
         <h2 id="ci-final" className="mx-auto max-w-5xl cc-display text-[38px] md:text-[60px] font-extrabold tracking-tight leading-[1.04] !text-white">Mai multă inteligență. Mai puțină risipă. Decizii comerciale mai bune.</h2>

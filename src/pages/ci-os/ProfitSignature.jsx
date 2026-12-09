@@ -73,8 +73,7 @@ function Kpi({ label, value, note, accent }) {
 
 export default function ProfitSignature() {
   return (
-    <section aria-labelledby="ci-profit" className="relative overflow-hidden bg-[#071222] text-white py-24 md:py-32">
-      <div className="pointer-events-none absolute -left-40 bottom-[-30%] w-[720px] h-[720px] rounded-full bg-[#FF7900]/[0.08] blur-[150px]" aria-hidden="true" />
+    <section aria-labelledby="ci-profit" className="relative overflow-hidden bg-[#0B1930] text-white py-24 md:py-32">
       <div className="relative mx-auto max-w-[1360px] px-5 md:px-8 grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-16 items-start">
         <div className="cc-reveal">
           <p className="text-[13px] font-bold tracking-[0.2em] uppercase text-[#FF7900] mb-5">Profit Intelligence</p>

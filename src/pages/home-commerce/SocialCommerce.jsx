@@ -48,7 +48,7 @@ export default function SocialCommerce() {
           <p className="text-[17px] leading-relaxed text-[#475569]">CatyAI pregătește datele comerciale ale produselor pentru distribuție și promovare pe platformele sociale, pornind de la un catalog unificat și verificat.</p>
         </div>
 
-        <div className="rounded-[28px] bg-[#071222] px-5 py-8 md:px-10 md:py-12">
+        <div className="rounded-[28px] bg-[#0B1930] px-5 py-8 md:px-10 md:py-12">
           <ul className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.82fr)] gap-10 md:gap-8 xl:gap-10 items-start">
             {PLATFORMS.map((p) => {
               const Mock = p.Mock;

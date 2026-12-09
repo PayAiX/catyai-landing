@@ -24,8 +24,7 @@ const PARTS = [
 
 function Hero() {
   return (
-    <header className="relative bg-[#071222] text-white overflow-hidden">
-      <div className="pointer-events-none absolute -left-40 -top-48 w-[820px] h-[620px] rounded-full bg-[#FF7900]/[0.14] blur-[140px]" aria-hidden="true" />
+    <header className="relative bg-[#0B1930] text-white overflow-hidden">
       <div className="relative mx-auto max-w-[1360px] px-5 md:px-8 pt-36 pb-20 md:pt-44 md:pb-28 grid lg:grid-cols-12 gap-10 items-end">
         <div className="lg:col-span-8">
           <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-6">Prețuri</p>
@@ -113,7 +112,7 @@ function PricingFaq() {
 
 function ClosingCta() {
   return (
-    <section aria-labelledby="cc-pcta" className="bg-[#071222] text-white">
+    <section aria-labelledby="cc-pcta" className="bg-[#0B1930] text-white">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-8 items-center">
         <h2 id="cc-pcta" className="lg:col-span-8 cc-display text-[34px] md:text-[48px] font-extrabold tracking-tight leading-[1.06] !text-white">Începem cu analiza gratuită a catalogului. Apoi stabilim planul potrivit.</h2>
         <div className="lg:col-span-4 lg:text-right">

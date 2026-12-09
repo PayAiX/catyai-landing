@@ -116,7 +116,6 @@ function ShopStage() {
   return (
     <div className="cc-reveal relative rounded-[40px] bg-[#0B1930] px-4 sm:px-8 lg:px-12 pt-10 lg:pt-14 pb-10 lg:pb-14">
       <div className="pointer-events-none absolute inset-0 rounded-[40px] overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-48 left-1/3 w-[900px] h-[520px] rounded-full bg-[#FF7900]/[0.16] blur-[120px]" />
       </div>
       <div className="relative grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_340px] gap-8 items-start">
         <BrowserMock />
@@ -131,7 +130,7 @@ function ShopStage() {
 
 export function AuditCta() {
   return (
-    <section id="audit" className="py-20 md:py-28 bg-[#071222] text-white" aria-labelledby="cc-audit">
+    <section id="audit" className="py-20 md:py-28 bg-[#0B1930] text-white" aria-labelledby="cc-audit">
       <div className="mx-auto max-w-[1440px] px-5 md:px-8 xl:px-12 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <div className="cc-reveal lg:col-span-6">
           <p className="text-[13px] font-bold tracking-[0.18em] uppercase text-[#FF7900] mb-5">Audit automat · gratuit · fără cont</p>
@@ -139,7 +138,7 @@ export function AuditCta() {
           <p className="mt-6 text-[17px] md:text-[18px] leading-relaxed text-white/70">Introduci adresa magazinului și, în aproximativ un minut, vezi ce găsesc Google Shopping și asistenții AI când îți citesc produsele. Fiecare cifră vine dintr-o verificare pe site-ul tău, nu dintr-o estimare.</p>
           <a href="https://shop.catyai.io/audit/" target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#FF7900] px-7 py-4 text-[16px] font-bold text-[#071222] hover:bg-[#ff8d26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors">Analizează magazinul tău <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
         </div>
-        <div className="cc-reveal lg:col-span-6 rounded-[28px] bg-[#0B1930] border border-white/10 p-7 md:p-9">
+        <div className="cc-reveal lg:col-span-6 rounded-[28px] bg-[#12264A] border border-white/10 p-7 md:p-9">
           <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-white/50 mb-5">Ce verifică auditul</p>
           <ul className="space-y-3">
             {AUDIT_CHECKS.map((c) => (

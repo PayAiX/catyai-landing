@@ -86,7 +86,7 @@ function NetworkMobile() {
 
 function Dashboard() {
   return (
-    <figure className="cc-reveal rounded-[32px] bg-[#0B1930] border border-white/10 overflow-hidden shadow-[0_80px_160px_-80px_rgba(0,0,0,1)]">
+    <figure className="cc-reveal rounded-[32px] bg-[#12264A] border border-white/10 overflow-hidden shadow-[0_80px_160px_-80px_rgba(0,0,0,1)]">
       <div className="flex items-center gap-3 px-6 py-4 border-b border-white/10">
         <span className="flex gap-1.5" aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} className="w-2.5 h-2.5 rounded-full bg-white/15" />)}</span>
         <span className="text-[13px] font-semibold text-white/70 truncate">CatyAI · Decision Center</span>
@@ -128,7 +128,7 @@ function Dashboard() {
 
 export function OsTeaser() {
   return (
-    <section id="platforma" className="py-24 md:py-32 bg-[#071222] text-white overflow-hidden" aria-labelledby="cc-os">
+    <section id="platforma" className="py-24 md:py-32 bg-[#0B1930] text-white overflow-hidden" aria-labelledby="cc-os">
       <div className="mx-auto max-w-[1360px] px-5 md:px-8">
         <div className="cc-reveal grid lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-8">
