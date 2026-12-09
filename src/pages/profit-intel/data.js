@@ -153,3 +153,27 @@ export const FAQ = [
   { q: 'CatyAI modifică automat campaniile?', a: 'Numai în limitele integrărilor și autorizărilor disponibile. Recomandarea nu este echivalentă cu execuția.' },
   { q: 'Ce canale sunt disponibile?', a: 'Disponibilitatea se confirmă pentru fiecare comerciant și integrare. Nu se presupune conectarea tuturor platformelor.' },
 ];
+
+// ── Admin Command Center · Live P&L (reprezentare codată, aceeași structură ca modulul canonic) ──
+// Costurile variabile ale scenariului (11.500) sunt detaliate pe componente; `value: null` = NECUNOSCUT,
+// `na: true` = nu se aplică (fără canal marketplace în scenariu).
+export const ACC_ORDERS = 412;
+export const ACC_ROWS = [
+  { label: 'Venit net', value: REVENUE, kind: 'revenue' },
+  { label: 'COGS', value: -COGS, kind: 'minus', sign: '−' },
+  { label: 'Profit brut', value: GROSS, kind: 'total', sign: '=' },
+  { label: 'Curier', value: -6200, kind: 'minus', sign: '−' },
+  { label: 'Comisioane plată', value: -2100, kind: 'minus', sign: '−' },
+  { label: 'Retururi', value: -3200, kind: 'minus', sign: '−' },
+  { label: 'Comisioane marketplace', na: true, kind: 'minus', sign: '−' },
+  { label: 'Contribuție', value: BEFORE_ADS, kind: 'total', sign: '=' },
+  { label: 'Ads', value: -ADS, kind: 'minus', sign: '−' },
+  { label: 'Contribuție după Ads', value: AFTER_ADS, kind: 'total', sign: '=' },
+  { label: 'Costuri fixe', value: null, kind: 'minus', sign: '−' },
+  { label: 'Profit net', value: null, kind: 'total', sign: '=' },
+];
+export const ACC_GAPS = [
+  ['costuri fixe nedeclarate', ACC_ORDERS],
+  ['rată retururi estimată, neconfirmată', ACC_ORDERS],
+  ['COGS estimat pentru unul sau mai multe SKU-uri', 37],
+];

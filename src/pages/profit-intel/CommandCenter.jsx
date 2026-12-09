@@ -1,67 +1,123 @@
-import { BarChart3, Boxes, CheckSquare, LayoutGrid, Lock, Megaphone, Route, ShieldCheck, ShoppingBag, Users } from 'lucide-react';
-import { WATERFALL, BELOW_CONTRIBUTION, SCENARIO as S } from './data';
-import { Kicker, Unknown } from './ui';
+import {
+  BarChart3, Bell, Boxes, Building2, CheckSquare, ChevronDown, Cpu, Factory, Globe, LayoutGrid, Lock, LogOut,
+  Megaphone, PanelLeft, Plug, Route, Settings, ShieldCheck, ShoppingBag, Store, UserCircle, Users, Activity,
+} from 'lucide-react';
+import { ACC_ROWS, ACC_GAPS, ACC_ORDERS, SCENARIO as S } from './data';
+import { Kicker } from './ui';
 import { WRAP, lei } from './format';
 
-// Admin Command Center (admin.catyai.io): reprezentare codată a ecranului Live P&L, cu structura
-// modulului canonic (navigație, waterfall cu NECUNOSCUT, goluri de date, proveniență) și cu
-// scenariul demonstrativ. Când KIMI aprobă o captură anonimizată, se dă prin `capture` și înlocuiește
-// reprezentarea, fără alte schimbări în pagină. Nu se folosesc capturi din app.catyai.io/acc.
-const APPROVED_CAPTURE = null; // { src, srcSet, width, height, alt }
+// Admin Command Center (admin.catyai.io): ecranul Live P&L redat în cod, după structura modulului canonic
+// (navigația pe secțiuni, waterfall cu NECUNOSCUT, goluri de date, linia de proveniență), cu scenariul
+// demonstrativ din data.js. Decizia ownerului (9.12.2026): fără capturi, randare similară.
 
 const NAV = [
-  ['Executive Overview', LayoutGrid],
-  ['Live P&L', BarChart3, true],
-  ['Live Orders', ShoppingBag],
-  ['Advertising Intelligence', Megaphone],
-  ['Product Intelligence', Boxes],
-  ['Buyer Intelligence', Users],
-  ['Attribution Center', Route],
-  ['GUARD Center', ShieldCheck],
-  ['Decision & Approval Center', CheckSquare],
+  ['Workspace', [['Executive Overview', LayoutGrid], ['Live P&L', BarChart3, true], ['Live Orders', ShoppingBag]]],
+  ['Commercial Intelligence', [['Advertising Intelligence', Megaphone], ['Product Intelligence', Boxes], ['Buyer Intelligence', Users], ['Marketplace Intelligence', Store], ['Organic / GEO', Globe], ['Attribution Center', Route]]],
+  ['System Operations', [['Engine Control', Cpu], ['Traffic Engine', Activity], ['Factories', Factory], ['GUARD Center', ShieldCheck], ['Decision & Approval Center', CheckSquare]]],
+  ['Administration', [['Merchant Management', Building2], ['Integrations', Plug], ['Settings', Settings]]],
 ];
 
-const GAPS = [
-  ['Cost curier necunoscut', 'curier'],
-  ['Rată de retur neconfigurată', 'retururi'],
-  ['Costuri fixe nedeclarate', 'profit net'],
-];
+const BAR = { revenue: 'bg-[#F97316]', total: 'bg-[#0B1930]', minus: 'bg-[#DC2626]' };
+
+function Sidebar() {
+  return (
+    <nav aria-label="Module Admin Command Center (ilustrativ)" className="hidden lg:flex flex-col bg-[#0B1930]">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <span className="rounded-lg bg-white px-2.5 py-1 text-[12px] font-extrabold text-[#0B1930]">Caty<span className="text-[#FF7900]">AI</span></span>
+        <PanelLeft className="w-4 h-4 text-white/60" aria-hidden="true" />
+      </div>
+      <div className="flex-1 px-2 py-3 space-y-3">
+        {NAV.map(([section, items]) => (
+          <div key={section}>
+            <p className="px-2 pb-1 text-[9.5px] font-bold tracking-[0.12em] uppercase text-white/40">{section}</p>
+            <ul>
+              {items.map(([label, icon, active]) => {
+                const Icon = icon;
+                return (
+                  <li key={label} className={`flex items-center gap-2 px-2 py-[5px] text-[11.5px] ${active ? 'bg-[#12264A] border-l-2 border-[#FF7900] font-bold text-white' : 'text-white/75'}`}>
+                    <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /><span className="truncate">{label}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p className="flex items-center gap-2 border-t border-white/10 px-4 py-2.5 text-[11px] text-white/70"><span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />Conectat</p>
+    </nav>
+  );
+}
+
+function TopBar() {
+  const select = 'inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1.5 ring-1 ring-[#E2E8F0] text-[11.5px] font-bold text-[#0B1930]';
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-white px-4 md:px-5 py-2.5">
+      <p className="text-[16px] font-extrabold text-[#0B1930]">Live P&amp;L</p>
+      <div className="flex items-center gap-2.5">
+        <span className={select}>Magazin demonstrativ<ChevronDown className="w-3 h-3" aria-hidden="true" /></span>
+        <span className={select}>{S.period.replace('de ', '')}<ChevronDown className="w-3 h-3" aria-hidden="true" /></span>
+        <Bell className="hidden sm:block w-4 h-4 text-[#475569]" aria-hidden="true" />
+        <UserCircle className="hidden sm:block w-4 h-4 text-[#475569]" aria-hidden="true" />
+        <LogOut className="hidden sm:block w-4 h-4 text-[#475569]" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
+
+function Value({ r }) {
+  const pill = 'inline-flex rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-bold tracking-wide uppercase text-[#94A3B8]';
+  if (r.na) return <span className={pill}>Nu se aplică</span>;
+  if (r.value == null) return <span className={pill}>Necunoscut</span>;
+  return <span className="tabular-nums">{lei(r.value)}</span>;
+}
+
+function WaterfallCard() {
+  return (
+    <div className="rounded-xl bg-white ring-1 ring-[#E2E8F0] p-4 md:p-5">
+      <p className="text-[12.5px] md:text-[13px] font-bold text-[#0B1930] mb-3">Waterfall P&amp;L (ultimele {S.period}) — fiecare valoare verificabilă până la sursă</p>
+      <ul className="space-y-[7px]">
+        {ACC_ROWS.map((r) => (
+          <li key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[170px_minmax(0,1fr)_96px] items-center gap-3 text-[12px]">
+            <span className={r.kind === 'minus' ? 'text-[#334155]' : 'font-bold text-[#0B1930]'}>{r.sign ? `${r.sign} ` : ''}{r.label}</span>
+            <span className="hidden sm:block h-[11px] rounded bg-[#F1F5F9]" aria-hidden="true">
+              {r.value != null && !r.na && <span className={`block h-full rounded ${BAR[r.kind]}`} style={{ width: `${Math.max((Math.abs(r.value) / S.revenue) * 100, 2)}%` }} />}
+            </span>
+            <span className="text-right font-semibold text-[#0B1930]"><Value r={r} /></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function GapsCard() {
+  return (
+    <div className="rounded-xl bg-white ring-1 ring-[#E2E8F0] p-4 md:p-5">
+      <p className="text-[13px] font-bold text-[#0B1930] mb-2">Goluri de date</p>
+      <table className="w-full text-[12px]">
+        <thead><tr className="text-[10px] font-bold tracking-wide uppercase text-[#64748B]"><th scope="col" className="py-1.5 text-left">Gap</th><th scope="col" className="py-1.5 text-right">Comenzi</th></tr></thead>
+        <tbody className="divide-y divide-[#F1F5F9] border-t border-[#E2E8F0]">
+          {ACC_GAPS.map(([gap, n]) => <tr key={gap}><td className="py-1.5 text-[#EA580C]">{gap}</td><td className="py-1.5 text-right tabular-nums text-[#0B1930]">{n}</td></tr>)}
+        </tbody>
+      </table>
+      <p className="mt-2 text-[11.5px] text-[#334155]">Profit brut: <strong>{lei(S.gross)}</strong> · comenzi analizate: <strong>{ACC_ORDERS}</strong> · statusuri cost: <strong className="font-mono text-[10.5px]">VERIFIED · ESTIMATED</strong></p>
+    </div>
+  );
+}
 
 function Screen() {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[200px_minmax(0,1fr)] bg-[#F8FAFC] text-left">
-      <nav aria-label="Module (ilustrativ)" className="hidden md:block bg-[#0B1930] px-3 py-4">
-        <p className="px-2 pb-3 text-[13px] font-extrabold text-white">Caty<span className="text-[#FF7900]">AI</span> <span className="font-semibold text-white/50">Admin</span></p>
-        <ul className="space-y-0.5">
-          {NAV.map(([label, icon, active]) => { const Icon = icon; return (
-            <li key={label} className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] ${active ? 'bg-white/10 font-bold text-white' : 'text-white/60'}`}><Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /><span className="truncate">{label}</span></li>
-          ); })}
-        </ul>
-      </nav>
-      <div className="min-w-0 p-4 md:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[16px] font-extrabold text-[#0B1930]">Live P&amp;L</p>
-          <p className="flex gap-2 text-[11.5px] font-semibold text-[#475569]"><span className="rounded-md bg-white px-2 py-1 ring-1 ring-[#E2E8F0]">Magazin demonstrativ</span><span className="rounded-md bg-white px-2 py-1 ring-1 ring-[#E2E8F0]">{S.period}</span></p>
+    <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[210px_minmax(0,1fr)] bg-[#F8FAFC] text-left">
+      <Sidebar />
+      <div className="min-w-0 flex flex-col">
+        <TopBar />
+        <div className="flex-1 p-4 md:p-5 space-y-4">
+          <WaterfallCard />
+          <GapsCard />
         </div>
-        <div className="rounded-xl bg-white ring-1 ring-[#E2E8F0] p-4">
-          <p className="text-[12.5px] font-bold text-[#0B1930] mb-3">Waterfall P&amp;L — fiecare valoare verificabilă până la sursă</p>
-          <ul className="space-y-1.5">
-            {[...WATERFALL, ...BELOW_CONTRIBUTION].map((r) => (
-              <li key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[170px_minmax(0,1fr)_auto] items-center gap-3 text-[12px]">
-                <span className={r.kind === 'total' || r.label === 'Profit net' ? 'font-bold text-[#0B1930]' : 'text-[#475569]'}>{r.label}</span>
-                <span className="hidden sm:block h-2.5 rounded bg-[#F1F5F9]" aria-hidden="true">{r.value != null && <span className={`block h-full rounded ${r.value < 0 ? 'bg-[#F87171]' : r.accent ? 'bg-[#FF7900]' : 'bg-[#0B1930]'}`} style={{ width: `${Math.max((Math.abs(r.value) / S.revenue) * 100, 2)}%` }} />}</span>
-                <span className="text-right font-bold tabular-nums text-[#0B1930]">{r.value == null ? <Unknown /> : lei(r.value)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="rounded-xl bg-white ring-1 ring-[#E2E8F0] p-4">
-          <p className="text-[12.5px] font-bold text-[#0B1930] mb-2">Goluri de date</p>
-          <ul className="divide-y divide-[#F1F5F9]">
-            {GAPS.map(([gap, affects]) => <li key={gap} className="flex justify-between gap-3 py-1.5 text-[12px]"><span className="text-[#C2410C]">{gap}</span><span className="text-[#64748B]">afectează: {affects}</span></li>)}
-          </ul>
-        </div>
-        <p className="text-[11px] leading-relaxed text-[#64748B]">Sursă: comenzi · costuri pe SKU · cont de publicitate · Încredere: <strong className="text-[#B45309]">declarată</strong></p>
+        <p className="border-t border-[#E2E8F0] px-4 md:px-5 py-2.5 text-[10.5px] leading-relaxed text-[#64748B]">
+          Sursă: comenzi (ingest platformă eCommerce) · profit-engine.computeOrderEconomics · costuri pe SKU · cont de publicitate · Fereastră: {S.period} · Încredere: <span className="rounded-full bg-[#FFF4EA] px-1.5 py-0.5 font-bold text-[#C2410C]">DECLARED</span>
+        </p>
       </div>
     </div>
   );
@@ -80,7 +136,6 @@ function BrowserFrame({ children }) {
 }
 
 export default function CommandCenter() {
-  const c = APPROVED_CAPTURE;
   return (
     <section aria-labelledby="pi-command" className="bg-[#F5F7FA] py-20 md:py-28 overflow-x-clip">
       <div className={WRAP}>
@@ -92,10 +147,8 @@ export default function CommandCenter() {
           <p className="text-[16px] leading-relaxed text-[#475569]">Profitul, comenzile, publicitatea și deciziile, în același loc. Fiecare indicator arată sursa, perioada și nivelul de încredere; ce nu se poate calcula este afișat ca necunoscut.</p>
         </div>
         <figure>
-          <BrowserFrame>
-            {c ? <img src={c.src} srcSet={c.srcSet} width={c.width} height={c.height} alt={c.alt} loading="lazy" className="block w-full h-auto" /> : <Screen />}
-          </BrowserFrame>
-          <figcaption className="mt-4 text-[13px] text-[#64748B]">{c ? 'Captură din Admin Command Center, cu datele comerciantului anonimizate.' : 'Reprezentare a ecranului Live P&L din Admin Command Center, cu date demonstrative.'}</figcaption>
+          <BrowserFrame><Screen /></BrowserFrame>
+          <figcaption className="mt-4 text-[13px] text-[#64748B]">Ecranul Live P&amp;L din Admin Command Center, redat cu date demonstrative.</figcaption>
         </figure>
       </div>
     </section>
