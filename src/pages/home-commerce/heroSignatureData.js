@@ -22,6 +22,12 @@ const shop = (id) => ({ img: PRODUCTS[id].img, srcSet: PRODUCTS[id].srcSet, w: 6
 // stock: null = disponibilitatea nu e în instantaneu, rândul nu se afișează (fără afirmații neverificate).
 export const SIGNATURE_PRODUCTS = [
   {
+    id: 'hermes', short: 'Hermès', ...shop('hermes'), category: 'Parfumuri', brand: 'Hermès', name: "Jour d'Hermès, apă de parfum 85 ml",
+    alt: "Apă de parfum Hermès Jour d'Hermès 85 ml",
+    price: '655,00 lei', priceNote: 'notino.ro', stock: 'În stoc', demand: 'În creștere',
+    verdict: { label: 'Eligibil', tone: 'good' },
+  },
+  {
     id: 'ferragamo', short: 'Ferragamo', ...shop('ferragamo'), category: 'Parfumuri', brand: 'Salvatore Ferragamo', name: 'Signorina Eleganza, 100 ml',
     alt: 'Apă de parfum Salvatore Ferragamo Signorina Eleganza 100 ml',
     price: '300,46 lei', priceNote: 'qudo.ro', stock: 'În stoc', demand: 'În creștere',
@@ -50,12 +56,6 @@ export const SIGNATURE_PRODUCTS = [
     alt: 'Apă de parfum Lancôme La Vie Est Belle 100 ml',
     price: '465,00 lei', priceNote: 'notino.ro', stock: 'În stoc', demand: 'În creștere',
     verdict: { label: 'Cost de achiziție necesar', tone: 'warn' },
-  },
-  {
-    id: 'jette', short: 'JETTE', img: '/brand/img/cases/gt-jette.webp', srcSet: null, w: 600, h: 600, category: 'Parfumuri', brand: 'JETTE', name: 'Dream, apă de parfum 30 ml',
-    alt: 'Parfum JETTE Dream 30 ml, cu cutia, fotografie originală GoTrendy.ro',
-    price: '151,03 lei', priceNote: 'gotrendy.ro', stock: null, demand: 'Sezonieră',
-    verdict: { label: 'În așteptare: cost estimat', tone: 'warn' },
   },
 ];
 
