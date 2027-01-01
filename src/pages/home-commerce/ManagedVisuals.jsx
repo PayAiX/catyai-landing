@@ -29,9 +29,9 @@ const EN_TEXT = {
   'Sony WH-1000XM5, argintiu': 'Sony WH-1000XM5, silver',
   // canale (ci-os/channels)
   'Publicitate și distribuție': 'Advertising and distribution', 'Platforme eCommerce': 'eCommerce platforms',
-  'Direcții de extindere': 'Expansion directions', 'Meta: Facebook și Instagram': 'Meta: Facebook and Instagram',
+  'Meta: Facebook și Instagram': 'Meta: Facebook and Instagram',
   'ChatGPT Ads: raportare': 'ChatGPT Ads: reporting',
-  'Integrare activă': 'Active integration', 'Disponibil la cerere': 'Available on request', 'Integrare parțială': 'Partial integration', Planificat: 'Planned',
+  'Integrare activă': 'Active integration', 'Disponibil la cerere': 'Available on request', 'Integrare parțială': 'Partial integration',
   // Live P&L (profit-intel/data)
   'Venit net': 'Net revenue', 'Profit brut': 'Gross profit', Curier: 'Courier', 'Comisioane plată': 'Payment fees',
   Retururi: 'Returns', 'Comisioane marketplace': 'Marketplace fees', 'Contribuție': 'Contribution',
@@ -169,8 +169,8 @@ export function ChannelVisual() {
                 const s = STATUS[item.status];
                 return (
                   <li key={item.name} className="flex items-center gap-3 py-2">
-                    <span className={`grid place-items-center w-10 h-10 shrink-0 rounded-xl ${g.planned ? 'bg-[#F8FAFC]' : 'bg-[#F5F7FA]'} ${item.mark === 'woocommerce' ? '[&_svg]:w-9 [&_svg]:h-9' : '[&_svg]:w-6 [&_svg]:h-6'}`}><ChannelMark item={{ ...item, name: tr(item.name) }} muted={g.planned} /></span>
-                    <span className={`min-w-0 flex-1 text-[14.5px] font-bold ${g.planned ? 'text-[#4E5A6D]' : 'text-[#0B1930]'}`}>{tr(item.name)}</span>
+                    <span className={`grid place-items-center w-10 h-10 shrink-0 rounded-xl bg-[#F5F7FA] ${item.mark === 'woocommerce' ? '[&_svg]:w-9 [&_svg]:h-9' : '[&_svg]:w-6 [&_svg]:h-6'}`}><ChannelMark item={{ ...item, name: tr(item.name) }} /></span>
+                    <span className={`min-w-0 flex-1 text-[14.5px] font-bold text-[#0B1930]`}>{tr(item.name)}</span>
                     <span className={`inline-flex shrink-0 items-center gap-1.5 text-[12px] font-semibold ${s.text}`}><span className={`w-1.5 h-1.5 rounded-full ${s.dot}`} aria-hidden="true" />{tr(s.label)}</span>
                   </li>
                 );

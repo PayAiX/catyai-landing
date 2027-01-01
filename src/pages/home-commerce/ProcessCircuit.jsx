@@ -27,7 +27,7 @@ const COPY = {
     ],
     stage: 'Etapa', us: 'Noi facem', you: 'Tu aprobi', kicker: 'Cum funcționează', title: 'De la catalog la performanță comercială.',
     leadA: 'Cinci etape conectate prin', loop: 'Circuitul se reia lunar, pe datele noi ale magazinului.',
-    note: 'Produsele sunt fotografii originale din catalogul GoTrendy.ro. Valorile din interfețe sunt demonstrative; panoul de control e un concept în dezvoltare.',
+    note: 'Produsele sunt fotografii originale din catalogul GoTrendy.ro. Valorile din interfețe sunt demonstrative.',
   },
   en: {
     steps: STEPS_EN,
@@ -40,7 +40,7 @@ const COPY = {
     ],
     stage: 'Stage', us: 'We do', you: 'You approve', kicker: 'How it works', title: 'From catalog to commercial performance.',
     leadA: 'Five stages connected through', loop: 'The cycle repeats every month, on the store’s latest data.',
-    note: 'Products are original photos from the GoTrendy.ro catalog. Interface values are demo data; the control panel is a concept in development.',
+    note: 'Products are original photos from the GoTrendy.ro catalog. Interface values are demo data.',
   },
 };
 

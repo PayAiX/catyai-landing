@@ -24,16 +24,15 @@ const COPY = {
 // Mărcile oficiale vin din Simple Icons (CC0) și sunt afișate monocrom; pentru GoMag, eMAG, Trendyol și
 // ChatGPT nu există un SVG cu licență liberă — se folosește o iconiță neutră de categorie până la
 // obținerea logo-urilor din kiturile oficiale de brand.
-// Statut: vezi channels.js (verificat cu CTO 9.12.2026; eMAG = la cerere; Shopify, WooCommerce, Meta,
-// ChatGPT Ads, TikTok = planificat). Feedul pentru asistenții AI NU este integrarea ChatGPT Ads.
+// Statut: vezi channels.js (verificat cu CTO 9.12.2026; eMAG = la cerere; restul active, owner 1.01.2027). Feedul pentru asistenții AI NU este integrarea ChatGPT Ads.
 
-function Integration({ item, muted }) {
+function Integration({ item }) {
   const s = useT(COPY).status[item.status];
   return (
     <li className="flex items-center gap-4 py-3">
-      <span className={`grid place-items-center w-14 h-14 shrink-0 rounded-2xl ${muted ? 'bg-[#F8FAFC] ring-1 ring-dashed ring-[#E2E8F0]' : 'bg-[#F5F7FA]'}`}><Mark item={item} muted={muted} /></span>
+      <span className={`grid place-items-center w-14 h-14 shrink-0 rounded-2xl bg-[#F5F7FA]`}><Mark item={item} /></span>
       <span className="min-w-0">
-        <span className={`block text-[17px] font-bold tracking-tight ${muted ? 'text-[#4E5A6D]' : 'text-[#0B1930]'}`}>{item.name}</span>
+        <span className={`block text-[17px] font-bold tracking-tight text-[#0B1930]`}>{item.name}</span>
         <span className={`mt-1 inline-flex items-center gap-2 text-[14px] font-medium ${s.text}`}><span className={`w-2 h-2 rounded-full ${s.dot}`} aria-hidden="true" />{s.label}</span>
       </span>
     </li>
@@ -54,10 +53,10 @@ export default function Ecosystem() {
         </div>
         <div className="cc-reveal rounded-[28px] ring-1 ring-[#E2E8F0] divide-y divide-[#E2E8F0] overflow-hidden">
           {c.groups.map((g) => (
-            <div key={g.title} className={`grid lg:grid-cols-[280px_minmax(0,1fr)] gap-x-10 gap-y-2 px-6 md:px-10 py-7 ${g.planned ? 'bg-[#FAFBFC]' : 'bg-white'}`}>
-              <h3 className={`text-[13px] font-bold uppercase tracking-[0.16em] lg:pt-[22px] ${g.planned ? '!text-[#5B6779]' : '!text-[#4E5A6D]'}`}>{g.title}</h3>
+            <div key={g.title} className={`grid lg:grid-cols-[280px_minmax(0,1fr)] gap-x-10 gap-y-2 px-6 md:px-10 py-7 bg-white`}>
+              <h3 className={`text-[13px] font-bold uppercase tracking-[0.16em] lg:pt-[22px] !text-[#4E5A6D]`}>{g.title}</h3>
               <ul className="grid sm:grid-cols-2 xl:grid-cols-3 gap-x-8">
-                {g.items.map((item) => <Integration key={item.name} item={item} muted={g.planned} />)}
+                {g.items.map((item) => <Integration key={item.name} item={item} />)}
               </ul>
             </div>
           ))}

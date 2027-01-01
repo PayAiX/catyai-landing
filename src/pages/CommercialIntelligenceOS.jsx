@@ -12,7 +12,7 @@ import './ci-os/ci-os.css';
 
 // Pagina /commercial-intelligence-os — pagina produsului strategic CatyAI (art direction enterprise, 08.12.2026).
 // Reguli: rezultate, nu mecanisme; fără cifre demonstrative prezentate ca rezultate reale,
-// fără garanții de ROAS/profit; ce e în dezvoltare se marchează.
+// fără garanții de ROAS/profit.
 
 const SEO_COPY = {
   ro: {

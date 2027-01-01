@@ -105,7 +105,3 @@ export function FaqList({ items }) {
   );
 }
 
-/* Eticheta „În dezvoltare” folosită pe paginile platformei. */
-export function DevTag({ children = 'În dezvoltare' }) {
-  return <span className="cc-tag cc-tag-plan"><span className="cc-tag-dot" />{children}</span>;
-}

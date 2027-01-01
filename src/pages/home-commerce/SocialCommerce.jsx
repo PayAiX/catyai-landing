@@ -5,15 +5,14 @@ import { tightEnd } from '../intel-shared/tightEnd';
 
 // „Social Commerce Intelligence” (mandat SOCIAL COMMERCE PREMIUM REDESIGN, 9.12.2026). Secțiune dedicată, scoasă din
 // bento-ul „CatyAI Commerce Ecosystem”. Logo-urile platformelor = fișiere locale în culorile oficiale (BRAND-ASSETS.md).
-// Disponibilitate: Facebook și Instagram prin echipa CatyAI, inclus în serviciu (owner, 1.01.2027); TikTok în dezvoltare; fără integrare nativă
-// Meta Ads / TikTok Ads în CatyAI. Capabilitățile sunt descrise, nu declarate operaționale (validare KIMI în curs).
+// Disponibilitate: Facebook, Instagram și TikTok active, campanii livrate de echipa CatyAI (owner, 1.01.2027). Capabilitățile sunt descrise, nu declarate operaționale (validare KIMI în curs).
 
 const B = '/images/brands/advertising';
 
 const PLATFORMS = [
   { id: 'facebook', name: 'Facebook', logo: `${B}/facebook.svg`, w: 40, h: 40, Mock: FacebookAd },
   { id: 'instagram', name: 'Instagram', logo: `${B}/instagram.svg`, w: 40, h: 40, Mock: InstagramPost },
-  { id: 'tiktok', name: 'TikTok', logo: `${B}/tiktok.svg`, w: 1000, h: 291, wordmark: true, dev: true, Mock: TikTokVideo },
+  { id: 'tiktok', name: 'TikTok', logo: `${B}/tiktok.svg`, w: 1000, h: 291, wordmark: true, Mock: TikTokVideo },
 ];
 
 const CAPABILITIES = [
@@ -27,18 +26,16 @@ const COPY = {
   ro: {
     formats: { facebook: 'Reclamă în feed', instagram: 'Postare sponsorizată', tiktok: 'Descoperire verticală' },
     lines: ['Structurarea și verificarea datelor produselor.', 'Pregătirea conținutului comercial adaptat canalelor, în limita funcțiilor disponibile.', 'Distribuție prin integrările disponibile.', 'Măsurarea rezultatelor acolo unde datele sunt disponibile.'],
-    dev: 'În dezvoltare',
     title: 'Din catalogul tău, direct în experiența de cumpărare.',
     lead: 'CatyAI pregătește datele comerciale ale produselor pentru distribuție și promovare pe platformele sociale, pornind de la un catalog unificat și verificat.',
-    note: 'Facebook și Instagram: campanii livrate de echipa CatyAI, ca parte a serviciului. TikTok: în dezvoltare. CatyAI nu are integrare nativă Meta Ads sau TikTok Ads. Interfețele sunt reconstituiri, nu capturi; produsele și prețurile sunt din catalogul GoTrendy.ro (8.12.2026). Mărcile aparțin proprietarilor lor.',
+    note: 'Facebook, Instagram și TikTok: campanii livrate de echipa CatyAI, ca parte a serviciului. Interfețele sunt reconstituiri, nu capturi; produsele și prețurile sunt din catalogul GoTrendy.ro (8.12.2026). Mărcile aparțin proprietarilor lor.',
   },
   en: {
     formats: { facebook: 'In-feed ad', instagram: 'Sponsored post', tiktok: 'Vertical discovery' },
     lines: ['Structuring and verifying product data.', 'Preparing commercial content tailored to each channel, within the features available.', 'Distribution through the available integrations.', 'Measuring results wherever the data is available.'],
-    dev: 'In development',
     title: 'From your catalog, straight into the shopping experience.',
     lead: 'CatyAI prepares your products’ commercial data for distribution and promotion on social platforms, starting from a single, verified catalog.',
-    note: 'Facebook and Instagram: campaigns delivered by the CatyAI team, as part of the service. TikTok: in development. CatyAI has no native Meta Ads or TikTok Ads integration. The interfaces are reconstructions, not screenshots; products and prices come from the GoTrendy.ro catalog (8.12.2026). Trademarks belong to their respective owners.',
+    note: 'Facebook, Instagram and TikTok: campaigns delivered by the CatyAI team, as part of the service. The interfaces are reconstructions, not screenshots; products and prices come from the GoTrendy.ro catalog (8.12.2026). Trademarks belong to their respective owners.',
   },
 };
 
@@ -51,8 +48,7 @@ function PlatformLabel({ p }) {
         {!p.wordmark && <span className="text-[15px] font-bold text-[#0B1930]">{p.name}</span>}
       </span>
       <span className="flex items-center gap-2 text-[12.5px] text-white/60 whitespace-nowrap">
-        {p.dev && <span className="rounded-full bg-[#FF7900]/15 px-2.5 py-1 font-bold text-[#FF9A3D] ring-1 ring-[#FF7900]/40">{c.dev}</span>}
-        {!p.dev && c.formats[p.id]}
+        {c.formats[p.id]}
       </span>
     </div>
   );
