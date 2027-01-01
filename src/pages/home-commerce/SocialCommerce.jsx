@@ -5,7 +5,7 @@ import { tightEnd } from '../intel-shared/tightEnd';
 
 // „Social Commerce Intelligence” (mandat SOCIAL COMMERCE PREMIUM REDESIGN, 9.12.2026). Secțiune dedicată, scoasă din
 // bento-ul „CatyAI Commerce Ecosystem”. Logo-urile platformelor = fișiere locale în culorile oficiale (BRAND-ASSETS.md).
-// Disponibilitate: Facebook și Instagram prin PeakScale, partener contractual, inclus în serviciu (owner, 9.12.2026); TikTok în dezvoltare; fără integrare nativă
+// Disponibilitate: Facebook și Instagram prin echipa CatyAI, inclus în serviciu (owner, 1.01.2027); TikTok în dezvoltare; fără integrare nativă
 // Meta Ads / TikTok Ads în CatyAI. Capabilitățile sunt descrise, nu declarate operaționale (validare KIMI în curs).
 
 const B = '/images/brands/advertising';
@@ -30,7 +30,7 @@ const COPY = {
     dev: 'În dezvoltare',
     title: 'Din catalogul tău, direct în experiența de cumpărare.',
     lead: 'CatyAI pregătește datele comerciale ale produselor pentru distribuție și promovare pe platformele sociale, pornind de la un catalog unificat și verificat.',
-    note: 'Facebook și Instagram: campanii livrate prin PeakScale, partener contractual al CatyAI, ca parte a serviciului. TikTok: în dezvoltare. CatyAI nu are integrare nativă Meta Ads sau TikTok Ads. Interfețele sunt reconstituiri, nu capturi; produsele și prețurile sunt din catalogul GoTrendy.ro (8.12.2026). Mărcile aparțin proprietarilor lor.',
+    note: 'Facebook și Instagram: campanii livrate de echipa CatyAI, ca parte a serviciului. TikTok: în dezvoltare. CatyAI nu are integrare nativă Meta Ads sau TikTok Ads. Interfețele sunt reconstituiri, nu capturi; produsele și prețurile sunt din catalogul GoTrendy.ro (8.12.2026). Mărcile aparțin proprietarilor lor.',
   },
   en: {
     formats: { facebook: 'In-feed ad', instagram: 'Sponsored post', tiktok: 'Vertical discovery' },
@@ -38,7 +38,7 @@ const COPY = {
     dev: 'In development',
     title: 'From your catalog, straight into the shopping experience.',
     lead: 'CatyAI prepares your products’ commercial data for distribution and promotion on social platforms, starting from a single, verified catalog.',
-    note: 'Facebook and Instagram: campaigns delivered through PeakScale, a contractual partner of CatyAI, as part of the service. TikTok: in development. CatyAI has no native Meta Ads or TikTok Ads integration. The interfaces are reconstructions, not screenshots; products and prices come from the GoTrendy.ro catalog (8.12.2026). Trademarks belong to their respective owners.',
+    note: 'Facebook and Instagram: campaigns delivered by the CatyAI team, as part of the service. TikTok: in development. CatyAI has no native Meta Ads or TikTok Ads integration. The interfaces are reconstructions, not screenshots; products and prices come from the GoTrendy.ro catalog (8.12.2026). Trademarks belong to their respective owners.',
   },
 };
 

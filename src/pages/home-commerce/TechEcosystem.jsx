@@ -4,7 +4,7 @@ import { tightEnd } from '../intel-shared/tightEnd';
 
 // „Tehnologie proprie. Ecosistem global.” (mandat corectiv 9.12.2026). Compoziție centrată, fără carduri:
 // tehnologia proprie sus, apoi trei benzi separate prin linii fine: parteneriate, platforme utilizate,
-// integrări în dezvoltare. Logo-uri locale, culori originale, înălțime fixă pe logo (proporții păstrate).
+// sisteme integrate (confirmare owner, 1.01.2027). Logo-uri locale, culori originale, înălțime fixă pe logo (proporții păstrate).
 
 const COPY = {
   ro: {
@@ -31,7 +31,7 @@ const COPY = {
   },
 };
 
-const STATUS_DOT = { Planificat: 'bg-[#CBD5E1]', Partener: 'bg-[#10B981]', 'Certificare Google': 'bg-[#10B981]' };
+const STATUS_DOT = { Integrat: 'bg-[#10B981]', Partener: 'bg-[#10B981]', 'Certificare Google': 'bg-[#10B981]' };
 
 function Logo({ item }) {
   if (!item.logo) return <span className="text-[19px] font-extrabold tracking-tight text-[#0B1930] whitespace-nowrap">{item.name}</span>;
@@ -51,7 +51,7 @@ function Band({ group, index }) {
         <h3 className="flex items-baseline gap-3 text-[18px] font-bold !text-[#0B1930]"><span className="font-mono text-[12px] text-[#C2410C]">0{index + 1}</span>{group.title}</h3>
         <p className="mt-2 pl-[30px] text-[14px] text-[#4E5A6D]">{group.note}</p>
       </div>
-      <ul className={`flex flex-wrap items-center gap-x-12 gap-y-8 ${group.id === 'next' ? '[&_img]:opacity-80' : ''}`}>
+      <ul className="flex flex-wrap items-center gap-x-12 gap-y-8">
         {group.items.map((item) => (
           <li key={`${group.id}-${item.name}`} className="flex flex-col items-start gap-2.5">
             <span className="flex h-[56px] items-center"><Logo item={item} /></span>

@@ -34,7 +34,7 @@ const COPY = {
   ro: {
     bios: {
       av: { role: 'Fondator PayAi-X · arhitectul platformei CatyAI', text: 'Construiește tehnologia din spatele serviciului: preluarea catalogului, feedurile pentru Google și asistenții AI, integrările cu eMAG și Trendyol și sistemul de decizie comercială.' },
-      an: { role: 'PeakScale · strategie comercială și reclame Meta', text: 'Conduce strategia comercială și poziționarea CatyAI Commerce. Prin PeakScale, partener contractual al CatyAI, coordonează campaniile Meta (Facebook și Instagram), parte integrantă a serviciului administrat.' },
+      an: { role: 'Creștere și vânzări · CatyAI', text: 'Responsabil de creșterea CatyAI, de vânzări și de atragerea clienților noi.' },
       ms: { role: 'Marketing & Sales Advisor', text: 'Consiliere strategică în marketing, vânzări și dezvoltare comercială. Contribuie la poziționarea CatyAI pe piață, dezvoltarea relațiilor comerciale și identificarea oportunităților de creștere.' },
     },
     portrait: 'Portret profesional:', backdrop: 'pe fundal bleumarin cu accent luminos portocaliu', title: 'Leadership uman. Inteligență comercială artificială.',
@@ -43,7 +43,7 @@ const COPY = {
   en: {
     bios: {
       av: { role: 'Founder of PayAi-X · architect of the CatyAI platform', text: 'Builds the technology behind the service: catalog ingestion, feeds for Google and AI assistants, the eMAG and Trendyol integrations, and the commercial decision system.' },
-      an: { role: 'PeakScale · commercial strategy and Meta advertising', text: 'Leads commercial strategy and the positioning of CatyAI Commerce. Through PeakScale, a contractual partner of CatyAI, he coordinates Meta campaigns (Facebook and Instagram), an integral part of the managed service.' },
+      an: { role: 'Growth and sales · CatyAI', text: 'Responsible for CatyAI’s growth, sales and new client acquisition.' },
       ms: { role: 'Marketing & Sales Advisor', text: 'Strategic advice on marketing, sales and commercial development. Contributes to CatyAI’s market positioning, to building commercial relationships and to identifying growth opportunities.' },
     },
     portrait: 'Professional portrait:', backdrop: 'on a deep navy background with an orange light accent', title: 'Human leadership. Artificial commercial intelligence.',

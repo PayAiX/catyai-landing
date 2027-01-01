@@ -5,7 +5,9 @@
 //
 // Grupul „Tehnologii AI utilizate” a fost scos la cererea ownerului (9.12.2026).
 // Statut (corecție legal & trust, 9.12.2026): Anthropic și OpenAI apar ca tehnologii utilizate, nu ca parteneri
-// oficiali, până la documentele de parteneriat. Google CSS Partner apare ca text, fără insignă neautorizată. Google Partner NU apare (neconfirmat). Integrările urmează statutul din ci-os/channels.js (verificat cu CTO 9.12.2026: eMAG = la cerere; Shopify, WooCommerce, Meta, ChatGPT Ads = planificat, mutate în „Integrări în dezvoltare”).
+// oficiali, până la documentele de parteneriat. Google CSS Partner apare ca text, fără insignă neautorizată. Google Partner NU apare (neconfirmat). Pe prima pagină, eMAG = la cerere.
+// Confirmare owner (1.01.2027): Shopify, WooCommerce, Meta, ChatGPT Ads și TikTok Ads sunt integrate; apar în „Sisteme integrate”
+// (ci-os/channels.js le arată încă „Planificat”).
 // Gemini, SmartBill, FGO, AWS și Cloudflare au fișiere în bibliotecă, dar nu sunt afișate: Gemini nu apare
 // în rutarea LLM a platformei, iar SmartBill/FGO nu sunt integrări confirmate în cod.
 
@@ -41,15 +43,15 @@ export const ECOSYSTEM = [
     ],
   },
   {
-    id: 'next',
-    title: 'Integrări în dezvoltare',
-    note: 'Stadiul tehnic confirmat',
+    id: 'integrated',
+    title: 'Sisteme integrate',
+    note: 'Magazine online și canale de publicitate conectate la platformă',
     items: [
-      { name: 'Shopify', logo: `${B}/commerce/shopify.svg`, w: 500, h: 143, hPx: 30, status: 'Planificat' },
-      { name: 'WooCommerce', logo: `${B}/commerce/woocommerce.svg`, w: 95, h: 26, hPx: 26, status: 'Planificat' },
-      { name: 'Meta', logo: `${B}/advertising/meta.svg`, w: 948, h: 191, hPx: 24, status: 'Planificat' },
-      { name: 'ChatGPT Ads', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 38, label: 'ChatGPT Ads', status: 'Planificat' },
-      { name: 'TikTok Ads', logo: `${B}/advertising/tiktok.svg`, w: 1000, h: 291, hPx: 26, status: 'Planificat' },
+      { name: 'Shopify', logo: `${B}/commerce/shopify.svg`, w: 500, h: 143, hPx: 30, status: 'Integrat' },
+      { name: 'WooCommerce', logo: `${B}/commerce/woocommerce.svg`, w: 95, h: 26, hPx: 26, status: 'Integrat' },
+      { name: 'Meta', logo: `${B}/advertising/meta.svg`, w: 948, h: 191, hPx: 24, status: 'Integrat' },
+      { name: 'ChatGPT Ads', logo: `${B}/ai/openai-blossom.svg`, w: 716, h: 716, hPx: 38, label: 'ChatGPT Ads', status: 'Integrat' },
+      { name: 'TikTok Ads', logo: `${B}/advertising/tiktok.svg`, w: 1000, h: 291, hPx: 26, status: 'Integrat' },
     ],
   },
 ];
@@ -88,9 +90,9 @@ export const HERO_STRIP = {
 const GROUP_EN = {
   certified: { title: 'Google program', note: 'Distribution in Google Shopping through the Comparison Shopping Service program' },
   used: { title: 'Platforms and technologies used', note: 'Operational integrations, eMAG on request and AI models used by the platform' },
-  next: { title: 'Integrations in development', note: 'Confirmed technical status' },
+  integrated: { title: 'Integrated systems', note: 'Online stores and advertising channels connected to the platform' },
 };
-const STATUS_EN = { 'Certificare Google': 'Google certification', Planificat: 'Planned', Partener: 'Partner' };
+const STATUS_EN = { 'Certificare Google': 'Google certification', Integrat: 'Integrated', Partener: 'Partner' };
 const SCOPE_EN = {
   Meta: 'Facebook and Instagram, on request',
   'ChatGPT Ads': 'Campaign reporting, on request',
