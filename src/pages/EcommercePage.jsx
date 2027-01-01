@@ -82,7 +82,7 @@ const T = {
     faqs: [
       {
         q: 'Does CatyAI work with Shopify and WooCommerce?',
-        a: 'Yes, through your product feed. CatyAI works with any platform that exports a product feed, including Shopify, WooCommerce and PrestaShop. Compatibility is checked for every store during the initial analysis.',
+        a: 'Yes, through direct integrations. CatyAI also works with any other platform that exports a product feed, including PrestaShop. Compatibility is checked for every store during the initial analysis.',
       },
       {
         q: 'How often does inventory sync to AI engines?',
@@ -184,7 +184,7 @@ const T = {
     faqs: [
       {
         q: 'CatyAI funcționează cu Shopify și WooCommerce?',
-        a: 'Da, prin feedul de produse. CatyAI lucrează cu orice platformă care exportă un feed de produse, inclusiv Shopify, WooCommerce și PrestaShop. Compatibilitatea fiecărui magazin se verifică în analiza inițială.',
+        a: 'Da, prin integrare directă. CatyAI lucrează și cu orice altă platformă care exportă un feed de produse, inclusiv PrestaShop. Compatibilitatea fiecărui magazin se verifică în analiza inițială.',
       },
       {
         q: 'Cât de des se sincronizează inventarul cu motoarele AI?',
@@ -286,7 +286,7 @@ const T = {
     faqs: [
       {
         q: 'CatyAI fonctionne-t-il avec Shopify et WooCommerce ?',
-        a: "Oui, via votre flux produits. CatyAI fonctionne avec toute plateforme qui exporte un flux produits, y compris Shopify, WooCommerce et PrestaShop. La compatibilité de chaque boutique est vérifiée lors de l'analyse initiale.",
+        a: "Oui, par intégration directe. CatyAI fonctionne aussi avec toute autre plateforme qui exporte un flux produits, y compris PrestaShop. La compatibilité de chaque boutique est vérifiée lors de l'analyse initiale.",
       },
       {
         q: "À quelle fréquence l'inventaire se synchronise-t-il avec les moteurs IA ?",
@@ -388,7 +388,7 @@ const T = {
     faqs: [
       {
         q: 'Funktioniert CatyAI mit Shopify und WooCommerce?',
-        a: 'Ja, über Ihren Produkt-Feed. CatyAI arbeitet mit jeder Plattform, die einen Produkt-Feed exportiert, darunter Shopify, WooCommerce und PrestaShop. Die Kompatibilität jedes Shops wird in der ersten Analyse geprüft.',
+        a: 'Ja, über direkte Integrationen. CatyAI arbeitet auch mit jeder anderen Plattform, die einen Produkt-Feed exportiert, darunter PrestaShop. Die Kompatibilität jedes Shops wird in der ersten Analyse geprüft.',
       },
       {
         q: 'Wie oft synchronisiert sich das Inventar mit KI-Engines?',
@@ -490,7 +490,7 @@ const T = {
     faqs: [
       {
         q: '¿CatyAI funciona con Shopify y WooCommerce?',
-        a: 'Sí, a través de tu feed de productos. CatyAI funciona con cualquier plataforma que exporte un feed de productos, incluidas Shopify, WooCommerce y PrestaShop. La compatibilidad de cada tienda se verifica en el análisis inicial.',
+        a: 'Sí, mediante integración directa. CatyAI también funciona con cualquier otra plataforma que exporte un feed de productos, incluida PrestaShop. La compatibilidad de cada tienda se verifica en el análisis inicial.',
       },
       {
         q: '¿Con qué frecuencia se sincroniza el inventario con los motores IA?',
