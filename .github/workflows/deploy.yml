@@ -1,23 +1,31 @@
-name: Deploy to AWS
+name: Deploy landing (OVH)
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# O singură publicare o dată; cea în curs nu se întrerupe.
+concurrency:
+  group: deploy-landing
+  cancel-in-progress: false
 
 jobs:
-  # Deploys catyai.io / www.catyai.io — contul AWS 079862077746 (Dubai, eu-central-1)
-  # din 6 oct 2026. Contul 161313036761 a fost terminat de AWS pe 18 sept 2026; cheile
-  # vechi din AWS_*_LANDING dădeau „The security token included in the request is
-  # invalid" din 11 sept (ultimul deploy verde). Bucketul este servit DIRECT de nginx
-  # de pe box-ul Lightsail (proxy către website hosting) — NU există distribuție
-  # CloudFront pentru catyai.io în contul nou, deci nu se mai invalidează nimic.
-  # Credențiale: userul IAM dedicat `catyai-landing-deploy` (politica din
-  # .github/aws/landing-deploy-policy.json: doar bucketul landing).
+  # catyai.io / www.catyai.io — fișiere statice servite de nginx de pe OVH (din 30.12.2026).
+  # Cheia SSH e limitată pe server la scriere în directorul site-ului (rrsync), fără shell,
+  # și stă în environment-ul `ovh-landing`, accesibil doar de pe `main`.
+  # Rollback: revert pe commit; publicarea pornește din nou.
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: ovh-landing
     env:
-      AWS_REGION: eu-central-1
+      TARGET: caty-landing@57.129.23.188
 
     steps:
       - name: Checkout
@@ -35,39 +43,39 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID_LANDING }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY_LANDING }}
-          aws-region: ${{ env.AWS_REGION }}
-
-      # `sync --delete` șterge obiecte din bucket; regula casei: NICIODATĂ fără
-      # versioning activ (rollback = restaurarea versiunii anterioare).
-      - name: Guard — bucket versioning must be Enabled before sync --delete
+      # Un build incomplet nu se publică: fiecare rută prerandată trebuie să aibă pagină.
+      - name: Guard — build complet
         run: |
-          STATUS=$(aws s3api get-bucket-versioning --bucket "${{ secrets.S3_BUCKET }}" --query Status --output text)
-          echo "Versioning status: ${STATUS}"
-          if [ "${STATUS}" != "Enabled" ]; then
-            echo "::error::Bucket versioning is '${STATUS}', not 'Enabled' — refusing to run 'aws s3 sync --delete'. Enable versioning on the bucket first."
-            exit 1
-          fi
+          EXPECTED=$(node -p "require('./src/data/prerenderRoutes.json').length")
+          ACTUAL=$(find dist -name index.html | wc -l)
+          echo "Pagini: ${ACTUAL}, rute: ${EXPECTED}"
+          test "${ACTUAL}" -ge "${EXPECTED}"
+          test -s dist/.well-known/ucp
+          test -s dist/sitemap.xml
 
-      - name: Deploy to S3
+      # Întâi assets (cele vechi rămân, pentru paginile deja deschise), apoi paginile.
+      # --max-delete oprește o ștergere neașteptat de mare. Cheia stă doar în memoria ssh-agent.
+      - name: Publish
+        env:
+          SSH_KEY: ${{ secrets.OVH_LANDING_SSH_KEY }}
+          RSYNC_RSH: ssh -o BatchMode=yes -o StrictHostKeyChecking=yes
         run: |
-          aws s3 sync dist/ s3://${{ secrets.S3_BUCKET }} --delete --exclude "cdn/*"
+          install -d -m 700 ~/.ssh
+          cat > ~/.ssh/known_hosts <<'HOSTS'
+          57.129.23.188 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGbSkFXzOPwXdo3amqaicr/rwSvoG6pn8/xPL9KNn9IS
+          HOSTS
+          eval "$(ssh-agent -s)" > /dev/null
+          trap 'ssh-agent -k > /dev/null' EXIT
+          ssh-add -q - <<< "${SSH_KEY}"
+          chmod -R u=rwX,go=rX dist
+          rsync -rlpc dist/assets/ "${TARGET}:/assets/"
+          rsync -rlpc --delete-after --max-delete=25 --exclude=/assets/ dist/ "${TARGET}:/"
 
-      - name: Fix content-type for .well-known/ucp
+      - name: Verify live
         run: |
-          aws s3 cp s3://${{ secrets.S3_BUCKET }}/.well-known/ucp \
-            s3://${{ secrets.S3_BUCKET }}/.well-known/ucp \
-            --content-type "application/json" \
-            --metadata-directive REPLACE \
-            --cache-control "public, max-age=3600"
-
-      - name: Verify deploy landed (index.html LastModified = now)
-        run: |
-          aws s3api head-object --bucket "${{ secrets.S3_BUCKET }}" --key index.html --query LastModified --output text
+          curl -fsS --retry 3 https://catyai.io/ | cmp - dist/index.html
+          curl -fsS --retry 3 https://catyai.io/sitemap.xml | cmp - dist/sitemap.xml
+          test "$(curl -s -o /dev/null -w '%{http_code}' https://catyai.io/verificare-404-publicare)" = 404
 
   # webview.catyai.io — 6 oct 2026: domeniul NU mai are înregistrare DNS, bucketul
   # `webview-catyai-io-eucentral1` și distribuția E1UZRW6IW3TM8G erau în contul mort.
