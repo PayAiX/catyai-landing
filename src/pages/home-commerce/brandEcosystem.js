@@ -4,8 +4,8 @@
 // `logo: null` = nu avem încă fișierul oficial; se afișează numele, fără logo improvizat.
 //
 // Grupul „Tehnologii AI utilizate” a fost scos la cererea ownerului (9.12.2026).
-// Statut (corecție legal & trust, 9.12.2026): Anthropic și OpenAI apar ca tehnologii utilizate, nu ca parteneri
-// oficiali, până la documentele de parteneriat. Google CSS Partner apare ca text, fără insignă neautorizată. Google Partner NU apare (neconfirmat). Pe prima pagină, eMAG = la cerere.
+// Statut (corecție legal & trust, 9.12.2026): Anthropic și OpenAI apăreau ca tehnologii utilizate.
+// Confirmare owner (1.01.2027): Google (CSS), Anthropic și OpenAI sunt parteneri; apar așa în HERO_STRIP.partners. Google CSS Partner apare ca text, fără insignă neautorizată. Google Partner NU apare (neconfirmat). Pe prima pagină, eMAG = la cerere.
 // Confirmare owner (1.01.2027): Shopify, WooCommerce, Meta, ChatGPT Ads și TikTok Ads sunt integrate; apar în „Sisteme integrate”
 // (ci-os/channels.js le arată încă „Planificat”).
 // Gemini, SmartBill, FGO, AWS și Cloudflare au fișiere în bibliotecă, dar nu sunt afișate: Gemini nu apare
@@ -63,11 +63,11 @@ export const ECOSYSTEM = [
 // B = platforme și tehnologii folosite efectiv (fără statut de partener).
 export const HERO_STRIP = {
   partners: {
-    title: 'Program Google și tehnologii AI utilizate',
+    title: 'Partenerii noștri: Google, Anthropic și OpenAI',
     items: [
-      { name: 'Google CSS Partner', badge: 'Program Google CSS', certified: true, logo: null, text: 'Produsele clienților ajung în Google Shopping prin programul Comparison Shopping Service.' },
-      { name: 'Anthropic', badge: 'Tehnologie utilizată', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, size: 'h-[18px]', text: 'Modelele Claude susțin analizele și asistenții comerciali ai platformei.' },
-      { name: 'OpenAI', badge: 'Tehnologie utilizată', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, size: 'h-14', text: 'Modelele OpenAI sunt folosite în platforma CatyAI.' },
+      { name: 'Google CSS Partner', badge: 'Partener Google CSS', logo: null, text: 'Suntem partener Google CSS: produsele clienților ajung în Google Shopping prin programul Comparison Shopping Service.' },
+      { name: 'Anthropic', badge: 'Partener Anthropic', logo: `${B}/ai/anthropic.svg`, w: 1024, h: 115, size: 'h-[18px]', text: 'Suntem partener Anthropic: modelele Claude susțin analizele și asistenții comerciali ai platformei.' },
+      { name: 'OpenAI', badge: 'Partener OpenAI', logo: `${B}/ai/openai.svg`, w: 1212, h: 542, size: 'h-14', text: 'Suntem partener OpenAI: modelele OpenAI sunt folosite în platforma CatyAI.' },
     ],
   },
   platforms: {
@@ -109,14 +109,14 @@ export const ECOSYSTEM_EN = ECOSYSTEM.map((g) => ({
 }));
 
 const STRIP_TEXT_EN = {
-  'Google CSS Partner': { badge: 'Google CSS program', text: 'Our clients’ products reach Google Shopping through the Comparison Shopping Service program.' },
-  Anthropic: { badge: 'Technology used', text: 'Claude models power the platform’s analyses and commercial assistants.' },
-  OpenAI: { badge: 'Technology used', text: 'OpenAI models are used in the CatyAI platform.' },
+  'Google CSS Partner': { badge: 'Google CSS Partner', text: 'We are a Google CSS Partner: our clients’ products reach Google Shopping through the Comparison Shopping Service program.' },
+  Anthropic: { badge: 'Anthropic partner', text: 'We are an Anthropic partner: Claude models power the platform’s analyses and commercial assistants.' },
+  OpenAI: { badge: 'OpenAI partner', text: 'We are an OpenAI partner: OpenAI models are used in the CatyAI platform.' },
 };
 
 export const HERO_STRIP_EN = {
   partners: {
-    title: 'Google program and AI technologies used',
+    title: 'Our partners: Google, Anthropic and OpenAI',
     items: HERO_STRIP.partners.items.map((item) => ({ ...item, ...STRIP_TEXT_EN[item.name] })),
   },
   platforms: { ...HERO_STRIP.platforms, title: 'Platforms and technologies used' },
