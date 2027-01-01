@@ -7,7 +7,7 @@
 // Statut (corecție legal & trust, 9.12.2026): Anthropic și OpenAI apăreau ca tehnologii utilizate.
 // Confirmare owner (1.01.2027): Google (CSS), Anthropic și OpenAI sunt parteneri; apar așa în HERO_STRIP.partners. Google CSS Partner apare ca text, fără insignă neautorizată. Google Partner NU apare (neconfirmat). Pe prima pagină, eMAG = la cerere.
 // Confirmare owner (1.01.2027): Shopify, WooCommerce, Meta, ChatGPT Ads și TikTok Ads sunt integrate; apar în „Sisteme integrate”
-// (ci-os/channels.js le arată încă „Planificat”).
+// (la fel în ci-os/channels.js).
 // Gemini, SmartBill, FGO, AWS și Cloudflare au fișiere în bibliotecă, dar nu sunt afișate: Gemini nu apare
 // în rutarea LLM a platformei, iar SmartBill/FGO nu sunt integrări confirmate în cod.
 

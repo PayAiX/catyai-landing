@@ -30,9 +30,9 @@ const COPY = {
       alt: 'Apă de parfum Furla Preziosa, fotografie originală din catalogul GoTrendy.ro', one: 'o singură fișă, toate canalele',
     },
     command: {
-      title: 'Panoul de control', tag: 'Concept · în dezvoltare', kpis: ['Venituri', 'Contribuție', 'Decizii'],
+      title: 'Panoul de control', tag: 'Date demonstrative', kpis: ['Venituri', 'Contribuție', 'Decizii'],
       decisions: [['Cerere în creștere pentru parfumuri florale', 'Promovează'], ['Contribuție negativă după reclame la un ceas', 'Revizuiește'], ['Modificare de preț peste limita aprobată: blocată', 'Aprobare']],
-      note: 'Valori demonstrative. Rapoartele lunare și etichetele de produs funcționează azi; interfața unificată e în dezvoltare.',
+      note: 'Valori demonstrative. Rapoartele lunare și etichetele de produs funcționează azi.',
     },
   },
   en: {
@@ -57,9 +57,9 @@ const COPY = {
       alt: 'Furla Preziosa eau de parfum, original photo from the GoTrendy.ro catalog', one: 'one record, every channel',
     },
     command: {
-      title: 'Control panel', tag: 'Concept · in development', kpis: ['Revenue', 'Contribution', 'Decisions'],
+      title: 'Control panel', tag: 'Demo data', kpis: ['Revenue', 'Contribution', 'Decisions'],
       decisions: [['Growing demand for floral fragrances', 'Promote'], ['Negative contribution after ads on a watch', 'Review'], ['Price change above the approved limit: blocked', 'Approval']],
-      note: 'Demo values. Monthly reports and product labels work today; the unified interface is in development.',
+      note: 'Demo values. Monthly reports and product labels work today.',
     },
   },
 };

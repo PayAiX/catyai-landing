@@ -53,7 +53,6 @@ function AdvertisingFragment({ c }) {
         <span className="absolute -inset-y-1.5 w-0.5 bg-[#FF7900]" style={{ left: `${(S.breakEvenRoas / scale) * 100}%` }} />
       </div>
       <p className="mt-3 flex justify-between text-[13px]"><span className="text-[#475569]">ROAS <strong className="tabular-nums text-[#0B1930]">{dec(S.roas)}</strong></span><span className="text-[#C2410C]">{c.threshold} <strong className="tabular-nums">{dec(S.breakEvenRoas)}</strong></span></p>
-      <p className="mt-2 text-[12.5px] text-[#4E5A6D]">{c.adsNote}</p>
     </div>
   );
 }
@@ -76,7 +75,6 @@ const COPY = {
     signals: [['Cerere', 'Ridicată'], ['Preț', 'Comparabil'], ['Stoc', 'În stoc']],
     bases: ['Verificat', 'Declarat', 'Estimat', 'Necunoscut'],
     threshold: 'Prag',
-    adsNote: 'Transmiterea valorii economice a comenzilor către Google Ads este în dezvoltare și validare.',
     proposal: 'Propunere', proposalText: (brand, cap) => `Buget pe ${brand}, plafon ${cap} / comandă`,
     protection: 'Protecția bugetului', withinLimits: 'Limite respectate', approval: 'Aprobare', pending: 'Așteaptă aprobarea',
     kicker: 'Ce rezolvă CatyAI', title: 'Patru întrebări comerciale. Un singur răspuns economic.',
@@ -88,7 +86,6 @@ const COPY = {
     signals: [['Demand', 'High'], ['Price', 'Comparable'], ['Stock', 'In stock']],
     bases: ['Verified', 'Declared', 'Estimated', 'Unknown'],
     threshold: 'Break-even',
-    adsNote: 'Passing the economic value of orders to Google Ads is in development and validation.',
     proposal: 'Proposal', proposalText: (brand, cap) => `Budget on ${brand}, capped at ${cap} / order`,
     protection: 'Budget protection', withinLimits: 'Within limits', approval: 'Approval', pending: 'Awaiting approval',
     kicker: 'What CatyAI solves', title: 'Four commercial questions. One economic answer.',
