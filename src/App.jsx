@@ -44,7 +44,6 @@ const CommercialIntelligenceOS = lazy(() => import('./pages/CommercialIntelligen
 const ProfitIntelligence = lazy(() => import('./pages/ProfitIntelligence'))
 const CatalogIntelligence = lazy(() => import('./pages/CatalogIntelligence'))
 const TrafficIntelligence = lazy(() => import('./pages/TrafficIntelligence'))
-const CareersPage = lazy(() => import('./pages/Careers'))
 const ApiReferencePage = lazy(() => import('./pages/ApiReference'))
 const ZeroTrustAiAdsEn = lazy(() => import('./pages/research/ZeroTrustAiAdsEn'))
 const Press = lazy(() => import('./pages/Press'))
@@ -2992,7 +2991,7 @@ function AppContent() {
   const location = useLocation()
 
   // Pages with their own layout (no shared Header/Footer)
-  const standalonePages = ['/', '/privacy', '/terms', '/gdpr', '/analiza-catalogului', '/commercial-intelligence-os', '/profit-intelligence', '/catalog-intelligence', '/traffic-intelligence', '/geo-gateway', '/ecommerce', '/healthcare', '/enterprise', '/platform', '/solutions', '/partners', '/company', '/investor-relations', '/protocol', '/nap', '/trust-center', '/white-label', '/agency-network', '/technology-partners', '/careers', '/api-reference', '/licensing', '/pricing', '/contact', '/press', '/research/zero-trust-ai-ads-en', '/check', '/mcp', '/agentic-marketplace', '/trust-gateway', '/marketplace', '/google-shopping-feed', '/facebook-instagram-feed', '/chatgpt-feed', '/campanii', '/audit-gratuit', '/pentru-vanzatori-marketplace',
+  const standalonePages = ['/', '/privacy', '/terms', '/gdpr', '/analiza-catalogului', '/commercial-intelligence-os', '/profit-intelligence', '/catalog-intelligence', '/traffic-intelligence', '/geo-gateway', '/ecommerce', '/healthcare', '/enterprise', '/platform', '/solutions', '/partners', '/company', '/investor-relations', '/protocol', '/nap', '/trust-center', '/white-label', '/agency-network', '/technology-partners', '/api-reference', '/licensing', '/pricing', '/contact', '/press', '/research/zero-trust-ai-ads-en', '/check', '/mcp', '/agentic-marketplace', '/trust-gateway', '/marketplace', '/google-shopping-feed', '/facebook-instagram-feed', '/chatgpt-feed', '/campanii', '/audit-gratuit', '/pentru-vanzatori-marketplace',
     // versiunile RO (6 oct 2026) — listă explicită, ca /ro/<altceva> să ajungă la NotFound
     '/ro/chatgpt-feed', '/ro/google-shopping-feed', '/ro/facebook-instagram-feed', '/ro/mcp', '/ro/geo-gateway', '/ro/trust-gateway', '/ro/campanii', '/ro/pentru-vanzatori-marketplace',
     // versiunile EN ale site-ului comercial (i18n 9 dec 2026: româna e baza, engleza sub /en)
@@ -3065,7 +3064,6 @@ function AppContent() {
             <Route path="/agency-network" element={<AgencyNetworkPage />} />
             <Route path="/technology-partners" element={<TechPartnersPage />} />
             <Route path="/enterprise" element={<EnterprisePage />} />
-            <Route path="/careers" element={<CareersPage />} />
             <Route path="/check" element={<CheckWebsite />} />
             <Route path="/api-reference" element={<ApiReferencePage />} />
             <Route path="/licensing" element={<Licensing />} />
@@ -3133,7 +3131,6 @@ function AppContent() {
             <Route path="/white-label" element={<WhiteLabelPage />} />
             <Route path="/agency-network" element={<AgencyNetworkPage />} />
             <Route path="/technology-partners" element={<TechPartnersPage />} />
-            <Route path="/careers" element={<CareersPage />} />
             <Route path="/api-reference" element={<ApiReferencePage />} />
             <Route path="/feed-audit/:auditId" element={<FeedAuditResult />} />
             <Route path="/compare" element={<Compare />} />

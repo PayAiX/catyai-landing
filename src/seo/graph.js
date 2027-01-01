@@ -25,7 +25,7 @@ export const inLanguage = (locale) => LANG[locale] ?? LANG.ro;
 // Conducerea, așa cum apare în secțiunea Leadership (ShopTeam.jsx); fără alte profiluri.
 const PEOPLE = [
   { slug: 'adrian-vitan', name: 'Adrian Vitan', photo: 'adrian-vitan-lopes', sameAs: ['https://www.linkedin.com/in/adrian-vitan-lopes-35525a13', 'https://medium.com/@adrianvitan'], role: { ro: 'Fondator PayAi-X · arhitectul platformei CatyAI', en: 'Founder of PayAi-X · architect of the CatyAI platform' } },
-  { slug: 'andrei-nelepcu', name: 'Andrei Nelepcu', photo: 'andrei-nelepcu', sameAs: ['https://www.linkedin.com/in/andrei-nelepcu-40622924a/'], role: { ro: 'PeakScale · strategie comercială și reclame Meta', en: 'PeakScale · commercial strategy and Meta advertising' } },
+  { slug: 'andrei-nelepcu', name: 'Andrei Nelepcu', photo: 'andrei-nelepcu', sameAs: ['https://www.linkedin.com/in/andrei-nelepcu-40622924a/'], role: { ro: 'Head of Growth & Sales · CatyAI', en: 'Head of Growth & Sales · CatyAI' } },
   { slug: 'bogdan-manea', name: 'Bogdan Manea', photo: 'bogdan-manea', sameAs: ['https://www.linkedin.com/in/bogdan-manea-75b8889/'], role: { ro: 'Marketing & Sales Advisor', en: 'Marketing & Sales Advisor' } },
 ];
 

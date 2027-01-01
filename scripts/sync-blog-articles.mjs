@@ -227,7 +227,6 @@ function generateSitemap(articles) {
     { path: '/terms', priority: '0.3' },
     { path: '/gdpr', priority: '0.3' },
     { path: '/licensing', priority: '0.4' },
-    { path: '/careers', priority: '0.5' },
   ];
 
   staticPages.forEach(page => {
@@ -277,7 +276,6 @@ function generatePrerenderRoutes(articles) {
     { path: '/terms', name: 'Terms' },
     { path: '/gdpr', name: 'GDPR' },
     { path: '/licensing', name: 'Licensing' },
-    { path: '/careers', name: 'Careers' },
   ];
 
   routes.push(...staticPages);

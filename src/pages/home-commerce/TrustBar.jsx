@@ -1,10 +1,10 @@
-import { BadgeCheck, Cpu } from 'lucide-react';
+import { BadgeCheck } from 'lucide-react';
 import { HERO_STRIP, HERO_STRIP_EN } from './brandEcosystem';
 import { useT } from '../../i18n';
 
 const COPY = {
-  ro: { strip: HERO_STRIP, note: 'Mărcile și logo-urile aparțin proprietarilor lor. Tehnologiile și platformele menționate sunt utilizate de CatyAI; utilizarea lor nu implică un parteneriat oficial.' },
-  en: { strip: HERO_STRIP_EN, note: 'Trademarks and logos belong to their respective owners. The technologies and platforms listed are used by CatyAI; their use does not imply an official partnership.' },
+  ro: { strip: HERO_STRIP, note: 'Mărcile și logo-urile aparțin proprietarilor lor. Platformele și tehnologiile de la punctul 02 sunt utilizate de CatyAI; utilizarea lor nu implică, în sine, un parteneriat.' },
+  en: { strip: HERO_STRIP_EN, note: 'Trademarks and logos belong to their respective owners. The platforms and technologies under 02 are used by CatyAI; their use does not in itself imply a partnership.' },
 };
 
 // Trust Bar imediat după HERO (mandat SIGNATURE HERO REDESIGN, 9.12.2026), pe alb.
@@ -39,7 +39,7 @@ export default function TrustBar() {
           {partners.items.map((item) => (
             <li key={item.name} className="flex flex-col rounded-2xl ring-1 ring-[#E2E8F0] bg-white p-6 transition-colors hover:ring-[#0B1930]/30">
               <span className="self-start inline-flex items-center gap-1.5 rounded-full bg-[#F5F7FA] px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#475569]">
-                {item.certified ? <BadgeCheck className="w-3.5 h-3.5 text-[#047857]" aria-hidden="true" /> : <Cpu className="w-3.5 h-3.5 text-[#4E5A6D]" aria-hidden="true" />}{item.badge}
+                <BadgeCheck className="w-3.5 h-3.5 text-[#047857]" aria-hidden="true" />{item.badge}
               </span>
               <span className="mt-5 grid place-items-center h-[92px] rounded-xl bg-[#F5F7FA] px-6"><Logo item={item} /></span>
               <p className="mt-5 text-[15px] leading-relaxed text-[#475569]">{item.text}</p>
